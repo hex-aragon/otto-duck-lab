@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>02 하드웨어 구성</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="02">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">Lesson 02 · 20분</span>
+  <h1>하드웨어 구성</h1>
+  <p class="lead">오리 몸 안에 무엇이 들어가고, 선이 어디로 연결되는지 봅니다. 핀 번호는 원본 조립 안내의 표를 그대로 옮겼습니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> 블록도를 안 보고 그리고, 파이 핀 표를 읽을 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">블록도</span>
+  <h2>전기가 흐르는 길과 신호가 흐르는 길</h2>
+  <div class="fig"><svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="배터리에서 BMS와 스위치를 거쳐 서보 버스와 5V 변환기로 나뉘고, 파이가 USB로 서보 보드, I2C로 IMU, GPIO로 발 스위치, 블루투스로 게임패드와 연결된 블록도">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-red" x="16" y="40" width="150" height="60" rx="8"/><text class="tb" x="91" y="66" text-anchor="middle">18650 × 2 (2S)</text><text class="tm" x="91" y="86" text-anchor="middle">7.4V · 완충 8.4V</text>
+    <rect class="s-box" x="200" y="40" width="110" height="60" rx="8"/><text class="tb" x="255" y="66" text-anchor="middle">BMS</text><text class="tm" x="255" y="86" text-anchor="middle">보호 회로</text>
+    <rect class="s-box" x="344" y="40" width="110" height="60" rx="8"/><text class="tb" x="399" y="66" text-anchor="middle">스위치</text><text class="tm" x="399" y="86" text-anchor="middle">비상 정지</text>
+    <path class="s-ln" d="M166 70 L196 70" marker-end="url(#a2)"/><path class="s-ln" d="M310 70 L340 70" marker-end="url(#a2)"/>
+    <rect class="s-duck" x="520" y="16" width="200" height="56" rx="8"/><text class="tb" x="620" y="40" text-anchor="middle">서보 보드 (Waveshare)</text><text class="tm" x="620" y="60" text-anchor="middle">전압 그대로 서보에 전달</text>
+    <rect class="s-box" x="520" y="110" width="200" height="50" rx="8"/><text class="tb" x="620" y="140" text-anchor="middle">5V 변환 (UBEC)</text>
+    <path class="s-ln" d="M454 62 L516 44" marker-end="url(#a2)"/><path class="s-ln" d="M454 80 L516 134" marker-end="url(#a2)"/>
+    <rect class="s-duck" x="760" y="16" width="124" height="56" rx="8"/><text class="tb" x="822" y="40" text-anchor="middle">STS3215</text><text class="tm" x="822" y="60" text-anchor="middle">× 14 (데이지 체인)</text>
+    <path class="s-ln" d="M720 44 L756 44" marker-end="url(#a2)"/>
+    <rect class="s-green" x="420" y="210" width="200" height="70" rx="10"/><text class="tb" x="520" y="240" text-anchor="middle">Raspberry Pi Zero 2W</text><text class="tm" x="520" y="262" text-anchor="middle">정책 50Hz 실행</text>
+    <path class="s-ln" d="M620 160 L560 206" marker-end="url(#a2)"/>
+    <path class="s-ln-d" d="M600 210 L620 76" marker-end="url(#a2)"/><text class="td" x="640" y="190">USB (/dev/ttyACM0)</text>
+    <rect class="s-blue" x="16" y="200" width="160" height="44" rx="8"/><text class="t" x="96" y="227" text-anchor="middle">BNO055 IMU</text>
+    <rect class="s-blue" x="16" y="256" width="160" height="44" rx="8"/><text class="t" x="96" y="283" text-anchor="middle">발 스위치 좌 · 우</text>
+    <rect class="s-blue" x="214" y="276" width="160" height="44" rx="8"/><text class="t" x="294" y="303" text-anchor="middle">Xbox 게임패드</text>
+    <path class="s-ln-d" d="M176 222 L416 236" /><text class="td" x="270" y="220">I2C</text>
+    <path class="s-ln-d" d="M176 278 L416 252" /><text class="td" x="270" y="262">GPIO</text>
+    <path class="s-ln-d" d="M374 298 L416 268" /><text class="td" x="350" y="250">BT</text>
+    <text class="tm" x="450" y="320" text-anchor="middle">실선 = 전원 · 점선 = 신호</text>
+  </svg></div>
+  <p class="src">원본 부품표와 조립 안내를 바탕으로 그린 요약도입니다. 실제 배선은 원본 조립 안내의 회로도를 따릅니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">부품표</span>
+  <h2>무엇을 사나 (원본 부품표 기준)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>묶음</th><th>부품</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td>구동</td><td>Feetech STS3215 7.4V 19kg × 14 (+예비)</td><td>부품표엔 품번 없음. 시중에서는 C001(1:345)로 통함</td></tr>
+      <tr><td>제어</td><td>Raspberry Pi Zero 2W, microSD, Waveshare 버스 서보 보드</td><td>Zero W · Pico로 대체 불가</td></tr>
+      <tr><td>센서</td><td>BNO055 IMU, 발 스위치 2개</td><td>IMU는 자이로 · 가속도만 사용</td></tr>
+      <tr><td>전원</td><td>18650 × 2, 홀더, BMS, 스위치, 5V 변환기</td><td>전압 문제(#51) 미해결</td></tr>
+      <tr><td>기구</td><td>출력물 51개(PLA 49 + TPU 2), M3 인서트 · 나사, 베어링 3개</td><td>나사 총수는 원본 문서도 TODO</td></tr>
+      <tr><td>선택</td><td>눈 LED, 프로젝터, 안테나 서보, 스피커(MAX98357A), 카메라</td><td>"표현" 기능, 걷기와 무관</td></tr>
+      <tr><td>부품표에 없음</td><td>Xbox 패드, 납땜 도구, Loctite 243, 시험용 전원 · 받침대</td><td>따로 준비</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">원본 부품표 합계: 기본 398.10유로, 표현 기능 포함 432.34유로 (2024~25 유럽 가격). 국내 제작자 실제 구매 합계 약 46만 원(soyeon24 기록).</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">파이 핀</span>
+  <h2>Pi Zero 헤더 핀 연결</h2>
+  <div class="cols">
+    <div class="tbl"><table>
+      <thead><tr><th>장치</th><th>신호</th><th>핀 번호</th><th>기능</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4">BNO055</td><td>VIN</td><td class="n">1</td><td>3V3</td></tr>
+        <tr><td>GND</td><td class="n">9</td><td>GND</td></tr>
+        <tr><td>SDA</td><td class="n">3</td><td>GPIO 2</td></tr>
+        <tr><td>SCL</td><td class="n">5</td><td>GPIO 3</td></tr>
+        <tr><td rowspan="3">발 스위치</td><td>왼발</td><td class="n">15</td><td>GPIO 22</td></tr>
+        <tr><td>오른발</td><td class="n">13</td><td>GPIO 27</td></tr>
+        <tr><td>GND</td><td class="n">9</td><td>GND</td></tr>
+        <tr><td rowspan="2">안테나 서보</td><td>왼 · 오른 PWM</td><td class="n">32 · 33</td><td>GPIO 12 · 13</td></tr>
+        <tr><td>5V · GND</td><td class="n">2 · 6</td><td></td></tr>
+        <tr><td>눈 · 프로젝터</td><td>+</td><td class="n">16 · 18 · 22</td><td>GPIO 23 · 24 · 25</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box">
+      <h3>읽는 법</h3>
+      <ul class="pts">
+        <li><b>핀 번호</b>는 기판 위 물리적 위치(1~40), <b>GPIO 번호</b>는 프로그램에서 부르는 이름입니다. 둘을 헷갈리면 엉뚱한 핀을 씁니다.</li>
+        <li>IMU 전원은 <b>3.3V(1번 핀)</b>입니다. 파이 신호 핀은 5V를 견디지 못합니다.</li>
+        <li>발 스위치는 눌리면 GPIO가 GND와 붙는 방식입니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">출처: Open_Duck_Mini docs/assembly_guide.md 핀 표</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">서보 ID</span>
+  <h2>관절마다 정해진 ID</h2>
+  <div class="fig"><svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="왼쪽 다리 ID 20부터 24, 오른쪽 다리 ID 10부터 14, 목과 머리 ID 30부터 33을 정면 그림에 표시">
+    <rect class="s-duck" x="340" y="10" width="180" height="60" rx="10"/>
+    <text class="tb" x="430" y="34" text-anchor="middle">목 · 머리</text>
+    <text class="td" x="430" y="56" text-anchor="middle">30 · 31 · 32 · 33</text>
+    <rect class="s-box" x="310" y="84" width="240" height="40" rx="8"/><text class="t" x="430" y="109" text-anchor="middle">몸통</text>
+    <g><rect class="s-blue" x="560" y="130" width="280" height="120" rx="10"/>
+      <text class="tb" x="700" y="154" text-anchor="middle">왼쪽 다리 (로봇 기준)</text>
+      <text class="t" x="700" y="180" text-anchor="middle">hip_yaw 20 · hip_roll 21 · hip_pitch 22</text>
+      <text class="t" x="700" y="204" text-anchor="middle">knee 23 · ankle 24</text>
+      <text class="tm" x="700" y="232" text-anchor="middle">20번대 = 왼쪽</text></g>
+    <g><rect class="s-green" x="20" y="130" width="280" height="120" rx="10"/>
+      <text class="tb" x="160" y="154" text-anchor="middle">오른쪽 다리 (로봇 기준)</text>
+      <text class="t" x="160" y="180" text-anchor="middle">hip_yaw 10 · hip_roll 11 · hip_pitch 12</text>
+      <text class="t" x="160" y="204" text-anchor="middle">knee 13 · ankle 14</text>
+      <text class="tm" x="160" y="232" text-anchor="middle">10번대 = 오른쪽</text></g>
+    <path class="s-ln" d="M380 124 L 300 150"/><path class="s-ln" d="M480 124 L 560 150"/>
+  </svg></div>
+  <div class="key"><b>규칙:</b> 10번대 오른쪽, 20번대 왼쪽, 30번대 머리. 일의 자리는 몸에서 멀어질수록 커집니다(엉덩이 → 발목). 우리가 1단계에서 서보를 22 · 23으로 바꾸는 이유가 이것입니다(왼쪽 hip_pitch · knee).</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">전원 설계</span>
+  <h2>왜 전원을 둘로 나누나</h2>
+  <div class="cols even">
+    <div class="box f"><h3>서보 쪽</h3><p>14개가 동시에 힘을 쓰면 순간 전류가 큽니다. 서보 1개 정지 전류 약 2.5A, 14개면 이론상 35A. 걷는 중 평균은 약 13.5A라는 시뮬레이션 추정이 있습니다.</p></div>
+    <div class="box f"><h3>파이 쪽</h3><p>파이는 5V가 잠깐만 떨어져도 재부팅합니다. 서보가 갑자기 전류를 먹으면 전압이 출렁이므로, 5V 변환기(UBEC)를 따로 둬서 분리합니다.</p></div>
+  </div>
+  <div class="warn f">오또에서 겪은 일과 같은 원리입니다. 건전지만 쓸 때 서보가 움직이는 순간 쉴드 5V가 떨어져 보드가 재시작했습니다.</div>
+  <div class="key f"><b>제작 기록 팁:</b> 듀폰 점퍼선으로 전원을 넘기다 선이 탄 사례가 있어, 한 제작자는 XH 케이블 + WAGO 단자, 파이는 3A UBEC로 바꿨습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/4</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">ID 13번 서보는 어느 관절일까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 왼쪽 무릎</button><button class="opt" type="button">2) 오른쪽 무릎</button><button class="opt" type="button">3) 오른쪽 발목</button><button class="opt" type="button">4) 머리 좌우</button></div>
+    <div class="explain"><p class="verdict"></p><p>10번대는 오른쪽 다리이고, 0 hip_yaw · 1 hip_roll · 2 hip_pitch · 3 knee · 4 ankle 순서입니다. 그래서 13은 오른쪽 무릎입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/4</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">BNO055 IMU의 VIN을 파이의 어느 전원에 연결할까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 5V (2번 핀)</button><button class="opt" type="button">2) 배터리 7.4V</button><button class="opt" type="button">3) 3.3V (1번 핀)</button><button class="opt" type="button">4) 서보 보드 전원</button></div>
+    <div class="explain"><p class="verdict"></p><p>원본 핀 표에서 BNO055 VIN은 1번 핀(3V3)입니다. 파이의 GPIO는 3.3V 로직이라 센서도 3.3V로 맞춥니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/4</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">파이와 서보 보드는 무엇으로 연결될까요?</p>
+    <div class="opts"><button class="opt" type="button">1) USB (/dev/ttyACM0)</button><button class="opt" type="button">2) I2C</button><button class="opt" type="button">3) 블루투스</button><button class="opt" type="button">4) PWM 핀 14개</button></div>
+    <div class="explain"><p class="verdict"></p><p>파이는 USB로 서보 보드와 연결되고, 실행 코드의 기본 포트가 <code>/dev/ttyACM0</code>입니다. 보드가 USB 신호를 서보 버스(TTL 시리얼)로 바꿉니다. 서보 14개는 선 하나에 줄줄이 연결되므로 PWM 핀이 필요 없습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 4/4</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">파이 전원을 서보 전원과 따로 두는 가장 큰 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) 파이가 7.4V를 원해서</button><button class="opt" type="button">2) 배터리를 오래 쓰려고</button><button class="opt" type="button">3) 무게중심 때문에</button><button class="opt" type="button">4) 서보가 전류를 먹을 때 전압이 떨어져 파이가 재부팅하지 않게</button></div>
+    <div class="explain"><p class="verdict"></p><p>서보가 순간적으로 큰 전류를 쓰면 공용 전원의 전압이 출렁입니다. 파이는 5V가 조금만 떨어져도 꺼지므로 별도 5V 변환기로 분리합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>"표현" 기능(눈 · 스피커 · 안테나)을 처음엔 빼도 될까?</summary><div>네. 걷기 정책의 입력에 이 부품들은 없습니다. 원본도 표현 기능은 나중에 추가할 수 있다고 적었습니다. 부품 · 배선 · 무게가 줄어 첫 시험이 단순해집니다. 다만 머리 무게가 달라지면 무게중심이 바뀌니, 나중에 달 때 다시 시험합니다.</div></details>
+  <details class="think"><summary>IMU를 뒤집어 달면 어떻게 될까?</summary><div>정책은 IMU 축 방향이 시뮬레이션과 같다고 믿습니다. 뒤집히면 "앞으로 기울었다"를 "뒤로 기울었다"로 읽어 반대로 움직입니다. 원본은 설정 파일(<code>duck_config.json</code>)에 IMU 뒤집힘 옵션을 두어 바로잡습니다. 그래서 강의 10에서 축과 부호를 꼭 확인합니다.</div></details>
+  <p><a href="03-electricity.html">다음 강의: 03 전기 기초 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>

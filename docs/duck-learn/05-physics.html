@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>05 물리 · 제어 기초</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="05">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">Lesson 05 · 25분</span>
+  <h1>물리 · 제어 기초</h1>
+  <p class="lead">걷는 로봇의 물리는 세 질문입니다. 얼마나 빨리 도나, 얼마나 세게 버티나, 어떻게 균형을 잡나.</p>
+  <div class="key"><b>이 강의를 마치면</b> rad/s · 토크 · P 게인 · 무게중심 · IMU를 오리 예로 설명할 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">각도</span>
+  <h2>도 · 라디안 · RPM · rad/s</h2>
+  <div class="cols">
+    <div class="fig sm"><svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="원의 반지름과 같은 길이의 호가 만드는 각이 1라디안">
+      <circle cx="160" cy="130" r="100" fill="none" stroke="var(--line)" stroke-width="2"/>
+      <path class="s-ln" d="M160 130 L260 130"/><path class="s-ln" d="M160 130 L214 46"/>
+      <path d="M260 130 A100 100 0 0 0 214 46" fill="none" stroke="var(--duck)" stroke-width="5"/>
+      <text class="td" x="252" y="80">호 = 반지름</text><text class="tb" x="182" y="118">1 rad ≈ 57.3°</text>
+      <text class="tm" x="160" y="250" text-anchor="middle">한 바퀴 360° = 2π rad ≈ 6.28 rad</text>
+    </svg></div>
+    <div class="box">
+      <p>로봇 코드는 거의 <b>라디안</b>을 씁니다. 기본 자세 knee 1.368 rad ≈ 78°.</p>
+      <div class="formula">rad/s = RPM × 2π ÷ 60</div>
+      <p>52RPM → <b>5.45 rad/s</b>. 원본 정책이 가정한 모터 속도 5.24 rad/s와 거의 같습니다. 이슈 #48에서 잰 2.7 rad/s는 그 절반입니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">토크</span>
+  <h2>돌리는 힘 = 힘 × 거리</h2>
+  <div class="fig"><svg viewBox="0 0 860 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="같은 1kg도 축에서 5cm면 5 kg·cm, 20cm면 20 kg·cm의 토크가 필요">
+    <circle class="s-duck" cx="90" cy="80" r="26"/><text class="tb" x="90" y="85" text-anchor="middle">서보</text>
+    <path class="s-ln" d="M116 80 L230 80" stroke-width="5"/><path class="s-ln" d="M230 80 L230 110"/>
+    <rect class="s-blue" x="210" y="110" width="40" height="30" rx="3"/><text class="t" x="230" y="130" text-anchor="middle">1kg</text>
+    <text class="tm" x="173" y="68" text-anchor="middle">5cm</text><text class="td" x="170" y="170" text-anchor="middle">5 kg·cm → 여유</text>
+    <circle class="s-duck" cx="440" cy="80" r="26"/><text class="tb" x="440" y="85" text-anchor="middle">서보</text>
+    <path class="s-ln" d="M466 80 L700 80" stroke-width="5"/><path class="s-ln" d="M700 80 L700 110"/>
+    <rect class="s-blue" x="680" y="110" width="40" height="30" rx="3"/><text class="t" x="700" y="130" text-anchor="middle">1kg</text>
+    <text class="tm" x="583" y="68" text-anchor="middle">20cm</text><text class="td" x="580" y="170" text-anchor="middle">20 kg·cm → 정지 토크 19.5 초과, 못 버팀</text>
+  </svg></div>
+  <ul class="pts">
+    <li>단위: 1 kg·cm ≈ 0.098 N·m → 19.5 kg·cm ≈ 1.91 N·m</li>
+    <li>오리 무릎은 몸무게를 짧은 거리로 받치지만, 다리를 굽힐수록 거리가 길어져 힘이 더 듭니다</li>
+    <li>국내 제작자 분석: 시뮬레이션은 ±3.23 N·m까지 허용했지만 실물은 약 1.86 N·m에서 멈춤 → 시뮬레이션이 실물보다 강한 모터를 가정</li>
+  </ul>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">기어 · 모터 곡선</span>
+  <h2>빠르면 약하고, 세면 느리다</h2>
+  <div class="cols">
+    <div class="fig sm"><svg viewBox="0 0 340 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="모터 곡선: 속도가 0이면 토크 최대, 토크가 0이면 속도 최대인 직선, 전압이 낮으면 직선이 안쪽으로 이동">
+      <path class="s-ln" d="M40 210 L320 210 M40 210 L40 20"/>
+      <path d="M40 40 L300 210" fill="none" stroke="var(--blue)" stroke-width="3"/>
+      <path d="M40 80 L240 210" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/>
+      <text class="tm" x="300" y="232" text-anchor="end">속도 →</text><text class="tm" x="46" y="30">토크</text>
+      <text class="td" x="140" y="96">7.4V</text><text class="td" x="110" y="160">6V (낮은 전압)</text>
+      <text class="tm" x="44" y="54">정지 토크</text><text class="tm" x="296" y="200" text-anchor="end">무부하 속도</text>
+    </svg></div>
+    <div class="box">
+      <ul class="pts">
+        <li>기어비 1:345 = 모터 345바퀴에 출력축 1바퀴. 속도를 버리고 힘을 얻음</li>
+        <li>모터는 <b>빨리 돌수록 낼 수 있는 힘이 줄고</b>, 힘을 많이 쓰면 느려짐 (역기전력)</li>
+        <li><b>전압이 떨어지면 선 전체가 안쪽으로</b> → 배터리가 닳으면 걸음이 약해짐</li>
+        <li>정지 토크(19.5)는 잠깐 버티는 최대, 정격(5)은 오래 써도 되는 힘</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">P 제어</span>
+  <h2>목표를 따라가는 방법: 오차에 비례한 힘</h2>
+  <div class="fig"><svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="목표 각도로 계단처럼 바뀔 때 Kp가 작으면 천천히 따라가고, 적당하면 빨리 도달하고, 크면 넘쳤다 떨린다">
+    <path class="s-ln" d="M50 190 L830 190 M50 190 L50 20"/>
+    <path d="M50 170 L120 170 L120 60 L830 60" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text class="tm" x="830" y="52" text-anchor="end">목표</text>
+    <path d="M120 170 C 260 160, 420 90, 820 70" fill="none" stroke="var(--green)" stroke-width="3"/>
+    <path d="M120 170 C 170 80, 220 62, 820 60" fill="none" stroke="var(--blue)" stroke-width="3"/>
+    <path d="M120 170 C 140 20, 170 20, 190 80 S 240 40, 270 66 S 320 54, 360 60 L820 60" fill="none" stroke="var(--red)" stroke-width="3"/>
+    <text class="td" x="520" y="120" style="fill:var(--green)">Kp 작음: 부드럽지만 늦음</text>
+    <text class="td" x="280" y="100" style="fill:var(--blue)">Kp 적당</text>
+    <text class="td" x="200" y="30" style="fill:var(--red)">Kp 큼: 넘치고 떨림</text>
+  </svg></div>
+  <div class="formula">모터 세기 ∝ Kp × (목표 − 현재)</div>
+  <p>원본 기본값: 다리 Kp 30 · 머리 8. 한 제작자는 바닥에서 5Hz로 떨려 다리를 20으로 낮췄습니다. 시뮬레이션의 kp와 실물 Kp가 맞아야 정책이 기대한 대로 움직입니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">시간</span>
+  <h2>제어 주기와 지연</h2>
+  <div class="cols even">
+    <div class="box"><h3>50Hz = 20ms</h3><p>1초에 50번 "읽기 → 판단 → 명령". 그 안에 정책 계산이 끝나야 합니다. 그래서 2단계에서 파이의 추론 시간을 잽니다.</p></div>
+    <div class="box"><h3>지연은 쌓인다</h3><p>센서 읽기 + 계산 + 버스 통신 + 서보가 실제로 도착하는 시간. 학습 때 센서 지연을 0~3스텝(최대 60ms)까지 넣었으니, 실물이 그 범위 안이어야 합니다.</p></div>
+  </div>
+  <div class="key f"><b>연결:</b> 레지스터 85 공장값일 때 서보 지연 200ms는 학습 때 겪은 범위를 크게 넘습니다. 그래서 정책이 "이상하게 느린 몸"을 처음 만나 넘어질 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">균형</span>
+  <h2>무게중심과 지지 다각형</h2>
+  <div class="fig"><svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="무게중심이 발이 닿은 영역 안에 있으면 서 있고, 밖으로 나가면 넘어진다. 정적 균형과 동적 균형 비교">
+    <rect class="s-green" x="60" y="170" width="220" height="20" rx="4"/><text class="tm" x="170" y="210" text-anchor="middle">지지 영역 (두 발)</text>
+    <circle class="s-duck" cx="170" cy="90" r="16"/><path class="s-ln-d" d="M170 106 L170 168"/><text class="td" x="170" y="60" text-anchor="middle">무게중심 안 → 섬</text>
+    <rect class="s-green" x="340" y="170" width="120" height="20" rx="4"/><text class="tm" x="400" y="210" text-anchor="middle">지지 영역 (한 발)</text>
+    <circle class="s-red" cx="520" cy="90" r="16"/><path class="s-ln-d" d="M520 106 L520 168"/><text class="td" x="520" y="60" text-anchor="middle" style="fill:var(--red)">밖 → 넘어지기 시작</text>
+    <rect class="s-blue" x="600" y="170" width="220" height="20" rx="4"/><text class="tm" x="710" y="210" text-anchor="middle">넘어지는 쪽에 발을 내밀어 받음</text>
+    <path class="s-ln" d="M640 120 C 690 90, 740 100, 780 150" /><text class="td" x="710" y="80" text-anchor="middle">동적 균형 (오리 · 사람)</text>
+  </svg></div>
+  <ul class="pts">
+    <li><b>정적 균형</b>: 늘 무게중심을 발 위에. 느리고 안정 (오또)</li>
+    <li><b>동적 균형</b>: 넘어지는 힘을 이용해 걷고, 발을 내밀어 받음. 사람이 규칙으로 짜기 어려워 강화학습을 씀</li>
+    <li>머리 · 배터리 위치가 바뀌면 무게중심이 바뀌어 정책 결과도 달라짐</li>
+  </ul>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">IMU</span>
+  <h2>가속도계와 자이로</h2>
+  <div class="cols even">
+    <div class="box"><h3>가속도계 (3축)</h3><p>가만히 있으면 <b>중력 방향</b>(1g = 9.81 m/s²)을 알려 줌 → 기울기. 움직이면 움직임 가속도가 섞임.</p></div>
+    <div class="box"><h3>자이로 (3축)</h3><p>얼마나 빨리 <b>돌고 있는지</b>(rad/s). 더하면 각도가 되지만 오차가 쌓여 흐름(드리프트). 에어 밴드 스틱에서 겪은 그 문제.</p></div>
+  </div>
+  <div class="key"><b>오리에서:</b> 원본 실행 코드는 BNO055의 자이로 3 + 가속도 3만 정책에 넣습니다(BNO055가 계산한 방향 값은 안 씀). 학습 때 잡음 자이로 ±0.1, 가속도 ±0.05를 넣었습니다. 축 방향과 부호가 시뮬레이션과 같아야 합니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/4</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">42RPM은 약 몇 rad/s일까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 2.7 rad/s</button><button class="opt" type="button">2) 4.4 rad/s</button><button class="opt" type="button">3) 5.2 rad/s</button><button class="opt" type="button">4) 42 rad/s</button></div>
+    <div class="explain"><p class="verdict"></p><p>42 × 2π ÷ 60 ≈ 4.40 rad/s. AA 건전지(6V)로 1단계 시험을 하면 사양상 이 값이 기준입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/4</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">P 게인(Kp)을 너무 크게 하면 생기는 일은?</p>
+    <div class="opts"><button class="opt" type="button">1) 관절이 목표를 못 따라감</button><button class="opt" type="button">2) 서보 ID가 바뀜</button><button class="opt" type="button">3) 배터리 전압이 올라감</button><button class="opt" type="button">4) 목표를 넘쳤다 되돌아오며 떨림</button></div>
+    <div class="explain"><p class="verdict"></p><p>작은 오차에도 큰 힘을 주니 지나쳐서 반대로 또 크게 당깁니다. 실제로 바닥에서 5Hz 떨림이 생겨 다리 Kp를 30에서 20으로 낮춘 기록이 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/4</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">19.5 kg·cm 서보가 축에서 10cm 떨어진 곳에서 버틸 수 있는 최대 무게는?</p>
+    <div class="opts"><button class="opt" type="button">1) 19.5kg</button><button class="opt" type="button">2) 195g</button><button class="opt" type="button">3) 약 1.95kg</button><button class="opt" type="button">4) 10kg</button></div>
+    <div class="explain"><p class="verdict"></p><p>토크 = 무게 × 거리이므로 19.5 ÷ 10 = 1.95kg. 이건 정지 토크라 잠깐 버티는 한계이고, 오래 쓰려면 정격(5 kg·cm) 기준으로 0.5kg 정도입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 4/4</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">오리 정책이 IMU에서 받는 값은?</p>
+    <div class="opts"><button class="opt" type="button">1) 자이로 3개 + 가속도 3개</button><button class="opt" type="button">2) BNO055가 계산한 방향(쿼터니언)</button><button class="opt" type="button">3) 자기장 3개</button><button class="opt" type="button">4) 온도</button></div>
+    <div class="explain"><p class="verdict"></p><p>원본 실행 코드는 원시 자이로 · 가속도만 읽습니다. 그래서 다른 6축 IMU로 바꿀 여지가 있지만, 처음엔 원본과 같은 BNO055로 변수를 줄이는 게 안전합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>시뮬레이션이 실물보다 모터를 강하게 가정하면 어떤 일이 생길까?</summary><div>정책은 "이 정도 힘이면 발을 들 수 있다"고 배웠는데, 실물은 그 힘을 못 냅니다. 그래서 발이 덜 들리고(이슈 #52 · #56의 증상과 비슷), 넘어지려 할 때 받쳐 낼 힘도 모자랍니다. 해결은 시뮬레이션의 토크 한계를 실물 값(약 1.86 N·m)으로 낮춰 다시 학습하는 것입니다. 국내 제작자가 그렇게 학습하자 시뮬레이션 보행 속도가 0.057에서 0.130 m/s로 좋아졌다고 기록했습니다.</div></details>
+  <details class="think"><summary>배터리가 닳을수록 걸음이 어떻게 변할까?</summary><div>전압이 떨어지면 모터 곡선 전체가 안쪽으로 이동해 최고 속도와 힘이 함께 줄어듭니다. 정책이 기대한 만큼 관절이 따라오지 못해 걸음이 둔해지고, 낮은 전압에서 넘어질 확률이 올라갑니다. 그래서 전압 감시와 보호가 필요합니다.</div></details>
+  <p><a href="06-print-assembly.html">다음 강의: 06 출력과 조립 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>

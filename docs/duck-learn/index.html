@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오리 학교</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css">
+<style>
+/* 강의 목록 화면: 슬라이드 엔진의 색 토큰을 그대로 쓰고, 스크롤 가능한 일반 페이지로 */
+body{overflow:auto;height:auto}
+.page{max-width:980px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 36px) max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:36px}
+header{display:flex;flex-direction:column;gap:12px}
+header h1{font-size:2.4rem;margin:0;line-height:1.2}
+.sum{display:flex;flex-wrap:wrap;gap:12px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:150px}
+.stat b{display:block;font-family:var(--f-mono);font-size:1.4rem}
+.stat span{font-size:.82rem;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+section > h2{font-size:1.35rem;margin:0}
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+a.lesson{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+a.lesson:hover{border-color:var(--duck)}
+.lesson .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lesson .no{font-family:var(--f-mono);font-weight:600;color:var(--duck-ink)}
+.lesson h3{margin:0;font-size:1.12rem}
+.lesson p{margin:0;font-size:.92rem;color:var(--muted)}
+.lesson .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:.78rem}
+.chip{border-radius:99px;padding:1px 9px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.chip.done{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.chip.score{background:var(--duck-soft);border-color:var(--duck);color:var(--duck-ink)}
+.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.howto .box p{font-size:.92rem}
+.glos{columns:2 300px;column-gap:24px;margin:0;padding:0;list-style:none}
+.glos li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.glos b{font-family:var(--f-mono);color:var(--duck-ink)}
+button.reset{font:inherit;font-size:.82rem;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:8px;padding:5px 12px;cursor:pointer;align-self:flex-start}
+.foot{font-size:.82rem;color:var(--muted)}
+@media (max-width:620px){header h1{font-size:1.8rem}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <span class="kicker">Open Duck Mini v2 · 오픈소스로 배우는 이족 보행 로봇</span>
+  <h1>🦆 오리 학교</h1>
+  <p class="lead">오픈미니덕 v2의 하드웨어 조립부터 실행 코드, 강화학습, 문제 해결, 오픈소스 기여까지 10개 강의로 배웁니다. 강의마다 그림 중심 슬라이드, 퀴즈와 해설, "생각해 보기"가 있습니다.</p>
+  <div class="sum">
+    <div class="stat"><b id="s-done">0 / 10</b><span>끝낸 강의</span></div>
+    <div class="stat"><b id="s-quiz">0 / 39</b><span>맞힌 퀴즈</span></div>
+    <div class="stat"><b>약 4시간</b><span>전체 학습 시간</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>1부 · 만들기 전에 알아야 할 것</h2>
+  <div class="track">
+    <a class="lesson" href="01-big-picture.html" data-id="01"><div class="top"><span class="no">01</span><span class="chip">15분</span></div><h3>오픈미니덕 v2 큰 그림</h3><p>무엇을, 누가, 저장소 4개, 학습은 PC · 실행은 로봇, 풀리지 않은 문제</p><div class="meta"></div></a>
+    <a class="lesson" href="02-hardware.html" data-id="02"><div class="top"><span class="no">02</span><span class="chip">20분</span></div><h3>하드웨어 구성</h3><p>블록도, 부품표, Pi 핀 표, 서보 ID 지도, 전원을 나누는 이유</p><div class="meta"></div></a>
+    <a class="lesson" href="03-electricity.html" data-id="03"><div class="top"><span class="no">03</span><span class="chip">20분</span></div><h3>로봇을 위한 전기 기초</h3><p>물 비유, V=IR · P=VI, 배터리 읽기, 전압 처짐, 멀티미터, 안전 규칙</p><div class="meta"></div></a>
+    <a class="lesson" href="04-servo.html" data-id="04"><div class="top"><span class="no">04</span><span class="chip">25분</span></div><h3>서보 STS3215 깊이 보기</h3><p>내부 구조, 사양, 데이지 체인 · 패킷, 레지스터 85, configure_motor</p><div class="meta"></div></a>
+    <a class="lesson" href="05-physics.html" data-id="05"><div class="top"><span class="no">05</span><span class="chip">25분</span></div><h3>물리 · 제어 기초</h3><p>rad/s, 토크, 모터 곡선, P 제어, 지연, 무게중심, IMU</p><div class="meta"></div></a>
+  </div>
+</section>
+
+<section>
+  <h2>2부 · 만들고 움직이기</h2>
+  <div class="track">
+    <a class="lesson" href="06-print-assembly.html" data-id="06"><div class="top"><span class="no">06</span><span class="chip">25분</span></div><h3>출력과 조립</h3><p>36종 51개 출력 설정, 조립 순서 흐름도, 틀리기 쉬운 곳, 조립 후 점검</p><div class="meta"></div></a>
+    <a class="lesson" href="07-runtime.html" data-id="07"><div class="top"><span class="no">07</span><span class="chip">30분</span></div><h3>Runtime 코드 읽기</h3><p>Pi 설치, 스크립트 지도, 50Hz 반복, 입력 101개, 출력 식, 원본 코드 함정</p><div class="meta"></div></a>
+  </div>
+</section>
+
+<section>
+  <h2>3부 · 걷는 법을 가르치기</h2>
+  <div class="track">
+    <a class="lesson" href="08-rl-basics.html" data-id="08"><div class="top"><span class="no">08</span><span class="chip">30분</span></div><h3>강화학습 기초</h3><p>관측 · 행동 · 보상, 정책 신경망, 보상 해킹, PPO, 왜 GPU인가</p><div class="meta"></div></a>
+    <a class="lesson" href="09-playground.html" data-id="09"><div class="top"><span class="no">09</span><span class="chip">30분</span></div><h3>Playground와 모방 학습</h3><p>CAD → MJCF, BAM 모터 모델, 기준 걸음, 도메인 랜덤화, 학습 → ONNX</p><div class="meta"></div></a>
+    <a class="lesson" href="10-sim2real-contribute.html" data-id="10"><div class="top"><span class="no">10</span><span class="chip">30분</span></div><h3>문제 해결과 오픈소스 기여</h3><p>첫 걷기 순서, 증상별 진단표, 국내 사례, 기여 계획과 영어 예시</p><div class="meta"></div></a>
+  </div>
+</section>
+
+<section>
+  <h2>공부하는 법</h2>
+  <div class="howto">
+    <div class="box"><h3>⌨️ 슬라이드 조작</h3><p>← → 키, 스페이스, 화면 아래 버튼, 폰은 좌우로 밀기. <b>O</b> 키나 "목차"로 전체 슬라이드 목록. 주소 끝 <code>#5</code>로 5번째 슬라이드 바로 열기.</p></div>
+    <div class="box"><h3>✅ 퀴즈</h3><p>답을 누르면 바로 정답과 해설이 나옵니다. 점수는 이 브라우저에만 저장되어 위 "맞힌 퀴즈"에 모입니다.</p></div>
+    <div class="box"><h3>💭 생각해 보기</h3><p>먼저 스스로 답을 말해 보고 펼치세요. 정답 예시는 하나의 답일 뿐입니다.</p></div>
+    <div class="box"><h3>📚 함께 보기</h3><p><a href="../duck-study.html">오리 로봇 공부 노트</a> · <a href="../next/open-duck-mini/단계-구매-가이드.html">구매 순서</a> · <a href="../next/open-duck-mini/서보-2개-연결도.html">서보 2개 연결도</a></p></div>
+  </div>
+  <button class="reset" type="button" id="reset">진도 · 점수 지우기</button>
+</section>
+
+<section>
+  <h2>용어 사전</h2>
+  <ul class="glos">
+    <li><b>정책(policy)</b> 관측을 행동으로 바꾸는 신경망. 오리의 두뇌</li>
+    <li><b>관측(observation)</b> 매 순간 정책이 보는 숫자. 오리는 101개</li>
+    <li><b>행동(action)</b> 정책이 내는 숫자. 관절 14개</li>
+    <li><b>보상(reward)</b> 잘했는지 점수</li>
+    <li><b>PPO</b> 정책을 조금씩 안전하게 고치는 강화학습 방법</li>
+    <li><b>sim2real</b> 시뮬레이션에서 배운 것을 실물로 옮기기</li>
+    <li><b>도메인 랜덤화</b> 학습 때 세상을 일부러 흔들어 실물 차이에 버티게 함</li>
+    <li><b>MuJoCo · MJCF</b> 물리 시뮬레이터와 그 로봇 모델 파일 형식</li>
+    <li><b>ONNX</b> 학습한 신경망을 다른 기기에서 돌리게 저장한 파일</li>
+    <li><b>BAM</b> 실제 서보를 재서 시뮬레이터 값으로 바꿔 주는 도구</li>
+    <li><b>버스 서보</b> 선 하나에 줄줄이 연결하고 ID로 부르는 서보</li>
+    <li><b>레지스터</b> 서보 안의 설정 칸. 85번 = 최대 가속도</li>
+    <li><b>EEPROM</b> 전원을 꺼도 남는 설정 저장 공간</li>
+    <li><b>P 게인(Kp)</b> 목표와의 차이에 곱하는 세기</li>
+    <li><b>토크</b> 돌리는 힘 = 힘 × 거리 (kg·cm, N·m)</li>
+    <li><b>rad/s</b> 1초에 도는 각도(라디안). 52RPM ≈ 5.45 rad/s</li>
+    <li><b>2S</b> 리튬 셀 2개 직렬. 평균 7.4V, 완충 8.4V</li>
+    <li><b>IMU</b> 가속도계 + 자이로. 기울기와 회전 속도</li>
+    <li><b>I2C</b> 선 2개(SDA · SCL)로 센서와 대화하는 방식</li>
+    <li><b>모방 보상</b> 기준 걸음과 닮을수록 주는 점수</li>
+  </ul>
+</section>
+
+<p class="foot">2026-11-28 작성. 원본 저장소(apirrone/Open_Duck_Mini, Runtime, Playground, reference_motion_generator), Rhoban/BAM, 디즈니 BDX 논문, 제작자 기록(jyxddd, soyeon24, VatoLabs)과 판매처 사양서를 바탕으로 정리한 비공식 학습 자료입니다. 제작자 기록은 검증되지 않은 개인 보고입니다. 원본 프로젝트와 관계없습니다.</p>
+
+</div>
+<script>
+(function(){
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  var done=0, right=0, total=0;
+  document.querySelectorAll('a.lesson').forEach(function(a){
+    var id=a.getAttribute('data-id'), meta=a.querySelector('.meta');
+    var isDone=get('duck-learn:done:'+id)==='1';
+    var q=null; try{ q=JSON.parse(get('duck-learn:quiz:'+id)||'null'); }catch(e){ q=null; }
+    var pos=parseInt(get('duck-learn:pos:'+id)||'',10);
+    if(isDone){ done++; var c=document.createElement('span'); c.className='chip done'; c.textContent='✓ 끝냄'; meta.appendChild(c); }
+    else if(isFinite(pos)&&pos>0){ var c2=document.createElement('span'); c2.className='chip'; c2.textContent=(pos+1)+'번째 슬라이드까지 봄'; meta.appendChild(c2); a.href=a.getAttribute('href')+'#'+(pos+1); }
+    if(q&&q._total){ total+=q._total; right+=q._right||0; if(q._done){ var c3=document.createElement('span'); c3.className='chip score'; c3.textContent='퀴즈 '+(q._right||0)+'/'+q._total; meta.appendChild(c3);} }
+  });
+  document.getElementById('s-done').textContent=done+' / 10';
+  document.getElementById('s-quiz').textContent=right+' / '+Math.max(total,39);
+  document.getElementById('reset').addEventListener('click',function(){
+    try{ Object.keys(localStorage).forEach(function(k){ if(k.indexOf('duck-learn:')===0) localStorage.removeItem(k); }); }catch(e){}
+    location.reload();
+  });
+})();
+</script>
+</body></html>
