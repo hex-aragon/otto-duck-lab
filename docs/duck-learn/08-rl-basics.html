@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>08 강화학습 기초</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="08">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">Lesson 08 · 30분</span>
+  <h1>강화학습 기초</h1>
+  <p class="lead">수식 없이, 오리를 예로 "점수를 받으며 시행착오로 배우는 방법"을 이해합니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> 에이전트 · 환경 · 관측 · 행동 · 보상 · 정책과 PPO의 핵심 생각을 설명할 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">비유</span>
+  <h2>강아지에게 "앉아" 가르치기</h2>
+  <div class="cols even">
+    <div class="box"><h3>지도학습</h3><p>정답 사진 1만 장을 보여 주며 "이건 고양이"라고 알려 줌. <b>정답이 있음.</b></p><p class="src">예: 에어 밴드 TinyML 드럼 분류</p></div>
+    <div class="box"><h3>강화학습</h3><p>정답은 없고 <b>잘하면 간식(+), 못하면 없음(−)</b>. 여러 번 해 보며 점수가 높아지는 행동을 스스로 찾음.</p><p class="src">예: 오리 걷기. "이 순간 무릎을 몇 도로"라는 정답을 아무도 모름</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">기본 고리</span>
+  <h2>관측 → 행동 → 보상, 끝없이 반복</h2>
+  <div class="fig"><svg viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="에이전트가 행동을 환경에 보내고, 환경이 다음 관측과 보상을 에이전트에게 돌려주는 순환">
+    <defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-duck" x="60" y="80" width="230" height="100" rx="12"/><text class="tb" x="175" y="118" text-anchor="middle">에이전트</text><text class="t" x="175" y="142" text-anchor="middle">정책 신경망 (오리의 두뇌)</text>
+    <rect class="s-blue" x="570" y="80" width="230" height="100" rx="12"/><text class="tb" x="685" y="118" text-anchor="middle">환경</text><text class="t" x="685" y="142" text-anchor="middle">MuJoCo: 바닥 · 중력 · 몸</text>
+    <path class="s-ln" d="M290 100 C 400 40, 460 40, 566 100" marker-end="url(#a8)"/>
+    <text class="td" x="428" y="40" text-anchor="middle">행동 a: 관절 14개 움직임</text>
+    <path class="s-ln" d="M570 160 C 460 220, 400 220, 294 160" marker-end="url(#a8)"/>
+    <text class="td" x="428" y="226" text-anchor="middle">관측 s: 숫자 101개 · 보상 r: 점수</text>
+  </svg></div>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><th>스텝</th><td>한 번의 관측 → 행동 (50Hz면 1초에 50스텝)</td></tr>
+      <tr><th>에피소드</th><td>시작부터 넘어지거나 시간이 다 될 때까지 한 판</td></tr>
+      <tr><th>목표</th><td>한 판 동안 받는 <b>보상의 합</b>을 최대로</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">정책</span>
+  <h2>정책 = 관측을 행동으로 바꾸는 작은 신경망</h2>
+  <div class="fig"><svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="입력 101개가 은닉층을 지나 출력 14개가 되는 신경망">
+    <g fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.5">
+      <circle cx="120" cy="40" r="10"/><circle cx="120" cy="80" r="10"/><circle cx="120" cy="120" r="10"/><circle cx="120" cy="160" r="10"/><circle cx="120" cy="200" r="10"/>
+    </g>
+    <g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2">
+      <circle cx="360" cy="50" r="10"/><circle cx="360" cy="90" r="10"/><circle cx="360" cy="130" r="10"/><circle cx="360" cy="170" r="10"/>
+      <circle cx="540" cy="50" r="10"/><circle cx="540" cy="90" r="10"/><circle cx="540" cy="130" r="10"/><circle cx="540" cy="170" r="10"/>
+    </g>
+    <g fill="var(--duck-soft)" stroke="var(--duck)" stroke-width="1.5">
+      <circle cx="760" cy="70" r="10"/><circle cx="760" cy="115" r="10"/><circle cx="760" cy="160" r="10"/>
+    </g>
+    <g stroke="var(--line)" stroke-width="1">
+      <path d="M130 40L350 50M130 80L350 90M130 120L350 130M130 160L350 170M130 200L350 170M130 40L350 130M130 200L350 50M370 50L530 90M370 90L530 50M370 130L530 170M370 170L530 130M550 50L750 70M550 90L750 115M550 130L750 160M550 170L750 115"/>
+    </g>
+    <text class="td" x="120" y="226" text-anchor="middle">입력 101</text>
+    <text class="tm" x="450" y="210" text-anchor="middle">은닉층 (숫자를 곱하고 더하는 층)</text>
+    <text class="td" x="760" y="200" text-anchor="middle">출력 14</text>
+  </svg></div>
+  <p>신경망 안의 수많은 숫자(가중치)를 조금씩 고쳐 점수가 오르게 만드는 것이 "학습"입니다. 학습이 끝나면 그 숫자들을 <code>.onnx</code> 파일로 저장해 Pi로 옮깁니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">보상 설계</span>
+  <h2>보상은 원하는 행동을 말로 하는 방법</h2>
+  <div class="cols">
+    <ul class="pts">
+      <li class="f">명령한 속도로 잘 걸음 → <b>+</b></li>
+      <li class="f">몸이 똑바로 서 있음 → <b>+</b></li>
+      <li class="f">기준 걸음과 닮음(모방 보상) → <b>+</b></li>
+      <li class="f">넘어짐 → <b>큰 −</b> (그 판 끝)</li>
+      <li class="f">관절을 너무 세게 · 급하게 씀, 발이 미끄러짐 → <b>−</b></li>
+    </ul>
+    <div class="warn f"><b>보상 해킹:</b> "앞으로 가라"만 주면 무릎으로 기거나 몸을 던지는 이상한 방법을 찾아냅니다. 그래서 여러 점수를 섞고, 기준 걸음을 닮게 합니다. 정확한 항목과 가중치는 Playground의 <code>joystick.py</code>에 있습니다.</div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">PPO</span>
+  <h2>PPO: 조금씩, 안전하게 고치기</h2>
+  <div class="fig"><svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PPO 반복: 수천 마리로 경험 모으기, 좋은 행동은 늘리고 나쁜 행동은 줄이되 변화 폭을 제한, 다시 경험 모으기">
+    <defs><marker id="a8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-blue" x="20" y="60" width="240" height="100" rx="12"/><text class="tb" x="140" y="96" text-anchor="middle">① 경험 모으기</text><text class="t" x="140" y="120" text-anchor="middle">오리 수천 마리를 동시에</text><text class="t" x="140" y="140" text-anchor="middle">지금 정책으로 굴림</text>
+    <rect class="s-duck" x="310" y="60" width="240" height="100" rx="12"/><text class="tb" x="430" y="96" text-anchor="middle">② 비교</text><text class="t" x="430" y="120" text-anchor="middle">예상보다 점수 좋았던 행동은?</text><text class="t" x="430" y="140" text-anchor="middle">(가치 신경망이 예상)</text>
+    <rect class="s-green" x="600" y="60" width="240" height="100" rx="12"/><text class="tb" x="720" y="96" text-anchor="middle">③ 정책 고치기</text><text class="t" x="720" y="120" text-anchor="middle">좋은 건 더, 나쁜 건 덜</text><text class="td" x="720" y="142" text-anchor="middle">단, 한 번에 조금만 (clip)</text>
+    <path class="s-ln" d="M260 110 L306 110 M550 110 L596 110" marker-end="url(#a8b)"/>
+    <path class="s-ln-d" d="M720 160 L720 200 L140 200 L140 164" marker-end="url(#a8b)"/>
+    <text class="tm" x="430" y="194" text-anchor="middle">수억 스텝 반복</text>
+  </svg></div>
+  <div class="cols even">
+    <div class="box"><h3>정책 신경망 (actor)</h3><p>행동을 고름. 학습 후 로봇에 들어가는 것.</p></div>
+    <div class="box"><h3>가치 신경망 (critic)</h3><p>"지금 상황이면 앞으로 점수가 얼마쯤" 예측. 학습만 돕고 로봇엔 안 들어감.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">왜 GPU</span>
+  <h2>왜 수천 마리, 왜 엔비디아 GPU인가</h2>
+  <div class="cols">
+    <ul class="pts">
+      <li>걷기는 수억 스텝의 시행착오가 필요 (원본 예시 명령: 3억 스텝)</li>
+      <li>MuJoCo Playground는 JAX로 시뮬레이션 수천 개를 GPU에서 <b>동시에</b> 계산</li>
+      <li>원본 학습 코드는 <code>jax[cuda12]</code>, 즉 엔비디아 GPU를 전제</li>
+      <li>리더 PC에는 엔비디아 GPU가 없음 → 클라우드 GPU 필요</li>
+    </ul>
+    <div class="key"><b>그래서 순서가 중요:</b> 먼저 공개 정책으로 실물을 걷게 하고, 무엇이 안 되는지 안 뒤에 학습에 돈과 시간을 씁니다.</div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/4</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">강화학습이 지도학습과 가장 다른 점은?</p>
+    <div class="opts"><button class="opt" type="button">1) 신경망을 쓰지 않는다</button><button class="opt" type="button">2) 정답 대신 점수(보상)를 받으며 시행착오로 배운다</button><button class="opt" type="button">3) 데이터가 필요 없다</button><button class="opt" type="button">4) 로봇에서만 쓸 수 있다</button></div>
+    <div class="explain"><p class="verdict"></p><p>지도학습은 입력마다 정답이 있고, 강화학습은 행동의 결과로 점수만 받습니다. "이 순간 무릎 각도의 정답"을 아무도 모르는 걷기에 맞는 방법입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/4</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">학습이 끝난 뒤 로봇 Pi에 들어가는 것은?</p>
+    <div class="opts"><button class="opt" type="button">1) 가치 신경망</button><button class="opt" type="button">2) MuJoCo 시뮬레이터</button><button class="opt" type="button">3) 보상 함수</button><button class="opt" type="button">4) 정책 신경망 (.onnx)</button></div>
+    <div class="explain"><p class="verdict"></p><p>로봇은 행동을 고르는 정책만 실행합니다. 가치 신경망과 보상은 학습할 때만 씁니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/4</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">PPO가 정책을 "한 번에 조금만" 바꾸는 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) 크게 바꾸면 이미 배운 걸 망가뜨려 학습이 불안정해지므로</button><button class="opt" type="button">2) GPU 메모리가 부족해서</button><button class="opt" type="button">3) 서보가 느려서</button><button class="opt" type="button">4) 보상이 음수라서</button></div>
+    <div class="explain"><p class="verdict"></p><p>한 번의 경험에서 얻은 판단은 틀릴 수 있습니다. 변화 폭을 제한(clip)하면 안정적으로 꾸준히 좋아집니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 4/4</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">"앞으로 간 거리"만 보상으로 주면 생기기 쉬운 문제는?</p>
+    <div class="opts"><button class="opt" type="button">1) 학습이 너무 빨리 끝난다</button><button class="opt" type="button">2) 오리가 멈춰 있는다</button><button class="opt" type="button">3) 기거나 몸을 던지는 등 이상한 방법으로 점수를 딴다</button><button class="opt" type="button">4) 서보 ID가 꼬인다</button></div>
+    <div class="explain"><p class="verdict"></p><p>보상 해킹입니다. 그래서 자세 · 에너지 · 넘어짐 점수를 섞고, 기준 걸음을 닮게 하는 모방 보상을 씁니다(강의 09).</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>오또의 걷기를 강화학습으로 다시 만든다면 관측 · 행동 · 보상은?</summary><div>관측: 서보 4개 각도, NU40 IMU 기울기 · 자이로, 명령(앞 · 회전). 행동: 서보 4개 목표 각도. 보상: 앞으로 간 거리 +, 넘어짐 큰 −, 몸 기울기 −, 서보를 급하게 쓰면 −. 시뮬레이션에 오또 모델(MJCF)을 만드는 일이 먼저 필요합니다.</div></details>
+  <details class="think"><summary>보상에 "넘어지면 −100"을 주면 오리가 아예 안 움직이지 않을까?</summary><div>그럴 수 있습니다. 그래서 명령 속도를 따라가는 + 점수를 함께 주어, 가만히 있으면 그 점수를 못 받게 합니다. 점수 사이의 균형(가중치)을 맞추는 것이 보상 설계의 핵심 작업입니다.</div></details>
+  <p><a href="09-playground.html">다음 강의: 09 Playground와 모방 학습 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>
