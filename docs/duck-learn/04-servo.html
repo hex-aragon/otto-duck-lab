@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>04 서보 STS3215 깊이 보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="04">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">Lesson 04 · 25분</span>
+  <h1>서보 STS3215<br>깊이 보기</h1>
+  <p class="lead">오리 성패의 절반은 서보입니다. 안에 무엇이 있고, 어떻게 말을 걸고, 어떤 설정이 속도를 바꾸는지 봅니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> 1단계 시험(ID · 백업 · 속도 · 레지스터 85)을 왜 하는지 설명할 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">안을 열어 보면</span>
+  <h2>버스 서보 = 모터 + 기어 + 센서 + 작은 컴퓨터</h2>
+  <div class="fig"><svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="버스 신호가 서보 안의 제어 칩으로 들어가 모터를 PWM으로 돌리고, 기어 1대345를 거쳐 출력축으로 나가며, 자석 엔코더가 각도를 칩에 되돌려 주는 구조">
+    <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-box" x="10" y="10" width="840" height="210" rx="14" stroke-dasharray="6 4"/>
+    <text class="tm" x="24" y="32">STS3215 내부</text>
+    <rect class="s-blue" x="40" y="80" width="150" height="70" rx="8"/><text class="tb" x="115" y="108" text-anchor="middle">제어 칩</text><text class="tm" x="115" y="128" text-anchor="middle">ID · 레지스터 · PID</text>
+    <rect class="s-duck" x="250" y="80" width="140" height="70" rx="8"/><text class="tb" x="320" y="108" text-anchor="middle">코어리스 모터</text><text class="tm" x="320" y="128" text-anchor="middle">빠르게 회전</text>
+    <rect class="s-duck" x="450" y="80" width="150" height="70" rx="8"/><text class="tb" x="525" y="108" text-anchor="middle">금속 기어</text><text class="td" x="525" y="128" text-anchor="middle">1 : 345</text>
+    <rect class="s-green" x="660" y="80" width="160" height="70" rx="8"/><text class="tb" x="740" y="108" text-anchor="middle">출력축 · 혼</text><text class="tm" x="740" y="128" text-anchor="middle">관절이 도는 곳</text>
+    <rect class="s-blue" x="450" y="170" width="150" height="40" rx="8"/><text class="t" x="525" y="195" text-anchor="middle">자석 엔코더 12비트</text>
+    <path class="s-ln" d="M190 115 L246 115" marker-end="url(#a4)"/><text class="td" x="218" y="106" text-anchor="middle">PWM</text>
+    <path class="s-ln" d="M390 115 L446 115" marker-end="url(#a4)"/>
+    <path class="s-ln" d="M600 115 L656 115" marker-end="url(#a4)"/>
+    <path class="s-ln-d" d="M740 150 L740 190 L604 190" marker-end="url(#a4)"/>
+    <path class="s-ln-d" d="M450 190 L115 190 L115 154" marker-end="url(#a4)"/><text class="tm" x="280" y="184">지금 각도</text>
+    <path class="s-ln" d="M115 40 L115 76" marker-end="url(#a4)"/><text class="td" x="125" y="56">버스 명령 "22번, 이 각도로"</text>
+  </svg></div>
+  <p>서보 스스로 "목표 각도 − 지금 각도"를 계산해 모터 세기를 정합니다(위치 제어). 파이는 목표만 보냅니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">사양</span>
+  <h2>숫자로 보는 STS3215 C001</h2>
+  <div class="cols">
+    <div class="tbl"><table>
+      <tbody>
+        <tr><th>동작 전압</th><td class="n">4~7.4V (사양서)</td></tr>
+        <tr><th>무부하 속도</th><td class="n">42RPM@6V · 52RPM@7.4V</td></tr>
+        <tr><th>정지 토크</th><td class="n">16.5 · 19.5 kg·cm</td></tr>
+        <tr><th>정격 토크</th><td class="n">4 · 5 kg·cm</td></tr>
+        <tr><th>전류</th><td class="n">무부하 0.15A · 정지 2.5A</td></tr>
+        <tr><th>기어비</th><td class="n">1:345, 유격 ≤ 0.5°</td></tr>
+        <tr><th>엔코더</th><td class="n">4096단계 (0.088°), 가운데 2048</td></tr>
+        <tr><th>통신</th><td class="n">반이중 UART, 기본 1Mbps</td></tr>
+        <tr><th>보호</th><td class="n">과부하 · 과전류 · 과전압(>7.4V) · 과열(>70°C)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box">
+      <h3>모델 번호 읽기</h3>
+      <ul class="pts">
+        <li><b>C001</b>: 7.4V · 1:345 (오리용, 구매함)</li>
+        <li>C044: 7.4V · 1:191</li>
+        <li>C046: 7.4V · 1:147 (빠르고 약함)</li>
+        <li>C018: 12V · 30kg</li>
+      </ul>
+      <p class="src">출처: DFRobot ST3215 사양(아이씨뱅큐 상세페이지 영문), 이슈 #48</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">버스 통신</span>
+  <h2>선 하나에 서보 14개: 데이지 체인</h2>
+  <div class="fig"><svg viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="보드에서 서보 20, 21, 22, 23, 24가 기차처럼 한 줄로 연결되고, 명령에 적힌 ID의 서보만 대답한다">
+    <rect class="s-green" x="10" y="50" width="120" height="60" rx="8"/><text class="tb" x="70" y="85" text-anchor="middle">보드</text>
+    <g>
+      <rect class="s-duck" x="170" y="55" width="100" height="50" rx="6"/><text class="td" x="220" y="85" text-anchor="middle">ID 20</text>
+      <rect class="s-duck" x="300" y="55" width="100" height="50" rx="6"/><text class="td" x="350" y="85" text-anchor="middle">ID 21</text>
+      <rect class="s-red" x="430" y="55" width="100" height="50" rx="6"/><text class="td" x="480" y="85" text-anchor="middle">ID 22 ✋</text>
+      <rect class="s-duck" x="560" y="55" width="100" height="50" rx="6"/><text class="td" x="610" y="85" text-anchor="middle">ID 23</text>
+      <rect class="s-duck" x="690" y="55" width="100" height="50" rx="6"/><text class="td" x="740" y="85" text-anchor="middle">ID 24</text>
+    </g>
+    <path class="s-ln" d="M130 80 L170 80 M270 80 L300 80 M400 80 L430 80 M530 80 L560 80 M660 80 L690 80"/>
+    <text class="t" x="430" y="30" text-anchor="middle">모두 같은 선을 듣지만, 명령에 적힌 ID만 대답합니다</text>
+    <text class="tm" x="430" y="140" text-anchor="middle">반이중: 신호선 하나로 보내기 · 받기를 번갈아 (무전기처럼)</text>
+  </svg></div>
+  <div class="cols even">
+    <div class="box"><h3>패킷 생김새</h3><pre>FF FF │ ID │ 길이 │ 명령 │ 값… │ 체크섬</pre><p>체크섬이 안 맞으면 버립니다. "read crc … computed crc" 오류(이슈 #49)는 선이 헐겁거나 신호가 깨졌다는 신호입니다.</p></div>
+    <div class="box"><h3>ID가 겹치면</h3><p>두 서보가 동시에 대답해 신호가 부딪칩니다. 새 서보는 ID가 같으므로 <b>하나씩 꽂아 ID를 바꿉니다.</b></p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">레지스터</span>
+  <h2>서보 안의 설정 칸들</h2>
+  <div class="cols">
+    <div class="tbl"><table>
+      <thead><tr><th>주소</th><th>이름</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td class="n">41</td><td>Acceleration</td><td>가속도 (단위 100 step/s²)</td></tr>
+        <tr><td class="n">46</td><td>Goal Speed</td><td>0 = 최고 속도</td></tr>
+        <tr><td class="n">85</td><td>Maximum_Acceleration</td><td><b>공장값 50</b>, 1바이트</td></tr>
+        <tr><td class="n">86</td><td>acceleration_multiplier</td><td>85를 2바이트로 쓰면 덮어씀</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box">
+      <h3>EEPROM과 RAM</h3>
+      <ul class="pts">
+        <li><b>EEPROM</b>: 전원을 꺼도 남음 (ID, 전압 한계 등). 쓰기 전 잠금 해제가 필요한 경우가 많음</li>
+        <li><b>RAM</b>: 꺼지면 사라짐 (목표 위치, 현재 위치)</li>
+      </ul>
+      <p class="src">출처: VatoLabs/STS3215_profile, rustypot PR #129, 커뮤니티 레지스터 정리. 펌웨어 버전마다 다를 수 있으니 직접 읽어 확인합니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">핵심 발견</span>
+  <h2>레지스터 85가 서보를 느리게 만든다?</h2>
+  <div class="fig"><svg viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="시간에 따른 속도 그래프: 가속 제한이 있으면 속도가 천천히 올라 목표 도착이 늦고, 제한을 끄면 빨리 올라 일찍 도착">
+    <path class="s-ln" d="M60 200 L820 200 M60 200 L60 30"/>
+    <text class="tm" x="820" y="220" text-anchor="end">시간</text><text class="tm" x="66" y="40">속도</text>
+    <path d="M60 200 L140 60 L520 60 L600 200" fill="none" stroke="var(--green)" stroke-width="3"/>
+    <path d="M60 200 L380 60 L460 60 L780 200" fill="none" stroke="var(--red)" stroke-width="3"/>
+    <text class="td" x="300" y="52" text-anchor="middle" style="fill:var(--green)">85 = 0: 바로 최고 속도</text>
+    <text class="td" x="230" y="160" style="fill:var(--red)">85 = 50(공장값): 천천히 가속</text>
+    <text class="tm" x="600" y="190" text-anchor="middle">도착</text><text class="tm" x="780" y="190" text-anchor="middle">도착</text>
+  </svg></div>
+  <ul class="pts">
+    <li>한 제작자: 14개 모두 85를 0으로 바꾸자 <b>따라가는 지연이 200ms → 80ms</b> (시뮬레이션은 약 60ms)</li>
+    <li>측정 자료: 0이면 가속 제한이 꺼짐. 41번도 같이 써야 적용된다는 보고</li>
+    <li>이슈 #48의 "2.7 rad/s" 문제와 맞닿아 있지만 <b>공식 확인은 없음</b> → 우리가 1단계에서 직접 잰다</li>
+  </ul>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">원본 설정 과정</span>
+  <h2>configure_motor.py: 조립 전에 하나씩</h2>
+  <div class="cols">
+    <div class="box">
+      <pre># Runtime(v2 브랜치) 설치 후
+python configure_motor.py --id 22</pre>
+      <ul class="pts">
+        <li>모터마다 <b>따로</b> 연결해 실행 (ID가 겹치지 않게)</li>
+        <li>실행하면 모터가 <b>영점으로 이동</b> → 그 상태에서 혼을 최대한 맞춰 끼움</li>
+        <li>완벽하지 않아도 됨. 나중에 <code>find_soft_offsets.py</code>로 보정</li>
+        <li>PC나 파이 어디서든 가능. 서보 전원만 있으면 됨</li>
+      </ul>
+    </div>
+    <div class="key"><b>왜 조립 전에?</b> 조립 후엔 서보를 하나씩 떼어 연결하기 어렵고, 혼이 영점에서 틀어진 채 끼워지면 관절 범위가 한쪽으로 쏠립니다.</div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">서보 안의 제어</span>
+  <h2>P 제어와 듀티 사이클 (원본 문서 수식)</h2>
+  <div class="cols even">
+    <div class="box">
+      <div class="formula">ε = θ목표 − θ현재</div>
+      <div class="formula">ε펌웨어 = ε × 4096 / 2π</div>
+      <div class="formula">λ = Kp × ε펌웨어</div>
+    </div>
+    <div class="box">
+      <ul class="pts">
+        <li>오차 ε(라디안)를 펌웨어 단위(한 바퀴 4096)로 바꿔</li>
+        <li>Kp를 곱한 값이 <b>듀티 사이클 λ(PWM)</b>, 즉 모터에 주는 세기</li>
+        <li>모터 저항 R = 2.5Ω. 원본은 이 식으로 펌웨어 Kp와 시뮬레이션 kp를 맞춤</li>
+      </ul>
+      <p class="src">출처: Open_Duck_Mini docs/feetech_identification.md</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/4</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">새 서보 2개를 처음부터 한 줄로 같이 꽂으면 안 되는 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) 전압이 두 배가 되어서</button><button class="opt" type="button">2) 보드 포트가 하나라서</button><button class="opt" type="button">3) 공장 ID가 같아 동시에 대답해 신호가 부딪혀서</button><button class="opt" type="button">4) 기어비가 달라서</button></div>
+    <div class="explain"><p class="verdict"></p><p>버스의 모든 서보가 같은 선을 듣고, 명령의 ID와 같은 서보만 대답합니다. ID가 같으면 둘이 함께 대답해 패킷이 깨집니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/4</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">레지스터 85에 값을 쓸 때 주의할 점은?</p>
+    <div class="opts"><button class="opt" type="button">1) 1바이트로 써야 한다. 2바이트로 쓰면 86번까지 덮어쓴다</button><button class="opt" type="button">2) 전원을 켠 채 서보를 빼야 한다</button><button class="opt" type="button">3) 12V를 넣어야 한다</button><button class="opt" type="button">4) 모든 서보 ID를 1로 바꿔야 한다</button></div>
+    <div class="explain"><p class="verdict"></p><p>rustypot 라이브러리가 85번을 2바이트로 잘못 정의해 86번(acceleration_multiplier)을 덮어쓰던 버그가 PR #129로 고쳐졌습니다. 직접 스크립트를 쓸 때도 1바이트로 씁니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/4</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">엔코더가 4096단계일 때 한 단계는 몇 도일까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 1°</button><button class="opt" type="button">2) 약 0.088°</button><button class="opt" type="button">3) 0.5°</button><button class="opt" type="button">4) 약 0.01°</button></div>
+    <div class="explain"><p class="verdict"></p><p>360° ÷ 4096 ≈ 0.088°. 가운데(180°)는 2048입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 4/4</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">configure_motor.py 실행 중 서보가 영점으로 움직였을 때 해야 할 일은?</p>
+    <div class="opts"><button class="opt" type="button">1) 전원을 뽑는다</button><button class="opt" type="button">2) ID를 1로 되돌린다</button><button class="opt" type="button">3) 정책을 학습한다</button><button class="opt" type="button">4) 그 자세에서 혼을 최대한 맞춰 끼운다</button></div>
+    <div class="explain"><p class="verdict"></p><p>원본 설명서대로 영점 상태에서 혼 방향을 맞춰 끼웁니다. 약간의 오차는 조립 뒤 <code>find_soft_offsets.py</code>로 보정합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>1단계에서 레지스터를 바꾸기 전에 왜 "전체 백업"부터 할까?</summary><div>EEPROM 값은 전원을 꺼도 남습니다. 잘못 바꾸면 원래 값을 모르게 되고, 펌웨어마다 기본값이 다를 수 있습니다. 백업이 있으면 언제든 되돌리고, 이슈 #48에 "공장값이 무엇이었는지"를 근거로 올릴 수 있습니다.</div></details>
+  <details class="think"><summary>무부하 속도를 재면 기어비를 알 수 있는 이유는?</summary><div>같은 모터라면 기어비가 작을수록 출력축이 빨리 돕니다. 7.4V에서 약 52RPM(5.4 rad/s)이면 1:345, 그보다 2배 안팎으로 빠르면 1:191이나 1:147일 가능성이 큽니다. 레지스터 85가 걸린 상태에서는 느리게 보일 수 있으니 85=0일 때 값으로 판단합니다.</div></details>
+  <p><a href="05-physics.html">다음 강의: 05 물리 · 제어 기초 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>

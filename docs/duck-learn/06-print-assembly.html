@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>06 출력과 조립</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="06">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">Lesson 06 · 25분</span>
+  <h1>출력과 조립</h1>
+  <p class="lead">51개 출력물을 어떻게 뽑고, 어떤 순서로 몸을 쌓는지 봅니다. 원본 조립 안내(미완성)를 기준으로, 사진 대신 흐름도로 정리했습니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> 출력 설정, 조립 순서, 조립 중 실수하기 쉬운 곳을 말할 수 있습니다. 실제 사진은 원본 문서와 CAD를 함께 보세요.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">출력</span>
+  <h2>36종 51개, 설정은 단 두 가지</h2>
+  <div class="cols">
+    <div class="box">
+      <div class="grid3" style="grid-template-columns:1fr 1fr">
+        <div class="key"><b>PLA · 채움 15%</b><br>나머지 전부 (49개)</div>
+        <div class="key"><b>TPU · 채움 40%</b><br><code>foot_bottom_tpu</code> × 2 (발바닥)</div>
+      </div>
+      <ul class="pts">
+        <li>TPU는 말랑한 고무 같은 재료 → 미끄럼 방지 · 충격 흡수</li>
+        <li>파일 위치: 저장소 <code>print/</code> 폴더(.stl)</li>
+        <li>발 체결부를 먼저 시험 출력해 서보 · 스위치가 맞는지 확인</li>
+        <li>국내 제작자 기록: PLA 약 990g + TPU 34g</li>
+      </ul>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>부위</th><th>대표 부품</th><th>개수</th></tr></thead>
+      <tbody>
+        <tr><td>발</td><td>foot_top · side · bottom_pla · bottom_tpu</td><td class="n">8</td></tr>
+        <tr><td>다리</td><td>knee_to_ankle 좌 · 우 sheet, leg_spacer</td><td class="n">12</td></tr>
+        <tr><td>엉덩이</td><td>roll_to_pitch 좌 · 우, roll_motor 위 · 아래</td><td class="n">6</td></tr>
+        <tr><td>몸통</td><td>trunk 위 · 아래</td><td class="n">2</td></tr>
+        <tr><td>목 · 머리</td><td>neck sheet, head 관절 3종, head, 눈 · 안테나 · 가림판</td><td class="n">13</td></tr>
+        <tr><td>몸체 · 기타</td><td>body 4종, 배터리 뚜껑, 조명 · 스피커 부품</td><td class="n">10</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="src">출처: Open_Duck_Mini docs/print_guide.md. 부위별 개수는 목록을 묶어 센 값입니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">준비물</span>
+  <h2>조립에 필요한 것</h2>
+  <div class="grid3">
+    <div class="box"><h3>M3 인서트</h3><p>출력물 구멍에 인두로 녹여 박는 금속 나사산. 플라스틱에 나사를 여러 번 풀고 조여도 망가지지 않게 합니다.</p></div>
+    <div class="box"><h3>M3 나사</h3><p>M3×6, M3×10 등. 총수는 원본 문서도 아직 TODO라 CAD로 세야 합니다.</p></div>
+    <div class="box"><h3>Loctite 243 (파랑)</h3><p><b>금속 나사가 금속에 들어갈 때만</b> 조금. 걷는 진동으로 풀리는 걸 막습니다. 플라스틱 나사에는 쓰지 않습니다.</p></div>
+    <div class="box"><h3>베어링 3개</h3><p>몸통 · 머리 회전부. 치수는 CAD에서 확인.</p></div>
+    <div class="box"><h3>납땜 도구 · 전선</h3><p>발 스위치, IMU, 전원 배선.</p></div>
+    <div class="box"><h3>받침대</h3><p>걷기 전에 공중에 띄워 시험. 원본 <code>print/mods</code>에 제작자 Stand가 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">조립 순서</span>
+  <h2>아래에서 위로, 다리부터</h2>
+  <div class="fig"><svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="조립 순서: 서보 설정, 몸통 아래, 발, 정강이, 허벅지, 엉덩이, 다리 달기, 목, 머리 기구, 보드와 IMU, 배선, 머리와 몸체 덮개">
+    <defs><marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <g class="t">
+      <rect class="s-red" x="10" y="20" width="130" height="56" rx="8"/><text class="tb" x="75" y="46" text-anchor="middle">0 서보 설정</text><text class="tm" x="75" y="64" text-anchor="middle">ID · 영점 (강의 04)</text>
+      <rect class="s-duck" x="170" y="20" width="130" height="56" rx="8"/><text class="tb" x="235" y="46" text-anchor="middle">1 몸통</text><text class="tm" x="235" y="64" text-anchor="middle">베어링 · 가운데 모터</text>
+      <rect class="s-duck" x="330" y="20" width="130" height="56" rx="8"/><text class="tb" x="395" y="46" text-anchor="middle">2 발 ×2</text><text class="tm" x="395" y="64" text-anchor="middle">TPU+PLA · 스위치</text>
+      <rect class="s-duck" x="490" y="20" width="130" height="56" rx="8"/><text class="tb" x="555" y="46" text-anchor="middle">3 정강이</text><text class="tm" x="555" y="64" text-anchor="middle">선을 sheet 사이로</text>
+      <rect class="s-duck" x="650" y="20" width="130" height="56" rx="8"/><text class="tb" x="715" y="46" text-anchor="middle">4 허벅지</text><text class="tm" x="715" y="64" text-anchor="middle">hip_pitch 방향 주의</text>
+      <rect class="s-duck" x="650" y="120" width="130" height="56" rx="8"/><text class="tb" x="715" y="146" text-anchor="middle">5 엉덩이</text><text class="tm" x="715" y="164" text-anchor="middle">yaw · roll, 좌우 구분</text>
+      <rect class="s-duck" x="490" y="120" width="130" height="56" rx="8"/><text class="tb" x="555" y="146" text-anchor="middle">6 다리 달기</text><text class="tm" x="555" y="164" text-anchor="middle">반대쪽도 같게</text>
+      <rect class="s-blue" x="330" y="120" width="130" height="56" rx="8"/><text class="tb" x="395" y="146" text-anchor="middle">7 목</text>
+      <rect class="s-blue" x="170" y="120" width="130" height="56" rx="8"/><text class="tb" x="235" y="146" text-anchor="middle">8 머리 기구</text><text class="tm" x="235" y="164" text-anchor="middle">pitch → yaw → roll</text>
+      <rect class="s-green" x="10" y="120" width="130" height="56" rx="8"/><text class="tb" x="75" y="146" text-anchor="middle">9 보드 · IMU</text><text class="tm" x="75" y="164" text-anchor="middle">IMU 방향 기록</text>
+      <rect class="s-green" x="10" y="200" width="280" height="40" rx="8"/><text class="tb" x="150" y="225" text-anchor="middle">10 배선 · 배터리 팩 · 머리(Pi) · 몸체</text>
+    </g>
+    <path class="s-ln" d="M140 48 L166 48 M300 48 L326 48 M460 48 L486 48 M620 48 L646 48" marker-end="url(#a6)"/>
+    <path class="s-ln" d="M715 76 L715 116" marker-end="url(#a6)"/>
+    <path class="s-ln" d="M650 148 L624 148 M490 148 L464 148 M330 148 L304 148 M170 148 L144 148" marker-end="url(#a6)"/>
+    <path class="s-ln" d="M75 176 L75 196" marker-end="url(#a6)"/>
+  </svg></div>
+  <p class="src">원본 assembly_guide.md 순서 요약. 서보 보드 장착 사진은 원본에도 아직 없음(TODO).</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">실수 주의</span>
+  <h2>조립 중 틀리기 쉬운 곳</h2>
+  <div class="grid3">
+    <div class="box f"><h3>모터 방향</h3><p>발: 모터 구동축이 <code>foot_top</code> 쪽. 허벅지: <code>hip_pitch</code>는 정해진 방향으로 (영점 때문에 중요).</p></div>
+    <div class="box f"><h3>좌우 대칭 부품</h3><p><code>left_roll_to_pitch</code> · <code>right_roll_to_pitch</code>처럼 좌우가 다른 부품을 바꿔 끼우지 않기.</p></div>
+    <div class="box f"><h3>ID와 위치</h3><p>설정한 ID의 서보를 맞는 관절에. 서보 몸통에 ID를 적어 두면 편함.</p></div>
+    <div class="box f"><h3>선 길이 · 경로</h3><p>정강이 sheet 사이로 선을 미리 통과. 한 제작자는 발 스위치 선이 짧아 다시 이음.</p></div>
+    <div class="box f"><h3>나사 풀림</h3><p>헐거운 혼 나사가 체크섬 오류(통신 깨짐)의 원인이었던 사례. 금속-금속엔 Loctite.</p></div>
+    <div class="box f"><h3>IMU 방향</h3><p>원본 사진은 뒤집혀 있음. 어떻게 달았는지 적어 두고 설정 파일에 반영.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">조립 후</span>
+  <h2>조립이 끝나면 바로 걷지 않는다</h2>
+  <ol class="pts">
+    <li class="f"><code>check_motors.py</code>: 14개 모두 대답하는지</li>
+    <li class="f"><code>find_soft_offsets.py</code>: 혼을 끼울 때 생긴 작은 각도 오차를 관절마다 보정 → <code>duck_config.json</code></li>
+    <li class="f">IMU 축 · 부호 확인 (<code>raw_imu.py</code>), 발 스위치 확인</li>
+    <li class="f">받침대 위에서 기본 자세 → 굽혔다 펴기, 과열 · 걸림 확인</li>
+    <li class="f">그다음 강의 07 · 10의 순서로 걷기</li>
+  </ol>
+  <div class="warn f">원본 이슈 #32: <code>find_soft_offsets</code>를 실행했더니 머리 부품이 비틀렸다는 보고가 있습니다. 처음엔 손으로 받칠 준비를 하고, 전원 스위치를 가까이 둡니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/3</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">TPU로 출력하는 부품은?</p>
+    <div class="opts"><button class="opt" type="button">1) 머리 전체</button><button class="opt" type="button">2) foot_bottom_tpu (발바닥) 2개</button><button class="opt" type="button">3) 몸통 trunk 2개</button><button class="opt" type="button">4) 모든 다리 부품</button></div>
+    <div class="explain"><p class="verdict"></p><p>발바닥만 TPU 채움 40%이고, 나머지는 PLA 채움 15%입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/3</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">Loctite 243은 어디에 바를까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 모든 나사</button><button class="opt" type="button">2) 플라스틱 나사만</button><button class="opt" type="button">3) 금속 나사가 금속에 들어갈 때만</button><button class="opt" type="button">4) 서보 커넥터</button></div>
+    <div class="explain"><p class="verdict"></p><p>원본 안내: 금속 대 금속 체결에만 조금 바르고, 플라스틱 나사에는 쓰지 말 것.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/3</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">조립 후 혼 각도의 작은 오차를 보정하는 스크립트는?</p>
+    <div class="opts"><button class="opt" type="button">1) find_soft_offsets.py</button><button class="opt" type="button">2) check_voltage.py</button><button class="opt" type="button">3) turn_off.py</button><button class="opt" type="button">4) record_data.py</button></div>
+    <div class="explain"><p class="verdict"></p><p>관절마다 영점 오프셋을 찾아 <code>duck_config.json</code>에 넣습니다. 설정 단계에서 혼을 "최대한" 맞추면 되는 이유가 이 보정 덕분입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>왜 "다리 하나"를 먼저 조립해 시험하는 게 좋을까?</summary><div>출력물 공차, 나사 · 인서트 규격, 서보 방향 실수를 5개 부품에서 먼저 발견하면 나머지 9개는 실수 없이 조립할 수 있습니다. 또 다리 하나의 전류를 재서 14개 전원 크기를 어림할 수 있습니다. 우리 구매 계획의 2단계가 이것입니다.</div></details>
+  <details class="think"><summary>출력 채움(infill)을 15%보다 높이면 무조건 좋을까?</summary><div>튼튼해지지만 무거워집니다. 원본 시뮬레이션은 슬라이서가 추정한 부품 질량으로 로봇 모델을 만들었으므로, 무게가 크게 달라지면 시뮬레이션과 실물이 어긋납니다. 원본 설정을 따르는 게 sim2real에 유리합니다.</div></details>
+  <p><a href="07-runtime.html">다음 강의: 07 Runtime 코드 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>

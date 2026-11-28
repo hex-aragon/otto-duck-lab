@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>10 문제 해결과 오픈소스 기여</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="10">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">Lesson 10 · 30분</span>
+  <h1>문제 해결과<br>오픈소스 기여</h1>
+  <p class="lead">먼저 만든 사람들이 부딪힌 문제와 해결법을 모으고, 우리가 원본 프로젝트에 무엇을 돌려줄 수 있는지 정합니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> 증상별로 먼저 볼 곳을 고르고, 첫 기여(이슈 #48 측정값 공유)를 계획할 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">첫 걸음 순서</span>
+  <h2>공개 정책으로 처음 걷기</h2>
+  <div class="fig"><svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="영점 보정, IMU 축 확인, 발 스위치, 힘 켜기, 들고 실행, 받쳐서 제자리, 전진 0.05, 0.1 순서">
+    <defs><marker id="a10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <g>
+      <rect class="s-box" x="6" y="30" width="100" height="56" rx="8"/><text class="t" x="56" y="54" text-anchor="middle">영점</text><text class="tm" x="56" y="72" text-anchor="middle">soft_offsets</text>
+      <rect class="s-box" x="118" y="30" width="100" height="56" rx="8"/><text class="t" x="168" y="54" text-anchor="middle">IMU 축</text><text class="tm" x="168" y="72" text-anchor="middle">부호 비교</text>
+      <rect class="s-box" x="230" y="30" width="100" height="56" rx="8"/><text class="t" x="280" y="62" text-anchor="middle">발 스위치</text>
+      <rect class="s-box" x="342" y="30" width="100" height="56" rx="8"/><text class="t" x="392" y="62" text-anchor="middle">turn_on</text>
+      <rect class="s-duck" x="454" y="30" width="100" height="56" rx="8"/><text class="t" x="504" y="54" text-anchor="middle">들고</text><text class="tm" x="504" y="72" text-anchor="middle">실행</text>
+      <rect class="s-duck" x="566" y="30" width="100" height="56" rx="8"/><text class="t" x="616" y="54" text-anchor="middle">받쳐서</text><text class="tm" x="616" y="72" text-anchor="middle">제자리(명령 0)</text>
+      <rect class="s-green" x="678" y="30" width="100" height="56" rx="8"/><text class="t" x="728" y="54" text-anchor="middle">전진</text><text class="td" x="728" y="72" text-anchor="middle">0.05 → 0.1</text>
+      <rect class="s-green" x="790" y="30" width="104" height="56" rx="8"/><text class="t" x="842" y="54" text-anchor="middle">바닥 1m</text><text class="tm" x="842" y="72" text-anchor="middle">영상 기록</text>
+    </g>
+    <path class="s-ln" d="M106 58 L114 58 M218 58 L226 58 M330 58 L338 58 M442 58 L450 58 M554 58 L562 58 M666 58 L674 58 M778 58 L786 58" marker-end="url(#a10)"/>
+    <text class="tm" x="450" y="120" text-anchor="middle">한 제작자: 전진 0.05로는 발을 안 떼서 0.1로 올림 · 40° 넘게 기울면 힘 끄기</text>
+  </svg></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">증상별 진단</span>
+  <h2>이런 증상이면 여기부터</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>증상</th><th>먼저 볼 것</th><th>근거</th></tr></thead>
+    <tbody>
+      <tr><td>서보가 굼뜨고 뒤로 넘어짐</td><td>레지스터 85(최대 가속도) 공장값 50 → 0, 측정</td><td>jyxddd 노트, 이슈 #48</td></tr>
+      <tr><td>완충 배터리에서 서보가 멈춤</td><td>최대 입력 전압 설정 (8.0V → 9.0V 사례)</td><td>jyxddd 노트, 사양서</td></tr>
+      <tr><td>일부 ID가 안 보임, 체크섬 오류</td><td>케이블 단선, 혼 나사 풀림, 핫플러그로 보드 손상</td><td>jyxddd 노트, 이슈 #49</td></tr>
+      <tr><td>IMU 값이 가끔 튐</td><td>하드웨어 I2C → <code>i2c-gpio</code>(소프트웨어 I2C)</td><td>jyxddd 노트 (깨짐 25% → 0%)</td></tr>
+      <tr><td>바닥에서 떨림</td><td>다리 Kp 30 → 20</td><td>jyxddd 노트</td></tr>
+      <tr><td>시뮬은 걷는데 실물은 넘어짐</td><td>IMU 축 · 부호, 영점, 시간 초과 경고</td><td>팀 계획 문서</td></tr>
+      <tr><td>발이 덜 들림, 앞으로 안 감</td><td>전압 처짐, 토크 한계, 영점</td><td>이슈 #52 · #56 (원인 미정리)</td></tr>
+      <tr><td>Pi가 갑자기 꺼짐</td><td>모터 · Pi 전원 분리, 선 굵기</td><td>강의 02 · 03</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">jyxddd/open-duck-mini-notes는 한 제작자의 개인 기록이며 공식 확인은 아닙니다. 그 제작자는 키보드 조종으로 약 30초 넘어지지 않고 걷는 단계까지 갔고, 뒤로 걷기는 여전히 넘어진다고 적었습니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">국내 사례</span>
+  <h2>먼저 해 본 국내 제작자 (soyeon24)</h2>
+  <div class="cols">
+    <ul class="pts">
+      <li>서울시립대 클러스터에서 3억 스텝 걷기 정책 학습</li>
+      <li>발견: 시뮬레이션 토크 ±3.23 N·m vs 실물 정지 약 1.86 N·m</li>
+      <li>실물 한계(1.86)로 다시 학습 → 시뮬레이션 보행 0.057 → <b>0.130 m/s</b></li>
+      <li>원본 코드 버그 4개를 고쳤다고 기록: <code>get_gravity</code> 센서 주소, ONNX 스레드가 CPU 98% 사용(→ 3.6%), 등록 안 된 <code>head_pos</code> 보상, 명령 범위 불일치</li>
+      <li>서보 15개를 알리에서 개당 19,094원에 구매</li>
+    </ul>
+    <div class="key"><b>배울 점:</b> "그대로 만들면 된다"가 아니라 실물을 재서 시뮬레이션을 고칩니다. 그리고 찾은 버그는 원본에 알려야 모두가 이득을 봅니다. 위 버그 4개는 원본 이슈 · PR 제목에서 아직 보이지 않습니다(2026-11-28 확인).</div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">기여의 현실</span>
+  <h2>원본 저장소는 어떻게 굴러가나</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>저장소</th><th>마지막 병합 PR</th><th>열린 PR</th><th>메모</th></tr></thead>
+    <tbody>
+      <tr><td>Open_Duck_Mini</td><td class="n">2025-12-30</td><td class="n">7</td><td>외부 기여자 PR 병합 이력 있음. CONTRIBUTING 파일 없음</td></tr>
+      <tr><td>Runtime</td><td class="n">2026-09-07</td><td class="n">8</td><td>라이선스 파일 요청 이슈 #45 열림</td></tr>
+      <tr><td>Playground</td><td class="n">2025-07-04</td><td class="n">7</td><td>보상 · IMU 관련 PR들이 대기 중</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key f"><b>결론:</b> 관리자가 바쁩니다. 코드 PR은 오래 기다릴 수 있으니, <b>측정 데이터 · 재현 보고 · 문서</b>처럼 바로 도움이 되는 기여부터 시작합니다. 질문과 의견은 디스코드가 빠릅니다.</div>
+  <p class="src">2026-11-28 GitHub 목록 페이지 기준</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">우리의 기여 계획</span>
+  <h2>할 수 있는 기여, 쉬운 순서</h2>
+  <div class="grid3">
+    <div class="box f" style="border-color:var(--duck)"><h3>⭐ 1. 측정값 공유</h3><p>이슈 #48에 1단계 결과: 펌웨어 버전, 공장값 vs 85=0의 속도 · 지연, 전압. 아직 아무도 올리지 않은 비교입니다.</p></div>
+    <div class="box f"><h3>2. Runtime 작은 PR</h3><p>Ctrl+C 때 힘 끄기, <code>configure_motor.py</code>에 85 · 최대 전압 옵션, 패드 없이 고정 명령. 열린 PR(#34 등)과 겹치는지 먼저 확인.</p></div>
+    <div class="box f"><h3>3. 한국어 문서</h3><p>이미 번역한 Apache-2.0 문서를 디스코드에서 받아 줄지 먼저 물어봄.</p></div>
+    <div class="box f"><h3>4. 버그 재현</h3><p>soyeon24가 찾은 Playground 버그를 재현해 공로를 밝히고 이슈로.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">기여하는 법</span>
+  <h2>좋은 이슈 · PR의 모양</h2>
+  <div class="cols even">
+    <div class="box"><h3>순서</h3><ol class="pts"><li>디스코드에서 인사하고 계획 공유</li><li>원본을 fork → 작은 브랜치 하나에 한 가지만</li><li>바꾸기 전 · 후를 직접 시험</li><li>영어로 무엇을 · 왜 · 어떻게 시험했는지</li><li>리뷰 의견에 답하고 고침</li></ol></div>
+    <div class="box"><h3>측정 공유 예시 (영어)</h3><pre>STS3215 C001, firmware x.y, 6.0 V (4xAA)
+Factory reg85=50: max 2.9 rad/s, lag 190 ms
+reg85=0 (+ reg41 written): max 4.3 rad/s
+Method: -90 to +90 deg step, 3 runs, no load
+Register dump attached.</pre><p class="src">숫자는 예시입니다. 실제 측정값으로 바꿉니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/4</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">IMU 값이 가끔 크게 튀는 문제를 한 제작자는 어떻게 해결했나요?</p>
+    <div class="opts"><button class="opt" type="button">1) IMU를 뒤집어 달았다</button><button class="opt" type="button">2) P 게인을 올렸다</button><button class="opt" type="button">3) 파이 하드웨어 I2C 대신 소프트웨어 I2C(i2c-gpio)를 썼다</button><button class="opt" type="button">4) 배터리를 바꿨다</button></div>
+    <div class="explain"><p class="verdict"></p><p>하드웨어 I2C에서 읽기의 약 25%가 깨졌고, <code>dtoverlay=i2c-gpio</code>로 바꾸자 0%가 됐다고 기록했습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/4</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">처음 실물을 걷게 할 때 가장 먼저 하는 단계는?</p>
+    <div class="opts"><button class="opt" type="button">1) 영점 보정과 IMU 축 확인</button><button class="opt" type="button">2) 바닥에 놓고 전진 0.15</button><button class="opt" type="button">3) 정책 재학습</button><button class="opt" type="button">4) 배터리 자립</button></div>
+    <div class="explain"><p class="verdict"></p><p>영점 · IMU · 발 스위치를 확인하고, 들고 실행 → 받쳐서 제자리 → 낮은 속도 전진 순서로 올라갑니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/4</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">원본 프로젝트에 우리가 가장 먼저, 쉽게 할 수 있는 기여는?</p>
+    <div class="opts"><button class="opt" type="button">1) 전체 코드를 새로 짜서 PR</button><button class="opt" type="button">2) 새 로봇 설계 업로드</button><button class="opt" type="button">3) 관리자에게 빨리 병합해 달라고 재촉</button><button class="opt" type="button">4) 이슈 #48에 서보 측정값과 레지스터 백업 공유</button></div>
+    <div class="explain"><p class="verdict"></p><p>관리자 답이 없는 핵심 문제에 실측 데이터를 더하는 것은 코드 없이도 큰 도움이 됩니다. 1단계 시험을 하면 바로 할 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 4/4</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">시뮬레이션 토크 한계를 실물 값으로 낮춰 다시 학습했더니 생긴 일은? (국내 제작자 기록)</p>
+    <div class="opts"><button class="opt" type="button">1) 학습이 실패했다</button><button class="opt" type="button">2) 실물 한계 안에서 보행 속도가 0.057 → 0.130 m/s로 좋아졌다</button><button class="opt" type="button">3) 서보가 더 세졌다</button><button class="opt" type="button">4) 변화가 없었다</button></div>
+    <div class="explain"><p class="verdict"></p><p>정책이 처음부터 약한 모터를 전제로 배우자, 실물이 낼 수 있는 힘 안에서 더 잘 걷는 방법을 찾았습니다. sim2real의 핵심인 "시뮬레이션을 실물에 맞추기"의 예입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">마무리</span>
+  <h2>지금 우리가 할 일</h2>
+  <ol class="pts">
+    <li>서보 2개 도착 → <a href="../next/open-duck-mini/서보-2개-연결도.html">연결도</a>대로 1단계 시험</li>
+    <li>공장값 vs 레지스터 85=0 측정, 레지스터 백업</li>
+    <li>결과를 이슈 #48에 공유 (첫 오픈소스 기여)</li>
+    <li>관문 통과 → 나머지 서보 주문 → 다리 하나 조립 (강의 06)</li>
+  </ol>
+  <details class="think"><summary>생각해 보기: 측정 결과가 "85를 0으로 해도 여전히 느림"이면?</summary><div>멈추고 원인을 더 좁힙니다. 전압(6V면 사양도 4.4 rad/s), 레지스터 41 · 46, 펌웨어 버전을 확인하고, 그래도 느리면 남은 서보 주문을 보류합니다. 그 결과 자체가 이슈 #48에 중요한 데이터이고, 다른 기어비나 시뮬레이션 재학습 여부를 정하는 근거가 됩니다.</div></details>
+  <p><a href="index.html">← 오리 학교 처음으로</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>
