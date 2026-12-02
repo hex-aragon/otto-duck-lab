@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OTTO CREW</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#07080c;--panel:rgba(16,18,26,.92);--stroke:rgba(255,255,255,.09);--fg:#f4f5f8;--muted:#9aa0b2;--dim:#6b7186;
+  --pink:#ff5fa2;--violet:#8b7bff;--cyan:#3fe0ff;--mint:#34e3a6;--amber:#ffc35c;--red:#ff5a6a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);
+  font:15px/1.45 "Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;letter-spacing:-.01em}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.panel{background:var(--panel);border:1px solid var(--stroke);border-radius:18px}
+.hud{position:fixed;z-index:5}
+#top{top:max(12px,env(safe-area-inset-top));left:16px;right:16px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;pointer-events:none}
+#top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:8px 12px}
+.brand b{font-weight:800;letter-spacing:.14em}
+.brand .tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--violet);color:#fff}
+.brand a{color:var(--muted);font-size:12px;text-decoration:none}
+#crewBtn{padding:9px 14px;font-weight:700}
+#crew{top:64px;right:16px;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 290px);overflow:auto;padding:12px;display:none}
+#crew.show{display:block}
+.mem{display:grid;grid-template-columns:14px 1fr auto;gap:8px 10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--stroke)}
+.mem:last-of-type{border-bottom:0}
+.dot{width:14px;height:14px;border-radius:50%}
+.mem .nm{font-weight:700}
+.mem .st{font-size:12px;color:var(--dim)} .mem .st.on{color:var(--mint)}
+.mem .row2{grid-column:2/4;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.mem input[type=range]{width:110px}
+.btn{padding:7px 11px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid var(--stroke);font-size:13px;font-weight:600}
+.btn.pri{background:linear-gradient(135deg,#ff5fa2,#8b7bff);border:0;color:#fff}
+.btn.x{color:var(--red)}
+.btn:disabled{opacity:.4;cursor:default}
+#bottom{left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));padding:12px;display:grid;gap:10px}
+.lbl{font-size:11px;font-weight:700;color:var(--dim);letter-spacing:.08em;margin-bottom:5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.04);font-size:13px;font-weight:600}
+.chip.sel{background:#fff;color:#111;border-color:#fff}
+.chip small{display:block;font-size:10px;font-weight:500;opacity:.65}
+.grid3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+@media (max-width:760px){.grid3{grid-template-columns:1fr}#crew{max-height:calc(100vh - 420px)}}
+.go{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.go .btn{padding:10px 18px;font-size:15px}
+#status{font-size:12px;color:var(--muted);flex:1;min-width:160px}
+#bubble{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:4;padding:8px 14px;border-radius:14px;background:rgba(0,0,0,.55);font-weight:600;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+input[type=number]{background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--stroke);border-radius:8px;padding:5px 7px;font:inherit}
+label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="bubble">오또 크루 무대에 온 걸 환영해!</div>
+<div class="hud" id="top">
+  <div class="brand panel"><b>OTTO CREW</b><span class="tag">BETA</span><a href="otto-pet.html">← OTTO LIVE</a></div>
+  <button class="panel btn" id="crewBtn">👥 크루 <span id="crewN">0</span></button>
+</div>
+<div class="hud panel" id="crew">
+  <div class="lbl">크루 멤버 · 진짜 오또는 블루투스로, 없으면 가상</div>
+  <div id="mems"></div>
+  <div class="go" style="margin-top:10px">
+    <button class="btn pri" id="addReal">＋ 오또 연결</button>
+    <button class="btn" id="addSim">＋ 가상 오또</button>
+  </div>
+  <div class="st" style="margin-top:8px;font-size:12px;color:var(--dim)">
+    오또마다 블루투스 이름이 달라야 해요 (JDY-31 <code>AT+NAME</code>). 크롬·엣지 PC에서 여러 대 동시 연결.
+    느린 오또는 '앞당기기'를 올려 박자를 맞춰요.</div>
+</div>
+<div class="hud panel" id="bottom">
+  <div class="grid3">
+    <div><div class="lbl">노래</div><div class="chips" id="songs"></div>
+      <div id="myBox" style="display:none;margin-top:8px" class="go">
+        <label class="chk">BPM <input id="myBpm" type="number" min="60" max="200" step="0.1" style="width:70px"></label>
+        <label class="chk">첫 박 <input id="myOff" type="number" min="0" step="10" style="width:70px">ms</label>
+        <button class="btn" id="myFile">🎵 음악 파일</button><input type="file" id="myPick" accept="audio/*" hidden>
+        <button class="btn" id="tap">👆 박자 탭</button>
+        <span class="st" id="myInfo" style="font-size:12px;color:var(--dim)"></span></div></div>
+    <div><div class="lbl">안무 방식</div><div class="chips" id="modes"></div></div>
+    <div><div class="lbl">대형</div><div class="chips" id="forms"></div></div>
+  </div>
+  <div class="go">
+    <button class="btn pri" id="play">▶ 다 같이 춤</button>
+    <button class="btn" id="stop">■ 멈춤</button>
+    <button class="btn" id="spin">🌀 다 같이 한 바퀴</button>
+    <label class="chk"><input type="checkbox" id="music" checked> 폰·노트북 음악</label>
+    <span id="status">가상 오또 3대로 미리 볼 수 있어요.</span>
+  </div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const $=id=>document.getElementById(id), enc=new TextEncoder();
+
+// ═══════════ otto-pet.html · 펌웨어와 같은 표 ═══════════
+const ACTIONS=['home','walk_fwd','walk_back','turn_left','turn_right','updown','swing','moonwalk_left','moonwalk_right','tiptoe','bounce','wave','twist','shuffle','pose_l','pose_r','kick'];
+const SONGS=[{"name":"POP STAR","bpm":120,"notes":[[659,1],[784,1],[880,2],[784,1],[659,1],[587,2],[523,1],[587,1],[659,1],[784,1],[659,2],[0,2],[880,1],[880,1],[784,1],[659,1],[587,1],[659,1],[784,2],[659,1],[587,1],[523,2],[587,2],[523,2]]},{"name":"HYPE STEP","bpm":128,"notes":[[440,1],[0,1],[440,1],[523,1],[659,2],[587,1],[523,1],[440,1],[0,1],[440,1],[392,1],[440,2],[0,2],[440,1],[523,1],[659,1],[784,1],[880,2],[784,1],[659,1],[587,2],[523,1],[587,1],[659,4]]},{"name":"CUTIE BOUNCE","bpm":110,"notes":[[523,1],[698,1],[880,1],[698,1],[784,2],[698,2],[659,1],[784,1],[1047,2],[880,2],[0,2],[698,1],[880,1],[1047,1],[880,1],[784,1],[698,1],[784,2],[880,2],[784,1],[659,1],[698,4]]},{"name":"MOON SHUFFLE","bpm":100,"notes":[[587,1],[698,1],[784,1],[880,1],[1047,1],[880,1],[784,2],[698,1],[784,1],[698,1],[587,1],[523,2],[587,2],[587,1],[698,1],[784,1],[880,2],[784,1],[698,1],[784,1],[880,2],[0,1],[698,1],[587,4]]}];
+const ROUTINES=[
+ {sub:'걸그룹 포인트 안무 느낌',steps:[['bounce',4],['swing',4],['pose_l',2],['pose_r',2],['twist',4],['wave',4],['kick',4],['tiptoe',4],['bounce',4],['pose_l',2],['pose_r',2]]},
+ {sub:'보이그룹 칼군무 느낌',steps:[['shuffle',4],['twist',4],['kick',4],['pose_r',2],['pose_l',2],['shuffle',4],['wave',4],['updown',4],['pose_l',2],['pose_r',2],['kick',4]]},
+ {sub:'통통 튀는 큐트 콘셉트',steps:[['bounce',4],['tiptoe',4],['wave',4],['pose_l',2],['pose_r',2],['swing',4],['bounce',4],['pose_r',2],['pose_l',2]]},
+ {sub:'몽환 문워크 셔플',steps:[['moonwalk_left',4],['moonwalk_right',4],['shuffle',4],['wave',4],['twist',4],['pose_l',2],['pose_r',2],['moonwalk_left',4]]}];
+// 내 노래 3곡: 곡 파일·멜로디는 저장소에 없음(저작권). 박자만 맞춰 우리 안무를 짜고, 음악은 내 파일(브라우저 안에서만) 또는 유튜브 + 박자 탭
+const MY=[{key:'redred',name:'RED RED'},{key:'neon',name:'NEON'},{key:'love',name:'연애의 조건'}];
+const myCfg=k=>Object.assign({bpm:120,off:0,sec:200},store.get('my.'+k,{}));
+const MY_PAT=[['bounce',8],['swing',8],['twist',4],['pose_l',2],['pose_r',2],['spin_l',8],['shuffle',8],['wave',4],['kick',4],
+  ['tiptoe',8],['updown',4],['pose_r',2],['pose_l',2],['spin_r',8],['moonwalk_left',4],['moonwalk_right',4],['kick',4],['pose_l',2],['pose_r',2]];
+const realAct=a=>a==='spin_l'?'turn_left':a==='spin_r'?'turn_right':a;
+function gaitFor(a,h=25){ const G=(A,O,phi)=>({A,O,phi});
+  switch(a){
+    case 'spin_l': return gaitFor('turn_left',h);
+    case 'spin_r': return gaitFor('turn_right',h);
+    case 'walk_fwd': case 'walk_back': { const d=a==='walk_fwd'?1:-1; return G([30,30,20,20],[0,0,4,-4],[0,0,-90*d,-90*d]); }
+    case 'turn_left': return G([30,10,20,20],[0,0,4,-4],[0,0,-90,-90]);
+    case 'turn_right': return G([10,30,20,20],[0,0,4,-4],[0,0,-90,-90]);
+    case 'updown': return G([0,0,h,h],[0,0,h,-h],[0,0,-90,90]);
+    case 'swing': return G([0,0,h,h],[0,0,h/2,-h/2],[0,0,0,0]);
+    case 'moonwalk_left': case 'moonwalk_right': { const d=a==='moonwalk_left'?1:-1,ph=-90*d; return G([0,0,h,h],[0,0,h/2+2,-h/2-2],[0,0,ph,ph-60*d]); }
+    case 'tiptoe': return G([0,0,h,h],[0,0,h,-h],[0,0,0,0]);
+    case 'bounce': return G([0,0,h*.5,h*.5],[0,0,h*.5,-h*.5],[0,0,-90,90]);
+    case 'wave': return G([8,8,h,h],[0,0,0,0],[0,0,0,90]);
+    case 'twist': return G([25,25,0,0],[0,0,h/3,-h/3],[0,0,0,0]);
+    case 'shuffle': return G([20,20,15,15],[0,0,0,0],[0,180,90,90]);
+    case 'pose_l': return G([0,0,0,0],[12,-12,h,h/2],[0,0,0,0]);
+    case 'pose_r': return G([0,0,0,0],[-12,12,-h/2,-h],[0,0,0,0]);
+    case 'kick': return G([10,0,h*1.2,0],[0,0,h/2,-h/2],[0,0,0,0]);
+  }
+  return G([0,0,0,0],[0,0,0,0],[0,0,0,0]);
+}
+const angAt=(a,t,period)=>{ const g=gaitFor(a),w=2*Math.PI*(t%period)/period; return g.A.map((A,i)=>90+g.O[i]+A*Math.sin(w+g.phi[i]*Math.PI/180)); };
+
+// ═══════════ 안무 짜기: 노래 하나 → 멤버마다 자기 순서 ═══════════
+const MIRROR={turn_left:'turn_right',turn_right:'turn_left',moonwalk_left:'moonwalk_right',moonwalk_right:'moonwalk_left',pose_l:'pose_r',pose_r:'pose_l',spin_l:'spin_r',spin_r:'spin_l'};
+const MODES=[
+  {id:'unison',name:'칼군무',sub:'모두 똑같이'},
+  {id:'mirror',name:'거울',sub:'짝수 번은 좌우 반대'},
+  {id:'canon',name:'파도',sub:'한 박씩 늦게 따라'},
+  {id:'center',name:'센터',sub:'1번 메인 · 나머지 백업'},
+];
+const FORMS=[{id:'line',name:'일자'},{id:'v',name:'V자'},{id:'circle',name:'원'}];
+function baseSegs(si,bpm,lenMs){ const beat=60000/bpm, out=[]; let t=0;
+  if(si<SONGS.length){ for(const [act,b] of ROUTINES[si].steps){ out.push({act,start:t,dur:b*beat}); t+=b*beat; } return out; }
+  for(let j=0;t<lenMs-beat;j++){ const [act,b]=MY_PAT[j%MY_PAT.length], d=Math.min(b*beat,lenMs-t); out.push({act,start:t,dur:d}); t+=d; }
+  return out; }
+function segsFor(si,mode,k,n,bpm,lenMs){
+  const beat=60000/bpm; let s=baseSegs(si,bpm,lenMs);
+  if(mode==='mirror'&&k%2===1) s=s.map(x=>({...x,act:MIRROR[x.act]||x.act}));
+  if(mode==='canon') s=s.map(x=>({...x,start:x.start+k*beat}));
+  if(mode==='center'&&k>0){ const back=['bounce','tiptoe','swing']; s=s.map((x,j)=>({...x,act:x.act.startsWith('pose')||x.act.startsWith('spin')?x.act:back[(j+k)%back.length]})); }
+  return s;
+}
+
+// ═══════════ 크루 ═══════════
+const COLORS=[0xff5fa2,0x3fe0ff,0xffc35c,0x34e3a6,0xb38bff,0xff8a5c];
+const crew=[]; let nextId=1;
+function addMember(kind,write){
+  if(crew.length>=6){ say('무대는 6대까지!'); return null; }
+  const m={id:nextId++,kind,write,on:kind==='sim',lead:store.get('lead'+crew.length,0),color:COLORS[crew.length%COLORS.length],
+    name:(kind==='sim'?'가상 ':'오또 ')+(crew.length+1),bot:makeBot(COLORS[crew.length%COLORS.length]),lastA:0,ang:[90,90,90,90]};
+  crew.push(m); place(); renderCrew(); return m;
+}
+function removeMember(m){ const i=crew.indexOf(m); if(i<0) return; crew.splice(i,1); scene.remove(m.bot.root); try{ m.close&&m.close(); }catch(e){} place(); renderCrew(); }
+function renderCrew(){
+  $('crewN').textContent=crew.length;
+  $('mems').innerHTML=crew.map((m,k)=>`<div class="mem" data-id="${m.id}">
+    <span class="dot" style="background:#${m.color.toString(16).padStart(6,'0')}"></span>
+    <div><div class="nm">${k+1}. ${m.name}${k===vocalIdx()?' 🎤':''}</div><div class="st ${m.on?'on':''}">${m.kind==='sim'?'화면 속 오또':m.on?'연결됨 · 9600':'끊김'}</div></div>
+    <button class="btn x" data-rm="${m.id}">빼기</button>
+    ${m.kind==='real'?`<div class="row2">앞당기기 <input type="range" min="0" max="300" step="10" value="${m.lead}" data-lead="${m.id}"> <span>${m.lead}ms</span>
+      <button class="btn" data-ping="${m.id}">💗 확인</button></div>`:''}
+  </div>`).join('')||'<div class="st" style="padding:8px 4px;color:var(--dim)">아직 없어요.</div>';
+  document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeMember(crew.find(m=>m.id==b.dataset.rm)));
+  document.querySelectorAll('[data-lead]').forEach(r=>r.oninput=()=>{ const m=crew.find(x=>x.id==r.dataset.lead), k=crew.indexOf(m); m.lead=+r.value; r.nextElementSibling.textContent=m.lead+'ms'; store.set('lead'+k,m.lead); });
+  document.querySelectorAll('[data-ping]').forEach(b=>b.onclick=()=>{ const m=crew.find(x=>x.id==b.dataset.ping); cmd(m,'e heart'); cmd(m,'n 1319 120'); });
+}
+const vocalIdx=()=>{ const i=crew.findIndex(m=>m.kind==='real'&&m.on); return i; };
+async function cmd(m,c){ if(m.kind!=='real'||!m.on) return; m.q=(m.q||Promise.resolve()).then(()=>m.write(enc.encode(c+'\n'))).catch(e=>{ m.on=false; renderCrew(); status(m.name+' 보내기 실패: '+e.message); }); }
+
+// ── 연결: JDY-31 클래식 블루투스(SPP) → Web Serial. 오또 한 대 = 포트 하나 ──
+const SPP='00001101-0000-1000-8000-00805f9b34fb';
+$('addReal').onclick=async()=>{
+  try{
+    if(!navigator.serial) throw new Error('이 브라우저는 시리얼을 못 써요 (PC 크롬·엣지)');
+    let port; try{ port=await navigator.serial.requestPort({allowedBluetoothServiceClassIds:[SPP],filters:[{bluetoothServiceClassId:SPP}]}); }
+    catch(e){ if(e.name==='NotFoundError') throw new Error('고른 포트가 없어요'); port=await navigator.serial.requestPort({allowedBluetoothServiceClassIds:[SPP]}); }
+    if(crew.some(m=>m.port===port)) throw new Error('이미 크루에 있는 오또예요');
+    await port.open({baudRate:9600});
+    const w=port.writable.getWriter(), m=addMember('real',d=>w.write(d)); if(!m){ await port.close(); return; }
+    m.port=port; m.on=true; m.close=()=>port.close();
+    const dec=new TextDecoderStream(); port.readable.pipeTo(dec.writable).catch(()=>{}); const rd=dec.readable.getReader(); let buf='';
+    (async()=>{ try{ for(;;){ const {value,done}=await rd.read(); if(done) break; buf+=value; let i;
+      while((i=buf.indexOf('\n'))>=0){ const l=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+        if(l.startsWith('#A ')){ const n=l.slice(3).split(' ').map(Number); if(n.slice(0,4).every(Number.isFinite)){ m.ang=n.slice(0,4); m.lastA=performance.now(); } }
+        else if(l.startsWith('#B ')) status(m.name+' 재시작됨 (전원 확인)'); } } }
+      catch(e){} m.on=false; renderCrew(); status(m.name+' 연결 끊김'); })();
+    renderCrew(); say(m.name+' 크루 합류! 💗'); cmd(m,'e heart');
+  }catch(e){ status('오또 연결 실패: '+e.message); }
+};
+$('addSim').onclick=()=>{ const m=addMember('sim'); if(m) say(m.name+' 등장!'); };
+$('crewBtn').onclick=()=>$('crew').classList.toggle('show');
+
+// ═══════════ 공연: 웹 시계가 지휘자. 마디마다 dn을 보내 모두 다시 맞춤 ═══════════
+let show=null;
+// opt.plans(k): 멤버 k의 순서를 직접 줄 때(한 바퀴 버튼) · opt.T0: 첫 박 시각(박자 탭)
+function play(opt={}){
+  stop(); if(!crew.length){ say('먼저 크루를 데려와!'); return; }
+  const si=opt.plans?-1:sel.song, my=si>=SONGS.length?MY[si-SONGS.length]:null, cfg=my?myCfg(my.key):null;
+  const bpm=opt.bpm||(my?cfg.bpm:SONGS[si].bpm), beat=60000/bpm, n=crew.length, vi=vocalIdx(), buf=my?myBuf[my.key]:null;
+  const lenMs=my?(buf?buf.duration*1000-cfg.off:cfg.sec*1000):0;
+  const plans=crew.map((m,k)=>opt.plans?opt.plans(k):segsFor(si,sel.mode,k,n,bpm,lenMs));
+  const total=Math.max(...plans.map(p=>p[p.length-1].start+p[p.length-1].dur));
+  const now=performance.now(), music=$('music').checked;
+  let T0=opt.T0||now+500;
+  if(my&&!opt.T0) T0=buf?now+600+cfg.off:now+500+4*beat;   // 파일 있으면 첫 박 위치만큼, 없으면 4박 세고 시작
+  const q=[];
+  crew.forEach((m,k)=>{ if(m.kind!=='real') return; const L=m.lead;
+    q.push({t:-380,m,c:'bpm '+Math.round(bpm)});
+    for(const g of plans[k]) q.push({t:g.start-L,m,c:`dn ${ACTIONS.indexOf(realAct(g.act))} ${Math.round(g.dur+150)}`});
+    q.push({t:total+120-L,m,c:'x'}); });
+  // 멜로디는 기본 4곡만, 첫 번째 진짜 오또(🎤) 부저 한 대
+  if(vi>=0&&si>=0&&!my){ const m=crew[vi], s=SONGS[si], e8=beat/2, loop=32*e8; for(let base=0;base<total;base+=loop){ let t=base;
+    for(const [f,b] of s.notes){ if(t>=total) break; q.push({t:t-m.lead,m,c:`n ${f} ${Math.max(30,Math.round(b*e8*0.9))}`}); t+=b*e8; } } }
+  q.sort((a,b)=>a.t-b.t);
+  let qi=0; const timer=setInterval(()=>{ const t=performance.now()-T0; while(qi<q.length&&q[qi].t<=t+10){ const o=q[qi++]; cmd(o.m,o.c); } },8);
+  let stopMusic=null;
+  if(music&&si>=0&&!my) stopMusic=playMusic(si,total/1000,T0);
+  else if(music&&my&&buf) stopMusic=playBuffer(buf,T0-cfg.off);
+  else if(my&&!opt.T0) stopMusic=countIn(T0,beat);
+  show={bpm,T0,plans,total,timer,period:120000/bpm,stopMusic};
+  const name=opt.plans?'한 바퀴':my?my.name:SONGS[si].name;
+  if(!opt.plans){ say(`${name} · ${MODES.find(x=>x.id===sel.mode).name} · ${n}대 🎤`);
+    status(`${Math.round(bpm)} BPM · ${Math.round(total/1000)}초 · 진짜 ${crew.filter(m=>m.kind==='real'&&m.on).length}대 + 가상 ${crew.filter(m=>m.kind==='sim').length}대`+(my&&!buf&&!opt.T0?' · 4박 세고 시작해요. 음악은 유튜브 등에서 같이 틀어요':'')); }
+}
+function stop(){ if(!show) return; clearInterval(show.timer); show.stopMusic&&show.stopMusic(); show=null; crew.forEach(m=>cmd(m,'x')); }
+// 🌀 다 같이 한 바퀴: 거울 방식이면 짝수 번은 반대로
+$('spin').onclick=()=>{ audio(); const d=6000; play({bpm:120,plans:k=>[{act:sel.mode==='mirror'&&k%2?'spin_r':'spin_l',start:sel.mode==='canon'?k*500:0,dur:d}]}); say('다 같이 한 바퀴~ 🌀'); };
+$('play').onclick=()=>{ audio(); play(); };
+$('stop').onclick=()=>{ stop(); say('차렷!'); };
+
+// ── 폰 음악 (otto-pet.html 신스를 줄인 것) ──
+let ac=null; const audio=()=>{ if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); return ac; };
+function playMusic(si,totalSec,T0){
+  const a=audio(), s=SONGS[si], e8=60/s.bpm/2, t0=a.currentTime+Math.max(0,(T0-performance.now())/1000), nodes=[];
+  const out=a.createGain(); out.gain.value=0.45; out.connect(a.destination);
+  const tone=(type,f,t,d,v)=>{ const o=a.createOscillator(),g=a.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(0.001,t+d); o.connect(g); g.connect(out); o.start(t); o.stop(t+d); nodes.push(o); };
+  const kick=t=>{ const o=a.createOscillator(),g=a.createGain(); o.frequency.setValueAtTime(140,t); o.frequency.exponentialRampToValueAtTime(42,t+0.13); g.gain.setValueAtTime(0.9,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.2); o.connect(g); g.connect(out); o.start(t); o.stop(t+0.21); nodes.push(o); };
+  const loop=32*e8, root=Math.min(...s.notes.filter(n=>n[0]).map(n=>n[0]))/4;
+  for(let L=0;L*loop<totalSec;L++){ let t=t0+L*loop;
+    for(const [f,n] of s.notes){ if(f&&t<t0+totalSec) tone('sawtooth',f,t,n*e8*0.9,0.07); t+=n*e8; }
+    for(let k=0;k<32;k+=2){ const tt=t0+L*loop+k*e8; if(tt>=t0+totalSec) break; kick(tt); tone('triangle',root*((k>>3)%2?1.335:1),tt,e8*1.6,0.2); } }
+  return ()=>{ nodes.forEach(o=>{ try{o.stop();}catch(e){} }); out.disconnect(); };
+}
+const atCtx=T=>audio().currentTime+(T-performance.now())/1000;
+function playBuffer(buf,T){ const a=audio(), src=a.createBufferSource(); src.buffer=buf; src.connect(a.destination); const at=atCtx(T);
+  if(at>=a.currentTime) src.start(at); else src.start(a.currentTime,a.currentTime-at); return ()=>{ try{src.stop();}catch(e){} }; }
+function countIn(T0,beat){ const a=audio(), nodes=[]; for(let i=4;i>=1;i--){ const t=atCtx(T0-i*beat); if(t<a.currentTime) continue;
+    const o=a.createOscillator(),g=a.createGain(); o.frequency.value=i===4?1760:1320; g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.08); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+0.09); nodes.push(o); }
+  return ()=>nodes.forEach(o=>{ try{o.stop();}catch(e){} }); }
+
+// ── 내 노래: 음악 파일(브라우저 안에서만) → BPM · 첫 박 자동 추정. 틀리면 탭으로 고침 ──
+const myBuf={};
+async function analyze(buf){
+  const sr=buf.sampleRate, len=Math.min(buf.length,sr*60), off=new OfflineAudioContext(1,len,sr), src=off.createBufferSource(), lp=off.createBiquadFilter();
+  src.buffer=buf; lp.type='lowpass'; lp.frequency.value=180; src.connect(lp); lp.connect(off.destination); src.start(); const x=(await off.startRendering()).getChannelData(0);
+  const hop=Math.round(sr/100), env=[]; for(let i=0;i+hop<=x.length;i+=hop){ let e=0; for(let j=i;j<i+hop;j++) e+=x[j]*x[j]; env.push(Math.sqrt(e/hop)); }
+  const on=env.map((v,i)=>Math.max(0,v-(env[i-1]||0)));
+  let best=0,bl=50; for(let l=Math.round(6000/180);l<=Math.round(6000/70);l++){ let c=0; for(let i=0;i+l<on.length;i++) c+=on[i]*on[i+l]; if(c>best){ best=c; bl=l; } }
+  let bpm=6000/bl; while(bpm<85) bpm*=2; while(bpm>170) bpm/=2;
+  const per=6000/bpm; let bp=0,bv=-1; for(let p=0;p<per;p++){ let c=0; for(let t=p;t<on.length;t+=per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bp=p; } }
+  return {bpm:Math.round(bpm*10)/10,off:Math.round(bp*10)};
+}
+
+// ═══════════ 3D 무대 ═══════════
+const canvas=$('stage'), lite=matchMedia('(pointer:coarse)').matches||innerWidth<720;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!lite});
+renderer.setPixelRatio(Math.min(devicePixelRatio,lite?1.5:2)); renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.95; renderer.shadowMap.enabled=true;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x07080c); scene.fog=new THREE.Fog(0x07080c,20,42);
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=0.55;
+const camera=new THREE.PerspectiveCamera(36,1,0.1,100); camera.position.set(0,5.2,17);
+const controls=new OrbitControls(camera,canvas); controls.target.set(0,-0.4,0); controls.enableDamping=true; controls.enablePan=false;
+controls.minDistance=8; controls.maxDistance=26; controls.maxPolarAngle=Math.PI*0.49;
+scene.add(new THREE.HemisphereLight(0xc9d4ff,0x1a1020,0.4));
+const key=new THREE.DirectionalLight(0xfff3e6,1.6); key.position.set(5,10,8); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+Object.assign(key.shadow.camera,{left:-9,right:9,top:9,bottom:-9}); scene.add(key);
+const rimA=new THREE.SpotLight(0xff4fb0,30,30,0.6,0.7,1.6); rimA.position.set(-8,8,-6); scene.add(rimA);
+const rimB=new THREE.SpotLight(0x3fe0ff,30,30,0.6,0.7,1.6); rimB.position.set(8,8,-6); scene.add(rimB);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(40,96),new THREE.MeshStandardMaterial({color:0x0b0c12,roughness:0.42,metalness:0.55}));
+floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.4,0.12,96),new THREE.MeshPhysicalMaterial({color:0x14161f,roughness:0.18,metalness:0.6,clearcoat:1}));
+disc.position.y=0.06; disc.receiveShadow=true; scene.add(disc);
+const ringMat=new THREE.MeshBasicMaterial({color:0xff5fa2,toneMapped:false});
+const ring=new THREE.Mesh(new THREE.TorusGeometry(7.3,0.035,12,200),ringMat); ring.rotation.x=Math.PI/2; ring.position.y=0.125; scene.add(ring);
+
+const HIP=1.05, S=0.62;
+const G={body:new RoundedBoxGeometry(2.3,1.95,1.8,5,0.34),visor:new RoundedBoxGeometry(1.92,1.6,0.08,3,0.04),belt:new RoundedBoxGeometry(2.02,0.36,1.5,3,0.14),
+  leg:new RoundedBoxGeometry(0.5,0.78,0.56,3,0.18),foot:new RoundedBoxGeometry(0.98,0.24,1.3,3,0.1),eye:new THREE.TorusGeometry(0.3,0.055,16,40),
+  lens:new THREE.CylinderGeometry(0.27,0.27,0.06,32),ant:new THREE.CylinderGeometry(0.035,0.035,0.42,10),bulb:new THREE.SphereGeometry(0.11,20,20),
+  mouth:new THREE.TorusGeometry(0.22,0.04,8,24,Math.PI)};
+const M={shell:new THREE.MeshPhysicalMaterial({color:0xeee7df,roughness:0.38,clearcoat:1,clearcoatRoughness:0.12}),
+  graphite:new THREE.MeshPhysicalMaterial({color:0x2a2d38,roughness:0.35,metalness:0.4}),limb:new THREE.MeshPhysicalMaterial({color:0xdfe2ea,roughness:0.28,metalness:0.15,clearcoat:0.8}),
+  visor:new THREE.MeshPhysicalMaterial({color:0x0b0d14,roughness:0.08,clearcoat:1}),ring:new THREE.MeshPhysicalMaterial({color:0xd9dde6,roughness:0.18,metalness:1}),
+  lens:new THREE.MeshPhysicalMaterial({color:0x050608,roughness:0.05,clearcoat:1})};
+function makeBot(color){
+  const root=new THREE.Group(), body=new THREE.Group(); root.add(body); root.scale.setScalar(S); scene.add(root);
+  const foot=new THREE.MeshPhysicalMaterial({color,roughness:0.3,clearcoat:1}), glow=new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(2),toneMapped:false});
+  const add=(g,m,x,y,z,p=body)=>{ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.castShadow=true; p.add(o); return o; };
+  add(G.body,M.shell,0,HIP+1.2,0); add(G.visor,M.visor,0,HIP+1.18,0.9); add(G.belt,M.graphite,0,HIP+0.07,0);
+  [-0.46,0.46].forEach(x=>{ add(G.eye,M.ring,x,HIP+1.53,0.96); const l=add(G.lens,M.lens,x,HIP+1.53,0.96); l.rotation.x=Math.PI/2; });
+  const mo=add(G.mouth,glow,0,HIP+1.05,0.96); mo.rotation.z=Math.PI;
+  add(G.ant,M.graphite,0,HIP+2.35,0); add(G.bulb,glow,0,HIP+2.6,0);
+  const joints=[]; [[-0.6,0],[0.6,1]].forEach(([x,i])=>{ const hip=new THREE.Group(); hip.position.set(x,HIP,0); body.add(hip);
+    add(G.leg,M.limb,0,-0.42,0,hip); const ankle=new THREE.Group(); ankle.position.y=-0.82; hip.add(ankle);
+    add(G.foot,foot,x<0?-0.12:0.12,-0.12,0.15,ankle); joints[i]={hip,ankle}; });
+  return {root,body,joints,cur:[90,90,90,90],home:new THREE.Vector3(),spot:0};
+}
+function place(){
+  const n=crew.length, f=sel.form;
+  crew.forEach((m,k)=>{ let x=0,z=0;
+    if(f==='line'){ x=(k-(n-1)/2)*2.6; }
+    else if(f==='v'){ const side=k===0?0:(k%2?-1:1), r=Math.ceil(k/2); x=side*r*2.2; z=-r*1.6+1; }
+    else { const a=(k/n)*Math.PI*2+Math.PI/2; x=n>1?Math.cos(a)*4:0; z=n>1?Math.sin(a)*3.2:0; }
+    m.bot.home.set(x,0.12,z); });
+}
+
+// ═══════════ 그리기 ═══════════
+function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w<720?54:36; camera.updateProjectionMatrix(); }
+addEventListener('resize',resize); resize();
+let last=performance.now();
+function frame(now){
+  requestAnimationFrame(frame); const dt=Math.min(0.05,(now-last)/1000); last=now; controls.update();
+  const t=show?now-show.T0:-1;
+  crew.forEach((m,k)=>{ const b=m.bot; let tgt=[90,90,90,90], act='home';
+    if(m.kind==='real'&&now-m.lastA<400) tgt=m.ang;   // 진짜 오또가 알려 준 각도
+    else if(show&&t>=0){ const seg=show.plans[k].find(s=>t>=s.start&&t<s.start+s.dur); if(seg){ act=seg.act; tgt=angAt(act,t-seg.start,show.period); m.spinP=act.startsWith('spin')?(act==='spin_l'?1:-1)*(t-seg.start)/seg.dur:0; } }
+    if(!show) m.spinP=0;
+    for(let i=0;i<4;i++) b.cur[i]+=(tgt[i]-b.cur[i])*Math.min(1,dt*14);
+    const [hl,hr,fl,fr]=b.cur, D=Math.PI/180;
+    b.joints[0].hip.rotation.y=(hl-90)*D; b.joints[1].hip.rotation.y=-(hr-90)*D;
+    b.joints[0].ankle.rotation.z=(fl-90)*D*0.8; b.joints[1].ankle.rotation.z=(fr-90)*D*0.8;
+    b.body.rotation.z=((fl-90)-(90-fr))*D*0.12; b.body.position.y=Math.abs((fl-fr))*0.004;
+    const yawish=act==='turn_left'?1:act==='turn_right'?-1:0; b.spot+=yawish*dt*0.6; if(act==='home') b.spot*=0.94;
+    const mw=act==='moonwalk_left'?-1:act==='moonwalk_right'?1:0;
+    b.root.position.lerp(new THREE.Vector3(b.home.x+mw*Math.sin(t/800)*0.4,b.home.y,b.home.z),Math.min(1,dt*4)); b.root.rotation.y=b.spot+(m.spinP||0)*Math.PI*2; });
+  if(show){ const beat=(t%(60000/show.bpm))/(60000/show.bpm); ringMat.color.setHSL((t/8000)%1,0.9,0.55+0.25*(1-beat));
+    rimA.intensity=20+20*(1-beat); rimB.intensity=20+20*beat; if(t>show.total+300){ show.stopMusic&&show.stopMusic(); clearInterval(show.timer); show=null; say('무대 끝! 박수 👏'); } }
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+
+// ═══════════ UI ═══════════
+const store={get:(k,d)=>{ try{ const v=localStorage.getItem('crew.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },set:(k,v)=>{ try{ localStorage.setItem('crew.'+k,JSON.stringify(v)); }catch(e){} }};
+const sel={song:store.get('song',0),mode:store.get('mode','mirror'),form:store.get('form','v')};
+function chips(id,list,key,label){ const el=$(id); el.innerHTML=list.map((x,i)=>`<button class="chip" data-v="${x.id??i}">${label(x,i)}</button>`).join('');
+  const mark=()=>el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',String(sel[key])===c.dataset.v)); mark();
+  el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ sel[key]=key==='song'?+c.dataset.v:c.dataset.v; store.set(key,sel[key]); mark(); if(key==='form') place(); }); }
+chips('songs',[...SONGS,...MY],'song',(s,i)=>i<SONGS.length?`${s.name}<small>${s.bpm} BPM</small>`:`💗 ${s.name}<small>내 노래 · 안무 자동</small>`);
+function myShow(){ const my=sel.song>=SONGS.length?MY[sel.song-SONGS.length]:null; $('myBox').style.display=my?'flex':'none'; if(!my) return;
+  const c=myCfg(my.key); $('myBpm').value=c.bpm; $('myOff').value=c.off;
+  $('myInfo').textContent=myBuf[my.key]?`${myBuf[my.key].name} · ${Math.round(myBuf[my.key].duration)}초`:'파일 없으면 4박 세고 시작 · 유튜브로 같이 틀어도 돼요'; }
+const curMy=()=>MY[sel.song-SONGS.length];
+const saveMy=(patch)=>{ const k=curMy().key; store.set('my.'+k,Object.assign(myCfg(k),patch)); myShow(); };
+document.querySelectorAll('#songs .chip').forEach(c=>c.addEventListener('click',myShow)); myShow();
+$('myBpm').onchange=e=>saveMy({bpm:Math.max(60,Math.min(200,+e.target.value||120))});
+$('myOff').onchange=e=>saveMy({off:Math.max(0,+e.target.value||0)});
+$('myFile').onclick=()=>$('myPick').click();
+$('myPick').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const my=curMy(); $('myInfo').textContent='듣는 중… 박자 찾기';
+  try{ const buf=await audio().decodeAudioData(await f.arrayBuffer()); buf.name=f.name.replace(/\.[^.]+$/,''); myBuf[my.key]=buf;
+    const r=await analyze(buf); saveMy(r); say(`${my.name} 박자 ${r.bpm} BPM 같아! (틀리면 탭)`); }
+  catch(err){ $('myInfo').textContent='파일을 못 읽었어요: '+err.message; } e.target.value=''; };
+// 박자 탭: 음악에 맞춰 4번 이상 누르면 BPM을 재고, 다음 박에 맞춰 바로 춤 시작
+let taps=[];
+$('tap').onclick=()=>{ audio(); const t=performance.now(); if(taps.length&&t-taps[taps.length-1]>2000) taps=[]; taps.push(t);
+  if(taps.length<4){ say('박자에 맞춰 '+(4-taps.length)+'번 더!'); return; }
+  const iv=(taps[taps.length-1]-taps[0])/(taps.length-1), bpm=Math.round(600000/iv)/10; saveMy({bpm});
+  if(taps.length===4){ play({bpm,T0:t+iv}); say(`${bpm} BPM! 다음 박부터 시작 💃`); } };
+chips('modes',MODES,'mode',x=>`${x.name}<small>${x.sub}</small>`);
+chips('forms',FORMS,'form',x=>x.name);
+let bubT=0; function say(t){ $('bubble').textContent=t; $('bubble').style.opacity=1; clearTimeout(bubT); bubT=setTimeout(()=>$('bubble').style.opacity=0,3500); }
+function status(t){ $('status').textContent=t; }
+for(let i=0;i<3;i++) addMember('sim');
+</script>
+</body>
+</html>
