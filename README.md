@@ -66,6 +66,7 @@ otto-duck-lab/
 
 1. `firmware/otto_nu40_twin` 을 NU40 DK에 올린다 (보드 `nucode:nrf52:nu40dk`, 라이브러리 `Crypto` by Rhys Weatherley 필요). 처음 켤 때 보드가 지갑 키를 만든다.
 2. [web/otto-pet.html](https://hex-aragon.github.io/otto-duck-lab/web/otto-pet.html) → 🧭 NU40 연결 → 오또 지갑 주소가 뜬다. 📱 오또 연결까지 하면 다리 · 표정도 따라 움직인다.
+3. 👯 [web/otto-crew.html](https://hex-aragon.github.io/otto-duck-lab/web/otto-crew.html) → 오또 여러 대(진짜 + 가상)가 같이 춤. 칼군무·거울·파도·센터, 🌀 한 바퀴, 내 노래(BPM 맞춤 안무 + 박자 탭).
 3. 💧 버튼으로 후원 지갑 주소를 복사해 [faucet.solana.com](https://faucet.solana.com)에서 devnet SOL을 받는다 (한 번 발행에 약 0.008 SOL).
 4. 오또를 움직이고 **NU40 버튼 · 스페이스바 · 발행 버튼**으로 신호 → "Otto Moment #n" 토큰이 오또 지갑에 쌓인다. 체인에는 요약과 원본 해시만 올라간다.
 
