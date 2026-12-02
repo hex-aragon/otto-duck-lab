@@ -48,6 +48,17 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #status{font-size:12px;color:var(--muted);flex:1;min-width:160px}
 #bubble{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:4;padding:8px 14px;border-radius:14px;background:rgba(0,0,0,.55);font-weight:600;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 input[type=number]{background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--stroke);border-radius:8px;padding:5px 7px;font:inherit}
+#learn{z-index:7;top:64px;left:16px;width:min(660px,calc(100vw - 32px));max-height:calc(100vh - 300px);overflow:auto;padding:12px;display:none}
+#learn.show{display:block}
+#learn input[type=text]{flex:1;min-width:180px;background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--stroke);border-radius:8px;padding:7px 9px;font:inherit}
+#learn select{background:#1b1e29;color:var(--fg);border:1px solid var(--stroke);border-radius:8px;padding:6px;font:inherit}
+#vbox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:8px 0}
+#vbox iframe,#vbox video{position:absolute;inset:0;width:100%;height:100%;border:0}
+#lrow{display:grid;grid-template-columns:160px 1fr;gap:10px;align-items:start}
+#skel{width:160px;height:90px;background:#000;border-radius:8px}
+#tl{width:100%;height:26px;border-radius:6px;background:#11131a;display:block;margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px}
 label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 </style>
 </head>
@@ -56,7 +67,21 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
 <div id="bubble">오또 크루 무대에 온 걸 환영해!</div>
 <div class="hud" id="top">
   <div class="brand panel"><b>OTTO CREW</b><span class="tag">BETA</span><a href="otto-pet.html">← OTTO LIVE</a></div>
-  <button class="panel btn" id="crewBtn">👥 크루 <span id="crewN">0</span></button>
+  <span style="display:flex;gap:8px"><button class="panel btn" id="learnBtn" style="padding:9px 14px;font-weight:700">🎬 영상 안무</button>
+  <button class="panel btn" id="crewBtn">👥 크루 <span id="crewN">0</span></button></span>
+</div>
+<div class="hud panel" id="learn">
+  <div class="lbl">영상에서 안무 배우기 · 유튜브 링크나 영상 파일 → 박자 + 춤 분석 → 오또 4관절 안무</div>
+  <div class="go"><input type="text" id="ytUrl" placeholder="유튜브 링크 붙여 넣기 (예: https://youtu.be/...)"><button class="btn" id="ytLoad">불러오기</button>
+    <button class="btn" id="vFile">📁 영상 파일</button><input type="file" id="vPick" accept="video/*,audio/*" hidden></div>
+  <div id="vbox"><div id="yt"></div></div>
+  <div id="lrow"><canvas id="skel" width="160" height="90"></canvas>
+    <div><div class="go"><label class="chk">저장할 곡 <select id="lSong"></select></label>
+      <button class="btn pri" id="lGo">① 배우기 시작</button><button class="btn" id="lStop">■ 그만</button></div>
+      <div class="st" id="lInfo" style="font-size:12px;color:var(--muted);margin-top:6px">유튜브는 '이 탭 공유'에서 <b>탭 오디오 공유</b>를 켜 주세요. 영상이 처음부터 끝까지 한 번 재생되는 동안 배워요.</div></div></div>
+  <canvas id="tl" width="1200" height="26"></canvas><div class="legend" id="legend"></div>
+  <div class="go" style="margin-top:8px"><button class="btn pri" id="lPlay" disabled>② 영상이랑 같이 춤</button>
+    <button class="btn" id="sMinus">◀ 오또 빨리 20ms</button><button class="btn" id="sPlus">오또 늦게 20ms ▶</button><span class="st" id="sInfo" style="font-size:12px;color:var(--dim)"></span></div>
 </div>
 <div class="hud panel" id="crew">
   <div class="lbl">크루 멤버 · 진짜 오또는 블루투스로, 없으면 가상</div>
@@ -99,6 +124,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 const $=id=>document.getElementById(id), enc=new TextEncoder();
+const store={get:(k,d)=>{ try{ const v=localStorage.getItem('crew.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },set:(k,v)=>{ try{ localStorage.setItem('crew.'+k,JSON.stringify(v)); }catch(e){} }};
 
 // ═══════════ otto-pet.html · 펌웨어와 같은 표 ═══════════
 const ACTIONS=['home','walk_fwd','walk_back','turn_left','turn_right','updown','swing','moonwalk_left','moonwalk_right','tiptoe','bounce','wave','twist','shuffle','pose_l','pose_r','kick'];
@@ -148,6 +174,7 @@ const MODES=[
 const FORMS=[{id:'line',name:'일자'},{id:'v',name:'V자'},{id:'circle',name:'원'}];
 function baseSegs(si,bpm,lenMs){ const beat=60000/bpm, out=[]; let t=0;
   if(si<SONGS.length){ for(const [act,b] of ROUTINES[si].steps){ out.push({act,start:t,dur:b*beat}); t+=b*beat; } return out; }
+  const L=store.get('learn.'+MY[si-SONGS.length].key,null); if(L&&L.segs&&L.segs.length&&Math.abs(L.bpm-bpm)<0.5) return L.segs.map(x=>({...x}));
   for(let j=0;t<lenMs-beat;j++){ const [act,b]=MY_PAT[j%MY_PAT.length], d=Math.min(b*beat,lenMs-t); out.push({act,start:t,dur:d}); t+=d; }
   return out; }
 function segsFor(si,mode,k,n,bpm,lenMs){
@@ -210,6 +237,7 @@ $('crewBtn').onclick=()=>$('crew').classList.toggle('show');
 // ═══════════ 공연: 웹 시계가 지휘자. 마디마다 dn을 보내 모두 다시 맞춤 ═══════════
 let show=null;
 // opt.plans(k): 멤버 k의 순서를 직접 줄 때(한 바퀴 버튼) · opt.T0: 첫 박 시각(박자 탭)
+// opt.clock(): 영상과 맞출 때, '첫 박부터 지난 ms'를 돌려주는 함수 (유튜브 · 영상 파일 재생 시각)
 function play(opt={}){
   stop(); if(!crew.length){ say('먼저 크루를 데려와!'); return; }
   const si=opt.plans?-1:sel.song, my=si>=SONGS.length?MY[si-SONGS.length]:null, cfg=my?myCfg(my.key):null;
@@ -217,29 +245,45 @@ function play(opt={}){
   const lenMs=my?(buf?buf.duration*1000-cfg.off:cfg.sec*1000):0;
   const plans=crew.map((m,k)=>opt.plans?opt.plans(k):segsFor(si,sel.mode,k,n,bpm,lenMs));
   const total=Math.max(...plans.map(p=>p[p.length-1].start+p[p.length-1].dur));
-  const now=performance.now(), music=$('music').checked;
+  const now=performance.now(), music=$('music').checked&&!opt.clock;
   let T0=opt.T0||now+500;
-  if(my&&!opt.T0) T0=buf?now+600+cfg.off:now+500+4*beat;   // 파일 있으면 첫 박 위치만큼, 없으면 4박 세고 시작
+  if(my&&!opt.T0&&!opt.clock) T0=buf?now+600+cfg.off:now+500+4*beat;   // 파일 있으면 첫 박 위치만큼, 없으면 4박 세고 시작
+  const clock=opt.clock||(()=>performance.now()-T0);
   const q=[];
-  crew.forEach((m,k)=>{ if(m.kind!=='real') return; const L=m.lead;
-    q.push({t:-380,m,c:'bpm '+Math.round(bpm)});
-    for(const g of plans[k]) q.push({t:g.start-L,m,c:`dn ${ACTIONS.indexOf(realAct(g.act))} ${Math.round(g.dur+150)}`});
-    q.push({t:total+120-L,m,c:'x'}); });
+  crew.forEach((m,k)=>{ if(m.kind!=='real') return; const L=m.lead; let amp=100, face='';
+    q.push({t:-380,m,c:'bpm '+Math.round(bpm)},{t:-370,m,c:'a 100'});
+    for(const g of plans[k]){
+      if(g.amp!=null&&g.amp!==amp){ amp=g.amp; q.push({t:g.start-L-6,m,c:'a '+amp}); }
+      if(g.face&&g.face!==face){ face=g.face; q.push({t:g.start-L-3,m,c:'e '+face}); }
+      q.push({t:g.start-L,m,c:`dn ${ACTIONS.indexOf(realAct(g.act))} ${Math.round(g.dur+150)}`}); }
+    q.push({t:total+120-L,m,c:'x'},{t:total+140-L,m,c:'a 100'}); });
   // 멜로디는 기본 4곡만, 첫 번째 진짜 오또(🎤) 부저 한 대
   if(vi>=0&&si>=0&&!my){ const m=crew[vi], s=SONGS[si], e8=beat/2, loop=32*e8; for(let base=0;base<total;base+=loop){ let t=base;
     for(const [f,b] of s.notes){ if(t>=total) break; q.push({t:t-m.lead,m,c:`n ${f} ${Math.max(30,Math.round(b*e8*0.9))}`}); t+=b*e8; } } }
   q.sort((a,b)=>a.t-b.t);
-  let qi=0; const timer=setInterval(()=>{ const t=performance.now()-T0; while(qi<q.length&&q[qi].t<=t+10){ const o=q[qi++]; cmd(o.m,o.c); } },8);
+  // 지금 시각 t에 맞춰 다시 맞춤: 각 오또에 지금 동작을 남은 시간만큼 보내고, 큐를 그 뒤부터
+  const resync=t=>{ crew.forEach((m,k)=>{ if(m.kind!=='real') return; const g=plans[k].find(x=>t>=x.start&&t<x.start+x.dur);
+      if(g){ if(g.amp!=null) cmd(m,'a '+g.amp); cmd(m,`dn ${ACTIONS.indexOf(realAct(g.act))} ${Math.round(g.start+g.dur-t+150)}`); } else cmd(m,'x'); });
+    qi=q.findIndex(o=>o.t>t+10); if(qi<0) qi=q.length; };
+  let qi=0, lastT=null, still=performance.now(), paused=false;
+  const timer=setInterval(()=>{ const t=clock();
+    if(opt.clock){
+      if(lastT!=null&&(t<lastT-300||t>lastT+1500)) resync(t);                 // 앞뒤로 건너뛰기
+      if(lastT!=null&&Math.abs(t-lastT)<0.5){ if(!paused&&performance.now()-still>400){ paused=true; crew.forEach(m=>cmd(m,'x')); } }
+      else { if(paused){ paused=false; resync(t); } still=performance.now(); } }
+    lastT=t; if(paused) return;
+    while(qi<q.length&&q[qi].t<=t+10){ const o=q[qi++]; cmd(o.m,o.c); } },8);
   let stopMusic=null;
   if(music&&si>=0&&!my) stopMusic=playMusic(si,total/1000,T0);
   else if(music&&my&&buf) stopMusic=playBuffer(buf,T0-cfg.off);
-  else if(my&&!opt.T0) stopMusic=countIn(T0,beat);
-  show={bpm,T0,plans,total,timer,period:120000/bpm,stopMusic};
+  else if(my&&!opt.T0&&!opt.clock) stopMusic=countIn(T0,beat);
+  show={bpm,clock,plans,total,timer,period:120000/bpm,stopMusic,media:!!opt.clock};
   const name=opt.plans?'한 바퀴':my?my.name:SONGS[si].name;
   if(!opt.plans){ say(`${name} · ${MODES.find(x=>x.id===sel.mode).name} · ${n}대 🎤`);
-    status(`${Math.round(bpm)} BPM · ${Math.round(total/1000)}초 · 진짜 ${crew.filter(m=>m.kind==='real'&&m.on).length}대 + 가상 ${crew.filter(m=>m.kind==='sim').length}대`+(my&&!buf&&!opt.T0?' · 4박 세고 시작해요. 음악은 유튜브 등에서 같이 틀어요':'')); }
+    status(`${Math.round(bpm*10)/10} BPM · ${Math.round(total/1000)}초 · 진짜 ${crew.filter(m=>m.kind==='real'&&m.on).length}대 + 가상 ${crew.filter(m=>m.kind==='sim').length}대`
+      +(my&&store.get('learn.'+my.key,null)?' · 🎬 영상에서 배운 안무':'')+(my&&!buf&&!opt.T0&&!opt.clock?' · 4박 세고 시작해요. 음악은 유튜브 등에서 같이 틀어요':'')); }
 }
-function stop(){ if(!show) return; clearInterval(show.timer); show.stopMusic&&show.stopMusic(); show=null; crew.forEach(m=>cmd(m,'x')); }
+function stop(){ if(!show) return; clearInterval(show.timer); show.stopMusic&&show.stopMusic(); show=null; crew.forEach(m=>{ cmd(m,'x'); cmd(m,'a 100'); }); }
 // 🌀 다 같이 한 바퀴: 거울 방식이면 짝수 번은 반대로
 $('spin').onclick=()=>{ audio(); const d=6000; play({bpm:120,plans:k=>[{act:sel.mode==='mirror'&&k%2?'spin_r':'spin_l',start:sel.mode==='canon'?k*500:0,dur:d}]}); say('다 같이 한 바퀴~ 🌀'); };
 $('play').onclick=()=>{ audio(); play(); };
@@ -267,22 +311,27 @@ function countIn(T0,beat){ const a=audio(), nodes=[]; for(let i=4;i>=1;i--){ con
 
 // ── 내 노래: 음악 파일(브라우저 안에서만) → BPM · 첫 박 자동 추정. 틀리면 탭으로 고침 ──
 const myBuf={};
-async function analyze(buf){
-  const sr=buf.sampleRate, len=Math.min(buf.length,sr*60), off=new OfflineAudioContext(1,len,sr), src=off.createBufferSource(), lp=off.createBiquadFilter();
+// 소리 → 100Hz 세기(저음) → 박자. 대략 찾고(자기상관) → 곡 전체로 0.05 BPM 단위로 다듬고 → 마디 첫 박
+async function envOf(buf){
+  const sr=buf.sampleRate, off=new OfflineAudioContext(1,buf.length,sr), src=off.createBufferSource(), lp=off.createBiquadFilter();
   src.buffer=buf; lp.type='lowpass'; lp.frequency.value=180; src.connect(lp); lp.connect(off.destination); src.start(); const x=(await off.startRendering()).getChannelData(0);
-  const hop=Math.round(sr/100), env=[]; for(let i=0;i+hop<=x.length;i+=hop){ let e=0; for(let j=i;j<i+hop;j++) e+=x[j]*x[j]; env.push(Math.sqrt(e/hop)); }
-  const on=env.map((v,i)=>Math.max(0,v-(env[i-1]||0)));
-  let best=0,bl=50; for(let l=Math.round(6000/180);l<=Math.round(6000/70);l++){ let c=0; for(let i=0;i+l<on.length;i++) c+=on[i]*on[i+l]; if(c>best){ best=c; bl=l; } }
+  const hop=sr/100, env=new Float32Array(Math.floor(x.length/hop)); for(let i=0;i<env.length;i++){ let e=0; const a=Math.round(i*hop), b=Math.round((i+1)*hop); for(let j=a;j<b;j++) e+=x[j]*x[j]; env[i]=Math.sqrt(e/(b-a)); }
+  return env; }
+function beatsOf(env){
+  const on=Array.from(env,(v,i)=>Math.max(0,v-(env[i-1]||0))), N=Math.min(on.length,9000);
+  let best=0,bl=50; for(let l=Math.round(6000/180);l<=Math.round(6000/70);l++){ let c=0; for(let i=0;i+l<N;i++) c+=on[i]*on[i+l]; if(c>best){ best=c; bl=l; } }
   let bpm=6000/bl; while(bpm<85) bpm*=2; while(bpm>170) bpm/=2;
-  const per=6000/bpm; let bp=0,bv=-1; for(let p=0;p<per;p++){ let c=0; for(let t=p;t<on.length;t+=per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bp=p; } }
-  return {bpm:Math.round(bpm*10)/10,off:Math.round(bp*10)};
-}
+  const comb=per=>{ let bv=-1,bp=0; for(let p=0;p<per;p++){ let c=0; for(let t=p;t<on.length;t+=per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bp=p; } } return [bv,bp]; };
+  let fine=bpm, fv=-1, fp=0; for(let b=bpm*0.97;b<=bpm*1.03;b+=0.05){ const [v,p]=comb(6000/b); if(v>fv){ fv=v; fine=b; fp=p; } }
+  const per=6000/fine; let bj=0,bv=-1; for(let j=0;j<4;j++){ let c=0; for(let t=fp+j*per;t<on.length;t+=4*per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bj=j; } }
+  return {bpm:Math.round(fine*100)/100,off:Math.round((fp+bj*per)*10)}; }
+async function analyze(buf){ const env=await envOf(buf); return {...beatsOf(env),env}; }
 
 // ═══════════ 3D 무대 ═══════════
 const canvas=$('stage'), lite=matchMedia('(pointer:coarse)').matches||innerWidth<720;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!lite});
 renderer.setPixelRatio(Math.min(devicePixelRatio,lite?1.5:2)); renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.95; renderer.shadowMap.enabled=true;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.95; renderer.shadowMap.enabled=!lite;
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x07080c); scene.fog=new THREE.Fog(0x07080c,20,42);
 scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=0.55;
 const camera=new THREE.PerspectiveCamera(36,1,0.1,100); camera.position.set(0,5.2,17);
@@ -332,15 +381,19 @@ function place(){
 }
 
 // ═══════════ 그리기 ═══════════
-function resize(){ const w=innerWidth,h=innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w<720?54:36; camera.updateProjectionMatrix(); }
-addEventListener('resize',resize); resize();
+// 크기가 정말 바뀔 때만, 잠깐 멈춘 뒤 한 번 (폰 주소창이 오르내릴 때마다 화면 버퍼를 새로 만들면 깜빡임)
+let lastW=0,lastH=0,rsT=0;
+function resize(){ const w=innerWidth,h=innerHeight; if(w===lastW&&Math.abs(h-lastH)<2) return; if(lastW&&w===lastW&&lite&&Math.abs(h-lastH)<160) return;
+  lastW=w; lastH=h; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=w<720?54:36; camera.updateProjectionMatrix(); }
+addEventListener('resize',()=>{ clearTimeout(rsT); rsT=setTimeout(resize,150); }); resize();
 let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame); const dt=Math.min(0.05,(now-last)/1000); last=now; controls.update();
-  const t=show?now-show.T0:-1;
+  const t=show?show.clock():-1;
   crew.forEach((m,k)=>{ const b=m.bot; let tgt=[90,90,90,90], act='home';
     if(m.kind==='real'&&now-m.lastA<400) tgt=m.ang;   // 진짜 오또가 알려 준 각도
-    else if(show&&t>=0){ const seg=show.plans[k].find(s=>t>=s.start&&t<s.start+s.dur); if(seg){ act=seg.act; tgt=angAt(act,t-seg.start,show.period); m.spinP=act.startsWith('spin')?(act==='spin_l'?1:-1)*(t-seg.start)/seg.dur:0; } }
+    else if(!show&&learnLive) tgt=learnLive;          // 영상 배우는 중: 춤추는 사람을 실시간으로 흉내
+    else if(show&&t>=0){ const seg=show.plans[k].find(s=>t>=s.start&&t<s.start+s.dur); if(seg){ act=seg.act; tgt=angAt(act,t-seg.start,show.period).map(v=>90+(v-90)*(seg.amp??100)/100); m.spinP=act.startsWith('spin')?(act==='spin_l'?1:-1)*(t-seg.start)/seg.dur:0; } }
     if(!show) m.spinP=0;
     for(let i=0;i<4;i++) b.cur[i]+=(tgt[i]-b.cur[i])*Math.min(1,dt*14);
     const [hl,hr,fl,fr]=b.cur, D=Math.PI/180;
@@ -350,14 +403,192 @@ function frame(now){
     const yawish=act==='turn_left'?1:act==='turn_right'?-1:0; b.spot+=yawish*dt*0.6; if(act==='home') b.spot*=0.94;
     const mw=act==='moonwalk_left'?-1:act==='moonwalk_right'?1:0;
     b.root.position.lerp(new THREE.Vector3(b.home.x+mw*Math.sin(t/800)*0.4,b.home.y,b.home.z),Math.min(1,dt*4)); b.root.rotation.y=b.spot+(m.spinP||0)*Math.PI*2; });
-  if(show){ const beat=(t%(60000/show.bpm))/(60000/show.bpm); ringMat.color.setHSL((t/8000)%1,0.9,0.55+0.25*(1-beat));
-    rimA.intensity=20+20*(1-beat); rimB.intensity=20+20*beat; if(t>show.total+300){ show.stopMusic&&show.stopMusic(); clearInterval(show.timer); show=null; say('무대 끝! 박수 👏'); } }
+  if(show){ const ph=2*Math.PI*t/(60000/show.bpm), pulse=0.5+0.5*Math.cos(ph);   // 박자마다 부드럽게 (번쩍이지 않게)
+    ringMat.color.setHSL(((t/8000)%1+1)%1,0.85,0.55+0.08*pulse); rimA.intensity=26+6*pulse; rimB.intensity=26+6*(1-pulse); if(t>show.total+300&&!show.media||show.media&&show.ended&&show.ended()){ show.stopMusic&&show.stopMusic(); clearInterval(show.timer); show=null; say('무대 끝! 박수 👏'); } }
   renderer.render(scene,camera);
 }
 requestAnimationFrame(frame);
 
+// ═══════════ 🎬 영상에서 안무 배우기 ═══════════
+// 영상은 내려받지 않음: 유튜브는 이 페이지에 끼워 넣어(embed) 재생하고, '이 탭 공유'로 화면·소리를 받아 바로 분석.
+// 사람 자세(MediaPipe Pose, 브라우저 안) → 2박마다 특징(통통·좌우·비틀기·회전·다리 들기·발놀림·팔·멈춤) → 오또 동작 16개 중 하나
+// 소리 세기 → 진폭(a 55~100%) · 표정. 배운 안무는 이 브라우저에만 저장.
+let learnLive=null, yt=null, ytReady=null, vid=null, srcKind=null, learning=null, ytEst={v:0,at:0};
+const ACOL={bounce:'#ff5fa2',updown:'#ff8fc0',tiptoe:'#ffc35c',swing:'#3fe0ff',twist:'#8b7bff',kick:'#ff5a6a',shuffle:'#34e3a6',wave:'#7fd1ff',
+  pose_l:'#ffffff',pose_r:'#d0d0d0',spin_l:'#ffe600',spin_r:'#ffb300',moonwalk_left:'#b38bff',moonwalk_right:'#9a70ff'};
+const AKO={bounce:'바운스',updown:'업다운',tiptoe:'까치발',swing:'스윙',twist:'트위스트',kick:'킥',shuffle:'셔플',wave:'웨이브',pose_l:'포즈',pose_r:'포즈',spin_l:'한 바퀴',spin_r:'한 바퀴',moonwalk_left:'문워크',moonwalk_right:'문워크'};
+$('legend').innerHTML=Object.entries(ACOL).filter(([a])=>!/_r$|right/.test(a)).map(([a,c])=>`<span><i style="background:${c}"></i>${AKO[a]}</span>`).join('');
+$('lSong').innerHTML=MY.map((m,i)=>`<option value="${i}">${m.name}</option>`).join('');
+$('learnBtn').onclick=()=>{ $('learn').classList.toggle('show'); getPose().catch(()=>{}); if(sel.song>=SONGS.length) $('lSong').value=sel.song-SONGS.length; drawTL(); };
+const lKey=()=>MY[+$('lSong').value].key;
+$('lSong').onchange=()=>{ drawTL(); };
+function lInfo(t){ $('lInfo').innerHTML=t; }
+
+// ── 유튜브 끼워 넣기 (IFrame API) ──
+function ytId(u){ const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/); return m?m[1]:/^[\w-]{11}$/.test(u)?u:null; }
+function loadYT(id){
+  if(!ytReady) ytReady=new Promise(r=>{ window.onYouTubeIframeAPIReady=r; const sc=document.createElement('script'); sc.src='https://www.youtube.com/iframe_api'; document.head.appendChild(sc); });
+  return ytReady.then(()=>new Promise(res=>{
+    if(vid){ vid.remove(); vid=null; }
+    if(yt&&yt.getVideoData&&yt.getVideoData().video_id===id){ srcKind='yt'; return res(); }
+    if(yt){ yt.loadVideoById(id); yt.pauseVideo(); srcKind='yt'; return res(); }
+    $('vbox').innerHTML='<div id="yt"></div>';
+    yt=new YT.Player('yt',{videoId:id,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ srcKind='yt'; res(); },
+      onError:e=>lInfo('이 영상은 다른 사이트에서 재생이 막혀 있어요 (오류 '+e.data+'). 다른 링크나 📁 영상 파일로 해 보세요.')}}); })); }
+// 유튜브 시각은 띄엄띄엄 오니까, 재생 중엔 시계로 이어 붙이고 0.15초 넘게 어긋나면 다시 맞춤
+function ytTime(){ if(!yt||!yt.getCurrentTime) return 0; const now=performance.now(), raw=yt.getCurrentTime()*1000, playing=yt.getPlayerState()===1;
+  const est=ytEst.v+(ytEst.playing?now-ytEst.at:0);
+  if(!playing||Math.abs(est-raw)>150||raw!==ytEst.raw&&Math.abs(est-raw)>40){ ytEst={v:raw,at:now,playing,raw}; return raw; }
+  ytEst.raw=raw; return est; }
+$('ytLoad').onclick=async()=>{ const id=ytId($('ytUrl').value.trim()); if(!id){ lInfo('유튜브 링크를 못 알아봤어요'); return; }
+  await loadYT(id); store.set('ytLast',id); lInfo('불러왔어요. 곡을 고르고 <b>① 배우기 시작</b>을 누르세요.'); };
+$('vFile').onclick=()=>$('vPick').click();
+$('vPick').onchange=e=>{ const f=e.target.files[0]; if(!f) return; if(yt){ try{ yt.destroy(); }catch(err){} yt=null; }
+  $('vbox').innerHTML=''; vid=document.createElement('video'); vid.src=URL.createObjectURL(f); vid.controls=true; vid.playsInline=true; vid.fileName=f.name; vid.file=f;
+  $('vbox').appendChild(vid); srcKind='file'; e.target.value=''; lInfo(f.name+' · 곡을 고르고 <b>① 배우기 시작</b>'); };
+const mediaTime=()=>srcKind==='yt'?ytTime():vid?vid.currentTime*1000:0;
+
+// ── 자세 모델 (처음 한 번 내려받음, 약 6MB) ──
+let poseP=null;
+function getPose(){ if(!poseP) poseP=(async()=>{ const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+  const v=await import(V+'/vision_bundle.mjs'), fs=await v.FilesetResolver.forVisionTasks(V+'/wasm');
+  const mk=d=>v.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:d},runningMode:'VIDEO',numPoses:1});
+  try{ return await mk('GPU'); }catch(e){ return await mk('CPU'); } })(); return poseP; }
+
+// 한 장면 → 특징. 몸통 길이(어깨 가운데~골반 가운데)를 1로 보고 잼
+function featOf(r,t){ const lm=r.landmarks&&r.landmarks[0], w=r.worldLandmarks&&r.worldLandmarks[0]; if(!lm||!w) return null;
+  if((lm[23].visibility??1)<0.4||(lm[11].visibility??1)<0.4) return null;
+  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2}), sh=mid(lm[11],lm[12]), hp=mid(lm[23],lm[24]), L=Math.hypot(sh.x-hp.x,sh.y-hp.y)||0.1;
+  const yawH=Math.atan2(w[24].z-w[23].z,w[24].x-w[23].x), yawS=Math.atan2(w[12].z-w[11].z,w[12].x-w[11].x), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  const pts=[15,16,25,26,27,28,23,24].map(i=>[lm[i].x/L,lm[i].y/L]);
+  return {t,L,hx:hp.x/L,hy:hp.y/L,twist:wrap(yawS-yawH),yaw:yawH,lift:(lm[27].y-lm[28].y)/L,spread:Math.abs(lm[27].x-lm[28].x)/L,
+    lean:(sh.x-hp.x)/L,armL:(sh.y-lm[15].y)/L,armR:(sh.y-lm[16].y)/L,pts,raw:lm}; }
+// 실시간 흉내(3D 미리 보기용): 비틀기 → 골반, 기울기·다리 들기 → 발
+function liveAngles(f){ const c=(v,m)=>Math.max(-m,Math.min(m,v)), tw=c(f.twist*57*0.8,30), ft=c(f.lean*80,25), lf=c(f.lift*60,25);
+  return [90+tw,90+tw,90+ft+lf,90+ft-lf]; }
+function drawSkel(img,f,sx,sy,sw,sh){ const c=$('skel').getContext('2d'); c.fillStyle='#000'; c.fillRect(0,0,160,90);
+  try{ if(img) c.drawImage(img,sx,sy,sw,sh,0,0,160,90); }catch(e){}
+  if(!f) return; const E=[[11,12],[11,23],[12,24],[23,24],[11,13],[13,15],[12,14],[14,16],[23,25],[25,27],[24,26],[26,28]];
+  c.strokeStyle='#3fe0ff'; c.lineWidth=2; c.beginPath(); for(const [a,b] of E){ c.moveTo(f.raw[a].x*160,f.raw[a].y*90); c.lineTo(f.raw[b].x*160,f.raw[b].y*90); } c.stroke(); }
+
+// ── 배우기 ──
+const WORKLET=`registerProcessor('env',class extends AudioWorkletProcessor{constructor(){super();this.s=0;this.n=0;}
+process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++)this.s+=c[k]*c[k];this.n+=c.length;if(this.n>=sampleRate/100){this.port.postMessage([Math.sqrt(this.s/this.n),currentTime]);this.s=0;this.n=0;}}return true;}})`;
+$('lGo').onclick=async()=>{
+  if(learning) return; if(!srcKind){ lInfo('먼저 유튜브를 불러오거나 영상 파일을 넣어 주세요'); return; }
+  stop(); const key=lKey(), feats=[], envBins=[]; let stream=null, cap=null, node=null, done=false;
+  const a=audio(); let fileEnv=null, pose;
+  try{
+    // 화면 공유 허락은 버튼 누른 직후에 물어야 함 → 모델보다 먼저
+    if(srcKind==='yt') stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:{suppressLocalAudioPlayback:false},preferCurrentTab:true,selfBrowserSurface:'include',surfaceSwitching:'exclude'});
+    lInfo('자세 모델 준비 중… (처음엔 몇 초)'); pose=await getPose();
+    if(srcKind==='yt'){
+      const vt=stream.getVideoTracks()[0]; let cropped=false;
+      if(window.CropTarget&&vt.cropTo){ try{ await vt.cropTo(await CropTarget.fromElement($('vbox'))); cropped=true; }catch(e){} }
+      cap=document.createElement('video'); cap.muted=true; cap.srcObject=new MediaStream([vt]); await cap.play(); cap.cropped=cropped;
+      if(stream.getAudioTracks().length){ if(!a.envReady){ await a.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET],{type:'text/javascript'}))); a.envReady=true; }
+        const src=a.createMediaStreamSource(new MediaStream(stream.getAudioTracks())), lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=180;
+        node=new AudioWorkletNode(a,'env'); src.connect(lp); lp.connect(node);
+        node.port.onmessage=e=>{ const [rms,at]=e.data; if(yt.getPlayerState()!==1) return; const vt2=ytTime()-(a.currentTime-at)*1000; const i=Math.round(vt2/10); if(i>=0) envBins[i]=Math.max(envBins[i]||0,rms); }; }
+      else lInfo('⚠ 탭 오디오가 없어요 → 박자는 곡 설정(BPM·첫 박)을 써요');
+      vt.onended=()=>finish();
+      yt.seekTo(0,true); yt.playVideo();
+    } else {
+      lInfo('소리에서 박자 찾는 중…'); try{ fileEnv=await envOf(await a.decodeAudioData(await vid.file.arrayBuffer())); }catch(e){ lInfo('⚠ 소리를 못 읽었어요 → 박자는 곡 설정을 써요'); }
+      cap=vid; vid.currentTime=0; vid.muted=false; await vid.play(); vid.onended=()=>finish();
+    }
+  }catch(e){ lInfo('시작 실패: '+e.message); if(stream) stream.getTracks().forEach(t=>t.stop()); return; }
+  // 화면 15장/초쯤 자세 보기
+  const cv=document.createElement('canvas'), cx=cv.getContext('2d'); let lastP=-1, lastTs=0;
+  const step=()=>{ if(done) return; const t=mediaTime(), playing=srcKind==='yt'?yt.getPlayerState()===1:!vid.paused;
+    if(playing&&t-lastP>=66&&cap.videoWidth){ lastP=t;
+      let sx=0,sy=0,sw=cap.videoWidth,sh=cap.videoHeight;
+      if(srcKind==='yt'&&!cap.cropped){ const r=$('vbox').getBoundingClientRect(), k=cap.videoWidth/innerWidth; sx=r.left*k; sy=r.top*k; sw=r.width*k; sh=r.height*k; }
+      const W=Math.min(640,Math.round(sw)), H=Math.round(W*sh/sw); if(cv.width!==W){ cv.width=W; cv.height=H; }
+      cx.drawImage(cap,sx,sy,sw,sh,0,0,W,H); const ts=Math.max(lastTs+1,performance.now()); lastTs=ts;
+      let f=null; try{ f=featOf(pose.detectForVideo(cv,ts),t); }catch(e){}
+      if(f){ feats.push(f); learnLive=liveAngles(f); } drawSkel(cv,f,0,0,W,H);
+      const dur=srcKind==='yt'?yt.getDuration()*1000:vid.duration*1000;
+      lInfo(`배우는 중… ${Math.round(t/1000)}초 / ${Math.round(dur/1000)}초 · 자세 ${feats.length}장${srcKind==='yt'?' · 소리 '+envBins.filter(Boolean).length:''} <span style="color:var(--dim)">(다른 탭으로 가면 멈춰요)</span>`); }
+    if(cap.requestVideoFrameCallback) cap.requestVideoFrameCallback(step); else requestAnimationFrame(step); };
+  step();
+  const finish=()=>{ if(done) return; done=true; learning=null; learnLive=null;
+    if(stream) stream.getTracks().forEach(t=>t.stop()); if(node) node.disconnect(); if(srcKind==='yt') yt.pauseVideo(); else vid.pause();
+    const env=fileEnv||Float32Array.from({length:envBins.length},(_,i)=>envBins[i]??((envBins[i-1]||0)+(envBins[i+1]||0))/2);
+    const r=buildChoreo(feats,env,key);
+    if(!r){ lInfo('배울 게 너무 적어요. 영상을 조금 더 재생해 주세요.'); return; }
+    store.set('learn.'+key,r); const c=myCfg(key); store.set('my.'+key,{...c,bpm:r.bpm,off:r.off,sec:Math.round(r.dur/1000)});
+    sel.song=SONGS.length+(+$('lSong').value); store.set('song',sel.song); document.querySelectorAll('#songs .chip').forEach(c=>c.classList.toggle('sel',+c.dataset.v===sel.song)); myShow();
+    drawTL(); const cnt=a=>r.segs.filter(x=>x.act.startsWith(a)).length;
+    lInfo(`✅ 다 배웠어요! ${r.bpm} BPM · 동작 ${r.segs.length}개 · 한 바퀴 ${cnt('spin')} · 포즈 ${cnt('pose')} · 자세 잡힌 구간 ${Math.round(r.cover*100)}%. <b>② 영상이랑 같이 춤</b>으로 확인!`);
+    say(MY[+$('lSong').value].name+' 안무 외웠어! 💃'); };
+  learning={finish};
+};
+$('lStop').onclick=()=>{ if(learning) learning.finish(); else if(show&&show.media){ stop(); if(srcKind==='yt') yt.pauseVideo(); else if(vid) vid.pause(); } };
+
+// ── 특징 → 안무 ──
+const med=a=>{ const b=a.filter(Number.isFinite).sort((x,y)=>x-y); return b.length?b[b.length>>1]:0; };
+const sd=a=>{ if(a.length<2) return 0; const m=a.reduce((x,y)=>x+y,0)/a.length; return Math.sqrt(a.reduce((x,y)=>x+(y-m)*(y-m),0)/a.length); };
+function buildChoreo(feats,env,key){
+  const cfg=myCfg(key); let bpm=cfg.bpm, off=cfg.off;
+  if(env&&env.length>1500){ const b=beatsOf(env); bpm=b.bpm; off=b.off; }
+  const dur=Math.max(feats.length?feats[feats.length-1].t:0,env?env.length*10:0); if(dur<8000) return null;
+  const beat=60000/bpm, win=2*beat, segs=[];
+  // 화면이 바뀌면(컷) 위치가 튐 → 그 사이 움직임은 안 셈
+  for(let i=1;i<feats.length;i++){ const p=feats[i-1], f=feats[i]; f.cut=f.t-p.t>400||Math.abs(f.L/p.L-1)>0.3||Math.hypot(f.hx-p.hx,f.hy-p.hy)>1.2; }
+  let fi=0; const W=[];
+  for(let t0=0;off+t0<dur-beat;t0+=win){ const a=off+t0, b=a+win, fs=[]; while(fi<feats.length&&feats[fi].t<a) fi++; for(let j=fi;j<feats.length&&feats[j].t<b;j++) fs.push(feats[j]);
+    let en=0,arm=0,yawD=0,foot=0,nv=0; for(let j=1;j<fs.length;j++){ const p=fs[j-1],f=fs[j]; if(f.cut) continue; const dt=(f.t-p.t)/1000||0.066;
+      let s=0; for(let k=0;k<8;k++) s+=Math.hypot(f.pts[k][0]-p.pts[k][0],f.pts[k][1]-p.pts[k][1]); en+=s/8/dt;
+      arm+=(Math.hypot(f.pts[0][0]-p.pts[0][0],f.pts[0][1]-p.pts[0][1])+Math.hypot(f.pts[1][0]-p.pts[1][0],f.pts[1][1]-p.pts[1][1]))/dt;
+      foot+=(Math.abs(f.pts[4][0]-p.pts[4][0])+Math.abs(f.pts[5][0]-p.pts[5][0]))/dt;
+      yawD+=Math.atan2(Math.sin(f.yaw-p.yaw),Math.cos(f.yaw-p.yaw)); nv++; }
+    const lo=Math.floor(a/10), hi=Math.max(lo+1,Math.floor(b/10)); let loud=0; if(env) for(let k=lo;k<hi&&k<env.length;k++) loud+=env[k]; loud/=(hi-lo);
+    W.push({start:t0,n:fs.length,en:nv?en/nv:0,arm:nv?arm/nv:0,foot:nv?foot/nv:0,yawD:yawD*57.3,loud,
+      bounce:sd(fs.map(f=>f.hy)),sway:sd(fs.map(f=>f.hx)),twist:sd(fs.map(f=>f.twist)),lift:Math.max(0,...fs.map(f=>Math.abs(f.lift))),
+      liftS:Math.sign(fs.reduce((x,f)=>x+f.lift,0)),lean:fs.length?fs.reduce((x,f)=>x+f.lean+(f.armL-f.armR)*0.15,0)/fs.length:0,
+      drift:fs.length>3&&!fs.some(f=>f.cut)?fs[fs.length-1].hx-fs[0].hx:0}); }
+  if(!W.length) return null;
+  const good=W.filter(w=>w.n>=4), M={}; ['en','arm','foot','bounce','sway','twist','lift'].forEach(k=>M[k]=med(good.map(w=>w[k]))||1e-6);
+  const louds=W.map(w=>w.loud).sort((x,y)=>x-y), rank=v=>louds.length>1?louds.findIndex(x=>x>=v)/(louds.length-1):0.5;
+  const POOLS=[['wave','swing','tiptoe','swing'],['bounce','swing','wave','tiptoe'],['shuffle','kick','twist','bounce']];
+  W.forEach((w,i)=>{ const r=rank(w.loud); w.amp=Math.round(55+45*r); w.face=r>0.85?'heart':r<0.2?'smile':'happy';
+    if(w.n<4){ w.act=(i%8===7)?(i%16===15?'pose_r':'pose_l'):POOLS[r>0.66?2:r>0.33?1:0][i%4]; w.score=0; return; }   // 사람이 안 보이면 소리 느낌으로
+    if(Math.abs(w.yawD)>110){ w.act=w.yawD>0?'spin_l':'spin_r'; w.face='surprise'; return; }
+    if(w.en<0.35*M.en&&(Math.abs(w.lean)>0.06)){ w.act=w.lean>0?'pose_l':'pose_r'; w.face='heart'; return; }
+    const z={bounce:w.bounce/M.bounce*1.05,swing:w.sway/M.sway,twist:w.twist/M.twist,kick:w.lift/M.lift*0.95,shuffle:w.foot/M.foot,wave:w.arm/M.arm*0.9};
+    let best='bounce',bv=0; for(const k in z) if(z[k]>bv){ bv=z[k]; best=k; }
+    if(Math.abs(w.drift)>0.6&&z.shuffle>1) best=w.drift>0?'moonwalk_left':'moonwalk_right';
+    else if(bv<1.15) best=r>0.66?'bounce':r>0.33?'swing':'tiptoe';                   // 딱히 두드러진 게 없으면 세기로
+    else if(best==='bounce'&&w.bounce/M.bounce>1.8) best='updown';
+    w.act=best; w.score=bv; });
+  // 한 바퀴는 최소 4박, 혼자 튀는 2박은 이웃 따라
+  for(let i=0;i<W.length;i++){ if(W[i].act.startsWith('spin')&&W[i+1]&&!W[i+1].act.startsWith('spin')){ W[i+1].act=W[i].act; W[i+1].face=W[i].face; i++; } }
+  for(let i=1;i<W.length-1;i++){ const p=W[i-1],c=W[i],n=W[i+1]; if(p.act===n.act&&c.act!==p.act&&!/pose|spin/.test(c.act)) c.act=p.act; }
+  for(const w of W){ const last=segs[segs.length-1];
+    if(last&&last.act===w.act&&!/pose/.test(w.act)&&Math.abs(last.amp-w.amp)<15) last.dur+=win; else segs.push({act:w.act,start:w.start,dur:win,amp:w.amp,face:w.face}); }
+  return {bpm,off,segs,dur,cover:good.length/W.length,src:srcKind==='yt'?{type:'yt',id:yt&&yt.getVideoData().video_id}:{type:'file',name:vid?vid.fileName:''},at:Date.now()}; }
+
+function drawTL(){ const c=$('tl').getContext('2d'), L=store.get('learn.'+lKey(),null); c.clearRect(0,0,1200,26);
+  $('lPlay').disabled=!L; if(!L){ c.fillStyle='#6b7186'; c.font='13px sans-serif'; c.fillText('아직 배운 안무가 없어요',10,17); $('sInfo').textContent=''; return; }
+  const end=L.segs.reduce((x,s)=>Math.max(x,s.start+s.dur),0);
+  for(const s of L.segs){ c.fillStyle=ACOL[s.act]||'#888'; c.globalAlpha=0.35+0.65*(s.amp-55)/45; c.fillRect(s.start/end*1200,0,Math.max(2,s.dur/end*1200-1),26); }
+  c.globalAlpha=1; $('sInfo').textContent=`${L.bpm} BPM · 첫 박 ${myCfg(lKey()).off}ms · ${L.src.type==='yt'?'유튜브':L.src.name}`; }
+// ② 영상이랑 같이 춤: 영상 재생 시각이 지휘자 (멈추면 같이 멈추고, 넘기면 따라감)
+$('lPlay').onclick=async()=>{ const key=lKey(), L=store.get('learn.'+key,null); if(!L) return; audio();
+  if(L.src.type==='yt'&&(srcKind!=='yt'||yt.getVideoData().video_id!==L.src.id)) await loadYT(L.src.id);
+  if(L.src.type==='file'&&(srcKind!=='file'||vid.fileName!==L.src.name)){ lInfo('배울 때 쓴 영상 파일('+L.src.name+')을 📁 다시 넣어 주세요'); return; }
+  sel.song=SONGS.length+(+$('lSong').value); myShow();
+  play({bpm:L.bpm,clock:()=>mediaTime()-myCfg(key).off});
+  if(show){ show.ended=()=>srcKind==='yt'?yt.getPlayerState()===0:vid.ended; }
+  if(srcKind==='yt'){ yt.seekTo(0,true); yt.playVideo(); } else { vid.currentTime=0; vid.play(); }
+  say('영상이랑 같이 춤! 🎬'); };
+const nudge=d=>{ const k=lKey(), c=myCfg(k); store.set('my.'+k,{...c,off:Math.max(0,c.off+d)}); drawTL(); say(d<0?'오또가 조금 빨리 ◀':'오또가 조금 늦게 ▶'); };
+window.__otto={buildChoreo,beatsOf};   // 시험용
+$('sMinus').onclick=()=>nudge(-20); $('sPlus').onclick=()=>nudge(20);
+{ const last=store.get('ytLast',null); if(last) $('ytUrl').value='https://youtu.be/'+last; }
+
 // ═══════════ UI ═══════════
-const store={get:(k,d)=>{ try{ const v=localStorage.getItem('crew.'+k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },set:(k,v)=>{ try{ localStorage.setItem('crew.'+k,JSON.stringify(v)); }catch(e){} }};
 const sel={song:store.get('song',0),mode:store.get('mode','mirror'),form:store.get('form','v')};
 function chips(id,list,key,label){ const el=$(id); el.innerHTML=list.map((x,i)=>`<button class="chip" data-v="${x.id??i}">${label(x,i)}</button>`).join('');
   const mark=()=>el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',String(sel[key])===c.dataset.v)); mark();
@@ -374,7 +605,7 @@ $('myOff').onchange=e=>saveMy({off:Math.max(0,+e.target.value||0)});
 $('myFile').onclick=()=>$('myPick').click();
 $('myPick').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const my=curMy(); $('myInfo').textContent='듣는 중… 박자 찾기';
   try{ const buf=await audio().decodeAudioData(await f.arrayBuffer()); buf.name=f.name.replace(/\.[^.]+$/,''); myBuf[my.key]=buf;
-    const r=await analyze(buf); saveMy(r); say(`${my.name} 박자 ${r.bpm} BPM 같아! (틀리면 탭)`); }
+    const r=await analyze(buf); saveMy({bpm:r.bpm,off:r.off}); say(`${my.name} 박자 ${r.bpm} BPM 같아! (틀리면 탭)`); }
   catch(err){ $('myInfo').textContent='파일을 못 읽었어요: '+err.message; } e.target.value=''; };
 // 박자 탭: 음악에 맞춰 4번 이상 누르면 BPM을 재고, 다음 박에 맞춰 바로 춤 시작
 let taps=[];
