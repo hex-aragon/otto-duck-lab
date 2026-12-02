@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>17 실물 강화학습과 HIL-SERL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="17">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">DR4R 준비반 · Lesson 17 · 30분</span>
+  <h1>실물 강화학습과<br>HIL-SERL</h1>
+  <p class="lead">시뮬레이터가 아니라 실제 로봇에서, 사람이 옆에서 도와주며 짧은 시간에 배우는 강화학습. 시즌 9의 4~5개월 차 주제입니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> PPO와 SAC의 차이, HIL-SERL의 네 부품(시연 · 보상 판별기 · 행위자/학습자 · 사람 개입)을 설명할 수 있습니다. 강의 08 강화학습 기초를 먼저 보세요.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">두 종류의 강화학습</span>
+  <h2>PPO(시뮬레이터용) vs SAC(실물용)</h2>
+  <div class="cols even">
+    <div class="box"><h3>PPO · 온폴리시</h3><p>지금 정책으로 모은 경험만 쓰고 버림. 경험이 많이 필요하지만 안정적. <b>수천 마리를 공짜로 굴리는 시뮬레이터</b>에 맞음. 오리 걷기 학습(강의 09, 12).</p></div>
+    <div class="box"><h3>SAC · 오프폴리시</h3><p>지난 경험을 <b>재생 버퍼</b>에 쌓아 여러 번 재사용. 적은 경험으로 배움(표본 효율). 한 번 움직일 때마다 시간이 드는 <b>실물</b>에 맞음.</p></div>
+  </div>
+  <div class="fig"><svg viewBox="0 0 900 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="재생 버퍼: 로봇 경험이 버퍼에 쌓이고, 학습자가 버퍼에서 무작위로 꺼내 여러 번 학습">
+    <defs><marker id="b7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-green" x="30" y="40" width="180" height="60" rx="10"/><text class="t" x="120" y="75" text-anchor="middle">로봇 경험 (s, a, r, s')</text>
+    <rect class="s-blue" x="330" y="30" width="240" height="80" rx="10"/><text class="tb" x="450" y="64" text-anchor="middle">재생 버퍼</text><text class="tm" x="450" y="86" text-anchor="middle">쌓아 두고 다시 꺼내 씀</text>
+    <rect class="s-duck" x="690" y="40" width="180" height="60" rx="10"/><text class="t" x="780" y="75" text-anchor="middle">학습자 (SAC)</text>
+    <path class="s-ln" d="M210 70 L326 70" marker-end="url(#b7)"/><path class="s-ln" d="M570 70 L686 70" marker-end="url(#b7)"/>
+  </svg></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">실물 학습의 어려움</span>
+  <h2>실물에서 강화학습이 어려운 세 가지</h2>
+  <div class="grid3">
+    <div class="box"><h3>느리다</h3><p>실물은 1배속. 수억 번 시도는 불가능. → 적은 경험으로 배워야 함</p></div>
+    <div class="box"><h3>보상을 누가 주나</h3><p>"블록이 컵에 들어갔나"를 사람이 매번 판단할 수 없음. → 카메라로 성공을 판별하는 모델</p></div>
+    <div class="box"><h3>위험하다</h3><p>엉뚱한 행동으로 부딪히고 부서짐. → 사람이 개입해 바로잡기, 행동 범위 제한</p></div>
+  </div>
+  <div class="key f"><b>HIL-SERL은 이 세 문제를 각각 하나씩 막는 부품의 묶음입니다.</b> (Human-in-the-Loop Sample-Efficient RL, Luo et al. 2024)</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">HIL-SERL 구조</span>
+  <h2>네 부품이 함께 돈다</h2>
+  <div class="fig"><svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사람 시연은 시연 버퍼로, 보상 판별기가 카메라로 성공을 판정, 로봇의 행위자가 탐색하며 경험을 온라인 버퍼로 보내고, 학습자가 두 버퍼를 반반 섞어 SAC로 학습해 새 정책을 행위자에게 보냄, 사람은 게임패드로 개입">
+    <defs><marker id="b7b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-box" x="20" y="20" width="180" height="60" rx="10"/><text class="tb" x="110" y="46" text-anchor="middle">① 사람 시연</text><text class="tm" x="110" y="66" text-anchor="middle">몇 개~수십 개</text>
+    <rect class="s-blue" x="20" y="200" width="180" height="70" rx="10"/><text class="tb" x="110" y="228" text-anchor="middle">② 보상 판별기</text><text class="tm" x="110" y="248" text-anchor="middle">카메라 → 성공? (ResNet-10 등)</text>
+    <rect class="s-green" x="270" y="110" width="200" height="80" rx="12"/><text class="tb" x="370" y="142" text-anchor="middle">③ 행위자 (로봇)</text><text class="tm" x="370" y="164" text-anchor="middle">정책으로 시도 · 탐색</text>
+    <rect class="s-red" x="270" y="230" width="200" height="56" rx="10"/><text class="tb" x="370" y="256" text-anchor="middle">④ 사람 개입</text><text class="tm" x="370" y="274" text-anchor="middle">게임패드 등으로 바로잡기</text>
+    <rect class="s-blue" x="540" y="20" width="160" height="56" rx="8"/><text class="t" x="620" y="53" text-anchor="middle">시연 버퍼</text>
+    <rect class="s-blue" x="540" y="120" width="160" height="56" rx="8"/><text class="t" x="620" y="153" text-anchor="middle">온라인 버퍼</text>
+    <rect class="s-duck" x="740" y="60" width="150" height="90" rx="12"/><text class="tb" x="815" y="94" text-anchor="middle">학습자</text><text class="tm" x="815" y="116" text-anchor="middle">SAC · 반반 섞기</text>
+    <path class="s-ln" d="M200 50 L536 48" marker-end="url(#b7b)"/>
+    <path class="s-ln" d="M470 150 L536 150" marker-end="url(#b7b)"/>
+    <path class="s-ln" d="M700 48 L736 90" marker-end="url(#b7b)"/><path class="s-ln" d="M700 148 L736 120" marker-end="url(#b7b)"/>
+    <path class="s-ln-d" d="M815 150 L815 210 L474 160" marker-end="url(#b7b)"/><text class="td" x="824" y="188">새 정책</text>
+    <path class="s-ln" d="M200 235 L266 175" marker-end="url(#b7b)"/><text class="td" x="196" y="196">보상</text>
+    <path class="s-ln" d="M370 230 L370 194" marker-end="url(#b7b)"/>
+  </svg></div>
+  <p class="src">LeRobot HIL-SERL 안내 요약. 보상 판별기는 선택이며 기본 성공 기준 0.5 · 성공 보상 1.0 같은 설정이 있다고 안내됩니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">핵심 아이디어</span>
+  <h2>왜 빨리 배우나</h2>
+  <ul class="pts">
+    <li class="f"><b>시연으로 출발:</b> 아무것도 모르는 상태가 아니라 사람 시연이 섞인 데이터로 시작 (시연 버퍼와 온라인 버퍼를 반반 섞는 RLPD 방식)</li>
+    <li class="f"><b>자동 보상:</b> 판별기가 성공을 알아서 판정하고, 성공하면 에피소드를 끝냄</li>
+    <li class="f"><b>사람이 막히는 곳만 도움:</b> 로봇이 헤매면 사람이 잠깐 조종해 좋은 경험을 넣어 줌. 그 개입도 학습 데이터</li>
+    <li class="f"><b>행위자 · 학습자 분리:</b> 로봇은 계속 움직이고, GPU 쪽 학습자는 계속 배우며 정책을 보내 줌</li>
+  </ul>
+  <div class="key f"><b>논문 결과:</b> 모방학습 · 이전 강화학습 방법보다 평균 성공률 약 2배, 실행 속도 약 1.8배 빨랐다고 보고. 실물 학습 시간은 작업당 수 시간 안팎.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">시즌 9의 결합</span>
+  <h2>모방학습 + 강화학습을 잇는 법</h2>
+  <div class="fig"><svg viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사람 시연으로 ACT나 VLA를 학습해 성공률 60퍼센트, 실물 경험과 강화학습으로 다듬어 95퍼센트로 올리는 흐름">
+    <defs><marker id="b7c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-box" x="20" y="40" width="180" height="70" rx="10"/><text class="t" x="110" y="80" text-anchor="middle">사람 시연</text>
+    <rect class="s-blue" x="260" y="40" width="200" height="70" rx="10"/><text class="tb" x="360" y="72" text-anchor="middle">모방학습</text><text class="tm" x="360" y="94" text-anchor="middle">ACT · VLA</text>
+    <rect class="s-duck" x="520" y="40" width="200" height="70" rx="10"/><text class="tb" x="620" y="72" text-anchor="middle">강화학습으로 다듬기</text><text class="tm" x="620" y="94" text-anchor="middle">실제 경험 · 사람 개입</text>
+    <rect class="s-green" x="780" y="40" width="100" height="70" rx="10"/><text class="tb" x="830" y="80" text-anchor="middle">더 높은 성공률</text>
+    <path class="s-ln" d="M200 75 L256 75" marker-end="url(#b7c)"/><path class="s-ln" d="M460 75 L516 75" marker-end="url(#b7c)"/><path class="s-ln" d="M720 75 L776 75" marker-end="url(#b7c)"/>
+    <text class="tm" x="450" y="148" text-anchor="middle">"그럴듯하게" → "확실하게"</text>
+  </svg></div>
+  <div class="cols even">
+    <div class="box"><h3>걷기 (MicroDuck)</h3><p>시뮬레이터 PPO로 학습 → 실물에 올림. 실물 강화학습은 위험해서 거의 안 함.</p></div>
+    <div class="box"><h3>집기 · 조작</h3><p>시연 → ACT/VLA → HIL-SERL 같은 실물 강화학습으로 마무리.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/3</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">실물 로봇 강화학습에 SAC 같은 오프폴리시 방법이 맞는 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) GPU가 필요 없어서</button><button class="opt" type="button">2) 지난 경험을 재생 버퍼에 쌓아 여러 번 재사용해 적은 경험으로 배워서</button><button class="opt" type="button">3) 보상이 필요 없어서</button><button class="opt" type="button">4) 시뮬레이터에서만 돌아서</button></div>
+    <div class="explain"><p class="verdict"></p><p>실물은 경험 하나하나가 비쌉니다. 오프폴리시는 경험을 재사용해 표본 효율이 높습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/3</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">HIL-SERL에서 보상 판별기가 하는 일은?</p>
+    <div class="opts"><button class="opt" type="button">1) 로봇 모터를 제어</button><button class="opt" type="button">2) 사람 대신 시연</button><button class="opt" type="button">3) 데이터셋을 압축</button><button class="opt" type="button">4) 카메라 영상으로 작업 성공 여부를 판정해 보상을 줌</button></div>
+    <div class="explain"><p class="verdict"></p><p>사람이 매번 성공을 판단하지 않아도 되게, 시연 등으로 학습한 영상 분류기가 성공을 알려 주고 에피소드를 끝냅니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/3</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">사람이 학습 중에 개입하는 목적은?</p>
+    <div class="opts"><button class="opt" type="button">1) 로봇이 헤매거나 위험할 때 바로잡고, 그 좋은 경험을 학습 데이터로 넣기</button><button class="opt" type="button">2) 학습을 멈추기</button><button class="opt" type="button">3) 보상을 높게 조작하기</button><button class="opt" type="button">4) GPU를 쉬게 하기</button></div>
+    <div class="explain"><p class="verdict"></p><p>개입은 안전장치이자 "정답 힌트"입니다. 로봇이 막힌 상황에서의 좋은 행동이 버퍼에 들어가 학습이 빨라집니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>MicroDuck의 "공 차기"를 실물에서 다듬는다면 보상 판별기는?</summary><div>머리 카메라나 바깥 카메라 영상으로 "공이 일정 거리 이상 움직였나"를 판정하는 분류기를 만들 수 있습니다. 성공 · 실패 영상을 모아 학습합니다. 다만 걷는 로봇은 넘어짐 위험이 있어, 개입 · 안전 범위를 팔보다 더 신경 써야 합니다.</div></details>
+  <details class="think"><summary>보상 판별기가 틀리면 어떤 일이 생길까?</summary><div>정책은 판별기를 속이는 행동을 배울 수 있습니다(보상 해킹, 강의 08). 예: 공을 안 차고 카메라 앞에서 공처럼 보이는 자세. 그래서 판별기 정확도를 따로 재고, 사람이 결과 영상을 주기적으로 확인합니다.</div></details>
+  <p><a href="18-ai-agent.html">다음 강의: 18 AI Agent와 통합 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>
