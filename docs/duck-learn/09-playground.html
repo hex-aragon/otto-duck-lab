@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>09 Playground와 모방 학습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="09">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">Lesson 09 · 30분</span>
+  <h1>Playground와<br>모방 학습</h1>
+  <p class="lead">원본 정책이 실제로 어떻게 만들어졌는지 따라갑니다. CAD에서 로봇 모델, 모터 모델, 기준 걸음, 보상, 학습, 내보내기까지.</p>
+  <div class="key"><b>이 강의를 마치면</b> 내 정책을 학습하려면 어떤 파일을 어디서 바꾸는지 지도를 그릴 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">전체 파이프라인</span>
+  <h2>정책 하나가 만들어지기까지</h2>
+  <div class="fig"><svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Onshape CAD에서 onshape-to-robot으로 MJCF 로봇 모델, BAM으로 모터 값, reference motion generator로 polynomial 기준 걸음을 만들어 Playground에 넣고, PPO 학습 후 ONNX로 내보내 Runtime에서 실행">
+    <defs><marker id="a9" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-box" x="10" y="20" width="170" height="56" rx="8"/><text class="tb" x="95" y="44" text-anchor="middle">Onshape CAD</text><text class="tm" x="95" y="64" text-anchor="middle">부품 · 재질 · 질량</text>
+    <rect class="s-blue" x="230" y="20" width="190" height="56" rx="8"/><text class="tb" x="325" y="44" text-anchor="middle">onshape-to-robot</text><text class="tm" x="325" y="64" text-anchor="middle">→ URDF / MJCF</text>
+    <rect class="s-box" x="10" y="110" width="170" height="56" rx="8"/><text class="tb" x="95" y="134" text-anchor="middle">실제 서보 측정</text><text class="tm" x="95" y="154" text-anchor="middle">STS3215 7.4V</text>
+    <rect class="s-blue" x="230" y="110" width="190" height="56" rx="8"/><text class="tb" x="325" y="134" text-anchor="middle">BAM</text><text class="tm" x="325" y="154" text-anchor="middle">→ kp · 감쇠 · 마찰 · 힘 범위</text>
+    <rect class="s-blue" x="230" y="200" width="190" height="66" rx="8"/><text class="tb" x="325" y="224" text-anchor="middle">reference_motion</text><text class="tb" x="325" y="242" text-anchor="middle">_generator</text><text class="tm" x="325" y="260" text-anchor="middle">→ polynomial_coefficients.pkl</text>
+    <rect class="s-duck" x="480" y="90" width="200" height="110" rx="12"/><text class="tb" x="580" y="124" text-anchor="middle">Open_Duck_Playground</text><text class="t" x="580" y="148" text-anchor="middle">joystick 환경 · 보상</text><text class="t" x="580" y="168" text-anchor="middle">PPO (MuJoCo + JAX, GPU)</text>
+    <rect class="s-green" x="730" y="100" width="160" height="90" rx="12"/><text class="tb" x="810" y="134" text-anchor="middle">policy.onnx</text><text class="tm" x="810" y="158" text-anchor="middle">→ Runtime (Pi)</text>
+    <path class="s-ln" d="M180 48 L226 48 M180 138 L226 138" marker-end="url(#a9)"/>
+    <path class="s-ln" d="M420 48 C 460 48, 470 110, 476 120" marker-end="url(#a9)"/>
+    <path class="s-ln" d="M420 138 L476 142" marker-end="url(#a9)"/>
+    <path class="s-ln" d="M420 232 C 460 232, 470 190, 476 180" marker-end="url(#a9)"/>
+    <path class="s-ln" d="M680 145 L726 145" marker-end="url(#a9)"/>
+  </svg></div>
+  <p class="src">출처: Open_Duck_Mini docs/sim2real.md (원문도 "확정되지 않은 문서")</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">① 로봇 모델</span>
+  <h2>MJCF: 시뮬레이터가 아는 오리의 몸</h2>
+  <div class="cols">
+    <ul class="pts">
+      <li>CAD에서 <code>onshape-to-robot</code>으로 URDF/MJCF 내보내기</li>
+      <li>부품 질량은 CAD 재질값 대신 <b>슬라이서가 추정한 질량</b>으로 덮어씀 (채움 15%로 출력하므로)</li>
+      <li>MJX(GPU용 MuJoCo)용 <b>가벼운 모델</b>을 따로 만듦 (충돌 모양 단순화)</li>
+      <li>결과: <code>open_duck_mini_v2.xml</code> (관절 · 질량 · 관성 · 구동기)</li>
+    </ul>
+    <div class="box">
+      <h3>MJCF 맛보기</h3>
+      <pre>&lt;joint name="left_knee" .../&gt;
+&lt;position name="left_knee"
+          joint="left_knee"
+          kp="..." forcerange="..."/&gt;</pre>
+      <p class="src">구조 예시. 실제 값은 Playground 저장소의 xml을 보세요.</p>
+    </div>
+  </div>
+  <div class="key"><b>연결:</b> 출력 채움 · 머리 부품 · 배터리를 바꾸면 실물 질량이 모델과 달라집니다. 원본 그대로 만드는 게 sim2real에 유리한 이유입니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">② 모터 모델</span>
+  <h2>BAM: 시뮬레이터의 서보를 실물처럼</h2>
+  <div class="cols">
+    <div class="box">
+      <p>정책은 "모터 목표를 보내면 관절이 이렇게 따라온다"를 시뮬레이션에서 배웁니다. <b>모터가 시뮬레이션과 다르게 움직이면 정책이 동작하지 않거나 엉망인 움직임을 만든다</b>고 원본 문서가 강조합니다.</p>
+      <p>BAM은 실제 서보를 측정해 MuJoCo 값으로 내보냅니다(<code>bam.to_mujoco</code>). STS3215 7.4V 값은 이미 공개돼 있어 직접 측정할 필요는 없습니다.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>값</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td><code>kp</code></td><td>위치 제어 세기</td></tr>
+        <tr><td><code>damping</code></td><td>속도에 비례한 저항(감쇠)</td></tr>
+        <tr><td><code>frictionloss</code></td><td>마찰로 잃는 힘</td></tr>
+        <tr><td><code>armature</code></td><td>모터 · 기어 회전부의 관성</td></tr>
+        <tr><td><code>forcerange</code></td><td>낼 수 있는 힘의 범위</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="warn f"><b>여기가 핵심 문제와 만나는 곳:</b> 우리 서보가 레지스터 85 때문에 느리거나, 실제 토크가 모델보다 약하면(국내 제작자: 모델 ±3.23 vs 실물 약 1.86 N·m) 시뮬레이션의 모터와 실물이 달라집니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">③ 기준 걸음</span>
+  <h2>모방 보상: "이렇게 걸어 줘"를 보여 주기</h2>
+  <div class="cols">
+    <div class="box">
+      <ol class="pts">
+        <li>매개변수로 걸음을 만드는 <b>걷기 엔진</b>으로 여러 속도 · 방향의 기준 동작을 생성</li>
+        <li>각 관절 궤적을 <b>다항식</b>으로 맞춤 → <code>polynomial_coefficients.pkl</code></li>
+        <li>학습 중 "지금 걸음 위상의 기준 자세와 얼마나 닮았나"를 보상에 더함</li>
+      </ol>
+      <pre>uv run scripts/auto_waddle.py -j8 --duck open_duck_mini_v2 --sweep --output_dir recordings
+uv run scripts/fit_poly.py --ref_motion recordings/</pre>
+      <p class="src">reference_motion_generator 문서의 명령. 실행해 보지 않음. 결과 파일은 <code>playground/&lt;로봇&gt;/data/</code>에 넣음.</p>
+    </div>
+    <div class="fig sm"><svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="기준 걸음 곡선과 정책의 실제 곡선이 가까울수록 보상이 큼">
+      <path class="s-ln" d="M30 190 L300 190 M30 190 L30 20"/>
+      <path d="M30 110 C 70 40, 110 40, 150 110 S 230 180, 290 110" fill="none" stroke="var(--duck)" stroke-width="4"/>
+      <path d="M30 118 C 72 56, 112 50, 152 116 S 232 170, 290 120" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="6 4"/>
+      <text class="td" x="160" y="36">기준 걸음</text><text class="tm" x="190" y="200">정책 (가까울수록 +)</text>
+      <text class="tm" x="296" y="212" text-anchor="end">걸음 위상</text><text class="tm" x="34" y="30">무릎 각도</text>
+    </svg></div>
+  </div>
+  <div class="key">이 방식은 디즈니 BDX 논문(arXiv 2501.05204)의 모방 보상을 따른 것입니다. 정책 입력의 "걸음 위상 2개"가 여기서 쓰입니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">④ 환경과 무작위</span>
+  <h2>joystick 환경과 도메인 랜덤화</h2>
+  <div class="cols even">
+    <div class="box"><h3>joystick 환경</h3><p>패드 명령(앞뒤 · 옆 · 회전)을 무작위로 주고 그대로 걷게 하는 학습 환경. 보상을 켜고 끄거나 가중치 · 잡음 · 무작위 조건을 여기서 바꿉니다(<code>joystick.py</code>).</p></div>
+    <div class="box"><h3>세상을 일부러 흔들기</h3><ul class="pts"><li>센서 지연 <b>0~3스텝</b> (최대 60ms)</li><li>자이로 잡음 <b>±0.1</b>, 가속도 잡음 <b>±0.05</b></li><li>질량 · 마찰 · 모터 값 조금씩 변경</li><li>기어 유격 (<code>flat_terrain_backlash</code> 과제)</li></ul></div>
+  </div>
+  <div class="key f"><b>원리:</b> 학습 때 여러 세상을 겪은 정책은 실물이 그 범위 <b>안</b>에만 있으면 버팁니다. 실물이 범위 <b>밖</b>이면(지연 200ms, 축 반대) 무너집니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">⑤ 학습과 내보내기</span>
+  <h2>학습 명령부터 Pi까지</h2>
+  <pre># Playground README 예시 (실행해 보지 않음)
+uv run playground/open_duck_mini_v2/runner.py --task flat_terrain_backlash --num_timesteps 300000000</pre>
+  <div class="grid3">
+    <div class="box f"><h3>1. 학습</h3><p>엔비디아 GPU에서 3억 스텝. 학습 곡선(보상 합)이 오르는지 봅니다.</p></div>
+    <div class="box f"><h3>2. 시뮬레이터 확인</h3><p>MuJoCo 화면에서 정책을 돌려 걸음을 눈으로 확인.</p></div>
+    <div class="box f"><h3>3. ONNX 내보내기</h3><p>Pi에서 돌 수 있게 저장.</p></div>
+    <div class="box f"><h3>4. 점검 목록</h3><p>Runtime의 <code>checklist.md</code>를 모두 끝냄.</p></div>
+    <div class="box f"><h3>5. 실물</h3><p><code>v2_rl_walk_mujoco.py --onnx_model_path ...</code></p></div>
+    <div class="box f"><h3>알려진 문제</h3><p>Playground 이슈: RTX 5xxx에서 TensorFlow CUDA 미지원(#16), 모듈 경로 오류(#25).</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/4</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">BAM이 시뮬레이터에 넣어 주는 값이 아닌 것은?</p>
+    <div class="opts"><button class="opt" type="button">1) damping</button><button class="opt" type="button">2) frictionloss</button><button class="opt" type="button">3) 걸음 위상</button><button class="opt" type="button">4) armature</button></div>
+    <div class="explain"><p class="verdict"></p><p>BAM은 모터 특성(kp, damping, frictionloss, armature, forcerange)을 줍니다. 걸음 위상은 기준 걸음에서 옵니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/4</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">polynomial_coefficients.pkl은 무엇일까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 기준 걸음을 다항식으로 맞춘 계수</button><button class="opt" type="button">2) 학습된 정책</button><button class="opt" type="button">3) 서보 레지스터 백업</button><button class="opt" type="button">4) 3D 출력 설정</button></div>
+    <div class="explain"><p class="verdict"></p><p>reference_motion_generator로 만든 기준 동작을 다항식으로 맞춘 결과입니다. 학습의 모방 보상과 실행 중 걸음 위상 계산에 쓰입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/4</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">도메인 랜덤화를 하는 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) 학습을 빨리 끝내려고</button><button class="opt" type="button">2) GPU 비용을 줄이려고</button><button class="opt" type="button">3) 보상을 크게 만들려고</button><button class="opt" type="button">4) 실물이 시뮬레이션과 조금 달라도 버티게 하려고</button></div>
+    <div class="explain"><p class="verdict"></p><p>질량 · 마찰 · 지연 · 잡음을 일부러 흔들어 여러 세상에서 학습하면, 실물이 그 범위 안일 때 정책이 잘 버팁니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 4/4</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">부품 질량을 CAD 재질값 대신 슬라이서 추정값으로 덮어쓰는 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) CAD가 무료가 아니라서</button><button class="opt" type="button">2) 속을 15%만 채워 출력하므로 꽉 찬 재질 계산보다 실제 무게에 가까워서</button><button class="opt" type="button">3) MuJoCo가 질량을 못 읽어서</button><button class="opt" type="button">4) 무게가 0이어야 학습이 빨라서</button></div>
+    <div class="explain"><p class="verdict"></p><p>CAD는 부품이 꽉 찬 것으로 계산합니다. 실제 출력물은 채움 15%라 훨씬 가볍기 때문에 슬라이서 값이 더 정확합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>우리 서보를 측정해 보니 시뮬레이션보다 느리다면, 어디를 고칠까?</summary><div>두 길이 있습니다. (1) 실물을 시뮬레이션에 맞춤: 레지스터 85 같은 설정을 바꿔 서보를 원래 성능으로. 가장 싸고 먼저 할 일입니다. (2) 시뮬레이션을 실물에 맞춤: BAM 값이나 forcerange · 지연 범위를 우리 측정값으로 바꿔 다시 학습. GPU 비용이 듭니다. 1단계 측정 결과가 어느 길로 갈지 정해 줍니다.</div></details>
+  <details class="think"><summary>오리에게 "춤"을 가르치려면 무엇을 바꿔야 할까?</summary><div>기준 동작을 걷기 대신 춤으로 만들고(키프레임 · 다항식), 보상에서 속도 추종 대신 기준 동작 모방 비중을 키우고, 명령 대신 음악 박자나 위상을 입력으로 넣는 방식이 가능합니다. 디즈니 BDX 논문의 "걷기 + 표현 동작" 구조가 참고가 됩니다.</div></details>
+  <p><a href="10-sim2real-contribute.html">다음 강의: 10 sim2real 문제 해결과 기여 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>

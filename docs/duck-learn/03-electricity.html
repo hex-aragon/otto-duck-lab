@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>03 로봇을 위한 전기 기초</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="03">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">Lesson 03 · 20분</span>
+  <h1>로봇을 위한<br>전기 기초</h1>
+  <p class="lead">전기를 "관 속을 흐르는 물"로 생각하면 대부분 이해됩니다. 공식은 두 개만 외웁니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> 서보 전원을 고르고, 배터리 표시를 읽고, 위험한 연결을 피할 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">물 비유</span>
+  <h2>전압 · 전류 · 저항</h2>
+  <div class="fig"><svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="물탱크 높이는 전압, 흐르는 물의 양은 전류, 좁은 관은 저항, 물레방아는 모터">
+    <rect class="s-blue" x="20" y="30" width="120" height="150" rx="6"/>
+    <rect x="20" y="80" width="120" height="100" fill="var(--blue)" opacity=".35"/>
+    <text class="tb" x="80" y="22" text-anchor="middle">탱크 높이</text><text class="td" x="80" y="135" text-anchor="middle">전압 V</text>
+    <path class="s-ln" d="M140 150 L330 150 M140 168 L330 168"/>
+    <text class="tb" x="235" y="138" text-anchor="middle">흐르는 양</text><text class="td" x="235" y="196" text-anchor="middle">전류 A</text>
+    <path class="s-ln" d="M330 150 L400 155 L470 155 L540 150 M330 168 L400 163 L470 163 L540 168"/>
+    <text class="tb" x="435" y="138" text-anchor="middle">좁은 관</text><text class="td" x="435" y="196" text-anchor="middle">저항 Ω</text>
+    <path class="s-ln" d="M540 150 L640 150 M540 168 L640 168"/>
+    <circle class="s-duck" cx="700" cy="159" r="46"/><text class="tb" x="700" y="155" text-anchor="middle">물레방아</text><text class="td" x="700" y="174" text-anchor="middle">모터</text>
+    <text class="tm" x="430" y="60" text-anchor="middle">탱크가 높을수록 세게 흐르고,</text>
+    <text class="tm" x="430" y="78" text-anchor="middle">물레방아가 무거운 걸 돌릴수록 물을 많이 씁니다.</text>
+  </svg></div>
+  <div class="grid3">
+    <div class="box"><h3>전압 V</h3><p>밀어내는 힘. AA 1개 1.5V, 4개 직렬 6V.</p></div>
+    <div class="box"><h3>전류 A</h3><p>실제로 흐르는 양. 1A = 1000mA. 모터는 힘을 쓸수록 많이 먹습니다.</p></div>
+    <div class="box"><h3>저항 Ω</h3><p>흐름을 막는 정도. 가는 선 · 헐거운 접촉은 저항이 되어 열이 납니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">공식 두 개</span>
+  <h2>옴의 법칙과 전력</h2>
+  <div class="cols even">
+    <div class="box"><div class="formula">V = I × R</div><p>같은 전압이면 저항이 작을수록 전류가 많이 흐릅니다. +와 −가 직접 닿으면(합선) 저항이 거의 0이라 엄청난 전류가 흐릅니다.</p></div>
+    <div class="box"><div class="formula">P = V × I</div><p>일하는 양(와트). 전원 장치는 "몇 V · 몇 A까지"로 표시하고 곱하면 최대 전력입니다.</p></div>
+  </div>
+  <div class="key f"><b>오리 예:</b> 7.4V로 평균 13.5A를 쓰면 약 100W. 서보 2개만 무부하로 돌리면 0.15A × 2 = 0.3A라 AA 건전지로도 충분합니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">직류와 교류</span>
+  <h2>콘센트는 교류, 로봇은 직류</h2>
+  <div class="cols">
+    <ul class="pts">
+      <li>콘센트: <b>220V 교류(AC)</b>. 방향이 1초에 60번 바뀜</li>
+      <li>건전지 · 배터리 · 로봇: <b>직류(DC)</b>. 한 방향, <b>+와 −가 있음</b></li>
+      <li>어댑터(SMPS)가 220V AC를 6V DC처럼 낮은 직류로 바꿔 줌</li>
+      <li>DC 둥근 플러그는 보통 <b>가운데 핀이 +</b>, 크기 5.5×2.1mm가 흔함</li>
+      <li>빨강 = +, 검정 = − (GND, 접지)</li>
+    </ul>
+    <div class="warn">220V가 드러나는 배선은 직접 하지 않습니다. 밀폐형 어댑터나 벤치 전원만 씁니다.</div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">배터리</span>
+  <h2>배터리 표시 읽기</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>표시</th><th>뜻</th><th>오리 예</th></tr></thead>
+    <tbody>
+      <tr><td><b>2S</b></td><td>리튬 셀 2개 직렬. 셀 하나 평균 3.7V · 완충 4.2V</td><td class="n">평균 7.4V · 완충 8.4V · 빈 상태 약 6.6V</td></tr>
+      <tr><td><b>mAh</b></td><td>용량(얼마나 오래)</td><td class="n">1800mAh ÷ 13.5A ≈ 8분 (이론)</td></tr>
+      <tr><td><b>C</b></td><td>한 번에 뽑을 수 있는 세기</td><td class="n">1800mAh × 20C = 36A</td></tr>
+      <tr><td><b>BMS</b></td><td>과충전 · 과방전 · 합선 보호 회로</td><td>18650 팩에 필요</td></tr>
+    </tbody>
+  </table></div>
+  <div class="warn f"><b>오리의 함정:</b> 완충 8.4V는 7.4V 서보의 과전압 보호(7.4V 초과)에 걸릴 수 있습니다. 한 제작자는 서보의 최대 입력 전압 설정을 8.0V에서 9.0V로 올려 썼습니다. 또 다른 방법은 7.2V로 낮춰 주는 모듈입니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">전압 처짐</span>
+  <h2>왜 걷다가 갑자기 꺼질까</h2>
+  <div class="fig"><svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="시간에 따른 전압 그래프: 서보가 힘을 쓰는 순간 전압이 아래로 꺼지고, 기준선 아래로 내려가면 재부팅">
+    <path class="s-ln-d" d="M60 150 L 820 150"/><text class="tm" x="64" y="168">파이가 꺼지는 선</text>
+    <path class="s-ln" d="M60 60 L 820 60" stroke="var(--line)"/>
+    <path d="M60 70 L200 70 L215 120 L240 80 L380 80 L395 165 L420 90 L560 90 L575 125 L600 95 L820 95" fill="none" stroke="var(--blue)" stroke-width="3"/>
+    <text class="td" x="395" y="190" text-anchor="middle">서보가 한꺼번에 힘씀 → 처짐</text>
+    <text class="tm" x="820" y="88" text-anchor="end">배터리가 닳을수록 전체가 내려감</text>
+    <text class="tb" x="40" y="70" text-anchor="end">V</text>
+  </svg></div>
+  <ul class="pts">
+    <li>배터리 · 선 · 커넥터에도 작은 저항이 있어, 전류가 크면 그만큼 전압이 떨어집니다(V = I × R).</li>
+    <li>해결: 굵은 선, 큰 커넥터(XT30), 서보와 파이 전원 분리, 충분한 C 등급.</li>
+    <li>제작 기록: 전압이 7.2V 아래면 경고, 6.8V 아래가 3번이면 서보 힘을 풀고 끄는 보호 코드를 넣은 사례가 있습니다.</li>
+  </ul>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">멀티미터</span>
+  <h2>멀티미터 세 가지 사용법</h2>
+  <div class="grid3">
+    <div class="box"><h3>전압 V⎓</h3><p>빨강을 +, 검정을 −에 댑니다. 전원은 켠 상태. 값 앞에 −가 붙으면 탐침이 반대입니다.</p></div>
+    <div class="box"><h3>통전 🔊</h3><p>전원을 <b>끄고</b> 선 양 끝에 대면 "삑". 끊긴 선 찾기에 씁니다.</p></div>
+    <div class="box"><h3>전류 A</h3><p>회로를 끊고 사이에 넣어야 합니다. 잘못 대면 퓨즈가 끊기니 처음엔 벤치 전원 표시를 봅니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">안전</span>
+  <h2>전기 안전 규칙 5개</h2>
+  <ol class="pts">
+    <li class="f"><b>선을 꽂고 빼기 전에 전원을 끈다.</b> 켜진 채 꽂다 서보 보드가 망가진 사례가 있습니다.</li>
+    <li class="f"><b>합선 금지.</b> 선 끝을 늘 절연하고, 나사 단자는 +와 −를 확인한 뒤 조입니다.</li>
+    <li class="f"><b>모터 전원에 스위치(비상 정지)를 단다.</b> 원본 코드는 Ctrl+C로 멈춰도 모터 힘을 끄지 않습니다.</li>
+    <li class="f"><b>전압을 확인하고 연결한다.</b> 공유기 어댑터(9V · 12V)를 7.4V 서보에 꽂지 않습니다.</li>
+    <li class="f"><b>뜨거우면 즉시 끈다.</b> 손으로 못 잡을 만큼 뜨거운 선 · 커넥터 · 서보는 이상입니다. LiPo 충전 중엔 자리를 비우지 않습니다.</li>
+  </ol>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/4</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">AA 알카라인 건전지 4개를 직렬로 넣은 홀더의 전압은 약 얼마일까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 1.5V</button><button class="opt" type="button">2) 6V</button><button class="opt" type="button">3) 7.4V</button><button class="opt" type="button">4) 12V</button></div>
+    <div class="explain"><p class="verdict"></p><p>직렬로 이으면 전압이 더해집니다. 1.5V × 4 = 6V (새 건전지는 약 6.4V). 충전지라면 1.2V × 4 = 4.8V입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/4</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">7.4V로 14A를 쓰는 로봇의 전력은 약 얼마일까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 2W</button><button class="opt" type="button">2) 21W</button><button class="opt" type="button">3) 104W</button><button class="opt" type="button">4) 740W</button></div>
+    <div class="explain"><p class="verdict"></p><p>P = V × I = 7.4 × 14 ≈ 104W입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/4</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">완충된 2S 리튬 배터리의 전압은?</p>
+    <div class="opts"><button class="opt" type="button">1) 8.4V</button><button class="opt" type="button">2) 7.4V</button><button class="opt" type="button">3) 6.0V</button><button class="opt" type="button">4) 3.7V</button></div>
+    <div class="explain"><p class="verdict"></p><p>셀 하나가 완충 4.2V이므로 2S는 8.4V입니다. 7.4V는 평균(공칭) 전압입니다. 그래서 7.4V 서보에 완충 배터리를 바로 연결할 때 과전압 보호를 주의해야 합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 4/4</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">끊어진 선을 찾을 때 멀티미터를 어떻게 쓸까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 전원을 켜고 전류(A) 모드</button><button class="opt" type="button">2) 전원을 켜고 통전 모드</button><button class="opt" type="button">3) 전원을 끄고 교류 전압 모드</button><button class="opt" type="button">4) 전원을 끄고 통전(🔊) 모드</button></div>
+    <div class="explain"><p class="verdict"></p><p>통전 모드는 측정기 자체가 작은 전류를 흘려 연결을 확인합니다. 회로에 전원이 있으면 측정이 틀리거나 기기가 상할 수 있으니 꼭 끄고 잽니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>1단계 시험에서 건전지가 닳으면 측정값에 어떤 일이 생길까?</summary><div>전압이 내려가면 서보 최고 속도도 내려갑니다(6V 42RPM, 7.4V 52RPM). 그래서 "공장 설정"과 "레지스터 85=0"을 <b>같은 건전지로 바로 이어서</b> 재야 공정한 비교가 됩니다. 가능하면 재기 전후 전압도 적습니다.</div></details>
+  <details class="think"><summary>왜 듀폰 점퍼선으로 서보 14개 전원을 넘기면 위험할까?</summary><div>듀폰 핀은 수 A용으로 만들지 않았고 접촉 저항이 큽니다. 큰 전류가 흐르면 P = I² × R만큼 열이 나 선과 커넥터가 녹을 수 있습니다. 실제로 그런 제작 사례가 있어 XH · XT30 커넥터와 굵은 선을 씁니다.</div></details>
+  <p><a href="04-servo.html">다음 강의: 04 서보 STS3215 깊이 보기 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>
