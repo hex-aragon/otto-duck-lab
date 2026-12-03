@@ -154,7 +154,8 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
   <div class="lbl">크루 멤버 · 진짜 오또는 블루투스로, 없으면 가상</div>
   <div id="mems"></div>
   <div class="go" style="margin-top:10px">
-    <button class="btn pri" id="addReal">＋ 오또 연결</button>
+    <button class="btn pri" id="addReal">＋ 오또 연결 (블루투스)</button>
+    <button class="btn" id="addUsb">🔌 USB 케이블</button>
     <button class="btn" id="addSim">＋ 가상 오또</button>
   </div>
   <div class="st" style="margin-top:8px;font-size:12px;color:var(--dim)">
@@ -301,11 +302,20 @@ async function cmd(m,c){ if(m.kind!=='real'||!m.on) return; m.q=(m.q||Promise.re
 
 // ── 연결: JDY-31 클래식 블루투스(SPP) → Web Serial. 오또 한 대 = 포트 하나 ──
 const SPP='00001101-0000-1000-8000-00805f9b34fb';
-$('addReal').onclick=async()=>{
+// 연결이 안 될 때 이유를 쉬운 말로 (OTTO LIVE와 같은 말)
+function whyFail(e,bt){ const m=(e&&e.message)||String(e);
+  if(e&&e.name==='NotFoundError') return '포트를 고르지 않았어요.';
+  if(/already open|Failed to open|InvalidState|Access|denied/i.test(m)) return '이 포트를 다른 곳이 쓰고 있어요: 다른 OTTO 탭 · 아두이노 시리얼 모니터 · 디버그 프로그램을 닫고 다시 눌러 주세요. 그래도 안 되면 크롬을 완전히 껐다 켜기.';
+  if(/Network|timeout|semaphore|connect/i.test(m)) return bt?'블루투스 모듈에 못 닿았어요: 오또 전원 · 거리 1~2m · 폰 등 다른 기기에 붙어 있지 않은지 확인. JDY-31 LED가 빨리 깜빡이면 대기, 켜져 있으면 이미 누가 연결 중이에요.':'USB 케이블 · 포트를 확인해 주세요 (충전 전용 케이블은 안 돼요).';
+  return m; }
+$('addUsb').onclick=()=>connectReal(false);
+$('addReal').onclick=()=>connectReal(true);
+async function connectReal(bt){
   try{
     if(!navigator.serial) throw new Error('이 브라우저는 시리얼을 못 써요 (PC 크롬·엣지)');
-    let port; try{ port=await navigator.serial.requestPort({allowedBluetoothServiceClassIds:[SPP],filters:[{bluetoothServiceClassId:SPP}]}); }
-    catch(e){ if(e.name==='NotFoundError') throw new Error('고른 포트가 없어요'); port=await navigator.serial.requestPort({allowedBluetoothServiceClassIds:[SPP]}); }
+    let port; if(bt){ try{ port=await navigator.serial.requestPort({allowedBluetoothServiceClassIds:[SPP],filters:[{bluetoothServiceClassId:SPP}]}); }
+      catch(e){ if(e.name==='NotFoundError') throw e; port=await navigator.serial.requestPort({allowedBluetoothServiceClassIds:[SPP]}); } }
+    else port=await navigator.serial.requestPort({allowedBluetoothServiceClassIds:[SPP]});   // USB: 목록에서 USB-SERIAL CH340 (COMx)
     if(crew.some(m=>m.port===port)) throw new Error('이미 크루에 있는 오또예요');
     await port.open({baudRate:9600});
     const w=port.writable.getWriter(), m=addMember('real',d=>w.write(d)); if(!m){ await port.close(); return; }
@@ -316,9 +326,12 @@ $('addReal').onclick=async()=>{
         if(l.startsWith('#A ')){ const n=l.slice(3).split(' ').map(Number); if(n.slice(0,4).every(Number.isFinite)){ m.ang=n.slice(0,4); m.lastA=performance.now(); } }
         else if(l.startsWith('#B ')) status(m.name+' 재시작됨 (전원 확인)'); } } }
       catch(e){} m.on=false; renderCrew(); status(m.name+' 연결 끊김'); })();
-    renderCrew(); say(m.name+' 크루 합류! 💗'); cmd(m,'e heart');
-  }catch(e){ status('오또 연결 실패: '+e.message); }
-};
+    m.via=bt?'블루투스':'USB'; renderCrew(); say(m.name+' 크루 합류! 💗'); cmd(m,'e heart');
+    // 진단: 3초 안에 각도 줄(#A)이 안 오면 알려 줌
+    const t0=performance.now(); setTimeout(()=>{ if(!(m.lastA>t0)) status(`${m.name}: 연결은 됐는데 대답이 없어요 — 오또 전원 · 펌웨어(otto_nano_walk) · 블루투스면 모듈 TX→D0 · RX→D1 선 확인, dbg off면 "dbg on"`);
+      else status(`${m.name} 연결 OK · ${m.via} · 대답 받는 중`); },3000);
+  }catch(e){ status('오또 연결 실패: '+whyFail(e,bt)); say('연결이 안 됐어 — 아래 글을 봐 줘'); }
+}
 $('addSim').onclick=()=>{ const m=addMember('sim'); if(m) say(m.name+' 등장!'); };
 function openSheet(id,on){ ['learn','crew'].forEach(x=>{ if(x!==id) $(x).classList.remove('show'); }); $(id).classList.toggle('show',on); document.body.classList.toggle('sheet',on); }
 $('crewBtn').onclick=()=>openSheet('crew',!$('crew').classList.contains('show'));
@@ -759,7 +772,7 @@ function renderSongs(){ const el=$('songs');
   el.innerHTML=MY.map((m,j)=>`<button class="tile g${j%10}" data-v="${SONGS.length+j}"><b>${m.name}</b><small>${m.by}</small><span class="badge">${hasMp3(m.key)?'🎧':store.get('learn.'+m.key,null)?'🎬':'♪'}</span></button>`).join('')
     +`<button class="tile add" id="addMp3" title="파일 이름으로 곡을 알아봐요 (여러 개 한 번에, 끌어다 놓기도 돼요)"><b>＋ MP3</b><small>여러 곡 한 번에</small></button>`
     +SONGS.map((x,i)=>`<button class="tile orig" data-v="${i}"><b>${x.name}</b><small>오리지널 · ${x.bpm} BPM</small></button>`).join('');
-  markSong(); el.querySelectorAll('.tile[data-v]').forEach(c=>c.onclick=()=>{ sel.song=+c.dataset.v; store.set('song',sel.song); markSong(); myShow(); });
+  markSong(); el.querySelectorAll('.tile[data-v]').forEach(c=>c.onclick=()=>{ const v=+c.dataset.v; if(show&&show.si===v){ stop(); say('차렷!'); return; } sel.song=v; store.set('song',sel.song); markSong(); myShow(); $('play').click(); });   // 카드 = 바로 춤, 춤추는 카드를 또 누르면 멈춤
   $('addMp3').onclick=()=>$('myPick').click(); }
 function markSong(){ document.querySelectorAll('#songs .tile[data-v]').forEach(c=>{ c.classList.toggle('sel',+c.dataset.v===sel.song); c.classList.toggle('playing',!!show&&+c.dataset.v===show.si); }); }
 allMeta().then(m=>{ libMeta=m; renderSongs(); myShow(); });
@@ -787,7 +800,7 @@ async function ensureBuf(my){ const k=my.key; if(myBuf[k]) return myBuf[k];
   let bytes=await loadBytes(k), local=false; if(!bytes){ bytes=await fetchLocal(k); local=!!bytes; } if(!bytes) return null;
   const buf=await audio().decodeAudioData(bytes.slice(0)); buf.name=libMeta[k]?.name||my.name; myBuf[k]=buf;
   if(local&&!store.get('my.'+k,null)){ const r=await analyze(buf); store.set('my.'+k,Object.assign(myCfg(k),{bpm:r.bpm,off:r.off})); }
-  renderSongs(); return buf; }
+  renderSongs(); myShow(); return buf; }
 // MP3 여러 개: 파일 이름으로 곡을 찾고(못 찾으면 지금 고른 곡), 박자 찾아 이 브라우저에 저장
 async function addFiles(files){ files=[...files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name)); if(!files.length) return;
   let last=null; const cur=sel.song>=SONGS.length?curMy():null;
