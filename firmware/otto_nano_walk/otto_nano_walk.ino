@@ -151,9 +151,18 @@ void home(uint16_t ms = 500) {
 }
 
 // 진폭 비율 적용한 파라미터
+// 안전 모드: 발목(2·3번)은 흔드는 폭과 기울인 각도(오프셋)를 safePct%로, 다리(0·1번)는 덜 줄임
+// → 발을 덜 들고 몸을 덜 기울여서 USB 선 · 모듈 무게가 있어도 잘 안 넘어짐. safe off = 원래대로(100)
+uint8_t safePct = 60;
+static const uint8_t EE_SAFE_ADDR = 11, EE_SAFE_ON = 0x5A;   // 11번지 표시, 12번지 %
 GaitParams scaled(Action a) {
   GaitParams p = gaitFor(a);
-  for (int i = 0; i < SERVO_COUNT; i++) p.A[i] *= ampPct / 100.0f;
+  float k = safePct / 100.0f;
+  for (int i = 0; i < SERVO_COUNT; i++) {
+    p.A[i] *= ampPct / 100.0f;
+    if (i >= 2) { p.A[i] *= k; p.O[i] *= k; }
+    else p.A[i] *= 0.5f + 0.5f * k;
+  }
   return p;
 }
 
@@ -482,6 +491,12 @@ void handle(char* line) {
     Serial.println(ecoOn ? F("> 절전: 걸을 때 도트·소리 끔, 쉴 때 서보 힘 뺌 (저장됨)") : F("> 절전 끔: 걸을 때도 도트·소리 켬 (저장됨)"));
     return;
   }
+  if (!strcmp(cmd, "safe")) {   // safe on|off|<30~100>  (EEPROM 저장, 기본 60)
+    if (a1) { safePct = !strcmp(a1, "off") ? 100 : !strcmp(a1, "on") ? 60 : constrain(atoi(a1), 30, 100);
+              EEPROM.update(EE_SAFE_ADDR, EE_SAFE_ON); EEPROM.update(EE_SAFE_ADDR + 1, safePct); }
+    Serial.print(F("> 안전 ")); Serial.print(safePct); Serial.println(F("% (발목 폭 · 기울기)"));
+    return;
+  }
   if (!strcmp(cmd, "dbg")) {   // 디버그 기록 켜기/끄기 (EEPROM 저장)
     if (a1 && !strcmp(a1, "reset")) { EEPROM.update(EE_BOOT_ADDR, 0); EEPROM.update(EE_BOOT_ADDR + 1, 0); Serial.println(F("> 켠 횟수 0으로")); return; }
     if (a1) { dbgOn = strcmp(a1, "off") != 0; EEPROM.update(EE_DBG_ADDR, dbgOn ? 0 : 0xDB); }
@@ -590,7 +605,7 @@ void handle(char* line) {
   }
   else if (!strcmp(cmd, "k")) startAction(ACT_TIPTOE, n);
   else if (!strcmp(cmd, "kp")) { clearQueue(); startRoutine(a1 ? atoi(a1) : 0); }   // K-pop 루틴 0~3
-  else Serial.println(F("? 명령: h i t save show w b l r u s m mj k kp p a v x off d / e z mute dist watch mode dbg eco"));
+  else Serial.println(F("? 명령: h i t save show w b l r u s m mj k kp p a v x off d / e z mute dist watch mode dbg eco safe"));
 }
 
 void readSerial() {
@@ -627,6 +642,7 @@ void setup() {
   debugBoot();
   demoAuto = (EEPROM.read(EE_DEMO_ADDR) == EE_DEMO_ON);
   ecoOn = (EEPROM.read(EE_ECO_ADDR) == EE_ECO_ON);
+  if (EEPROM.read(EE_SAFE_ADDR) == EE_SAFE_ON) safePct = constrain(EEPROM.read(EE_SAFE_ADDR + 1), 30, 100);
   loadTrims();
   uint8_t dv = EEPROM.read(EE_DOT_ADDR);
   if ((dv & 0xF0) == 0xD0) { dotRot = dv & 3; dotFlip = dv & 4; }
