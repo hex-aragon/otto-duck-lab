@@ -132,7 +132,7 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
       <div id="myBox" style="display:none;margin-top:8px" class="go">
         <label class="chk">BPM <input id="myBpm" type="number" min="60" max="200" step="0.1" style="width:70px"></label>
         <label class="chk">첫 박 <input id="myOff" type="number" min="0" step="10" style="width:70px">ms</label>
-        <button class="btn" id="myFile">🎵 음악 파일</button><input type="file" id="myPick" accept="audio/*" hidden>
+        <button class="btn" id="myFile">🎧 MP3 넣기</button><input type="file" id="myPick" accept="audio/*" hidden>
         <button class="btn" id="myMidi">🎼 MIDI 멜로디</button><input type="file" id="myMidiPick" accept=".mid,.midi,audio/midi" hidden>
         <span id="myMelBox" style="display:none;gap:6px;flex-wrap:wrap;align-items:center">
           <select id="myTrk" style="max-width:180px;padding:6px;border-radius:8px;background:#11131c;color:var(--fg);border:1px solid var(--stroke)"></select>
@@ -148,7 +148,7 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
   <div class="go">
     <button class="btn pri" id="play">▶ 다 같이 춤</button>
     <button class="btn" id="stop">■ 멈춤</button>
-    <button class="btn" id="spin">🌀 한 바퀴</button>
+    <button class="btn" id="spin">🌀 한 바퀴</button><button class="btn" id="kickAll">🦵 발차기</button>
     <button class="btn fold" id="fold">▾</button>
     <label class="chk"><input type="checkbox" id="music" checked> 폰·노트북 음악</label>
     <span id="status">가상 오또 3대로 미리 볼 수 있어요.</span>
@@ -179,8 +179,17 @@ const ROUTINES=[
 const MY=[
   {key:'redred',name:'REDRED',by:'CORTIS',vids:[{id:'U6BDbXIah-Y',label:'공식 MV'},{id:'kuVNutQeBBA',label:'안무 연습 (배우기 추천)'}]},
   {key:'neon',name:'NEON',by:'A2O LITE',vids:[{id:'D968qfUZMUE',label:'공식 영상'},{id:'xaiNQDAx7Ag',label:'인더스튜디오 퍼포먼스 (배우기 추천)'}]},
-  {key:'love',name:'연애의 조건',by:'BESTie',vids:[{id:'NPqtL1dtrlA',label:'MV (1theK)'},{id:'9pyZ8KY9Sak',label:'릴레이 댄스 (배우기 추천)'}]}];
-const myCfg=k=>Object.assign({bpm:120,off:0,sec:200,oct:0,shift:0},store.get('my.'+k,{}));
+  {key:'love',name:'연애의 조건',by:'BESTie',vids:[{id:'NPqtL1dtrlA',label:'MV (1theK)'},{id:'9pyZ8KY9Sak',label:'릴레이 댄스 (배우기 추천)'}]},
+  // 유명 K-pop: 곡마다 우리 안무 패턴(한 바퀴 · 킥 포함). 음악은 내 MP3 또는 유튜브 MV를 같이 틀기
+  {key:'gangnam',name:'강남스타일',by:'PSY',bpm:132,vids:[{id:'9bZkp7q19f0',label:'공식 MV'}],pat:[['shuffle',8],['bounce',4],['kick',4],['shuffle',8],['spin_l',4],['pose_l',2],['pose_r',2],['updown',8],['kick',4],['shuffle',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
+  {key:'dynamite',name:'Dynamite',by:'BTS',bpm:114,vids:[{id:'gdZLi9oWNZg',label:'공식 MV'}],pat:[['bounce',8],['swing',8],['spin_l',4],['pose_l',2],['pose_r',2],['wave',8],['kick',4],['bounce',4],['moonwalk_left',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
+  {key:'butter',name:'Butter',by:'BTS',bpm:110,vids:[{id:'WMweEpGlu_U',label:'공식 MV'}],pat:[['swing',8],['moonwalk_left',4],['moonwalk_right',4],['wave',8],['spin_l',4],['pose_l',2],['pose_r',2],['twist',4],['kick',4],['swing',4],['pose_r',2],['pose_l',2]]},
+  {key:'ddudu',name:'뚜두뚜두',by:'BLACKPINK',bpm:140,vids:[{id:'IHNzOHi8sJs',label:'공식 MV'}],pat:[['twist',8],['pose_l',2],['pose_r',2],['kick',4],['shuffle',8],['spin_l',4],['updown',4],['twist',4],['kick',4],['spin_r',4],['pose_l',2],['pose_r',2]]},
+  {key:'hypeboy',name:'Hype Boy',by:'NewJeans',bpm:100,vids:[{id:'11cta61wi0g',label:'공식 MV (퍼포먼스)'}],pat:[['bounce',8],['tiptoe',4],['kick',4],['swing',8],['pose_l',2],['pose_r',2],['spin_l',4],['bounce',4],['tiptoe',4],['kick',4],['pose_r',2],['pose_l',2]]},
+  {key:'apt',name:'APT.',by:'ROSÉ & Bruno Mars',bpm:149,vids:[{id:'ekr2nIex040',label:'공식 MV'}],pat:[['updown',8],['bounce',8],['spin_l',4],['kick',4],['shuffle',8],['pose_l',2],['pose_r',2],['updown',4],['spin_r',4],['kick',4],['pose_r',2],['pose_l',2]]},
+  {key:'lovedive',name:'LOVE DIVE',by:'IVE',bpm:118,vids:[{id:'Y8JFxS1HlDo',label:'공식 MV'}],pat:[['wave',8],['pose_l',2],['pose_r',2],['tiptoe',8],['spin_l',4],['swing',8],['kick',4],['wave',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
+  {key:'supershy',name:'Super Shy',by:'NewJeans',bpm:150,vids:[{id:'ArmDp-zijuc',label:'공식 MV'}],pat:[['tiptoe',8],['bounce',8],['spin_l',4],['kick',4],['tiptoe',4],['swing',8],['pose_l',2],['pose_r',2],['spin_r',4],['kick',4],['bounce',4]]}];
+const myCfg=k=>Object.assign({bpm:(MY.find(m=>m.key===k)||{}).bpm||120,off:0,sec:200,oct:0,shift:0},store.get('my.'+k,{}));
 const MY_PAT=[['bounce',8],['swing',8],['twist',4],['pose_l',2],['pose_r',2],['spin_l',8],['shuffle',8],['wave',4],['kick',4],
   ['tiptoe',8],['updown',4],['pose_r',2],['pose_l',2],['spin_r',8],['moonwalk_left',4],['moonwalk_right',4],['kick',4],['pose_l',2],['pose_r',2]];
 const realAct=a=>a==='spin_l'?'turn_left':a==='spin_r'?'turn_right':a;
@@ -219,7 +228,8 @@ const FORMS=[{id:'line',name:'일자'},{id:'v',name:'V자'},{id:'circle',name:'�
 function baseSegs(si,bpm,lenMs){ const beat=60000/bpm, out=[]; let t=0;
   if(si<SONGS.length){ for(const [act,b] of ROUTINES[si].steps){ out.push({act,start:t,dur:b*beat}); t+=b*beat; } return out; }
   const L=store.get('learn.'+MY[si-SONGS.length].key,null); if(L&&L.segs&&L.segs.length&&Math.abs(L.bpm-bpm)<0.5) return L.segs.map(x=>({...x}));
-  for(let j=0;t<lenMs-beat;j++){ const [act,b]=MY_PAT[j%MY_PAT.length], d=Math.min(b*beat,lenMs-t); out.push({act,start:t,dur:d}); t+=d; }
+  const pat=MY[si-SONGS.length].pat||MY_PAT;
+  for(let j=0;t<lenMs-beat;j++){ const [act,b]=pat[j%pat.length], d=Math.min(b*beat,lenMs-t); out.push({act,start:t,dur:d}); t+=d; }
   return out; }
 function segsFor(si,mode,k,n,bpm,lenMs){
   const beat=60000/bpm; let s=baseSegs(si,bpm,lenMs);
@@ -335,6 +345,7 @@ function play(opt={}){
 function stop(){ if(!show) return; clearInterval(show.timer); show.stopMusic&&show.stopMusic(); show=null; crew.forEach(m=>{ cmd(m,'x'); cmd(m,'a 100'); }); }
 // 🌀 다 같이 한 바퀴: 거울 방식이면 짝수 번은 반대로
 $('spin').onclick=()=>{ audio(); const d=6000; play({bpm:120,plans:k=>[{act:sel.mode==='mirror'&&k%2?'spin_r':'spin_l',start:sel.mode==='canon'?k*500:0,dur:d}]}); say('다 같이 한 바퀴~ 🌀'); };
+$('kickAll').onclick=()=>{ audio(); play({bpm:120,plans:k=>[{act:'kick',start:sel.mode==='canon'?k*400:0,dur:2400},{act:'kick',start:(sel.mode==='canon'?k*400:0)+2400,dur:2400}]}); say('다 같이 발차기! 🦵'); };
 $('play').onclick=()=>{ audio(); play(); };
 $('stop').onclick=()=>{ stop(); say('차렷!'); };
 
@@ -681,11 +692,12 @@ $('sMinus').onclick=()=>nudge(-20); $('sPlus').onclick=()=>nudge(20);
 { const last=store.get('ytLast',null); if(last) $('ytUrl').value='https://youtu.be/'+last; }
 
 // ═══════════ UI ═══════════
-const sel={song:store.get('song',0),mode:store.get('mode','mirror'),form:store.get('form','v')};
+const sel={song:store.get('song',SONGS.length+3),mode:store.get('mode','mirror'),form:store.get('form','v')};
 function chips(id,list,key,label){ const el=$(id); el.innerHTML=list.map((x,i)=>`<button class="chip" data-v="${x.id??i}">${label(x,i)}</button>`).join('');
   const mark=()=>el.querySelectorAll('.chip').forEach(c=>c.classList.toggle('sel',String(sel[key])===c.dataset.v)); mark();
   el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{ sel[key]=key==='song'?+c.dataset.v:c.dataset.v; store.set(key,sel[key]); mark(); if(key==='form') place(); }); }
-function renderSongs(){ chips('songs',[...SONGS,...MY],'song',(s,i)=>i<SONGS.length?`${s.name}<small>${s.bpm} BPM</small>`:`💗 ${s.name}<small>${s.by}${store.get('learn.'+s.key,null)?' · 🎬 배움':''}</small>`);
+// K-pop · 내 노래를 앞에, 오또 오리지널(부저 멜로디 내장) 4곡은 뒤에. 번호(sel.song)는 그대로: 0~3 오리지널, 4~ 내 노래
+function renderSongs(){ chips('songs',[...MY.map((m,j)=>({...m,id:SONGS.length+j})),...SONGS.map((x,i)=>({...x,id:i}))],'song',s=>s.id<SONGS.length?`${s.name}<small>오리지널 · ${s.bpm} BPM</small>`:`${s.pat?'🔥':'💗'} ${s.name}<small>${s.by}${store.get('learn.'+s.key,null)?' · 🎬 배움':''}</small>`);
   document.querySelectorAll('#songs .chip').forEach(c=>c.addEventListener('click',myShow)); }
 renderSongs();
 function myShow(){ const my=sel.song>=SONGS.length?MY[sel.song-SONGS.length]:null; $('myBox').style.display=my?'flex':'none'; if(!my) return;
@@ -701,7 +713,7 @@ const curMy=()=>MY[sel.song-SONGS.length];
 const saveMy=(patch)=>{ const k=curMy().key; store.set('my.'+k,Object.assign(myCfg(k),patch)); myShow(); };
 myShow();
 $('myVid').onclick=async()=>{ const i=sel.song-SONGS.length; $('lSong').value=i; openSheet('learn',true); showVids(); drawTL(); if(canScreen) getPose().catch(()=>{});
-  const L=store.get('learn.'+MY[i].key,null), id=L&&L.src.type==='yt'?L.src.id:MY[i].vids[1].id; $('ytUrl').value='https://youtu.be/'+id; await loadYT(id); };
+  const L=store.get('learn.'+MY[i].key,null), id=L&&L.src.type==='yt'?L.src.id:MY[i].vids[MY[i].vids.length-1].id; $('ytUrl').value='https://youtu.be/'+id; await loadYT(id); };
 // 폰: 아래 패널 접기 (기억)
 const setFold=v=>{ $('bottom').classList.toggle('min',v); $('fold').textContent=v?'▴':'▾'; store.set('fold',v); };
 $('fold').onclick=()=>setFold(!$('bottom').classList.contains('min')); setFold(store.get('fold',false));
