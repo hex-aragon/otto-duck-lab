@@ -303,15 +303,25 @@ function renderCrew(){
   $('crewN').textContent=crew.length;
   $('mems').innerHTML=crew.map((m,k)=>`<div class="mem" data-id="${m.id}">
     <span class="dot" style="background:#${m.color.toString(16).padStart(6,'0')}"></span>
-    <div><div class="nm">${k+1}. ${m.name}${k===vocalIdx()?' 🎤':''}</div><div class="st ${m.on?'on':''}">${m.kind==='sim'?'화면 속 오또':m.on?'연결됨 · 9600':'끊김'}</div></div>
+    <div><div class="nm">${k+1}. ${m.name}${k===vocalIdx()?' 🎤':''}</div><div class="st ${m.on?'on':''}">${m.kind==='sim'?'화면 속 오또':!m.on?'끊김':(m.via||'')+' · '+(m.rx?'대답 OK ✅'+(m.mv?' · '+m.mv:''):'대답 없음 ⚠')}</div></div>
     <button class="btn x" data-rm="${m.id}">빼기</button>
     ${m.kind==='real'?`<div class="row2">앞당기기 <input type="range" min="0" max="300" step="10" value="${m.lead}" data-lead="${m.id}"> <span>${m.lead}ms</span>
-      <button class="btn" data-ping="${m.id}">💗 확인</button></div>`:''}
+      <button class="btn" data-ping="${m.id}">💗 확인</button> <button class="btn" data-test="${m.id}">🕺 춤 시험</button></div>
+      ${m.log&&m.log.length?`<div class="st" style="font-size:11px;opacity:.75;white-space:pre-wrap">${m.log.slice(-3).map(x=>x.replace(/</g,'&lt;')).join('\n')}</div>`:''}`:''}
   </div>`).join('')||'<div class="st" style="padding:8px 4px;color:var(--dim)">아직 없어요.</div>';
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeMember(crew.find(m=>m.id==b.dataset.rm)));
   document.querySelectorAll('[data-lead]').forEach(r=>r.oninput=()=>{ const m=crew.find(x=>x.id==r.dataset.lead), k=crew.indexOf(m); m.lead=+r.value; r.nextElementSibling.textContent=m.lead+'ms'; store.set('lead'+k,m.lead); });
   document.querySelectorAll('[data-ping]').forEach(b=>b.onclick=()=>{ const m=crew.find(x=>x.id==b.dataset.ping); cmd(m,'e heart'); cmd(m,'n 1319 120'); });
+  document.querySelectorAll('[data-test]').forEach(b=>b.onclick=()=>testDance(crew.find(m=>m.id==b.dataset.test)));
 }
+// 🕺 춤 시험: 통통 2.5초 → 오또가 "> bounce" 라고 대답하면 명령이 닿은 것
+function testDance(m){ if(!m||!m.on) return; const t0=performance.now(); m.saw=''; cmd(m,'bpm 120'); cmd(m,'a 100'); cmd(m,'dn 10 2500');
+  status(m.name+': 춤 시험 보냄 (통통 2.5초)…');
+  setTimeout(()=>{ if(/bounce/.test(m.saw)) status(m.name+': ✅ 춤 명령이 오또에 닿았어요 — 오또가 통통 뛰고 있어야 해요. 안 움직이면 서보 전원(건전지)을 확인해 주세요.');
+    else if(m.rx>t0) status(m.name+': 대답은 오는데 춤 명령을 모른대요 — 오또에 otto_nano_walk 최신 펌웨어를 다시 올려야 해요.');
+    else status(m.name+': ⚠ 오또가 명령을 못 받았어요. '+noReply(m)); },1600); }
+const noReply=m=>m.via==='USB'?'USB 케이블과 블루투스 모듈(D0·D1)이 같이 꽂혀 있으면 USB 명령이 막혀요 → 블루투스 모듈을 빼거나, 케이블 대신 블루투스로 연결하세요.'
+  :'블루투스로 대답이 안 와요 → USB 케이블이 꽂혀 있으면 빼 보세요, 오또 전원(재부팅) 확인, 모듈 선 TX→D0 · RX→D1, 목록에서 다른 COM(나가는 포트)을 골랐는지 확인.';
 const vocalIdx=()=>{ const i=crew.findIndex(m=>m.kind==='real'&&m.on); return i; };
 async function cmd(m,c){ if(m.kind!=='real'||!m.on) return; m.q=(m.q||Promise.resolve()).then(()=>m.write(enc.encode(c+'\n'))).catch(e=>{ m.on=false; renderCrew(); status(m.name+' 보내기 실패: '+e.message); }); }
 
@@ -337,14 +347,17 @@ async function connectReal(bt){
     m.port=port; m.on=true; m.close=()=>port.close();
     const dec=new TextDecoderStream(); port.readable.pipeTo(dec.writable).catch(()=>{}); const rd=dec.readable.getReader(); let buf='';
     (async()=>{ try{ for(;;){ const {value,done}=await rd.read(); if(done) break; buf+=value; let i;
-      while((i=buf.indexOf('\n'))>=0){ const l=buf.slice(0,i).trim(); buf=buf.slice(i+1);
+      while((i=buf.indexOf('\n'))>=0){ const l=buf.slice(0,i).trim(); buf=buf.slice(i+1); if(!l) continue;
+        const first=!m.rx; m.rx=performance.now();
+        if(!l.startsWith('#')){ m.saw=(m.saw||'')+l+'\n'; (m.log=m.log||[]).push(l); if(m.log.length>6) m.log.shift(); const v=l.match(/전압 (\d+)mV/); if(v) m.mv=(v[1]/1000).toFixed(2)+'V'; renderCrew(); } else if(first) renderCrew();
         if(l.startsWith('#A ')){ const n=l.slice(3).split(' ').map(Number); if(n.slice(0,4).every(Number.isFinite)){ m.ang=n.slice(0,4); m.lastA=performance.now(); } }
         else if(l.startsWith('#B ')) status(m.name+' 재시작됨 (전원 확인)'); } } }
       catch(e){} m.on=false; renderCrew(); status(m.name+' 연결 끊김'); })();
-    m.via=bt?'블루투스':'USB'; renderCrew(); say(m.name+' 크루 합류! 💗'); cmd(m,'e heart');
-    // 진단: 3초 안에 각도 줄(#A)이 안 오면 알려 줌
-    const t0=performance.now(); setTimeout(()=>{ if(!(m.lastA>t0)) status(`${m.name}: 연결은 됐는데 대답이 없어요 — 오또 전원 · 펌웨어(otto_nano_walk) · 블루투스면 모듈 TX→D0 · RX→D1 선 확인, dbg off면 "dbg on"`);
-      else status(`${m.name} 연결 OK · ${m.via} · 대답 받는 중`); },3000);
+    m.via=bt?'블루투스':'USB'; renderCrew(); say(m.name+' 크루 합류! 💗'); cmd(m,'e heart'); cmd(m,'dbg');   // dbg(인자 없음) → "> 디버그 기록 …, 지금 전압 …mV" 대답
+    if(crew.filter(x=>x.kind==='real'&&x.on).length>1&&crew.some(x=>x.via==='USB')&&crew.some(x=>x.via==='블루투스')) status('⚠ 같은 오또를 USB와 블루투스로 두 번 연결했다면 하나만 남기세요 (명령이 부딪쳐요)');
+    // 진단: 3초 안에 아무 대답도 없으면 → 명령이 오또에 안 닿는 것
+    const t0=performance.now(); setTimeout(()=>{ if(!(m.rx>t0)){ status(`${m.name}: 연결은 됐는데 오또가 대답을 안 해요 — ${noReply(m)}`); renderCrew(); }
+      else status(`${m.name} 연결 OK · ${m.via} · 명령이 닿아요${m.mv?' · 전압 '+m.mv:''} — 곡 카드를 누르면 같이 춤춰요`); },3000);
   }catch(e){ status('오또 연결 실패: '+whyFail(e,bt)); say('연결이 안 됐어 — 아래 글을 봐 줘'); }
 }
 $('addSim').onclick=()=>{ const m=addMember('sim'); if(m) say(m.name+' 등장!'); };
