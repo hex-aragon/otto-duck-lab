@@ -118,6 +118,8 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
 .pane{display:none}.pane.sel{display:block}
 .keys,.songrow{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px;-webkit-overflow-scrolling:touch}
 .keys::-webkit-scrollbar{display:none}
+.keys{cursor:grab;user-select:none;-webkit-user-select:none;scroll-snap-type:none} .keys.drag{cursor:grabbing} .keys.drag .key,.keys.drag .tile{pointer-events:none}
+.keys{mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent)}
 .key{flex:0 0 auto;min-width:64px;height:54px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:700;scroll-snap-align:start;transition:transform .12s,background .12s}
 .key i{font-style:normal;font-size:19px;line-height:1.1}
 .key:hover{background:rgba(255,255,255,.14)} .key:active{transform:scale(.94)}
@@ -934,6 +936,15 @@ let stT=0; function status(t){ $('status').textContent=t; clearTimeout(stT); if(
 // ═══════════ 아래 독: 탭 · 🕹 동작 · 🔔 소리·표정 ═══════════
 const setTab=p=>{ document.querySelectorAll('.dtab').forEach(b=>b.classList.toggle('sel',b.dataset.p===p)); document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('sel',x.dataset.p===p)); store.set('tab',p); };
 document.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>setTab(b.dataset.p)); setTab(store.get('tab','dance'));
+// 버튼 줄 끌어서 돌리기: 마우스로 잡고 좌우로 끌기 · 마우스 휠(위아래)도 좌우로. 폰은 손가락으로 그냥 밀면 됨
+document.querySelectorAll('.keys').forEach(el=>{ let x0=0,s0=0,down=false,moved=false;
+  el.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'||e.button!==0) return; down=true; moved=false; x0=e.clientX; s0=el.scrollLeft; });
+  addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-x0; if(!moved&&Math.abs(dx)>6){ moved=true; el.classList.add('drag'); }
+    if(moved){ el.scrollLeft=s0-dx; e.preventDefault(); } });
+  addEventListener('pointerup',()=>{ if(!down) return; down=false; el.classList.remove('drag'); if(moved) setTimeout(()=>moved=false,0); });
+  el.addEventListener('click',e=>{ if(moved){ e.stopPropagation(); e.preventDefault(); } },true);   // 끈 다음엔 버튼이 눌리지 않게
+  el.addEventListener('dragstart',e=>e.preventDefault());
+  el.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&el.scrollWidth>el.clientWidth){ el.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false}); });
 // 기본 동작: 누르면 크루 전체(진짜 + 가상)가 그 동작. 같은 버튼 또는 ■ = 차렷
 const MOVES=[['walk_fwd','⬆️','앞으로',4000],['walk_back','⬇️','뒤로',4000],['turn_left','↩️','왼쪽',4000],['turn_right','↪️','오른쪽',4000],['spin_l','🌀','한 바퀴',6000],
   ['bounce','🐰','통통',4000],['updown','↕️','위아래',4000],['swing','🎐','흔들',4000],['tiptoe','🩰','까치발',4000],['wave','🌊','웨이브',4000],['twist','🌪️','트위스트',4000],
