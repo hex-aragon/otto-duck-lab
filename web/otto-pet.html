@@ -74,7 +74,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @keyframes bl{50%{opacity:.25}}
 @media (max-width:720px){#stats{display:none}}
 #deck{left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(980px,calc(100vw - 20px));padding:10px;display:grid;gap:8px}
-.songs{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:8px;overflow-x:auto;scrollbar-width:none}
+.songs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.songs .song{scroll-snap-align:start}
+.song .tag{position:absolute;right:10px;top:9px;font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;background:rgba(0,0,0,.28)}
 .songs::-webkit-scrollbar{display:none}
 .song{position:relative;text-align:left;padding:12px 12px 10px;border-radius:14px;min-height:74px;overflow:hidden;border:1px solid var(--stroke);transition:transform .15s;color:#fff}
 .song:hover{transform:translateY(-2px)}
@@ -84,6 +86,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .song.playing{outline:2px solid #fff;box-shadow:0 0 26px rgba(255,255,255,.25)}
 .s0{background:linear-gradient(135deg,#ff5fa2,#ff9a5c)} .s1{background:linear-gradient(135deg,#5b4bff,#22c7ff)}
 .s2{background:linear-gradient(135deg,#ff7ad9,#b07bff)} .s3{background:linear-gradient(135deg,#1f2a5c,#6a4cff)}
+.k0{background:linear-gradient(135deg,#00b4d8,#0077ff)} .k1{background:linear-gradient(135deg,#7b2ff7,#f107a3)} .k2{background:linear-gradient(135deg,#f9c80e,#f86624)} .k3{background:linear-gradient(135deg,#111,#e0218a)}
+.k4{background:linear-gradient(135deg,#6fd3ff,#3a7bd5)} .k5{background:linear-gradient(135deg,#ff2d55,#ff9500)} .k6{background:linear-gradient(135deg,#a18cd1,#fbc2eb)} .k7{background:linear-gradient(135deg,#43e97b,#38f9d7)}
 .s4{background:linear-gradient(135deg,#e8173a,#ff6a3d 55%,#ffd23f)} .s4.empty{background:repeating-linear-gradient(135deg,#1a1d2b 0 10px,#22263a 10px 20px)}
 #midiDrawer select{width:100%;padding:9px;border-radius:10px;background:#11131c;color:var(--fg);border:1px solid var(--stroke)}
 .moves{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
@@ -97,7 +101,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 #fab{right:14px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 150px);display:grid;gap:8px}
 .fab{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:19px;position:relative}
 .fab em{position:absolute;top:-4px;right:-4px;font-style:normal;font-size:10.5px;font-weight:800;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--pink);display:grid;place-items:center}
-@media (max-width:720px){ #wSub{display:none} #connBtn{white-space:nowrap} .brand{padding:7px 10px;gap:8px} .brand b{letter-spacing:.08em} #fab{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 170px)} .songs{grid-template-columns:repeat(5,150px)} .brand .pills{display:none} }
+@media (max-width:720px){ #wSub{display:none} #connBtn{white-space:nowrap} .brand{padding:7px 10px;gap:8px} .brand b{letter-spacing:.08em} #fab{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 170px)} .songs{grid-auto-columns:150px} .brand .pills{display:none} }
 .drawer{position:fixed;z-index:15;top:0;right:0;bottom:0;width:min(420px,100vw);padding:18px 16px;display:grid;grid-template-rows:auto 1fr;gap:12px;
   background:rgba(12,13,19,.92);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-left:1px solid var(--stroke);transform:translateX(102%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .drawer.show{transform:none}
@@ -188,7 +192,7 @@ pre{margin:0;max-height:220px;overflow:auto;font-size:11.5px;color:var(--muted);
   <div class="songs" id="songs"></div>
   <div class="moves">
     <button class="mv" data-c="w 4">▲ 앞</button><button class="mv" data-c="b 4">▼ 뒤</button><button class="mv" data-c="l 3">◀ 턴</button><button class="mv" data-c="r 3">턴 ▶</button>
-    <button class="mv" data-c="mj 10">🕺 빌리진</button><button class="mv" data-c="s 4">↔ 스윙</button><button class="mv" data-c="k 4">🩰 까치발</button><button class="mv" data-c="u 4">⬆⬇ 업다운</button>
+    <button class="mv" data-c="mj 10">🕺 빌리진</button><button class="mv" data-c="s 4">↔ 스윙</button><button class="mv" data-c="k 4">🩰 까치발</button><button class="mv" data-c="u 4">⬆⬇ 업다운</button><button class="mv" data-c="l 8">🌀 한 바퀴</button><button class="mv" data-c="dn 16 2400">🦵 발차기</button>
     <button class="mv" data-c="e heart">💗 하트</button><button class="mv" data-c="d">🎬 랜덤 무대</button><button class="mv stop" data-c="x">■ 멈춤</button>
   </div>
 </div>
@@ -204,7 +208,7 @@ pre{margin:0;max-height:220px;overflow:auto;font-size:11.5px;color:var(--muted);
 <aside class="drawer" id="midiDrawer">
   <header><b>🎵 내 노래 · MP3 · MIDI</b><button class="btn" data-close>닫기</button></header>
   <div class="body">
-    <div class="card"><b>🎧 원곡 MP3 (스피커로)</b><div class="muted" id="aInfo">MP3를 넣으면 원곡이 스피커로 나오고, 오또가 박자를 찾아 맞춰 춤춰요.</div>
+    <div class="card"><b id="aTitle">🎧 원곡 MP3 (스피커로)</b><div class="muted" id="aInfo">MP3를 넣으면 원곡이 스피커로 나오고, 오또가 박자를 찾아 맞춰 춤춰요.</div>
       <div class="row"><button class="btn" id="aPick">📂 MP3 고르기</button><button class="btn" id="aDel" style="display:none">✕ 빼기</button></div>
       <input type="file" id="aFile" accept="audio/*,.mp3" hidden>
       <div class="row" id="aOffRow" style="display:none"><label class="muted">첫 박</label><input id="aOff" type="number" min="0" step="10" style="width:90px;padding:8px;border-radius:10px;background:#11131c;color:var(--fg);border:1px solid var(--stroke)"><span class="muted">ms</span>
@@ -264,7 +268,10 @@ const enc=new TextEncoder();
 
 // ═══════════ 펌웨어와 같은 표 ═══════════
 const ACTIONS=['home','walk_fwd','walk_back','turn_left','turn_right','updown','swing','moonwalk_left','moonwalk_right','tiptoe','bounce','wave','twist','shuffle','pose_l','pose_r','kick'];
-const ACT_KO={home:'쉬는 중',walk_fwd:'앞으로',walk_back:'뒤로',turn_left:'왼쪽 턴',turn_right:'오른쪽 턴',updown:'업다운',swing:'스윙',moonwalk_left:'문워크',moonwalk_right:'문워크',tiptoe:'까치발',bounce:'바운스',wave:'웨이브',twist:'트위스트',shuffle:'셔플',pose_l:'포인트 포즈',pose_r:'포인트 포즈',kick:'킥'};
+const ACT_KO={home:'쉬는 중',walk_fwd:'앞으로',walk_back:'뒤로',turn_left:'왼쪽 턴',turn_right:'오른쪽 턴',updown:'업다운',swing:'스윙',moonwalk_left:'문워크',moonwalk_right:'문워크',tiptoe:'까치발',bounce:'바운스',wave:'웨이브',twist:'트위스트',shuffle:'셔플',pose_l:'포인트 포즈',pose_r:'포인트 포즈',kick:'킥',spin_l:'한 바퀴',spin_r:'한 바퀴'};
+// 한 바퀴(spin)는 펌웨어에선 제자리 턴을 길게 (dn 3/4), 화면에선 몸 전체를 360° 돌림
+const realAct=a=>a==='spin_l'?'turn_left':a==='spin_r'?'turn_right':a;
+let spinRot=0;
 const FACES=[[0,0,0,0,0,0,0,0],[0,0x66,0x66,0x66,0,0,0x3C,0],[0,0,0,0x66,0,0,0x3C,0],[0,0x66,0x66,0,0,0x42,0x3C,0],
  [0,0x66,0x99,0,0,0x7E,0x3C,0],[0,0x66,0x66,0,0,0x3C,0x42,0],[0,0x66,0x66,0,0x18,0x24,0x24,0x18],[0,0x66,0xFF,0xFF,0x7E,0x3C,0x18,0],
  [0x18,0x3C,0x7E,0xDB,0x18,0x18,0x18,0x18],[0x18,0x18,0x18,0x18,0xDB,0x7E,0x3C,0x18],[0x10,0x30,0x60,0xFF,0xFF,0x60,0x30,0x10],
@@ -499,7 +506,7 @@ function frame(now){
   tiltG.rotation.set(($('flipP').checked?-1:1)*tiltCur.p*Math.PI/180,0,-($('flipR').checked?-1:1)*tiltCur.r*Math.PI/180);
   lift.position.y=0; place.updateMatrixWorld(true);
   let minY=1e9; feet.forEach(f=>{ box.setFromObject(f); minY=Math.min(minY,box.min.y); }); lift.position.y=0.12-minY;
-  place.rotation.y=(nuSeen&&now-nuSeen<2000)?(($('flipY').checked?-1:1)*(yawRaw-zero.y)*Math.PI/180):0;
+  place.rotation.y=(nuSeen&&now-nuSeen<2000)?(($('flipY').checked?-1:1)*(yawRaw-zero.y)*Math.PI/180):(source!=='otto'?spinRot:0);
   const look=Math.sin(now/1700)*0.05; eyes.forEach(e=>{ e.iris.position.x=look; e.iris.position.y=Math.sin(now/2300)*0.03; });
   const blink=(now%4200)<120; eyes.forEach(e=>e.g.scale.y=blink?0.15:1);
   const bpm=routine?routine.bpm:120, beat=routine?((now-routine.t0)/(60000/bpm))%1:0;
@@ -606,12 +613,25 @@ $('cNuBle').onclick=async()=>{
 $('cSim').onclick=$('pSim').onclick=e=>{ e&&e.stopPropagation&&e.stopPropagation(); source='sim'; pill('pSim',true); closePops(); say('미리 보기 모드! 아래 무대를 골라 봐'); if(!ottoPub) useSoftOtto(); };
 async function send(c){
   audio();
+  if(midiStop&&!c.startsWith('e ')){ midiStop(c!=='x'); endRoutineView(); }   // 무대 중에 다른 동작 · 멈춤을 누르면 원곡 · 무대도 멈춤
   if(source==='otto'&&ottoWrite){ try{ await ottoWrite(enc.encode(c+'\n')); log('> '+c);}catch(e){log('보내기 실패: '+e.message);} return; }
   if(source!=='sim'){ source='sim'; pill('pSim',true); if(!ottoPub) useSoftOtto(); }
   simCommand(c);
 }
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>send(b.dataset.c));
-$('songs').innerHTML=SONGS.map((s,i)=>`<button class="song s${i}" data-song="${i}"><span class="bpm">${s.bpm} BPM</span><b>${s.name}</b><small>${ROUTINES[i].sub}</small></button>`).join('');
+// 유명 K-pop: 음원 · 멜로디는 없음(저작권). 원곡 MP3를 넣으면 그 노래 박자에 맞춰 곡마다 다른 안무(한 바퀴 · 킥 포함)
+const KPOP=[
+  {key:'gangnam',name:'강남스타일',by:'PSY',bpm:132,pat:[['shuffle',8],['bounce',4],['kick',4],['shuffle',8],['spin_l',4],['pose_l',2],['pose_r',2],['updown',8],['kick',4],['shuffle',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
+  {key:'dynamite',name:'Dynamite',by:'BTS',bpm:114,pat:[['bounce',8],['swing',8],['spin_l',4],['pose_l',2],['pose_r',2],['wave',8],['kick',4],['bounce',4],['moonwalk_left',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
+  {key:'butter',name:'Butter',by:'BTS',bpm:110,pat:[['swing',8],['moonwalk_left',4],['moonwalk_right',4],['wave',8],['spin_l',4],['pose_l',2],['pose_r',2],['twist',4],['kick',4],['swing',4],['pose_r',2],['pose_l',2]]},
+  {key:'ddudu',name:'뚜두뚜두',by:'BLACKPINK',bpm:140,pat:[['twist',8],['pose_l',2],['pose_r',2],['kick',4],['shuffle',8],['spin_l',4],['updown',4],['twist',4],['kick',4],['spin_r',4],['pose_l',2],['pose_r',2]]},
+  {key:'hypeboy',name:'Hype Boy',by:'NewJeans',bpm:100,pat:[['bounce',8],['tiptoe',4],['kick',4],['swing',8],['pose_l',2],['pose_r',2],['spin_l',4],['bounce',4],['tiptoe',4],['kick',4],['pose_r',2],['pose_l',2]]},
+  {key:'apt',name:'APT.',by:'ROSÉ & Bruno Mars',bpm:149,pat:[['updown',8],['bounce',8],['spin_l',4],['kick',4],['shuffle',8],['pose_l',2],['pose_r',2],['updown',4],['spin_r',4],['kick',4],['pose_r',2],['pose_l',2]]},
+  {key:'lovedive',name:'LOVE DIVE',by:'IVE',bpm:118,pat:[['wave',8],['pose_l',2],['pose_r',2],['tiptoe',8],['spin_l',4],['swing',8],['kick',4],['wave',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
+  {key:'supershy',name:'Super Shy',by:'NewJeans',bpm:150,pat:[['tiptoe',8],['bounce',8],['spin_l',4],['kick',4],['tiptoe',4],['swing',8],['pose_l',2],['pose_r',2],['spin_r',4],['kick',4],['bounce',4]]}];
+let KSEL=null; const AUDS={};   // 지금 고른 K-pop 곡 · 곡마다 넣은 MP3 (이 탭에서만)
+$('songs').innerHTML=KPOP.map((k,i)=>`<button class="song k${i}" data-kpop="${i}"><span class="bpm">${k.bpm} BPM</span><b>${k.name}</b><small>${k.by}</small><span class="tag" data-ktag="${i}">MP3 넣기</span></button>`).join('')
+  +SONGS.map((s,i)=>`<button class="song s${i}" data-song="${i}"><span class="bpm">${s.bpm} BPM</span><b>${s.name}</b><small>오또 오리지널 · ${ROUTINES[i].sub}</small></button>`).join('');
 document.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>send('kp '+b.dataset.song));
 $('songs').insertAdjacentHTML('beforeend','<button class="song s4 empty" id="mCard"><span class="bpm">MIDI</span><b>🎵 내 노래</b><small>MP3 · MIDI 넣으면 춤춰요</small></button>');
 
@@ -619,8 +639,12 @@ $('songs').insertAdjacentHTML('beforeend','<button class="song s4 empty" id="mCa
 // 펌웨어: n <Hz> <ms> 음 하나 · bpm <n> 박자 · dn <동작 번호> <ms> 차렷 없이 다음 동작
 let MIDI=null, midiStop=null;
 const hzOf=m=>440*Math.pow(2,(m-69)/12);
-$('mCard').onclick=()=>{ closeDrawers(); $('midiDrawer').classList.add('show'); };
-const songName=()=>AUD?AUD.name:MIDI?MIDI.fileName:'';
+$('mCard').onclick=()=>{ closeDrawers(); if(KSEL){ KSEL=null; AUD=null; ENV=null; audUi(); } $('midiDrawer').classList.add('show'); };
+// K-pop 카드: 그 곡 MP3를 이미 넣었으면 바로 무대, 아니면 MP3 고르기
+document.querySelectorAll('[data-kpop]').forEach(b=>b.onclick=()=>{ const k=KPOP[+b.dataset.kpop]; audio(); KSEL=k;
+  if(AUDS[k.key]){ AUD=AUDS[k.key].buf; ENV=AUDS[k.key].env; $('mBpm').value=AUDS[k.key].bpm; $('aOff').value=AUDS[k.key].off; audUi(); $('mPlay').click(); return; }
+  AUD=null; ENV=null; audUi(); closeDrawers(); $('midiDrawer').classList.add('show'); say(`${k.by} ${k.name} 원곡 MP3를 골라 줘 🎧`); $('aFile').click(); });
+const songName=()=>KSEL&&AUD?KSEL.name:AUD?AUD.name:MIDI?MIDI.fileName:'';
 function songCard(){ const n=songName(), bpm=$('mBpm').value; $('mPlay').disabled=!n; if(!n) return;
   $('mCard').classList.remove('empty'); $('mCard').querySelector('b').textContent=(AUD?'🎧 ':'🎵 ')+n;
   $('mCard').querySelector('small').textContent=(AUD&&MIDI?'원곡 + 부저 멜로디':AUD?'원곡 MP3':'MIDI')+' · 다시 누르면 설정'; $('mCard').querySelector('.bpm').textContent=bpm+' BPM'; }
@@ -639,15 +663,18 @@ function beatsOf(env){
   let fine=bpm, fv=-1, fp=0; for(let b=bpm*0.97;b<=bpm*1.03;b+=0.05){ const [v,p]=comb(6000/b); if(v>fv){ fv=v; fine=b; fp=p; } }
   const per=6000/fine; let bj=0,bv=-1; for(let j=0;j<4;j++){ let c=0; for(let t=fp+j*per;t<on.length;t+=4*per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bj=j; } }
   return {bpm:Math.round(fine*10)/10,off:Math.round((fp+bj*per)*10)}; }
-function audUi(){ const on=!!AUD; $('aDel').style.display=$('aOffRow').style.display=on?'':'none'; $('aBuzzRow').style.display=on&&MIDI?'':'none';
+function audUi(){ const on=!!AUD; $('aTitle').textContent=KSEL?`🎧 ${KSEL.by} · ${KSEL.name} 원곡 MP3`:'🎧 원곡 MP3 (스피커로)'; $('aDel').style.display=$('aOffRow').style.display=on?'':'none'; $('aBuzzRow').style.display=on&&MIDI?'':'none';
   $('aInfo').textContent=on?`${AUD.name} · ${Math.round(AUD.duration)}초 · 박자를 찾았어요. 틀리면 BPM · 첫 박을 고치거나 탭`:'MP3를 넣으면 원곡이 스피커로 나오고, 오또가 박자를 찾아 맞춰 춤춰요.'; songCard(); }
 $('aPick').onclick=()=>$('aFile').click();
 $('aFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; $('aInfo').textContent='듣는 중… 박자 찾기';
   try{ const buf=await audio().decodeAudioData(await f.arrayBuffer()); buf.name=f.name.replace(/\.[^.]+$/,''); ENV=await envOf(buf); AUD=buf;
-    const b=beatsOf(ENV); $('mBpm').value=b.bpm; $('aOff').value=b.off; audUi(); say(`${AUD.name} 박자 ${b.bpm} BPM 같아! 🎧`); }
+    const b=beatsOf(ENV); $('mBpm').value=b.bpm; $('aOff').value=b.off; audUi();
+    if(KSEL){ AUDS[KSEL.key]={buf,env:ENV,bpm:b.bpm,off:b.off}; const tag=document.querySelector(`[data-ktag="${KPOP.indexOf(KSEL)}"]`); if(tag) tag.textContent='🎧 준비됨';
+      say(`${KSEL.name} 박자 ${b.bpm} BPM! ▶ 무대 시작을 눌러`); } else say(`${AUD.name} 박자 ${b.bpm} BPM 같아! 🎧`); }
   catch(err){ $('aInfo').textContent='MP3를 못 읽었어요: '+err.message; } };
 $('aDel').onclick=()=>{ AUD=null; ENV=null; audUi(); if(!MIDI){ $('mCard').classList.add('empty'); $('mCard').querySelector('b').textContent='🎵 내 노래'; $('mCard').querySelector('small').textContent='MP3 · MIDI 넣으면 춤춰요'; $('mCard').querySelector('.bpm').textContent='MIDI'; } };
-$('mBpm').addEventListener('change',songCard);
+const keepK=()=>{ if(KSEL&&AUDS[KSEL.key]){ AUDS[KSEL.key].bpm=+$('mBpm').value; AUDS[KSEL.key].off=+$('aOff').value; } };
+$('mBpm').addEventListener('change',()=>{ songCard(); keepK(); }); $('aOff').addEventListener('change',keepK);
 // 박자 탭: 원곡을 틀어 두고 박마다 누르면 BPM만 고침 (첫 박은 숫자로)
 let taps=[]; $('aTap').onclick=()=>{ const t=performance.now(); if(taps.length&&t-taps[taps.length-1]>2000) taps=[]; taps.push(t);
   if(taps.length<4){ say('박자에 맞춰 '+(4-taps.length)+'번 더!'); return; }
@@ -681,6 +708,10 @@ function choreo(dens,bpm,style,total){ const bar=4*60/bpm, segs=[]; let k=0;
     if(k%4===3){ segs.push({act:'pose_l',start:t*1000,dur:bar*500},{act:'pose_r',start:t*1000+bar*500,dur:bar*500}); continue; }
     segs.push({act:pool[k%pool.length],start:t*1000,dur:bar*1000}); }
   return segs; }
+// 곡 패턴([동작, 박])을 노래 끝까지 되풀이
+function patSegs(pat,bpm,total){ const beat=60/bpm, segs=[]; let t=0;
+  for(let j=0;t<total-beat;j++){ const [act,b]=pat[j%pat.length], d=Math.min(b*beat,total-t); segs.push({act,start:t*1000,dur:d*1000}); t+=d; }
+  return segs; }
 function synthNote(a,dest,f,t,d,type,v){ const o=a.createOscillator(),g=a.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.01); g.gain.setValueAtTime(v,t+Math.max(0.01,d-0.03)); g.gain.linearRampToValueAtTime(0,t+d); o.connect(g); g.connect(dest); o.start(t); o.stop(t+d+0.02); return o; }
 $('mPlay').onclick=()=>{ if(!MIDI&&!AUD) return; if(midiStop) midiStop(); endRoutineView();
   const bpm=Math.max(40,Math.min(300,+$('mBpm').value||120)), live=source==='otto'&&ottoWrite;
@@ -693,7 +724,7 @@ $('mPlay').onclick=()=>{ if(!MIDI&&!AUD) return; if(midiStop) midiStop(); endRou
   if(AUD){ // 마디별 소리 세기 → 순위로 0~10 (조용한 마디는 부드럽게, 센 마디는 칼군무)
     const bar=4*60/bpm, e=[]; for(let t=0;t<total;t+=bar){ const a=Math.round((t+off)*100), b=Math.min(ENV.length,Math.round((t+bar+off)*100)); let s=0; for(let i=a;i<b;i++) s+=ENV[i]; e.push(b>a?s/(b-a):0); }
     const srt=e.slice().sort((x,y)=>x-y); dens=t=>{ const v=e[Math.floor(t/bar+1e-6)]||0; return Math.round(10*srt.indexOf(v)/Math.max(1,srt.length-1)); }; }
-  const segs=choreo(dens,bpm,$('mStyle').value,total);
+  const segs=KSEL&&AUD?patSegs(KSEL.pat,bpm,total):choreo(dens,bpm,$('mStyle').value,total);
   closeDrawers();
   // 소리: 원곡은 스피커 · 멜로디는 오또 연결이면 부저, 아니면 (원곡 없을 때만) 폰에서 부저 소리 흉내 · 반주는 체크하면
   const a=audio(), t0a=a.currentTime+0.35, master=a.createGain(); master.gain.value=0.35; master.connect(a.destination); const osc=[];
@@ -704,7 +735,7 @@ $('mPlay').onclick=()=>{ if(!MIDI&&!AUD) return; if(midiStop) midiStop(); endRou
       osc.push(synthNote(a,master,hzOf(n.midi),t0a+n.time,Math.min(2,n.duration),'triangle',0.05*n.velocity)); } });
   // 오또로 보낼 줄: 박자 → 동작 · 음
   const q=[]; if(live){ q.push({t:-300,c:'bpm '+bpm});
-    for(const s of segs) q.push({t:s.start,c:`dn ${ACTIONS.indexOf(s.act)} ${Math.round(s.dur+150)}`});
+    for(const s of segs) q.push({t:s.start,c:`dn ${ACTIONS.indexOf(realAct(s.act))} ${Math.round(s.dur+150)}`});
     for(const n of mel) q.push({t:n.time*1000,c:`n ${Math.round(hzOf(n.midi))} ${Math.max(30,Math.round(n.dur*1000-15))}`});
     q.push({t:total*1000+100,c:'x'}); q.sort((x,y)=>x.t-y.t); }
   const T0=performance.now()+350+off*1000; let qi=0, chain=Promise.resolve();
@@ -712,11 +743,11 @@ $('mPlay').onclick=()=>{ if(!MIDI&&!AUD) return; if(midiStop) midiStop(); endRou
     while(qi<q.length&&q[qi].t<=now+15){ const c=q[qi++].c; chain=chain.then(()=>ottoWrite(enc.encode(c+'\n'))).catch(()=>{}); if(c[0]!=='n') log('> '+c); } },10);
   routine={i:-1,bpm,t0:T0,segs,total:total*1000}; period=120000/bpm;
   if(!live){ source='sim'; pill('pSim',true); if(!ottoPub) useSoftOtto(); sim={act:'routine'}; }
-  document.querySelectorAll('.song').forEach(b=>b.classList.toggle('playing',b.id==='mCard'));
+  document.querySelectorAll('.song').forEach(b=>b.classList.toggle('playing',KSEL?b.dataset.kpop==String(KPOP.indexOf(KSEL)):b.id==='mCard'));
   $('now').classList.add('show'); $('nowName').textContent='♪ '+songName(); $('nowBpm').textContent=bpm+' BPM';
   rec.songs.push(songName().slice(0,24)); say(songName()+' 무대 시작! 🎤');
-  midiStop=()=>{ midiStop=null; clearInterval(timer); osc.forEach(o=>{try{o.stop();}catch(e){}}); try{ master.disconnect(); }catch(e){}
-    if(live&&qi<q.length) chain.then(()=>ottoWrite(enc.encode('x\n'))).catch(()=>{}); };
+  midiStop=quiet=>{ midiStop=null; clearInterval(timer); osc.forEach(o=>{try{o.stop();}catch(e){}}); try{ master.disconnect(); }catch(e){}
+    if(!quiet&&live&&qi<q.length) chain.then(()=>ottoWrite(enc.encode('x\n'))).catch(()=>{}); };
 };
 $('mStop').onclick=()=>{ closeDrawers(); send('x'); };
 
@@ -728,22 +759,25 @@ function simCommand(c){ const [cmd,arg]=c.split(' ');
   if(cmd==='e'){ const i=['off','eyes','blink','smile','happy','sad','surprise','heart'].indexOf(arg); if(i>=0){ drawFace(i); if(arg==='heart'){ P.happy=clamp(P.happy+4); beatPulse=1; } } return; }
   if(cmd==='kp'){ sim={act:'routine'}; beginRoutineView(Math.max(0,Math.min(3,+arg||0))); return; }
   if(cmd==='d'){ simCommand('kp '+Math.floor(Math.random()*4)); return; }
+  if(cmd==='dn'){ const a=ACTIONS[+arg]; if(!a||a==='home') return; endRoutineView(); sim={act:a,t0:performance.now(),dur:+c.split(' ')[2]||period*2}; drawFace(a==='kick'?6:4); setAction(a); if(a==='kick') say('발차기! 🦵'); return; }
   const a=SIMC[cmd]; if(!a) return; endRoutineView(); const n=+arg||4;
-  sim={act:a,t0:performance.now(),dur:cmd==='mj'?n*1000:n*period}; drawFace(a.startsWith('walk')?3:4); setAction(a);
+  sim={act:a,t0:performance.now(),dur:cmd==='mj'?n*1000:n*period,spin:(cmd==='l'||cmd==='r')&&n>=8?(cmd==='l'?1:-1):0}; drawFace(a.startsWith('walk')?3:4); setAction(a);
+  if(sim.spin) say('한 바퀴~ 🌀');
   if(cmd==='mj') say('빌리진~ 🕺'); }
 function simStep(now){
   let v;
   if(routine){ const t=now-routine.t0;
-    if(t<0){ for(let i=0;i<4;i++) tgtAng[i]=90; return; }   // 원곡 첫 박 전(전주)엔 차렷
-    if(t>=routine.total){ endRoutineView(); sim={act:'home'}; setAction('home'); drawFace(1); say('무대 끝! 박수 👏'); for(let i=0;i<4;i++) tgtAng[i]=90; return; }
-    const seg=routine.segs.find(s=>t<s.start+s.dur); if(action!==seg.act){ setAction(seg.act); drawFace(seg.act.startsWith('pose')?7:seg.act==='kick'?6:4); }
-    v=angAt(seg.act,t-seg.start,false); }
-  else if(sim.act==='home'){ for(let i=0;i<4;i++) tgtAng[i]=90; return; }
-  else { const t=now-sim.t0; if(t>=sim.dur){ sim={act:'home'}; setAction('home'); drawFace(1); return; } v=angAt(sim.act,t); }
+    if(t<0){ spinRot=0; for(let i=0;i<4;i++) tgtAng[i]=90; return; }   // 원곡 첫 박 전(전주)엔 차렷
+    if(t>=routine.total){ spinRot=0; endRoutineView(); sim={act:'home'}; setAction('home'); drawFace(1); say('무대 끝! 박수 👏'); for(let i=0;i<4;i++) tgtAng[i]=90; return; }
+    const seg=routine.segs.find(s=>t<s.start+s.dur), ra=realAct(seg.act); if(action!==ra){ setAction(ra); drawFace(seg.act.startsWith('pose')?7:seg.act==='kick'||seg.act.startsWith('spin')?6:4); }
+    spinRot=seg.act.startsWith('spin')?(seg.act==='spin_l'?1:-1)*2*Math.PI*(t-seg.start)/seg.dur:0;
+    v=angAt(ra,t-seg.start,false); }
+  else if(sim.act==='home'){ spinRot=0; for(let i=0;i<4;i++) tgtAng[i]=90; return; }
+  else { const t=now-sim.t0; if(t>=sim.dur){ sim={act:'home'}; spinRot=0; setAction('home'); drawFace(1); return; } spinRot=sim.spin?sim.spin*2*Math.PI*t/sim.dur:0; v=angAt(sim.act,t); }
   for(let i=0;i<4;i++) tgtAng[i]=v[i];
   if(!simStep.n||now-simStep.n>=100){ simStep.n=now; recLine('A',v.map(Math.round).join(' ')+' '+face); aCount++; }
 }
-function guess(now){ if(routine){ const t=now-routine.t0, seg=routine.segs.find(s=>t<s.start+s.dur); if(seg){ const v=angAt(seg.act,t-seg.start,false); for(let i=0;i<4;i++) tgtAng[i]=v[i]; return; } }
+function guess(now){ if(routine){ const t=now-routine.t0, seg=routine.segs.find(s=>t<s.start+s.dur); if(seg){ const v=angAt(realAct(seg.act),t-seg.start,false); for(let i=0;i<4;i++) tgtAng[i]=v[i]; return; } }
   const v=action==='home'?[90,90,90,90]:angAt(action,now-actT0); for(let i=0;i<4;i++) tgtAng[i]=v[i]; }
 
 // ═══════════ 솔라나 (devnet) ═══════════
