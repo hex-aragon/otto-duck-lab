@@ -202,18 +202,24 @@ pre{margin:0;max-height:220px;overflow:auto;font-size:11.5px;color:var(--muted);
 </aside>
 
 <aside class="drawer" id="midiDrawer">
-  <header><b>🎵 내 노래 · MIDI</b><button class="btn" data-close>닫기</button></header>
+  <header><b>🎵 내 노래 · MP3 · MIDI</b><button class="btn" data-close>닫기</button></header>
   <div class="body">
-    <div class="card"><b id="mName">아직 없음</b><div class="muted" id="mInfo">.mid 파일을 넣으면 멜로디는 오또 부저로, 춤은 박자에 맞춰 자동으로 짜요.</div>
+    <div class="card"><b>🎧 원곡 MP3 (스피커로)</b><div class="muted" id="aInfo">MP3를 넣으면 원곡이 스피커로 나오고, 오또가 박자를 찾아 맞춰 춤춰요.</div>
+      <div class="row"><button class="btn" id="aPick">📂 MP3 고르기</button><button class="btn" id="aDel" style="display:none">✕ 빼기</button></div>
+      <input type="file" id="aFile" accept="audio/*,.mp3" hidden>
+      <div class="row" id="aOffRow" style="display:none"><label class="muted">첫 박</label><input id="aOff" type="number" min="0" step="10" style="width:90px;padding:8px;border-radius:10px;background:#11131c;color:var(--fg);border:1px solid var(--stroke)"><span class="muted">ms</span>
+        <button class="btn" id="aTap">👆 박자 탭</button></div>
+      <label class="chk" id="aBuzzRow" style="display:none"><input type="checkbox" id="aBuzz" checked> 오또 부저로 MIDI 멜로디도 같이 (MIDI 0초 = MP3 0초)</label></div>
+    <div class="card"><b id="mName">MIDI 아직 없음</b><div class="muted" id="mInfo">.mid 파일을 넣으면 멜로디는 오또 부저로, 춤은 박자에 맞춰 자동으로 짜요.</div>
       <div class="row"><button class="btn" id="mPick">📂 MIDI 파일 고르기</button></div>
       <input type="file" id="mFile" accept=".mid,.midi,audio/midi" hidden></div>
     <div class="card"><b>멜로디 줄 (오또 부저)</b><select id="mTrack"></select>
       <div class="row"><label class="muted">높이</label><select id="mOct" style="width:auto"><option value="-2">2옥타브 내림</option><option value="-1">1옥타브 내림</option><option value="0" selected>자동</option><option value="1">1옥타브 올림</option><option value="2">2옥타브 올림</option></select></div>
       <div class="row"><label class="muted">춤 느낌</label><select id="mStyle" style="width:auto"><option value="auto" selected>자동 (음이 많으면 세게)</option><option value="power">강하게 · 칼군무</option><option value="cute">귀엽게 · 통통</option><option value="chill">부드럽게</option></select></div>
       <div class="row"><label class="muted">BPM</label><input id="mBpm" type="number" min="40" max="300" style="width:90px;padding:8px;border-radius:10px;background:#11131c;color:var(--fg);border:1px solid var(--stroke)"></div>
-      <label class="chk"><input type="checkbox" id="mAcc"> 폰 · 노트북 스피커로 반주도 같이 (멜로디 말고 나머지 줄)</label></div>
+      <label class="chk"><input type="checkbox" id="mAcc"> 폰 · 노트북 스피커로 반주도 같이 (멜로디 말고 나머지 줄 · MP3 없을 때)</label></div>
     <div class="row"><button class="btn pri" id="mPlay" disabled>▶ 무대 시작</button><button class="btn" id="mStop">■ 멈춤</button></div>
-    <div class="muted">MIDI는 이 브라우저 안에서만 읽어요. 저장소에 올리지 않아요. 노래 파일은 MuseScore(악보 → 내보내기 → MIDI)나 직접 만든 .mid를 쓰세요.</div>
+    <div class="muted">MP3 · MIDI는 이 브라우저 안에서만 읽어요. 어디에도 올리지 않아요. 노래 파일은 MuseScore(악보 → 내보내기 → MIDI)나 직접 만든 .mid를 쓰세요.</div>
   </div>
 </aside>
 
@@ -504,7 +510,7 @@ function frame(now){
   bloom.strength=0.45+0.3*beatPulse;
   ringMat.color.setHSL((now/6000)%1,0.85,0.6); ring2Mat.color.setHSL((now/6000+0.5)%1,0.85,0.6);
   antM.color.setHSL((now/3000)%1,0.9,0.55).multiplyScalar(1.6+beatPulse*2);
-  if(routine && source!=='replay') $('nowBar').style.width=(Math.min(1,(now-routine.t0)/routine.total)*100)+'%';
+  if(routine && source!=='replay') $('nowBar').style.width=(Math.max(0,Math.min(1,(now-routine.t0)/routine.total))*100)+'%';
   const pos=sparkGeo.attributes.position.array; for(let i=0;i<sparkN;i++){ pos[i*3+1]+=sparkSpd[i]*dt*(routine?2.2:0.6); if(pos[i*3+1]>9) pos[i*3+1]=0; } sparkGeo.attributes.position.needsUpdate=true;
   sparkMat.opacity=0.25+0.5*beatPulse*(routine?1:0);
   if(routine && $('stageCam').checked && !dragging){ const a=now/9000, R=Math.hypot(camera.position.x,camera.position.z); camera.position.x+=(Math.sin(a)*R-camera.position.x)*0.01; camera.position.z+=(Math.cos(a)*R-camera.position.z)*0.01; }
@@ -607,13 +613,45 @@ async function send(c){
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>send(b.dataset.c));
 $('songs').innerHTML=SONGS.map((s,i)=>`<button class="song s${i}" data-song="${i}"><span class="bpm">${s.bpm} BPM</span><b>${s.name}</b><small>${ROUTINES[i].sub}</small></button>`).join('');
 document.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>send('kp '+b.dataset.song));
-$('songs').insertAdjacentHTML('beforeend','<button class="song s4 empty" id="mCard"><span class="bpm">MIDI</span><b>🎵 내 노래</b><small>.mid 넣으면 오또가 불러요</small></button>');
+$('songs').insertAdjacentHTML('beforeend','<button class="song s4 empty" id="mCard"><span class="bpm">MIDI</span><b>🎵 내 노래</b><small>MP3 · MIDI 넣으면 춤춰요</small></button>');
 
 // ═══════════ 🎵 내 노래 (MIDI → 오또 부저 멜로디 + 박자 맞춘 자동 안무) ═══════════
 // 펌웨어: n <Hz> <ms> 음 하나 · bpm <n> 박자 · dn <동작 번호> <ms> 차렷 없이 다음 동작
 let MIDI=null, midiStop=null;
 const hzOf=m=>440*Math.pow(2,(m-69)/12);
-$('mCard').onclick=()=>{ closeDrawers(); $('midiDrawer').classList.add('show'); if(!MIDI) $('mFile').click(); };
+$('mCard').onclick=()=>{ closeDrawers(); $('midiDrawer').classList.add('show'); };
+const songName=()=>AUD?AUD.name:MIDI?MIDI.fileName:'';
+function songCard(){ const n=songName(), bpm=$('mBpm').value; $('mPlay').disabled=!n; if(!n) return;
+  $('mCard').classList.remove('empty'); $('mCard').querySelector('b').textContent=(AUD?'🎧 ':'🎵 ')+n;
+  $('mCard').querySelector('small').textContent=(AUD&&MIDI?'원곡 + 부저 멜로디':AUD?'원곡 MP3':'MIDI')+' · 다시 누르면 설정'; $('mCard').querySelector('.bpm').textContent=bpm+' BPM'; }
+// ── 🎧 MP3: 박자(BPM) · 첫 박 위치를 소리에서 찾음 (낮은 소리 세기 → 자기상관 → 빗살 맞추기) ──
+let AUD=null, ENV=null;
+async function envOf(buf){
+  const sr=buf.sampleRate, off=new OfflineAudioContext(1,buf.length,sr), src=off.createBufferSource(), lp=off.createBiquadFilter();
+  src.buffer=buf; lp.type='lowpass'; lp.frequency.value=180; src.connect(lp); lp.connect(off.destination); src.start(); const x=(await off.startRendering()).getChannelData(0);
+  const hop=sr/100, env=new Float32Array(Math.floor(x.length/hop)); for(let i=0;i<env.length;i++){ let e=0; const a=Math.round(i*hop), b=Math.round((i+1)*hop); for(let j=a;j<b;j++) e+=x[j]*x[j]; env[i]=Math.sqrt(e/(b-a)); }
+  return env; }
+function beatsOf(env){
+  const on=Array.from(env,(v,i)=>Math.max(0,v-(env[i-1]||0))), N=Math.min(on.length,9000);
+  let best=0,bl=50; for(let l=Math.round(6000/180);l<=Math.round(6000/70);l++){ let c=0; for(let i=0;i+l<N;i++) c+=on[i]*on[i+l]; if(c>best){ best=c; bl=l; } }
+  let bpm=6000/bl; while(bpm<85) bpm*=2; while(bpm>170) bpm/=2;
+  const comb=per=>{ let bv=-1,bp=0; for(let p=0;p<per;p++){ let c=0; for(let t=p;t<on.length;t+=per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bp=p; } } return [bv,bp]; };
+  let fine=bpm, fv=-1, fp=0; for(let b=bpm*0.97;b<=bpm*1.03;b+=0.05){ const [v,p]=comb(6000/b); if(v>fv){ fv=v; fine=b; fp=p; } }
+  const per=6000/fine; let bj=0,bv=-1; for(let j=0;j<4;j++){ let c=0; for(let t=fp+j*per;t<on.length;t+=4*per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bj=j; } }
+  return {bpm:Math.round(fine*10)/10,off:Math.round((fp+bj*per)*10)}; }
+function audUi(){ const on=!!AUD; $('aDel').style.display=$('aOffRow').style.display=on?'':'none'; $('aBuzzRow').style.display=on&&MIDI?'':'none';
+  $('aInfo').textContent=on?`${AUD.name} · ${Math.round(AUD.duration)}초 · 박자를 찾았어요. 틀리면 BPM · 첫 박을 고치거나 탭`:'MP3를 넣으면 원곡이 스피커로 나오고, 오또가 박자를 찾아 맞춰 춤춰요.'; songCard(); }
+$('aPick').onclick=()=>$('aFile').click();
+$('aFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; $('aInfo').textContent='듣는 중… 박자 찾기';
+  try{ const buf=await audio().decodeAudioData(await f.arrayBuffer()); buf.name=f.name.replace(/\.[^.]+$/,''); ENV=await envOf(buf); AUD=buf;
+    const b=beatsOf(ENV); $('mBpm').value=b.bpm; $('aOff').value=b.off; audUi(); say(`${AUD.name} 박자 ${b.bpm} BPM 같아! 🎧`); }
+  catch(err){ $('aInfo').textContent='MP3를 못 읽었어요: '+err.message; } };
+$('aDel').onclick=()=>{ AUD=null; ENV=null; audUi(); if(!MIDI){ $('mCard').classList.add('empty'); $('mCard').querySelector('b').textContent='🎵 내 노래'; $('mCard').querySelector('small').textContent='MP3 · MIDI 넣으면 춤춰요'; $('mCard').querySelector('.bpm').textContent='MIDI'; } };
+$('mBpm').addEventListener('change',songCard);
+// 박자 탭: 원곡을 틀어 두고 박마다 누르면 BPM만 고침 (첫 박은 숫자로)
+let taps=[]; $('aTap').onclick=()=>{ const t=performance.now(); if(taps.length&&t-taps[taps.length-1]>2000) taps=[]; taps.push(t);
+  if(taps.length<4){ say('박자에 맞춰 '+(4-taps.length)+'번 더!'); return; }
+  const bpm=Math.round(600000*(taps.length-1)/(taps[taps.length-1]-taps[0]))/10; $('mBpm').value=bpm; songCard(); say(bpm+' BPM!'); };
 $('mPick').onclick=()=>$('mFile').click();
 $('mFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return;
   try{ const {Midi}=await import('https://esm.sh/@tonejs/midi@2.0.28'); MIDI=new Midi(await f.arrayBuffer()); MIDI.fileName=f.name.replace(/\.midi?$/i,''); }
@@ -623,10 +661,10 @@ $('mFile').onchange=async e=>{ const f=e.target.files[0]; if(!f) return;
   const score=o=>{ const n=o.t.notes, avg=n.reduce((a,x)=>a+x.midi,0)/n.length; return (/melod|vocal|voice|lead|main|보컬|멜로디|노래/i.test(o.t.name)?1e6:0)+n.length*Math.max(0,avg-48); };
   const best=tr.slice().sort((a,b)=>score(b)-score(a))[0];
   $('mTrack').innerHTML=tr.map(o=>`<option value="${o.i}"${o===best?' selected':''}>${o.i+1}. ${o.t.name||o.t.instrument.name||'이름 없음'} · ${o.t.notes.length}음</option>`).join('');
-  const bpm=Math.round(MIDI.header.tempos[0]?.bpm||120); $('mBpm').value=bpm;
+  const bpm0=$('mBpm').value, bpm=Math.round(MIDI.header.tempos[0]?.bpm||120); $('mBpm').value=bpm;
   $('mName').textContent=MIDI.fileName; $('mInfo').textContent=`${Math.round(MIDI.duration)}초 · ${bpm} BPM · 줄 ${tr.length}개`;
-  $('mCard').classList.remove('empty'); $('mCard').querySelector('b').textContent='🎵 '+MIDI.fileName; $('mCard').querySelector('small').textContent='내 노래 · 다시 누르면 설정'; $('mCard').querySelector('.bpm').textContent=bpm+' BPM';
-  $('mPlay').disabled=false; e.target.value=''; };
+  if(AUD) $('mBpm').value=bpm0;   // 원곡이 있으면 원곡에서 찾은 박자 유지
+  audUi(); e.target.value=''; };
 // 한 줄을 단선율로 (같은 때 울리는 음 중 가장 높은 음, 다음 음이 오면 끊음)
 function melodyOf(track,oct){ const ns=track.notes.slice().sort((a,b)=>a.time-b.time||b.midi-a.midi), out=[];
   for(const n of ns){ const last=out[out.length-1]; if(last&&n.time-last.time<0.03){ continue; } out.push({time:n.time,dur:n.duration,midi:n.midi}); }
@@ -636,35 +674,47 @@ function melodyOf(track,oct){ const ns=track.notes.slice().sort((a,b)=>a.time-b.
   return out.map(n=>({...n,midi:Math.max(36,Math.min(108,n.midi+shift))})); }
 // 4박(한 마디)마다 동작 하나, 4마디째엔 포인트 포즈 둘. 음이 많은 마디일수록 센 동작
 const POOL={power:['shuffle','kick','twist','bounce','updown'],cute:['bounce','tiptoe','wave','swing','bounce'],chill:['wave','swing','tiptoe','updown']};
-function choreo(mel,bpm,style,total){ const bar=4*60/bpm, segs=[]; let k=0;
-  for(let t=0;t<total;t+=bar,k++){ const cnt=mel.filter(n=>n.time>=t&&n.time<t+bar).length;
+// dens(t,bar): 그 마디가 얼마나 바쁜지 (MIDI는 음 수, MP3는 소리 세기를 음 수처럼 바꾼 값)
+function choreo(dens,bpm,style,total){ const bar=4*60/bpm, segs=[]; let k=0;
+  for(let t=0;t<total;t+=bar,k++){ const cnt=dens(t,bar);
     const pool=POOL[style!=='auto'?style:cnt>=8?'power':cnt>=4?'cute':'chill'];
     if(k%4===3){ segs.push({act:'pose_l',start:t*1000,dur:bar*500},{act:'pose_r',start:t*1000+bar*500,dur:bar*500}); continue; }
     segs.push({act:pool[k%pool.length],start:t*1000,dur:bar*1000}); }
   return segs; }
 function synthNote(a,dest,f,t,d,type,v){ const o=a.createOscillator(),g=a.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.01); g.gain.setValueAtTime(v,t+Math.max(0.01,d-0.03)); g.gain.linearRampToValueAtTime(0,t+d); o.connect(g); g.connect(dest); o.start(t); o.stop(t+d+0.02); return o; }
-$('mPlay').onclick=()=>{ if(!MIDI) return; if(midiStop) midiStop(); endRoutineView();
-  const ti=+$('mTrack').value, mel=melodyOf(MIDI.tracks[ti],+$('mOct').value), bpm=Math.max(40,Math.min(300,+$('mBpm').value||120));
-  const total=Math.max(...mel.map(n=>n.time+n.dur)), segs=choreo(mel,bpm,$('mStyle').value,total), live=source==='otto'&&ottoWrite;
+$('mPlay').onclick=()=>{ if(!MIDI&&!AUD) return; if(midiStop) midiStop(); endRoutineView();
+  const bpm=Math.max(40,Math.min(300,+$('mBpm').value||120)), live=source==='otto'&&ottoWrite;
+  // MP3가 있으면 원곡이 시계: 춤 0초 = 원곡의 첫 박. MIDI 0초 = 원곡 0초로 보고 첫 박만큼 당김
+  const off=AUD?Math.max(0,+$('aOff').value||0)/1000:0, ti=MIDI?+$('mTrack').value:-1;
+  let mel=MIDI&&(!AUD||$('aBuzz').checked)?melodyOf(MIDI.tracks[ti],+$('mOct').value).map(n=>({...n,time:n.time-off})).filter(n=>n.time>-off-0.05):[];
+  const total=AUD?AUD.duration-off:Math.max(...mel.map(n=>n.time+n.dur));
+  if(AUD) mel=mel.filter(n=>n.time<total);
+  let dens=(t,bar)=>mel.filter(n=>n.time>=t&&n.time<t+bar).length;
+  if(AUD){ // 마디별 소리 세기 → 순위로 0~10 (조용한 마디는 부드럽게, 센 마디는 칼군무)
+    const bar=4*60/bpm, e=[]; for(let t=0;t<total;t+=bar){ const a=Math.round((t+off)*100), b=Math.min(ENV.length,Math.round((t+bar+off)*100)); let s=0; for(let i=a;i<b;i++) s+=ENV[i]; e.push(b>a?s/(b-a):0); }
+    const srt=e.slice().sort((x,y)=>x-y); dens=t=>{ const v=e[Math.floor(t/bar+1e-6)]||0; return Math.round(10*srt.indexOf(v)/Math.max(1,srt.length-1)); }; }
+  const segs=choreo(dens,bpm,$('mStyle').value,total);
   closeDrawers();
-  // 소리: 오또 연결이면 부저, 아니면 폰에서 부저 소리 흉내 · 반주는 체크하면
+  // 소리: 원곡은 스피커 · 멜로디는 오또 연결이면 부저, 아니면 (원곡 없을 때만) 폰에서 부저 소리 흉내 · 반주는 체크하면
   const a=audio(), t0a=a.currentTime+0.35, master=a.createGain(); master.gain.value=0.35; master.connect(a.destination); const osc=[];
-  if(!live) for(const n of mel) osc.push(synthNote(a,master,hzOf(n.midi),t0a+n.time,Math.max(0.03,n.dur*0.95),'square',0.12));
-  if($('mAcc').checked) MIDI.tracks.forEach((t,i)=>{ if(i===ti) return; for(const n of t.notes){ if(t.instrument.percussion){ if(n.midi===36||n.midi===35) osc.push(synthNote(a,master,60,t0a+n.time,0.12,'sine',0.5)); continue; }
+  if(AUD){ const src=a.createBufferSource(); src.buffer=AUD; src.connect(a.destination); src.start(t0a); osc.push(src); }
+  const tm=t0a+off;   // 춤 0초의 오디오 시각
+  if(!live&&!AUD) for(const n of mel) osc.push(synthNote(a,master,hzOf(n.midi),tm+n.time,Math.max(0.03,n.dur*0.95),'square',0.12));
+  if(MIDI&&!AUD&&$('mAcc').checked) MIDI.tracks.forEach((t,i)=>{ if(i===ti) return; for(const n of t.notes){ if(t.instrument.percussion){ if(n.midi===36||n.midi===35) osc.push(synthNote(a,master,60,t0a+n.time,0.12,'sine',0.5)); continue; }
       osc.push(synthNote(a,master,hzOf(n.midi),t0a+n.time,Math.min(2,n.duration),'triangle',0.05*n.velocity)); } });
   // 오또로 보낼 줄: 박자 → 동작 · 음
   const q=[]; if(live){ q.push({t:-300,c:'bpm '+bpm});
     for(const s of segs) q.push({t:s.start,c:`dn ${ACTIONS.indexOf(s.act)} ${Math.round(s.dur+150)}`});
     for(const n of mel) q.push({t:n.time*1000,c:`n ${Math.round(hzOf(n.midi))} ${Math.max(30,Math.round(n.dur*1000-15))}`});
     q.push({t:total*1000+100,c:'x'}); q.sort((x,y)=>x.t-y.t); }
-  const T0=performance.now()+350; let qi=0, chain=Promise.resolve();
+  const T0=performance.now()+350+off*1000; let qi=0, chain=Promise.resolve();
   const timer=setInterval(()=>{ const now=performance.now()-T0;
     while(qi<q.length&&q[qi].t<=now+15){ const c=q[qi++].c; chain=chain.then(()=>ottoWrite(enc.encode(c+'\n'))).catch(()=>{}); if(c[0]!=='n') log('> '+c); } },10);
   routine={i:-1,bpm,t0:T0,segs,total:total*1000}; period=120000/bpm;
   if(!live){ source='sim'; pill('pSim',true); if(!ottoPub) useSoftOtto(); sim={act:'routine'}; }
   document.querySelectorAll('.song').forEach(b=>b.classList.toggle('playing',b.id==='mCard'));
-  $('now').classList.add('show'); $('nowName').textContent='♪ '+MIDI.fileName; $('nowBpm').textContent=bpm+' BPM';
-  rec.songs.push(MIDI.fileName.slice(0,24)); say(MIDI.fileName+' 무대 시작! 🎤');
+  $('now').classList.add('show'); $('nowName').textContent='♪ '+songName(); $('nowBpm').textContent=bpm+' BPM';
+  rec.songs.push(songName().slice(0,24)); say(songName()+' 무대 시작! 🎤');
   midiStop=()=>{ midiStop=null; clearInterval(timer); osc.forEach(o=>{try{o.stop();}catch(e){}}); try{ master.disconnect(); }catch(e){}
     if(live&&qi<q.length) chain.then(()=>ottoWrite(enc.encode('x\n'))).catch(()=>{}); };
 };
@@ -684,6 +734,7 @@ function simCommand(c){ const [cmd,arg]=c.split(' ');
 function simStep(now){
   let v;
   if(routine){ const t=now-routine.t0;
+    if(t<0){ for(let i=0;i<4;i++) tgtAng[i]=90; return; }   // 원곡 첫 박 전(전주)엔 차렷
     if(t>=routine.total){ endRoutineView(); sim={act:'home'}; setAction('home'); drawFace(1); say('무대 끝! 박수 👏'); for(let i=0;i<4;i++) tgtAng[i]=90; return; }
     const seg=routine.segs.find(s=>t<s.start+s.dur); if(action!==seg.act){ setAction(seg.act); drawFace(seg.act.startsWith('pose')?7:seg.act==='kick'?6:4); }
     v=angAt(seg.act,t-seg.start,false); }
