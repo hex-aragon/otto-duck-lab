@@ -69,11 +69,14 @@
 .reveal .try{text-align:left;font-size:.78em;line-height:1.6;counter-reset:t}
 .reveal .try p{margin:.5em 0;padding-left:2.2em;position:relative}
 .reveal .try p::before{counter-increment:t;content:counter(t);position:absolute;left:0;top:.05em;width:1.6em;height:1.6em;border-radius:50%;background:var(--pink);color:#fff;font-weight:900;display:grid;place-items:center;font-size:.85em}
+.reveal .cover-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.4em;font-size:.65em}
+.reveal .cover-links a{padding:.5em .75em;border:1px solid #ff7ad980;border-radius:10px;background:#221629;color:#fff}
+.reveal .cover-links a:hover,.reveal .cover-links a:focus-visible{background:#522442;color:#fff}
 /* 사진 격자 */
 .reveal .grid{display:grid;gap:12px;margin:0 auto;max-width:1180px}
-.reveal .grid img{width:100%;height:100%;object-fit:cover;margin:0;border-radius:12px;border:1px solid #ffffff18;display:block}
-.reveal .grid figure{margin:0;position:relative;height:250px}
-.reveal .grid figcaption{position:absolute;left:8px;bottom:8px;font-size:.42em;background:#000a;padding:.15em .55em;border-radius:8px;color:#fff}
+.reveal .grid img{width:100%;height:100%;object-fit:contain;margin:0;border-radius:12px;background:#111118;display:block;min-height:0}
+.reveal .grid figure{margin:0;height:248px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:6px}
+.reveal .grid figcaption{font-size:.55em;color:#e9e9f0}
 .reveal .grid.tall figure{height:470px}
 /* 웹 사용 가이드: 캡처 위 번호 */
 .reveal .guide{display:flex;gap:26px;align-items:center;text-align:left}
@@ -100,8 +103,13 @@
       <h1 style="font-size:2.5em"><span class="grad">오또봇 펫</span></h1>
       <p style="font-size:.85em">두 발로 걷고<br><b class="em">박자에 맞춰 춤추는</b> 로봇</p>
       <p class="sub" style="margin:1em 0 0">서학용 · 노영현 · 장유경 · 김나경</p>
+      <nav class="cover-links" aria-label="발표 목차">
+        <a href="#/assembly-photos">조립 사진</a>
+        <a href="#/build-story">제작 이야기</a>
+        <a href="#/web-connect">웹 사용 가이드</a>
+      </nav>
     </div>
-    <img src="img/otto-lit.jpg" style="height:600px;border-radius:18px;margin:0;box-shadow:0 30px 80px #000c">
+    <img src="img/otto-lit.jpg" alt="도트 매트릭스에 불이 켜진 나무 오또봇" style="height:600px;max-width:48%;object-fit:contain;border-radius:18px;margin:0;box-shadow:0 30px 80px #000c">
   </div>
   <aside class="notes">안녕하세요, 부스 B1 오또봇 펫 팀입니다. 두 발로 걷고 박자에 맞춰 춤추는 작은 로봇을 만들었습니다. 오늘은 이 로봇이 춤추기까지 막혔던 문제와 푼 방법을, 사진 한 장과 문장 한 줄씩 보여드리겠습니다.</aside>
 </section>
@@ -168,27 +176,45 @@
 
 <!-- ═════════ PART 0: 상자에서 오또까지 ═════════ -->
 <section>
-  <section class="sec"><span class="tag">PART 0</span><h1>상자에서 오또까지</h1><p class="sub">이엘사이언스 "아두이노 오또봇2" 키트</p></section>
-  <section><div class="grid" style="grid-template-columns:repeat(2,1fr)">
-      <figure><img src="img/kit-cover.jpg"><figcaption>설명서 · 나무 판</figcaption></figure>
-      <figure><img src="img/unboxing.jpg"><figcaption>부품 봉투</figcaption></figure>
-      <figure><img src="img/parts.jpg"><figcaption>서보 4 · 도트 · 블루투스 · 건전지 홀더</figcaption></figure>
-      <figure><img src="img/usb-first.jpg"><figcaption>첫 USB 연결, 불 들어옴</figcaption></figure></div>
-    <p class="big" style="font-size:1.3em;margin-top:.5em">부품 봉투 <span class="em">열 개</span>에서 시작했다.</p></section>
-  <section><div class="grid" style="grid-template-columns:repeat(4,1fr)">
-      <figure class="t"><img src="img/manual-assembly.jpg"><figcaption>조립 순서</figcaption></figure>
-      <figure><img src="img/plate.jpg"><figcaption>서보 받침판</figcaption></figure>
-      <figure><img src="img/assembly-head.jpg"><figcaption>머리 상자</figcaption></figure>
-      <figure><img src="img/nano-shield.jpg"><figcaption>나노 + 확장 쉴드</figcaption></figure>
-      <figure><img src="img/manual-wiring.jpg"><figcaption>회로 연결 그림</figcaption></figure>
-      <figure><img src="img/feet.jpg"><figcaption>발목 서보</figcaption></figure>
-      <figure><img src="img/assembly-body.jpg"><figcaption>몸통 · 다리</figcaption></figure>
-      <figure><img src="img/assembly-dot.jpg"><figcaption>도트 넣기</figcaption></figure></div>
-    <p class="big" style="font-size:1.3em;margin-top:.5em">설명서대로 <span class="em">한 칸씩</span>.</p></section>
-  <section><div class="grid tall" style="grid-template-columns:1fr 1fr;max-width:760px">
-      <figure><img src="img/otto-wood.jpg"><figcaption>완성</figcaption></figure>
-      <figure><img src="img/otto-lit.jpg"><figcaption>전원 ON</figcaption></figure></div>
-    <p class="big" style="font-size:1.3em;margin-top:.5em">초음파 눈 · 도트 얼굴 · <span class="em">두 발</span>.</p></section>
+  <section id="build-story">
+    <h2>걷기에서 춤까지</h2>
+    <div class="cards" style="grid-template-columns:repeat(2,1fr);text-align:left">
+      <div class="card"><b>서보 네 개로 첫 걸음</b>처음엔 뒤로 걸었다. 관절을 하나씩 움직여 방향을 맞추니 걷기는 금방 됐다.</div>
+      <div class="card"><b>부품을 더 붙이니 재시작</b>부저·도트·초음파 센서를 붙인 뒤 걷다가 꺼졌다. 전압과 부팅 횟수를 로그로 찍어 전압이 떨어지는 순간을 찾았다.</div>
+      <div class="card"><b>건전지 홀더에 DC 잭 연결</b>홀더에 나온 선을 쉴드에 꽂을 수 있게 DC 플러그를 따로 구했다. 건전지 전원을 연결한 뒤 다시 걷게 했다.</div>
+      <div class="card"><b>USB와 블루투스를 따로 시험</b>펌웨어를 올릴 때는 블루투스 TX·RX 선을 뺐다. JDY-31의 클래식 SPP와 NU40의 BLE는 연결 방식이 달랐고, 기기와 브라우저마다 확인이 필요했다.</div>
+    </div>
+  </section>
+  <section id="assembly-photos"><h2>상자를 열고 첫 전원 연결</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <figure><img src="img/kit-cover.jpg" alt=""><figcaption>설명서와 나무 판</figcaption></figure>
+      <figure><img src="img/unboxing.jpg" alt=""><figcaption>키트를 열었을 때</figcaption></figure>
+      <figure><img src="img/parts.jpg" alt=""><figcaption>서보 4개 · 도트 · 블루투스 · 건전지 홀더</figcaption></figure>
+      <figure><img src="img/usb-first.jpg" alt=""><figcaption>USB를 처음 연결한 모습</figcaption></figure>
+    </div>
+  </section>
+  <section><h2>나무 프레임과 제어 보드 조립</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <figure><img src="img/manual-assembly.jpg" alt=""><figcaption>조립 순서</figcaption></figure>
+      <figure><img src="img/plate.jpg" alt=""><figcaption>서보 받침판</figcaption></figure>
+      <figure><img src="img/assembly-head.jpg" alt=""><figcaption>머리 상자</figcaption></figure>
+      <figure><img src="img/nano-shield.jpg" alt=""><figcaption>아두이노 나노와 확장 쉴드</figcaption></figure>
+    </div>
+  </section>
+  <section><h2>발목과 다리, 도트 얼굴 연결</h2>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <figure><img src="img/manual-wiring.jpg" alt=""><figcaption>회로 연결 그림</figcaption></figure>
+      <figure><img src="img/feet.jpg" alt=""><figcaption>발목 서보</figcaption></figure>
+      <figure><img src="img/assembly-body.jpg" alt=""><figcaption>몸통과 다리</figcaption></figure>
+      <figure><img src="img/assembly-dot.jpg" alt=""><figcaption>도트 매트릭스 장착</figcaption></figure>
+    </div>
+  </section>
+  <section><h2>완성된 오또봇</h2>
+    <div class="grid tall" style="grid-template-columns:1fr 1fr;max-width:850px">
+      <figure><img src="img/otto-wood.jpg" alt=""><figcaption>조립을 마친 나무 오또봇</figcaption></figure>
+      <figure><img src="img/otto-lit.jpg" alt=""><figcaption>도트 얼굴이 켜진 오또봇</figcaption></figure>
+    </div>
+  </section>
 </section>
 
 <!-- ═════════ PART: 막힌 것과 푼 것 ═════════ -->
@@ -241,7 +267,12 @@
 <span class="ok">→ 알카라인 + 전원 분리 + 전압 기록 = 안 꺼짐</span></code></pre>
     <p class="sub">"추측 말고 기록" — 켤 때마다 번호와 전압을 남기니 원인이 바로 보였다.</p></section>
 
-  <section><div class="pic"><img src="img/wiring-bt.jpg" style="max-height:560px"><div class="cap"><b>쉴드 왼쪽 검은 둥근 구멍 = DC 전원 잭</b> · 건전지 홀더를 여기로</div></div></section>
+  <section><h2>USB 첫 전원과 별도 DC 잭</h2>
+    <div class="grid tall" style="grid-template-columns:1fr 1fr;max-width:850px">
+      <figure><img src="img/first-power.jpg" alt=""><figcaption>USB로 나노에 처음 전원을 넣고 LED를 확인했다.</figcaption></figure>
+      <figure><img src="img/wiring-bt.jpg" alt=""><figcaption>쉴드의 DC 전원 잭에 건전지 홀더를 연결했다.</figcaption></figure>
+    </div>
+  </section>
   <section><span class="tag">09 · 전원 연결</span><p class="big">건전지 홀더를 꽂을 곳이 없었다.<br><span class="em">잭</span>을 따로 구했다.</p>
     <div class="fix"><div class="p"><b>문제</b>키트 건전지 홀더는 선만 나와 있어서 쉴드 전원 구멍(DC 잭)에 바로 못 꽂았다. USB 전기만으로는 모터 힘이 모자랐다.</div><i>→</i>
       <div class="s"><b>해결</b>DC 잭 커넥터를 따로 구해 건전지 홀더와 연결 → 쉴드에 꽂아 모터 전기를 따로 공급. 망간 → 알카라인 건전지.</div></div>
@@ -295,26 +326,30 @@
     </div>
     <p class="sub">대형도 일자 · V자 · 원으로 바꿀 수 있어요. 실물 로봇이 없어도 가상 오또 세 대가 춤춥니다.</p></section>
 
-  <section><span class="tag">웹 사용법 ① · 오또 연결</span>
-    <div class="guide"><div class="shot"><img src="img/guide-connect.jpg"><b style="left:95.4%;top:4.4%">1</b><b style="left:91.3%;top:57.5%">2</b><b style="left:89.5%;top:35.9%">3</b><b style="left:71.5%;top:46.3%">4</b><b style="left:87.5%;top:46.3%">5</b></div>
+  <section id="web-connect"><h2 style="font-size:1.5em">웹 사용법 ① · 오또 연결</h2>
+    <div class="guide"><div class="shot"><img src="img/guide-connect.jpg" alt="오또 크루 USB 연결 창과 대답 OK 표시"><b style="left:95.4%;top:4.4%">1</b><b style="left:91.3%;top:57.5%">2</b><b style="left:89.5%;top:35.9%">3</b><b style="left:71.5%;top:46.3%">4</b><b style="left:87.5%;top:46.3%">5</b></div>
     <div class="steps"><p><i>1</i><b>👥 크루</b>를 눌러 연결 창 열기</p>
       <p><i>2</i><b>🔌 USB 케이블</b> (또는 ＋ 블루투스) → 목록에서 오또 포트 고르기<small>USB-SERIAL CH340 · 블루투스는 COM 번호</small></p>
       <p><i>3</i><b>대답 OK ✅</b>가 뜨면 진짜 연결<small>"대답 없음 ⚠"이면 포트 · 선 확인</small></p>
       <p><i>4</i><b>🕺 춤 시험</b> → 오또가 2.5초 통통</p>
       <p><i>5</i><b>🛡 안 넘어지게</b>는 켠 채로</p></div></div></section>
-  <section><span class="tag">웹 사용법 ② · 노래 고르면 바로 춤</span>
-    <div class="guide"><div class="shot"><img src="img/crew-dance.jpg"><b style="left:27.9%;top:92.8%">1</b><b style="left:37.9%;top:92.8%">2</b><b style="left:82.7%;top:85%">3</b><b style="left:85.9%;top:85%">4</b></div>
+  <section id="web-dance"><h2 style="font-size:1.5em">웹 사용법 ② · 노래 고르면 바로 춤</h2>
+    <div class="guide"><div class="shot"><img src="img/guide-dance.jpg" alt="오또 크루의 MP3 추가, 곡 카드, 멈춤 및 설정 버튼"><b style="left:27.9%;top:88.8%">1</b><b style="left:37.9%;top:88.8%">2</b><b style="left:82.7%;top:80.5%">3</b><b style="left:85.9%;top:80.5%">4</b></div>
     <div class="steps"><p><i>1</i><b>＋ MP3</b>로 노래 파일 넣기<small>처음 한 번만 · 이 브라우저에 저장</small></p>
       <p><i>2</i><b>곡 카드</b> 누르면 바로 춤<small>다시 누르면 멈춤 · 🔍 로 노래 찾기</small></p>
       <p><i>3</i><b>■</b> 다 같이 차렷</p>
       <p><i>4</i><b>⚙</b> 안무 방식(칼군무 · 거울 · 파도 · 센터) · 대형(일자 · V자 · 원)</p></div></div></section>
-  <section><span class="tag">웹 사용법 ③ · 동작 · 소리 · 로그</span>
-    <div class="guide"><div class="shot"><img src="img/guide-move.jpg"><b style="left:19.9%;top:85%">1</b><b style="left:43%;top:92.8%">2</b><b style="left:26.4%;top:85%">3</b><b style="left:88.6%;top:4.4%">4</b><b style="left:50%;top:70.4%">5</b></div>
+  <section id="web-log"><h2 style="font-size:1.5em">웹 사용법 ③ · 동작 · 소리 · 로그</h2>
+    <div class="guide"><div class="shot"><img src="img/guide-move.jpg" alt="동작 탭과 가로로 펼친 오또 로그 창"><b style="left:19.9%;top:85%">1</b><b style="left:43%;top:92.8%">2</b><b style="left:26.4%;top:85%">3</b><b style="left:88.6%;top:4.4%">4</b><b style="left:50%;top:70.4%">5</b></div>
     <div class="steps"><p><i>1</i><b>🕹 동작</b> 탭</p>
       <p><i>2</i>버튼 하나 = 크루 전체가 4초<small>앞으로 · 한 바퀴 · 통통 · 문워크 · 포즈 … 18개 · 옆으로 밀기</small></p>
       <p><i>3</i><b>🔔 소리·표정</b>: 도레미 · 효과음 · 하트 표정</p>
       <p><i>4</i><b>📜 로그</b> 열기 / 닫기</p>
-      <p><i>5</i>→ 웹이 보낸 명령 · ← 오또 대답</p></div></div></section>
+      <p><i>5</i>한 줄씩 시간순으로 표시<small>→ 웹이 보낸 명령 · ← 오또 대답</small></p></div></div>
+    <pre class="log"><code><span class="ok">←</span> 차렷
+<span class="ok">←</span> 트림: 왼다리(골반)=0 오른다리(골반)=0 왼발=0 오른발=0
+<span class="ok">←</span> 주기 1000ms, 진폭 100%, 최고 속도 150도/초</code></pre>
+  </section>
   <!-- 🎬 영상 2 -->
   <section data-autoplay>
     <span class="tag">🎬 VIDEO · 군무</span>
@@ -437,7 +472,7 @@
 // 영상 파일이 아직 없으면 "영상 넣을 자리" 표시
 document.querySelectorAll('.vid video').forEach(v=>{ const none=()=>v.parentNode.classList.add('none'); v.addEventListener('error',none); fetch(v.getAttribute('src'),{method:'HEAD'}).then(r=>{ if(!r.ok) none(); }).catch(none); });
 document.querySelectorAll('[data-qr]').forEach(el=>{ try{ const q=qrcode(0,'M'); q.addData(el.dataset.qr); q.make(); el.innerHTML=q.createSvgTag({cellSize:6,margin:1,scalable:true}); }catch(e){} });
-Reveal.initialize({hash:true,slideNumber:'c/t',transition:'fade',backgroundTransition:'fade',width:1280,height:720,margin:.05,plugins:[RevealNotes]});
+Reveal.initialize({hash:true,navigationMode:'linear',slideNumber:'c/t',transition:'fade',backgroundTransition:'fade',width:1280,height:720,margin:.05,plugins:[RevealNotes]});
 </script>
 </body>
 </html>
