@@ -319,12 +319,14 @@ function renderCrew(){
     <div><div class="nm">${k+1}. ${m.name}${k===vocalIdx()?' 🎤':''}</div><div class="st ${m.on?'on':''}">${m.kind==='sim'?'화면 속 오또':!m.on?'끊김':(m.via||'')+' · '+(m.rx?'대답 OK ✅'+(m.mv?' · '+m.mv:''):'대답 없음 ⚠')}</div></div>
     <button class="btn x" data-rm="${m.id}">빼기</button>
     ${m.kind==='real'?`<div class="row2">앞당기기 <input type="range" min="0" max="300" step="10" value="${m.lead}" data-lead="${m.id}"> <span>${m.lead}ms</span>
-      <button class="btn" data-ping="${m.id}">💗 확인</button> <button class="btn" data-test="${m.id}">🕺 춤 시험</button></div>
+      <button class="btn" data-ping="${m.id}">💗 확인</button> <button class="btn" data-test="${m.id}">🕺 춤 시험</button>
+      <label class="chk" title="발목을 덜 꺾고 발을 덜 들어요 (펌웨어 safe 명령)"><input type="checkbox" data-safe="${m.id}" ${store.get('safe',true)?'checked':''}> 🛡 안 넘어지게</label></div>
       ${m.log&&m.log.length?`<div class="st" style="font-size:11px;opacity:.75;white-space:pre-wrap">${m.log.slice(-3).map(x=>x.replace(/</g,'&lt;')).join('\n')}</div>`:''}`:''}
   </div>`).join('')||'<div class="st" style="padding:8px 4px;color:var(--dim)">아직 없어요.</div>';
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeMember(crew.find(m=>m.id==b.dataset.rm)));
   document.querySelectorAll('[data-lead]').forEach(r=>r.oninput=()=>{ const m=crew.find(x=>x.id==r.dataset.lead), k=crew.indexOf(m); m.lead=+r.value; r.nextElementSibling.textContent=m.lead+'ms'; store.set('lead'+k,m.lead); });
   document.querySelectorAll('[data-ping]').forEach(b=>b.onclick=()=>{ const m=crew.find(x=>x.id==b.dataset.ping); cmd(m,'e heart'); cmd(m,'n 1319 120'); });
+  document.querySelectorAll('[data-safe]').forEach(c=>c.onchange=()=>{ store.set('safe',c.checked); crew.forEach(m=>cmd(m,c.checked?'safe 60':'safe off')); say(c.checked?'🛡 안 넘어지게: 발목 60%':'안전 끔: 원래 크기'); });
   document.querySelectorAll('[data-test]').forEach(b=>b.onclick=()=>testDance(crew.find(m=>m.id==b.dataset.test)));
 }
 // 🕺 춤 시험: 통통 2.5초 → 오또가 "> bounce" 라고 대답하면 명령이 닿은 것
@@ -366,7 +368,7 @@ async function connectReal(bt){
         if(l.startsWith('#A ')){ const n=l.slice(3).split(' ').map(Number); if(n.slice(0,4).every(Number.isFinite)){ m.ang=n.slice(0,4); m.lastA=performance.now(); } }
         else if(l.startsWith('#B ')) status(m.name+' 재시작됨 (전원 확인)'); } } }
       catch(e){} m.on=false; renderCrew(); status(m.name+' 연결 끊김'); })();
-    m.via=bt?'블루투스':'USB'; renderCrew(); say(m.name+' 크루 합류! 💗'); cmd(m,'e heart'); cmd(m,'dbg');   // dbg(인자 없음) → "> 디버그 기록 …, 지금 전압 …mV" 대답
+    m.via=bt?'블루투스':'USB'; renderCrew(); say(m.name+' 크루 합류! 💗'); cmd(m,'e heart'); cmd(m,store.get('safe',true)?'safe 60':'safe off'); cmd(m,'dbg');   // dbg(인자 없음) → "> 디버그 기록 …, 지금 전압 …mV" 대답
     if(crew.filter(x=>x.kind==='real'&&x.on).length>1&&crew.some(x=>x.via==='USB')&&crew.some(x=>x.via==='블루투스')) status('⚠ 같은 오또를 USB와 블루투스로 두 번 연결했다면 하나만 남기세요 (명령이 부딪쳐요)');
     // 진단: 3초 안에 아무 대답도 없으면 → 명령이 오또에 안 닿는 것
     const t0=performance.now(); setTimeout(()=>{ if(!(m.rx>t0)){ status(`${m.name}: 연결은 됐는데 오또가 대답을 안 해요 — ${noReply(m)}`); renderCrew(); }
