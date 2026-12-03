@@ -13,3 +13,6 @@ Thumbs.db
 firmware/otto_nu40/posture_model.h
 
 node_modules/
+
+# 내 MP3 (저작권, 로컬 서버 자동 재생용)
+web/music/

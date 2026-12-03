@@ -204,9 +204,9 @@ pre{margin:0;max-height:220px;overflow:auto;font-size:11.5px;color:var(--muted);
 <aside class="drawer" id="midiDrawer">
   <header><b>🎵 내 노래 · MP3 · MIDI</b><button class="btn" data-close>닫기</button></header>
   <div class="body">
-    <div class="card"><b id="aTitle">🎧 원곡 MP3 (스피커로)</b><div class="muted" id="aInfo">MP3를 넣으면 원곡이 스피커로 나오고, 오또가 박자를 찾아 맞춰 춤춰요.</div>
+    <div class="card"><b id="aTitle">🎧 원곡 MP3 (스피커로)</b><div class="muted" id="aInfo">MP3를 넣으면 원곡이 스피커로 나오고, 오또가 박자를 찾아 맞춰 춤춰요. 여러 곡을 한 번에 넣으면 파일 이름으로 곡 카드에 알아서 들어가고, 이 브라우저에 저장돼요.</div>
       <div class="row"><button class="btn" id="aPick">📂 MP3 고르기</button><button class="btn" id="aDel" style="display:none">✕ 빼기</button></div>
-      <input type="file" id="aFile" accept="audio/*,.mp3" hidden>
+      <input type="file" id="aFile" accept="audio/*,.mp3" multiple hidden>
       <div class="row" id="aOffRow" style="display:none"><label class="muted">첫 박</label><input id="aOff" type="number" min="0" step="10" style="width:90px;padding:8px;border-radius:10px;background:#11131c;color:var(--fg);border:1px solid var(--stroke)"><span class="muted">ms</span>
         <button class="btn" id="aTap">👆 박자 탭</button></div>
       <label class="chk" id="aBuzzRow" style="display:none"><input type="checkbox" id="aBuzz" checked> 오또 부저로 MIDI 멜로디도 같이 (MIDI 0초 = MP3 0초)</label></div>
@@ -254,6 +254,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { CATALOG, matchSong, saveSong, updateMeta, loadBytes, allMeta, deleteSong, fetchLocal, envOf, beatsOf, fmtTime } from './otto-music.js';
 
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('pet.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('pet.'+k,JSON.stringify(v));}catch(e){}}};
@@ -585,18 +586,11 @@ async function send(c){
   simCommand(c);
 }
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>send(b.dataset.c));
-// 유명 K-pop: 음원 · 멜로디는 없음(저작권). 원곡 MP3를 넣으면 그 노래 박자에 맞춰 곡마다 다른 안무(한 바퀴 · 킥 포함)
-const KPOP=[
-  {key:'gangnam',name:'강남스타일',by:'PSY',bpm:132,pat:[['shuffle',8],['bounce',4],['kick',4],['shuffle',8],['spin_l',4],['pose_l',2],['pose_r',2],['updown',8],['kick',4],['shuffle',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
-  {key:'dynamite',name:'Dynamite',by:'BTS',bpm:114,pat:[['bounce',8],['swing',8],['spin_l',4],['pose_l',2],['pose_r',2],['wave',8],['kick',4],['bounce',4],['moonwalk_left',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
-  {key:'butter',name:'Butter',by:'BTS',bpm:110,pat:[['swing',8],['moonwalk_left',4],['moonwalk_right',4],['wave',8],['spin_l',4],['pose_l',2],['pose_r',2],['twist',4],['kick',4],['swing',4],['pose_r',2],['pose_l',2]]},
-  {key:'ddudu',name:'뚜두뚜두',by:'BLACKPINK',bpm:140,pat:[['twist',8],['pose_l',2],['pose_r',2],['kick',4],['shuffle',8],['spin_l',4],['updown',4],['twist',4],['kick',4],['spin_r',4],['pose_l',2],['pose_r',2]]},
-  {key:'hypeboy',name:'Hype Boy',by:'NewJeans',bpm:100,pat:[['bounce',8],['tiptoe',4],['kick',4],['swing',8],['pose_l',2],['pose_r',2],['spin_l',4],['bounce',4],['tiptoe',4],['kick',4],['pose_r',2],['pose_l',2]]},
-  {key:'apt',name:'APT.',by:'ROSÉ & Bruno Mars',bpm:149,pat:[['updown',8],['bounce',8],['spin_l',4],['kick',4],['shuffle',8],['pose_l',2],['pose_r',2],['updown',4],['spin_r',4],['kick',4],['pose_r',2],['pose_l',2]]},
-  {key:'lovedive',name:'LOVE DIVE',by:'IVE',bpm:118,pat:[['wave',8],['pose_l',2],['pose_r',2],['tiptoe',8],['spin_l',4],['swing',8],['kick',4],['wave',4],['spin_r',4],['pose_r',2],['pose_l',2]]},
-  {key:'supershy',name:'Super Shy',by:'NewJeans',bpm:150,pat:[['tiptoe',8],['bounce',8],['spin_l',4],['kick',4],['tiptoe',4],['swing',8],['pose_l',2],['pose_r',2],['spin_r',4],['kick',4],['bounce',4]]}];
-let KSEL=null; const AUDS={};   // 지금 고른 K-pop 곡 · 곡마다 넣은 MP3 (이 탭에서만)
-$('songs').innerHTML=KPOP.map((k,i)=>`<button class="song k${i}" data-kpop="${i}"><span class="bpm">${k.bpm} BPM</span><b>${k.name}</b><small>${k.by}</small><span class="tag" data-ktag="${i}">MP3 넣기</span></button>`).join('')
+// K-pop 카드: 곡 목록 · 안무 패턴은 otto-music.js (OTTO CREW와 같이 씀). 음원은 저장소에 없음(저작권)
+// 내가 넣은 MP3는 이 브라우저 보관함(IndexedDB)에 저장 → 다음부터 카드만 누르면 바로 무대
+const KPOP=CATALOG;
+let KSEL=null, libMeta={}; const AUDS={};   // 지금 고른 곡 · 보관함 목록 · 이 탭에서 풀어 둔 MP3(곡 → buf · env · bpm · off)
+$('songs').innerHTML=KPOP.map((k,i)=>`<button class="song k${i%8}" data-kpop="${i}"><span class="bpm" data-kbpm="${i}">${k.bpm} BPM</span><b>${k.name}</b><small>${k.by}</small><span class="tag" data-ktag="${i}">MP3 넣기</span></button>`).join('')
   +SONGS.map((s,i)=>`<button class="song s${i}" data-song="${i}"><span class="bpm">${s.bpm} BPM</span><b>${s.name}</b><small>오또 오리지널 · ${ROUTINES[i].sub}</small></button>`).join('');
 document.querySelectorAll('[data-song]').forEach(b=>b.onclick=()=>send('kp '+b.dataset.song));
 $('songs').insertAdjacentHTML('beforeend','<button class="song s4 empty" id="mCard"><span class="bpm">MIDI</span><b>🎵 내 노래</b><small>MP3 · MIDI 넣으면 춤춰요</small></button>');
@@ -607,39 +601,45 @@ let MIDI=null, midiStop=null;
 const hzOf=m=>440*Math.pow(2,(m-69)/12);
 $('mCard').onclick=()=>{ closeDrawers(); if(KSEL){ KSEL=null; AUD=null; ENV=null; audUi(); } $('midiDrawer').classList.add('show'); };
 // K-pop 카드: 그 곡 MP3를 이미 넣었으면 바로 무대, 아니면 MP3 고르기
-document.querySelectorAll('[data-kpop]').forEach(b=>b.onclick=()=>{ const k=KPOP[+b.dataset.kpop]; audio(); KSEL=k;
-  if(AUDS[k.key]){ AUD=AUDS[k.key].buf; ENV=AUDS[k.key].env; $('mBpm').value=AUDS[k.key].bpm; $('aOff').value=AUDS[k.key].off; audUi(); $('mPlay').click(); return; }
-  AUD=null; ENV=null; audUi(); closeDrawers(); $('midiDrawer').classList.add('show'); say(`${k.by} ${k.name} 원곡 MP3를 골라 줘 🎧`); $('aFile').click(); });
+// K-pop 카드: 이 탭에 있으면 바로, 보관함(또는 로컬 서버 web/music/)에 있으면 불러와서 바로, 없으면 MP3 고르기
+function kTags(){ KPOP.forEach((k,i)=>{ const m=AUDS[k.key]||libMeta[k.key], t=document.querySelector(`[data-ktag="${i}"]`), b=document.querySelector(`[data-kbpm="${i}"]`);
+  if(t) t.textContent=m?'🎧 '+fmtTime(m.buf?m.buf.duration:m.dur):'MP3 넣기'; if(b) b.textContent=Math.round((m?m.bpm:k.bpm)*10)/10+' BPM'; }); }
+allMeta().then(m=>{ libMeta=m; kTags(); });
+async function loadK(k){ if(AUDS[k.key]) return AUDS[k.key];
+  let bytes=await loadBytes(k.key); const meta=libMeta[k.key]; if(!bytes) bytes=await fetchLocal(k.key); if(!bytes) return null;
+  const buf=await audio().decodeAudioData(bytes.slice(0)); buf.name=meta?.name||k.name; const env=await envOf(buf), b=meta||beatsOf(env);
+  return AUDS[k.key]={buf,env,bpm:b.bpm,off:b.off}; }
+function useK(k){ const A=AUDS[k.key]; KSEL=k; AUD=A.buf; ENV=A.env; $('mBpm').value=A.bpm; $('aOff').value=A.off; audUi(); }
+document.querySelectorAll('[data-kpop]').forEach(b=>b.onclick=async()=>{ const k=KPOP[+b.dataset.kpop]; audio(); KSEL=k;
+  if(!AUDS[k.key]&&(libMeta[k.key]||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){ say(`${k.name} 불러오는 중… 🎧`); try{ await loadK(k); }catch(e){ say('MP3를 못 불러왔어요: '+e.message); } }
+  if(AUDS[k.key]){ useK(k); $('mPlay').click(); return; }
+  AUD=null; ENV=null; audUi(); closeDrawers(); $('midiDrawer').classList.add('show'); say(`${k.by} ${k.name} MP3를 골라 줘 🎧 (여러 곡 한 번에 넣어도 이름으로 알아봐요)`); $('aFile').click(); });
+// MP3 여러 개: 파일 이름으로 곡을 알아보고 보관함에 저장. 못 알아본 파일 하나는 지금 고른 곡 또는 '내 노래'로
+async function addFiles(files){ files=[...files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name)); if(!files.length) return;
+  let last=null;
+  for(const f of files){ const k=matchSong(f.name)||(files.length===1?KSEL:null);
+    $('aInfo').textContent=`${k?k.name:f.name} 듣는 중… 박자 찾기`;
+    try{ const bytes=await f.arrayBuffer(), buf=await audio().decodeAudioData(bytes.slice(0)); buf.name=f.name.replace(/\.[^.]+$/,''); const env=await envOf(buf), b=beatsOf(env);
+      if(!k){ if(files.length>1){ say(`'${f.name}'은 어떤 곡인지 모르겠어요`); continue; } KSEL=null; AUD=buf; ENV=env; $('mBpm').value=b.bpm; $('aOff').value=b.off; audUi(); say(`${buf.name} 박자 ${b.bpm} BPM 같아! 🎧`); continue; }
+      AUDS[k.key]={buf,env,bpm:b.bpm,off:b.off}; last=k;
+      try{ const meta={name:buf.name,dur:buf.duration,bpm:b.bpm,off:b.off}; await saveSong(k.key,bytes,meta); libMeta[k.key]=meta; }catch(e){ say('보관함 저장은 못 했어요 (이번만 재생)'); } }
+    catch(err){ $('aInfo').textContent=`${f.name}을 못 읽었어요: ${err.message}`; } }
+  kTags(); if(last){ useK(last); say(`🎧 ${last.name} 준비 완료! ${files.length>1?'카드를 누르면 바로 무대':'▶ 무대 시작을 눌러'}`); } }
+// 화면에 MP3를 끌어다 놓기
+addEventListener('dragover',e=>{ if([...e.dataTransfer.items].some(i=>i.kind==='file')) e.preventDefault(); });
+addEventListener('drop',e=>{ e.preventDefault(); addFiles(e.dataTransfer.files); });
 const songName=()=>KSEL&&AUD?KSEL.name:AUD?AUD.name:MIDI?MIDI.fileName:'';
 function songCard(){ const n=songName(), bpm=$('mBpm').value; $('mPlay').disabled=!n; if(!n) return;
   $('mCard').classList.remove('empty'); $('mCard').querySelector('b').textContent=(AUD?'🎧 ':'🎵 ')+n;
   $('mCard').querySelector('small').textContent=(AUD&&MIDI?'원곡 + 부저 멜로디':AUD?'원곡 MP3':'MIDI')+' · 다시 누르면 설정'; $('mCard').querySelector('.bpm').textContent=bpm+' BPM'; }
 // ── 🎧 MP3: 박자(BPM) · 첫 박 위치를 소리에서 찾음 (낮은 소리 세기 → 자기상관 → 빗살 맞추기) ──
 let AUD=null, ENV=null;
-async function envOf(buf){
-  const sr=buf.sampleRate, off=new OfflineAudioContext(1,buf.length,sr), src=off.createBufferSource(), lp=off.createBiquadFilter();
-  src.buffer=buf; lp.type='lowpass'; lp.frequency.value=180; src.connect(lp); lp.connect(off.destination); src.start(); const x=(await off.startRendering()).getChannelData(0);
-  const hop=sr/100, env=new Float32Array(Math.floor(x.length/hop)); for(let i=0;i<env.length;i++){ let e=0; const a=Math.round(i*hop), b=Math.round((i+1)*hop); for(let j=a;j<b;j++) e+=x[j]*x[j]; env[i]=Math.sqrt(e/(b-a)); }
-  return env; }
-function beatsOf(env){
-  const on=Array.from(env,(v,i)=>Math.max(0,v-(env[i-1]||0))), N=Math.min(on.length,9000);
-  let best=0,bl=50; for(let l=Math.round(6000/180);l<=Math.round(6000/70);l++){ let c=0; for(let i=0;i+l<N;i++) c+=on[i]*on[i+l]; if(c>best){ best=c; bl=l; } }
-  let bpm=6000/bl; while(bpm<85) bpm*=2; while(bpm>170) bpm/=2;
-  const comb=per=>{ let bv=-1,bp=0; for(let p=0;p<per;p++){ let c=0; for(let t=p;t<on.length;t+=per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bp=p; } } return [bv,bp]; };
-  let fine=bpm, fv=-1, fp=0; for(let b=bpm*0.97;b<=bpm*1.03;b+=0.05){ const [v,p]=comb(6000/b); if(v>fv){ fv=v; fine=b; fp=p; } }
-  const per=6000/fine; let bj=0,bv=-1; for(let j=0;j<4;j++){ let c=0; for(let t=fp+j*per;t<on.length;t+=4*per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bj=j; } }
-  return {bpm:Math.round(fine*10)/10,off:Math.round((fp+bj*per)*10)}; }
 function audUi(){ const on=!!AUD; $('aTitle').textContent=KSEL?`🎧 ${KSEL.by} · ${KSEL.name} 원곡 MP3`:'🎧 원곡 MP3 (스피커로)'; $('aDel').style.display=$('aOffRow').style.display=on?'':'none'; $('aBuzzRow').style.display=on&&MIDI?'':'none';
   $('aInfo').textContent=on?`${AUD.name} · ${Math.round(AUD.duration)}초 · 박자를 찾았어요. 틀리면 BPM · 첫 박을 고치거나 탭`:'MP3를 넣으면 원곡이 스피커로 나오고, 오또가 박자를 찾아 맞춰 춤춰요.'; songCard(); }
 $('aPick').onclick=()=>$('aFile').click();
-$('aFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; $('aInfo').textContent='듣는 중… 박자 찾기';
-  try{ const buf=await audio().decodeAudioData(await f.arrayBuffer()); buf.name=f.name.replace(/\.[^.]+$/,''); ENV=await envOf(buf); AUD=buf;
-    const b=beatsOf(ENV); $('mBpm').value=b.bpm; $('aOff').value=b.off; audUi();
-    if(KSEL){ AUDS[KSEL.key]={buf,env:ENV,bpm:b.bpm,off:b.off}; const tag=document.querySelector(`[data-ktag="${KPOP.indexOf(KSEL)}"]`); if(tag) tag.textContent='🎧 준비됨';
-      say(`${KSEL.name} 박자 ${b.bpm} BPM! ▶ 무대 시작을 눌러`); } else say(`${AUD.name} 박자 ${b.bpm} BPM 같아! 🎧`); }
-  catch(err){ $('aInfo').textContent='MP3를 못 읽었어요: '+err.message; } };
-$('aDel').onclick=()=>{ AUD=null; ENV=null; audUi(); if(!MIDI){ $('mCard').classList.add('empty'); $('mCard').querySelector('b').textContent='🎵 내 노래'; $('mCard').querySelector('small').textContent='MP3 · MIDI 넣으면 춤춰요'; $('mCard').querySelector('.bpm').textContent='MIDI'; } };
-const keepK=()=>{ if(KSEL&&AUDS[KSEL.key]){ AUDS[KSEL.key].bpm=+$('mBpm').value; AUDS[KSEL.key].off=+$('aOff').value; } };
+$('aFile').onchange=async e=>{ const fs=[...e.target.files]; e.target.value=''; await addFiles(fs); };
+$('aDel').onclick=()=>{ if(KSEL){ deleteSong(KSEL.key); delete AUDS[KSEL.key]; delete libMeta[KSEL.key]; kTags(); } AUD=null; ENV=null; audUi(); if(!MIDI){ $('mCard').classList.add('empty'); $('mCard').querySelector('b').textContent='🎵 내 노래'; $('mCard').querySelector('small').textContent='MP3 · MIDI 넣으면 춤춰요'; $('mCard').querySelector('.bpm').textContent='MIDI'; } };
+const keepK=()=>{ if(KSEL&&AUDS[KSEL.key]){ const p={bpm:+$('mBpm').value,off:+$('aOff').value}; Object.assign(AUDS[KSEL.key],p); if(libMeta[KSEL.key]){ Object.assign(libMeta[KSEL.key],p); updateMeta(KSEL.key,p).catch(()=>{}); } kTags(); } };
 $('mBpm').addEventListener('change',()=>{ songCard(); keepK(); }); $('aOff').addEventListener('change',keepK);
 // 박자 탭: 원곡을 틀어 두고 박마다 누르면 BPM만 고침 (첫 박은 숫자로)
 let taps=[]; $('aTap').onclick=()=>{ const t=performance.now(); if(taps.length&&t-taps[taps.length-1]>2000) taps=[]; taps.push(t);
