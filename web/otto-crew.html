@@ -128,7 +128,7 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
 .ksep{flex:0 0 1px;background:rgba(255,255,255,.12);margin:6px 3px}
 #songs .tile{flex:0 0 138px;height:54px;padding:7px 10px;border-radius:14px}
 #songs .tile b{font-size:13px} #songs .tile small{font-size:10.5px}
-#songs .tile.orig{flex-basis:124px} #songs .tile.add{flex-basis:96px}
+#songs .tile.orig{flex-basis:124px} #songs .tile.add{flex-basis:104px;border:1.5px dashed rgba(255,255,255,.45);background:rgba(255,95,162,.12);opacity:1}
 #songs .tile.playing::after{left:auto;right:9px;top:8px;bottom:auto}
 .find{flex:0 0 auto;display:flex;align-items:center;gap:4px;height:54px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);font-size:15px}
 .find input{width:84px;background:none;border:0;color:var(--fg);font:inherit;font-size:13px;outline:0;transition:width .2s}
@@ -843,8 +843,10 @@ function chips(id,list,key,label){ const el=$(id); el.innerHTML=list.map((x,i)=>
 let libMeta={};   // IndexedDB에 저장된 MP3 (곡 → 이름 · 길이 · 박자)
 const hasMp3=k=>!!(myBuf[k]||libMeta[k]);
 function renderSongs(){ const el=$('songs');
-  el.innerHTML=MY.map((m,j)=>`<button class="tile g${j%10}" data-v="${SONGS.length+j}"><b>${m.name}</b><small>${m.by}</small><span class="badge">${hasMp3(m.key)?'🎧':store.get('learn.'+m.key,null)?'🎬':'♪'}</span></button>`).join('')
-    +`<button class="tile add" id="addMp3" title="파일 이름으로 곡을 알아봐요 (여러 개 한 번에, 끌어다 놓기도 돼요)"><b>＋ MP3</b><small>여러 곡 한 번에</small></button>`
+  const need=MY.filter(m=>!hasMp3(m.key)).length;   // MP3 없는 곡이 있으면 ＋ MP3 카드를 맨 앞에 (다 있으면 맨 뒤로)
+  const add=`<button class="tile add" id="addMp3" title="파일 이름으로 곡을 알아봐요 (여러 개 한 번에, 끌어다 놓기도 돼요)"><b>＋ MP3</b><small>${need?need+'곡 비었어요':'바꾸기'}</small></button>`;
+  el.innerHTML=(need?add:'')+MY.map((m,j)=>`<button class="tile g${j%10}" data-v="${SONGS.length+j}"><b>${m.name}</b><small>${m.by}</small><span class="badge">${hasMp3(m.key)?'🎧':store.get('learn.'+m.key,null)?'🎬':'♪'}</span></button>`).join('')
+    +(need?'':add)
     +SONGS.map((x,i)=>`<button class="tile orig" data-v="${i}"><b>${x.name}</b><small>오리지널 · ${x.bpm} BPM</small></button>`).join('');
   markSong(); el.querySelectorAll('.tile[data-v]').forEach(c=>c.onclick=()=>{ const v=+c.dataset.v; if(show&&show.si===v){ stop(); say('차렷!'); return; } sel.song=v; store.set('song',sel.song); markSong(); myShow(); $('play').click(); });   // 카드 = 바로 춤, 춤추는 카드를 또 누르면 멈춤
   $('addMp3').onclick=()=>$('myPick').click(); }
