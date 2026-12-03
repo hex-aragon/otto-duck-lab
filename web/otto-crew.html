@@ -133,6 +133,12 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
         <label class="chk">BPM <input id="myBpm" type="number" min="60" max="200" step="0.1" style="width:70px"></label>
         <label class="chk">첫 박 <input id="myOff" type="number" min="0" step="10" style="width:70px">ms</label>
         <button class="btn" id="myFile">🎵 음악 파일</button><input type="file" id="myPick" accept="audio/*" hidden>
+        <button class="btn" id="myMidi">🎼 MIDI 멜로디</button><input type="file" id="myMidiPick" accept=".mid,.midi,audio/midi" hidden>
+        <span id="myMelBox" style="display:none;gap:6px;flex-wrap:wrap;align-items:center">
+          <select id="myTrk" style="max-width:180px;padding:6px;border-radius:8px;background:#11131c;color:var(--fg);border:1px solid var(--stroke)"></select>
+          <label class="chk">옥타브 <input id="myOct" type="number" min="-2" max="2" step="1" style="width:48px"></label>
+          <label class="chk">멜로디 밀기 <input id="myShift" type="number" step="10" style="width:70px">ms</label>
+          <button class="btn" id="myMelDel" title="MIDI 멜로디 지우기">✕</button></span>
         <button class="btn" id="tap">👆 박자 탭</button>
         <button class="btn" id="myVid">🎬 영상 보기 · 배우기</button>
         <span class="st" id="myInfo" style="font-size:12px;color:var(--dim)"></span></div></div>
@@ -174,7 +180,7 @@ const MY=[
   {key:'redred',name:'REDRED',by:'CORTIS',vids:[{id:'U6BDbXIah-Y',label:'공식 MV'},{id:'kuVNutQeBBA',label:'안무 연습 (배우기 추천)'}]},
   {key:'neon',name:'NEON',by:'A2O LITE',vids:[{id:'D968qfUZMUE',label:'공식 영상'},{id:'xaiNQDAx7Ag',label:'인더스튜디오 퍼포먼스 (배우기 추천)'}]},
   {key:'love',name:'연애의 조건',by:'BESTie',vids:[{id:'NPqtL1dtrlA',label:'MV (1theK)'},{id:'9pyZ8KY9Sak',label:'릴레이 댄스 (배우기 추천)'}]}];
-const myCfg=k=>Object.assign({bpm:120,off:0,sec:200},store.get('my.'+k,{}));
+const myCfg=k=>Object.assign({bpm:120,off:0,sec:200,oct:0,shift:0},store.get('my.'+k,{}));
 const MY_PAT=[['bounce',8],['swing',8],['twist',4],['pose_l',2],['pose_r',2],['spin_l',8],['shuffle',8],['wave',4],['kick',4],
   ['tiptoe',8],['updown',4],['pose_r',2],['pose_l',2],['spin_r',8],['moonwalk_left',4],['moonwalk_right',4],['kick',4],['pose_l',2],['pose_r',2]];
 const realAct=a=>a==='spin_l'?'turn_left':a==='spin_r'?'turn_right':a;
@@ -300,6 +306,9 @@ function play(opt={}){
   // 멜로디는 기본 4곡만, 첫 번째 진짜 오또(🎤) 부저 한 대
   if(vi>=0&&si>=0&&!my){ const m=crew[vi], s=SONGS[si], e8=beat/2, loop=32*e8; for(let base=0;base<total;base+=loop){ let t=base;
     for(const [f,b] of s.notes){ if(t>=total) break; q.push({t:t-m.lead,m,c:`n ${f} ${Math.max(30,Math.round(b*e8*0.9))}`}); t+=b*e8; } } }
+  // 내 노래 + MIDI: MIDI 0초 = 노래 0초로 보고, 첫 박(off)을 빼서 춤 시계에 맞춤
+  const mel=my?melAt(my.key,cfg,total,opt.clock||buf?cfg.off+400:4*beat+400):null;
+  if(vi>=0&&mel){ const m=crew[vi]; for(const [t,f,d] of mel) q.push({t:t-m.lead,m,c:`n ${f} ${d}`}); }
   q.sort((a,b)=>a.t-b.t);
   // 지금 시각 t에 맞춰 다시 맞춤: 각 오또에 지금 동작을 남은 시간만큼 보내고, 큐를 그 뒤부터
   const resync=t=>{ crew.forEach((m,k)=>{ if(m.kind!=='real') return; const g=plans[k].find(x=>t>=x.start&&t<x.start+x.dur);
@@ -316,7 +325,7 @@ function play(opt={}){
   let stopMusic=null;
   if(music&&si>=0&&!my) stopMusic=playMusic(si,total/1000,T0);
   else if(music&&my&&buf) stopMusic=playBuffer(buf,T0-cfg.off);
-  else if(my&&!opt.T0&&!opt.clock) stopMusic=countIn(T0,beat);
+  else if(my&&!opt.T0&&!opt.clock){ const a=countIn(T0,beat), b=music&&mel&&vi<0?playMel(mel,T0):null; stopMusic=()=>{ a(); b&&b(); }; }
   show={bpm,clock,plans,total,timer,period:120000/bpm,stopMusic,media:!!opt.clock};
   const name=opt.plans?'한 바퀴':my?my.name:SONGS[si].name;
   if(!opt.plans){ say(`${name} · ${MODES.find(x=>x.id===sel.mode).name} · ${n}대 🎤`);
@@ -348,6 +357,24 @@ function playBuffer(buf,T){ const a=audio(), src=a.createBufferSource(); src.buf
 function countIn(T0,beat){ const a=audio(), nodes=[]; for(let i=4;i>=1;i--){ const t=atCtx(T0-i*beat); if(t<a.currentTime) continue;
     const o=a.createOscillator(),g=a.createGain(); o.frequency.value=i===4?1760:1320; g.gain.setValueAtTime(0.3,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.08); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+0.09); nodes.push(o); }
   return ()=>nodes.forEach(o=>{ try{o.stop();}catch(e){} }); }
+
+// ── 🎼 MIDI 멜로디: 이 브라우저 안에서만 읽고, 고른 줄의 단선율(ms·Hz·길이)만 이 기기에 저장 ──
+const hzOf=m=>440*Math.pow(2,(m-69)/12), midiObj={}, myMel=k=>store.get('mel.'+k,null);
+// 한 줄을 단선율로 (같은 때 울리는 음 중 가장 높은 음, 다음 음이 오면 끊음), 부저가 잘 들리는 A5 근처로 옮김
+function melodyOf(track,oct){ const ns=track.notes.slice().sort((a,b)=>a.time-b.time||b.midi-a.midi), out=[];
+  for(const n of ns){ const last=out[out.length-1]; if(last&&n.time-last.time<0.03) continue; out.push({time:n.time,dur:n.duration,midi:n.midi}); }
+  for(let k=0;k<out.length-1;k++) out[k].dur=Math.min(out[k].dur,out[k+1].time-out[k].time);
+  const med=out.map(n=>n.midi).sort((a,b)=>a-b)[out.length>>1]||72, shift=12*(Math.round((81-med)/12)+oct);
+  return out.map(n=>({...n,midi:Math.max(36,Math.min(108,n.midi+shift))})); }
+const melScore=t=>{ const n=t.notes, avg=n.reduce((a,x)=>a+x.midi,0)/n.length; return (/melod|vocal|voice|lead|main|보컬|멜로디|노래/i.test(t.name)?1e6:0)+n.length*Math.max(0,avg-48); };
+function setMel(k){ const M=midiObj[k]; if(!M) return; const c=myCfg(k), tr=M.tracks[c.trk]; if(!tr) return;
+  store.set('mel.'+k,{name:M.fileName,track:tr.name||tr.instrument.name||'',notes:melodyOf(tr,c.oct||0).map(n=>[Math.round(n.time*1000),Math.round(hzOf(n.midi)),Math.max(30,Math.round(n.dur*1000-15))])}); }
+// 춤 시계 기준 음 목록: 첫 박 앞 pre ms까지(못갖춘마디), 춤이 끝나면 멈춤
+function melAt(k,cfg,total,pre){ const M=myMel(k); if(!M) return null;
+  return M.notes.map(([t,f,d])=>[t-cfg.off+(cfg.shift||0),f,d]).filter(([t])=>t>=-pre&&t<total); }
+function playMel(mel,T0){ const a=audio(), out=a.createGain(), nodes=[]; out.gain.value=0.12; out.connect(a.destination);
+  for(const [t,f,d] of mel){ const at=atCtx(T0+t); if(at<a.currentTime) continue; const o=a.createOscillator(); o.type='square'; o.frequency.value=f; o.connect(out); o.start(at); o.stop(at+d/1000); nodes.push(o); }
+  return ()=>{ nodes.forEach(o=>{ try{o.stop();}catch(e){} }); out.disconnect(); }; }
 
 // ── 내 노래: 음악 파일(브라우저 안에서만) → BPM · 첫 박 자동 추정. 틀리면 탭으로 고침 ──
 const myBuf={};
@@ -663,7 +690,13 @@ function renderSongs(){ chips('songs',[...SONGS,...MY],'song',(s,i)=>i<SONGS.len
 renderSongs();
 function myShow(){ const my=sel.song>=SONGS.length?MY[sel.song-SONGS.length]:null; $('myBox').style.display=my?'flex':'none'; if(!my) return;
   const c=myCfg(my.key); $('myBpm').value=c.bpm; $('myOff').value=c.off;
-  $('myInfo').textContent=myBuf[my.key]?`${myBuf[my.key].name} · ${Math.round(myBuf[my.key].duration)}초`:'파일 없으면 4박 세고 시작 · 유튜브로 같이 틀어도 돼요'; }
+  const M=myMel(my.key), O=midiObj[my.key];
+  $('myInfo').textContent=(myBuf[my.key]?`${myBuf[my.key].name} · ${Math.round(myBuf[my.key].duration)}초`:'파일 없으면 4박 세고 시작 · 유튜브로 같이 틀어도 돼요')
+    +(M?` · 🎼 ${M.name} (${M.notes.length}음 → 🎤 오또 부저)`:'');
+  $('myMelBox').style.display=M?'inline-flex':'none'; $('myOct').value=c.oct||0; $('myShift').value=c.shift||0;
+  $('myTrk').style.display=O?'':'none';
+  if(O) $('myTrk').innerHTML=O.tracks.map((t,i)=>({t,i})).filter(o=>o.t.notes.length&&!o.t.instrument.percussion)
+    .map(o=>`<option value="${o.i}"${o.i===c.trk?' selected':''}>${o.i+1}. ${(o.t.name||o.t.instrument.name||'이름 없음').replace(/</g,'')} · ${o.t.notes.length}음</option>`).join(''); }
 const curMy=()=>MY[sel.song-SONGS.length];
 const saveMy=(patch)=>{ const k=curMy().key; store.set('my.'+k,Object.assign(myCfg(k),patch)); myShow(); };
 myShow();
@@ -680,6 +713,19 @@ $('myPick').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const 
   try{ const buf=await audio().decodeAudioData(await f.arrayBuffer()); buf.name=f.name.replace(/\.[^.]+$/,''); myBuf[my.key]=buf;
     const r=await analyze(buf); saveMy({bpm:r.bpm,off:r.off}); say(`${my.name} 박자 ${r.bpm} BPM 같아! (틀리면 탭)`); }
   catch(err){ $('myInfo').textContent='파일을 못 읽었어요: '+err.message; } e.target.value=''; };
+$('myMidi').onclick=()=>$('myMidiPick').click();
+$('myMidiPick').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; const my=curMy(); e.target.value='';
+  try{ const {Midi}=await import('https://esm.sh/@tonejs/midi@2.0.28'); const M=new Midi(await f.arrayBuffer()); M.fileName=f.name.replace(/\.midi?$/i,'');
+    const tr=M.tracks.map((t,i)=>({t,i})).filter(o=>o.t.notes.length&&!o.t.instrument.percussion);
+    if(!tr.length){ say('MIDI에 음이 든 줄이 없어요'); return; }
+    midiObj[my.key]=M; const best=tr.slice().sort((a,b)=>melScore(b.t)-melScore(a.t))[0].i, bpm=Math.round((M.header.tempos[0]?.bpm||myCfg(my.key).bpm)*10)/10;
+    store.set('my.'+my.key,Object.assign(myCfg(my.key),{trk:best,bpm})); setMel(my.key); myShow();
+    say(`${my.name} 멜로디 ${myMel(my.key).notes.length}음! ${bpm} BPM · 🎤 오또가 불러요`); }
+  catch(err){ say('MIDI를 못 읽었어요: '+err.message); } };
+$('myTrk').onchange=e=>{ const k=curMy().key; store.set('my.'+k,Object.assign(myCfg(k),{trk:+e.target.value})); setMel(k); myShow(); };
+$('myOct').onchange=e=>{ const k=curMy().key; store.set('my.'+k,Object.assign(myCfg(k),{oct:Math.max(-2,Math.min(2,Math.round(+e.target.value||0)))})); setMel(k); myShow(); };
+$('myShift').onchange=e=>saveMy({shift:Math.round(+e.target.value||0)});
+$('myMelDel').onclick=()=>{ const k=curMy().key; delete midiObj[k]; try{ localStorage.removeItem('crew.mel.'+k); }catch(err){} myShow(); say('MIDI 멜로디를 지웠어요'); };
 // 박자 탭: 음악에 맞춰 4번 이상 누르면 BPM을 재고, 다음 박에 맞춰 바로 춤 시작
 let taps=[];
 $('tap').onclick=()=>{ audio(); const t=performance.now(); if(taps.length&&t-taps[taps.length-1]>2000) taps=[]; taps.push(t);
