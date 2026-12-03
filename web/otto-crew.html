@@ -391,6 +391,7 @@ function play(opt={}){
   let T0=opt.T0||now+500;
   if(my&&!opt.T0&&!opt.clock) T0=buf?now+600+cfg.off:now+500+4*beat;   // 파일 있으면 첫 박 위치만큼, 없으면 4박 세고 시작
   const clock=opt.clock||(()=>performance.now()-T0);
+  const mbpm=bpm*(my&&my.danceX||1);   // 느린 곡(NEON)은 오또 발놀림만 두 배 빠르기, 동작 길이·박자 위치는 그대로
   const q=[];   // 멜로디(부저)만. 동작은 아래 drive()가 오또마다 그때그때 보냄
   // 멜로디는 기본 4곡만, 첫 번째 진짜 오또(🎤) 부저 한 대
   if(vi>=0&&si>=0&&!my){ const m=crew[vi], s=SONGS[si], e8=beat/2, loop=32*e8; for(let base=0;base<total;base+=loop){ let t=base;
@@ -402,7 +403,7 @@ function play(opt={}){
   // 지금 시각 t에 맞춰 다시 맞춤: 각 오또에 지금 동작을 남은 시간만큼 보내고, 큐를 그 뒤부터
   const showId=Math.random();
   // 오또 한 대: 처음(또는 도중 합류 · 건너뛰기) → bpm + 지금 동작을 남은 시간만큼, 그 뒤로는 동작이 바뀔 때마다 dn
-  const syncM=(m,k,t)=>{ const plan=show.plans[k]; m.sid=showId; m.amp=null; m.face=''; m.done=false; cmd(m,'bpm '+Math.round(bpm));
+  const syncM=(m,k,t)=>{ const plan=show.plans[k]; m.sid=showId; m.amp=null; m.face=''; m.done=false; cmd(m,'bpm '+Math.round(mbpm));
     let j=plan.findIndex(x=>t+m.lead<x.start+x.dur); if(j<0){ m.pi=plan.length; return; }
     const g=plan[j]; if(t+m.lead>=g.start){ sendSeg(m,g,g.start+g.dur-t-m.lead); j++; } m.pi=j; };
   const sendSeg=(m,g,dur)=>{ const amp=g.amp??100; if(amp!==m.amp){ m.amp=amp; cmd(m,'a '+amp); } if(g.face&&g.face!==m.face){ m.face=g.face; cmd(m,'e '+g.face); }
@@ -424,7 +425,7 @@ function play(opt={}){
   if(music&&si>=0&&!my) stopMusic=playMusic(si,total/1000,T0);
   else if(music&&my&&buf) stopMusic=playBuffer(buf,T0-cfg.off);
   else if(my&&!opt.T0&&!opt.clock){ const a=countIn(T0,beat), b=music&&mel&&vi<0?playMel(mel,T0):null; stopMusic=()=>{ a(); b&&b(); }; }
-  show={bpm,clock,plans,total,timer,period:120000/bpm,stopMusic,media:!!opt.clock,si,tag:opt.tag,planFor:k=>opt.plans?opt.plans(k):segsFor(si,sel.mode,k,crew.length,bpm,lenMs)};
+  show={bpm,clock,plans,total,timer,period:120000/mbpm,stopMusic,media:!!opt.clock,si,tag:opt.tag,planFor:k=>opt.plans?opt.plans(k):segsFor(si,sel.mode,k,crew.length,bpm,lenMs)};
   if(opt.clock){ const t0=clock(); if(t0>0) resync(t0); }
   const name=opt.plans?(opt.tag||'동작'):my?my.name:SONGS[si].name;
   if(!opt.plans){ say(`${name} · ${MODES.find(x=>x.id===sel.mode).name} · ${n}대 🎤`);
@@ -867,10 +868,12 @@ function myShow(){ const my=sel.song>=SONGS.length?MY[sel.song-SONGS.length]:nul
 const curMy=()=>MY[sel.song-SONGS.length];
 const saveMy=(patch)=>{ const k=curMy().key; store.set('my.'+k,Object.assign(myCfg(k),patch)); if(libMeta[k]&&(patch.bpm!=null||patch.off!=null)) updateMeta(k,patch).catch(()=>{}); myShow(); };
 // 곡 MP3 준비: 메모리 → 이 브라우저 보관함 → (로컬 서버면) web/music/<key>.mp3
+// 박자: 목록에 이미 잰 첫 박(off)이 있으면 그대로(같은 음원으로 맞춘 값), 없으면 목록 BPM 근처에서 찾기
+const beatFor=async(buf,s)=>s&&s.off?{bpm:s.bpm,off:s.off}:analyze(buf,s&&s.bpm);
 async function ensureBuf(my){ const k=my.key; if(myBuf[k]) return myBuf[k];
   let bytes=await loadBytes(k), local=false; if(!bytes){ bytes=await fetchLocal(k); local=!!bytes; } if(!bytes) return null;
   const buf=await audio().decodeAudioData(bytes.slice(0)); buf.name=libMeta[k]?.name||my.name; myBuf[k]=buf;
-  if(local&&!store.get('my.'+k,null)){ const r=await analyze(buf); store.set('my.'+k,Object.assign(myCfg(k),{bpm:r.bpm,off:r.off})); }
+  if(local&&!store.get('my.'+k,null)){ const r=await beatFor(buf,songByKey(k)); store.set('my.'+k,Object.assign(myCfg(k),{bpm:r.bpm,off:r.off})); }
   renderSongs(); myShow(); return buf; }
 // MP3 여러 개: 파일 이름으로 곡을 찾고(못 찾으면 지금 고른 곡), 박자 찾아 이 브라우저에 저장
 async function addFiles(files){ files=[...files].filter(f=>/^audio\//.test(f.type)||/\.(mp3|m4a|wav|ogg|aac|flac)$/i.test(f.name)); if(!files.length) return;
@@ -879,7 +882,7 @@ async function addFiles(files){ files=[...files].filter(f=>/^audio\//.test(f.typ
     if(!my){ say(`'${f.name}'은 어떤 곡인지 모르겠어요. 곡 카드를 고르고 하나씩 넣어 주세요`); continue; }
     status(`${my.name} 듣는 중… 박자 찾기`);
     try{ const bytes=await f.arrayBuffer(), buf=await audio().decodeAudioData(bytes.slice(0)); buf.name=f.name.replace(/\.[^.]+$/,''); myBuf[my.key]=buf;
-      const r=await analyze(buf); store.set('my.'+my.key,Object.assign(myCfg(my.key),{bpm:r.bpm,off:r.off}));
+      const r=await beatFor(buf,my); store.set('my.'+my.key,Object.assign(myCfg(my.key),{bpm:r.bpm,off:r.off}));
       const meta={name:buf.name,dur:buf.duration,bpm:r.bpm,off:r.off};
       try{ await saveSong(my.key,bytes,meta); libMeta[my.key]=meta; }catch(e){ status('저장은 못 했어요 (이번만 재생): '+e.message); }
       last=my; say(`🎧 ${my.name} 준비 완료 · ${Math.round(r.bpm*10)/10} BPM`); }

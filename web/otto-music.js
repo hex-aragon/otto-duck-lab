@@ -14,7 +14,7 @@ export const CATALOG=[
         ['updown',8,80],['wave',4,75],['moonwalk_left',4,85],['kick',4,100],['twist',4,100],['pose_l',2,100],['pose_r',2,100]]},
   {key:'neon',name:'NEON',by:'A2O LITE',bpm:86.7,off:2130,match:/neon|a2o|네온/i,
    vids:[{id:'D968qfUZMUE',label:'공식 영상'},{id:'xaiNQDAx7Ag',label:'인더스튜디오 퍼포먼스 (배우기 추천)'}],
-   feel:'몽환 · 반짝 · 포인트 포즈 (느린 박자라 한 동작을 짧게)',
+   feel:'몽환 · 반짝 · 포인트 포즈 (느린 박자라 오또 발놀림은 두 배 빠르기)',danceX:2,
    pat:[['tiptoe',4,65],['wave',4,80],['bounce',4,90],['pose_l',1,100],['pose_r',1,100],
         ['spin_l',4,100],['kick',2,100],['bounce',4,100],['twist',2,95],['pose_r',1,100],['pose_l',1,100],
         ['swing',4,85],['moonwalk_left',2,85],['moonwalk_right',2,85],['spin_r',4,100],['bounce',2,100],['pose_l',1,100],['pose_r',1,100]]},
@@ -69,13 +69,14 @@ export async function envOf(buf){
   src.buffer=buf; lp.type='lowpass'; lp.frequency.value=180; src.connect(lp); lp.connect(off.destination); src.start(); const x=(await off.startRendering()).getChannelData(0);
   const hop=sr/100, env=new Float32Array(Math.floor(x.length/hop)); for(let i=0;i<env.length;i++){ let e=0; const a=Math.round(i*hop), b=Math.round((i+1)*hop); for(let j=a;j<b;j++) e+=x[j]*x[j]; env[i]=Math.sqrt(e/(b-a)); }
   return env; }
-export function beatsOf(env){
+// hint: 목록에 아는 BPM이 있으면 그 근처(±3%)만 찾음 (APT 149가 99로 잡히는 것 같은 2/3·1/2 배 실수 막기)
+export function beatsOf(env,hint){
   const on=Array.from(env,(v,i)=>Math.max(0,v-(env[i-1]||0))), N=Math.min(on.length,9000);
-  let best=0,bl=50; for(let l=Math.round(6000/180);l<=Math.round(6000/70);l++){ let c=0; for(let i=0;i+l<N;i++) c+=on[i]*on[i+l]; if(c>best){ best=c; bl=l; } }
-  let bpm=6000/bl; while(bpm<85) bpm*=2; while(bpm>170) bpm/=2;
+  let best=0,bl=50; if(hint) bl=6000/hint; else for(let l=Math.round(6000/180);l<=Math.round(6000/70);l++){ let c=0; for(let i=0;i+l<N;i++) c+=on[i]*on[i+l]; if(c>best){ best=c; bl=l; } }
+  let bpm=6000/bl; if(!hint){ while(bpm<85) bpm*=2; while(bpm>170) bpm/=2; }
   const comb=per=>{ let bv=-1,bp=0; for(let p=0;p<per;p++){ let c=0; for(let t=p;t<on.length;t+=per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bp=p; } } return [bv,bp]; };
   let fine=bpm, fv=-1, fp=0; for(let b=bpm*0.97;b<=bpm*1.03;b+=0.05){ const [v,p]=comb(6000/b); if(v>fv){ fv=v; fine=b; fp=p; } }
   const per=6000/fine; let bj=0,bv=-1; for(let j=0;j<4;j++){ let c=0; for(let t=fp+j*per;t<on.length;t+=4*per) c+=on[Math.round(t)]||0; if(c>bv){ bv=c; bj=j; } }
   return {bpm:Math.round(fine*100)/100,off:Math.round((fp+bj*per)*10)}; }
-export async function analyze(buf){ const env=await envOf(buf); return {...beatsOf(env),env}; }
+export async function analyze(buf,hint){ const env=await envOf(buf); return {...beatsOf(env,hint),env}; }
 export const fmtTime=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
