@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .brand b{font-weight:800;letter-spacing:.14em}
 .brand .tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--violet);color:#fff}
 .brand a{color:var(--muted);font-size:12px;text-decoration:none}
-#crewBtn{padding:9px 14px;font-weight:700}
+#crewBtn,#logBtn{padding:9px 14px;font-weight:700}
 #crew{top:64px;right:16px;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 290px);overflow:auto;padding:12px;display:none}
 #crew.show{display:block}
 .mem{display:grid;grid-template-columns:14px 1fr auto;gap:8px 10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--stroke)}
@@ -66,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (max-width:760px){
   #top{left:10px;right:10px;top:max(8px,env(safe-area-inset-top))}
   .brand{padding:6px 10px;gap:6px} .brand b{font-size:13px;letter-spacing:.08em} .brand .tag{display:none} .brand a{font-size:11px}
-  #learnBtn,#crewBtn{padding:7px 10px!important;font-size:13px}
+  #learnBtn,#crewBtn,#logBtn{padding:7px 10px!important;font-size:13px}
   .grid3{grid-template-columns:1fr;gap:6px}
   .lbl{margin-bottom:3px;font-size:10px}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px;-webkit-overflow-scrolling:touch}
@@ -105,6 +105,18 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
   .brand a{display:none} .brand b{letter-spacing:.04em} #top>span{gap:6px!important}
   #top>span{flex-shrink:0}
 }
+/* ── 📜 로그 창: 화면 위쪽 가로로 길게, 열고 닫기 ── */
+#logBox{display:none;left:50%;transform:translateX(-50%);bottom:calc(max(12px,env(safe-area-inset-bottom)) + 132px);width:min(980px,calc(100vw - 24px));z-index:6;background:rgba(10,12,18,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:8px 10px}
+#logBox.show{display:block} body.logon #bubble{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 300px)}
+.lhead{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-bottom:6px} .lhead b{color:var(--fg);font-size:13px}
+.lhead span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .lhead label{display:flex;gap:4px;align-items:center;white-space:nowrap}
+.lhead .btn{padding:4px 9px;font-size:12px} .lhead .close{float:none;padding:0 4px}
+#logList{height:min(120px,18vh);overflow:auto;font:12px/1.55 'JetBrains Mono',ui-monospace,Consolas,monospace;scrollbar-width:thin}
+.ll{display:flex;gap:10px;white-space:nowrap} .ll i{font-style:normal;color:var(--dim);flex:none} .ll em{font-style:normal;flex:none;font-weight:700}
+.ll span{white-space:pre;overflow:hidden;text-overflow:ellipsis} .ll.tx span{color:#9fb4ff} .ll.rx span{color:#e9f7ef} .ll.rx.ok span{color:var(--mint)} .ll.warn span{color:var(--amber)}
+#logBox.nosent .ll.tx{display:none} .lempty{color:var(--dim);font-size:12px}
+#logBtn.on{background:#fff;color:#111}
+@media (max-width:760px){ #logBox{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 124px);width:calc(100vw - 16px)} body.logon #bubble{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 290px)} #logList{font-size:11px} .lhead span{display:none} }
 /* ── 아래 독: 얇은 한 줄(탭 + 버튼 줄). 무대를 가리지 않게 ── */
 #bottom{left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(980px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
 #bottom>*{pointer-events:auto}
@@ -156,6 +168,7 @@ body.drop .dock{box-shadow:0 0 0 2px var(--pink)}
 <div class="hud" id="top">
   <div class="brand panel"><b>OTTO CREW</b><span class="tag">BETA</span><a href="otto-pet.html">← OTTO LIVE</a></div>
   <span style="display:flex;gap:8px"><button class="panel btn" id="learnBtn" style="padding:9px 14px;font-weight:700">🎬 영상 안무</button>
+  <button class="panel btn" id="logBtn" title="오또가 보낸 줄 · 웹이 보낸 명령">📜 로그</button>
   <button class="panel btn" id="crewBtn">👥 크루 <span id="crewN">0</span></button></span>
 </div>
 <div class="hud panel" id="learn"><button class="close" data-close="learn">✕</button>
@@ -226,6 +239,9 @@ body.drop .dock{box-shadow:0 0 0 2px var(--pink)}
   </div>
 </div>
 <div id="status"></div>
+<div class="hud" id="logBox"><div class="lhead"><b>📜 오또 로그</b><span>→ 웹이 보낸 명령 · ← 오또 대답</span>
+  <label><input type="checkbox" id="logSent" checked> 보낸 명령</label><button class="btn" id="logClear">지우기</button><button class="close" id="logClose">✕</button></div>
+  <div id="logList"><div class="lempty">진짜 오또를 연결하면 여기에 줄이 쌓여요.</div></div></div>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -321,7 +337,7 @@ function renderCrew(){
     ${m.kind==='real'?`<div class="row2">앞당기기 <input type="range" min="0" max="300" step="10" value="${m.lead}" data-lead="${m.id}"> <span>${m.lead}ms</span>
       <button class="btn" data-ping="${m.id}">💗 확인</button> <button class="btn" data-test="${m.id}">🕺 춤 시험</button>
       <label class="chk" title="발목을 덜 꺾고 발을 덜 들어요 (펌웨어 safe 명령)"><input type="checkbox" data-safe="${m.id}" ${store.get('safe',true)?'checked':''}> 🛡 안 넘어지게</label></div>
-      ${m.log&&m.log.length?`<div class="st" style="font-size:11px;opacity:.75;white-space:pre-wrap">${m.log.slice(-3).map(x=>x.replace(/</g,'&lt;')).join('\n')}</div>`:''}`:''}
+      ${m.log&&m.log.length?`<div class="st" style="grid-column:2/4;font:11px 'JetBrains Mono',monospace;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">← ${m.log[m.log.length-1].replace(/</g,'&lt;')}</div>`:''}`:''}
   </div>`).join('')||'<div class="st" style="padding:8px 4px;color:var(--dim)">아직 없어요.</div>';
   document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removeMember(crew.find(m=>m.id==b.dataset.rm)));
   document.querySelectorAll('[data-lead]').forEach(r=>r.oninput=()=>{ const m=crew.find(x=>x.id==r.dataset.lead), k=crew.indexOf(m); m.lead=+r.value; r.nextElementSibling.textContent=m.lead+'ms'; store.set('lead'+k,m.lead); });
@@ -338,7 +354,7 @@ function testDance(m){ if(!m||!m.on) return; const t0=performance.now(); m.saw='
 const noReply=m=>m.via==='USB'?'USB 케이블과 블루투스 모듈(D0·D1)이 같이 꽂혀 있으면 USB 명령이 막혀요 → 블루투스 모듈을 빼거나, 케이블 대신 블루투스로 연결하세요.'
   :'블루투스로 대답이 안 와요 → USB 케이블이 꽂혀 있으면 빼 보세요, 오또 전원(재부팅) 확인, 모듈 선 TX→D0 · RX→D1, 목록에서 다른 COM(나가는 포트)을 골랐는지 확인.';
 const vocalIdx=()=>{ const i=crew.findIndex(m=>m.kind==='real'&&m.on); return i; };
-async function cmd(m,c){ if(m.kind!=='real'||!m.on) return; m.q=(m.q||Promise.resolve()).then(()=>m.write(enc.encode(c+'\n'))).catch(e=>{ m.on=false; renderCrew(); status(m.name+' 보내기 실패: '+e.message); }); }
+async function cmd(m,c){ if(m.kind!=='real'||!m.on) return; if(!/^n /.test(c)) logLine(m,'→',c); m.q=(m.q||Promise.resolve()).then(()=>m.write(enc.encode(c+'\n'))).catch(e=>{ m.on=false; renderCrew(); status(m.name+' 보내기 실패: '+e.message); }); }
 
 // ── 연결: JDY-31 클래식 블루투스(SPP) → Web Serial. 오또 한 대 = 포트 하나 ──
 const SPP='00001101-0000-1000-8000-00805f9b34fb';
@@ -364,6 +380,7 @@ async function connectReal(bt){
     (async()=>{ try{ for(;;){ const {value,done}=await rd.read(); if(done) break; buf+=value; let i;
       while((i=buf.indexOf('\n'))>=0){ const l=buf.slice(0,i).trim(); buf=buf.slice(i+1); if(!l) continue;
         const first=!m.rx; m.rx=performance.now();
+        if(!l.startsWith('#')||l.startsWith('#B')) logLine(m,'←',l);
         if(!l.startsWith('#')){ m.saw=(m.saw||'')+l+'\n'; (m.log=m.log||[]).push(l); if(m.log.length>6) m.log.shift(); const v=l.match(/전압 (\d+)mV/); if(v) m.mv=(v[1]/1000).toFixed(2)+'V'; renderCrew(); } else if(first) renderCrew();
         if(l.startsWith('#A ')){ const n=l.slice(3).split(' ').map(Number); if(n.slice(0,4).every(Number.isFinite)){ m.ang=n.slice(0,4); m.lastA=performance.now(); } }
         else if(l.startsWith('#B ')) status(m.name+' 재시작됨 (전원 확인)'); } } }
@@ -935,6 +952,17 @@ $('tap').onclick=()=>{ audio(); const t=performance.now(); if(taps.length&&t-tap
 chips('modes',MODES,'mode',x=>`${x.name}<small>${x.sub}</small>`);
 chips('forms',FORMS,'form',x=>x.name);
 let bubT=0; function say(t){ $('bubble').textContent=t; $('bubble').style.opacity=1; clearTimeout(bubT); bubT=setTimeout(()=>$('bubble').style.opacity=0,3500); }
+// 📜 로그: 한 줄 = 시각 · 오또 이름 · →/← · 내용. 200줄까지
+const LOGMAX=200;
+function logLine(m,dir,t){ const el=$('logList'); if(!el) return; el.querySelector('.lempty')?.remove();
+  const d=new Date(), ts=d.toTimeString().slice(0,8)+'.'+String(d.getMilliseconds()).padStart(3,'0').slice(0,1);
+  const row=document.createElement('div'); row.className='ll '+(dir==='→'?'tx':'rx')+(/^> /.test(t)?' ok':'')+(/^\?|^#B|실패|끊김/.test(t)?' warn':'');
+  const c='#'+m.color.toString(16).padStart(6,'0'); row.innerHTML=`<i>${ts}</i><em style="color:${c}">${m.name}</em><i>${dir}</i><span></span>`; row.lastChild.textContent=t;
+  const atEnd=el.scrollTop+el.clientHeight>=el.scrollHeight-8; el.appendChild(row); while(el.children.length>LOGMAX) el.firstChild.remove(); if(atEnd) el.scrollTop=el.scrollHeight; }
+const setLog=v=>{ $('logBox').classList.toggle('show',v); $('logBtn').classList.toggle('on',v); document.body.classList.toggle('logon',v); store.set('log',v); if(v) $('logList').scrollTop=1e9; };
+$('logBtn').onclick=()=>setLog(!$('logBox').classList.contains('show')); $('logClose').onclick=()=>setLog(false); setLog(store.get('log',false));
+$('logClear').onclick=()=>{ $('logList').innerHTML=''; };
+$('logSent').onchange=e=>{ $('logBox').classList.toggle('nosent',!e.target.checked); store.set('logSent',e.target.checked); }; $('logSent').checked=store.get('logSent',true); $('logBox').classList.toggle('nosent',!$('logSent').checked);
 let stT=0; function status(t){ $('status').textContent=t; clearTimeout(stT); if(t) stT=setTimeout(()=>$('status').textContent='',7000); }
 
 // ═══════════ 아래 독: 탭 · 🕹 동작 · 🔔 소리·표정 ═══════════
