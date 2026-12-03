@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTTO 개발기 · 누코드 데모</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --r-background-color:#0b0b10; --r-main-font:'Noto Sans KR',sans-serif; --r-heading-font:'Noto Sans KR',sans-serif;
+  --r-main-color:#e9e9f0; --r-heading-color:#fff; --r-link-color:#ff7ad9; --r-main-font-size:30px;
+  --pink:#ff5fc8; --violet:#8f7bff; --cyan:#4fe3f0; --dim:#9a9ab0;
+}
+.reveal h1,.reveal h2{letter-spacing:-.02em;text-transform:none;font-weight:900;line-height:1.2}
+.reveal .grad{background:linear-gradient(90deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.reveal .tag{font-family:'JetBrains Mono',monospace;font-size:.5em;color:var(--cyan);letter-spacing:.12em;margin-bottom:.6em;display:block}
+.reveal .sub{color:var(--dim);font-size:.72em;line-height:1.6;max-width:900px;margin:1em auto 0}
+.reveal .big{font-size:2.1em;font-weight:900;line-height:1.25}
+.reveal .em{color:var(--pink)}
+/* 이미지 슬라이드 */
+.reveal .pic{display:flex;flex-direction:column;align-items:center;gap:.4em;height:100%}
+.reveal .pic img{max-height:560px;max-width:100%;margin:0;border-radius:14px;box-shadow:0 20px 60px #000a;border:1px solid #ffffff18;object-fit:contain}
+.reveal .pic .cap{font-size:.55em;color:var(--dim)}
+.reveal .pic .cap b{color:#fff}
+/* 숫자 카드 */
+.reveal .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:1em}
+.reveal .stat{background:#16161f;border:1px solid #ffffff14;border-radius:16px;padding:22px 10px}
+.reveal .stat b{display:block;font-size:1.9em;font-weight:900;color:#fff}
+.reveal .stat span{font-size:.5em;color:var(--dim)}
+.reveal pre.log{font-size:.42em;box-shadow:none;width:100%}
+.reveal pre.log code{background:#111118;border:1px solid #ffffff14;border-radius:12px;padding:20px 24px;max-height:520px;line-height:1.55;text-align:left}
+.reveal .ok{color:#7dffa8}.reveal .bad{color:#ff7a7a}.reveal .note{color:#ffd36b}
+.reveal ol.rules{font-size:.78em;line-height:1.75;text-align:left;display:inline-block}
+.reveal ol.rules li::marker{color:var(--pink);font-weight:900}
+.reveal .flow{display:flex;justify-content:center;align-items:center;gap:.4em;flex-wrap:wrap;font-size:.62em;margin-top:1em}
+.reveal .flow div{background:#16161f;border:1px solid #ffffff18;border-radius:12px;padding:.5em .8em}
+.reveal .flow i{color:var(--pink);font-style:normal}
+.reveal .links a{display:block;font-size:.66em;margin:.45em 0;font-family:'JetBrains Mono',monospace}
+.reveal .timeline{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;font-size:.46em;margin-top:1em;text-align:left}
+.reveal .timeline div{background:#16161f;border-top:3px solid var(--violet);border-radius:10px;padding:14px}
+.reveal .timeline b{color:#fff;display:block;font-size:1.25em;margin-bottom:.3em}
+.reveal .sec{background:radial-gradient(ellipse at center,#2a1640 0%,#0b0b10 70%)}
+.reveal .chat{font-size:.6em;text-align:left;display:inline-block;max-width:960px}
+.reveal .chat p{background:#1d1d28;border-radius:18px 18px 18px 4px;padding:.45em .9em;margin:.35em 0;display:table}
+.reveal .chat p.me{background:linear-gradient(90deg,#ff5fc833,#8f7bff33);margin-left:auto;border-radius:18px 18px 4px 18px}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ───────── 표지 ───────── -->
+<section data-background-gradient="radial-gradient(circle at 70% 40%,#3a1650,#0b0b10 65%)">
+  <div style="display:flex;align-items:center;gap:60px;text-align:left">
+    <div style="flex:1">
+      <span class="tag">NUCODE DEMO · 2026.12.04</span>
+      <h1 style="font-size:2.6em"><span class="grad">OTTO</span><br>개발기</h1>
+      <p style="font-size:.8em">관절 4개짜리 로봇이<br>K-pop에 맞춰 춤추기까지, <b class="em">3주의 시행착오</b></p>
+      <p class="sub" style="margin:1em 0 0">11/11 – 12/04 · 커밋 85개 · 대화 세션 13개 · 질문 약 270개</p>
+    </div>
+    <img src="img/robot-front.webp" style="height:560px;border-radius:18px;margin:0;box-shadow:0 30px 80px #000c">
+  </div>
+  <aside class="notes">11월 11일부터 오늘까지 오또봇을 만들면서 겪은 시행착오를 이미지 한 장, 메시지 한 장씩 보여드리겠습니다. 출처는 GitHub 커밋 85개, 작업일지, 그리고 Claude Code와 나눈 대화 세션 13개입니다.</aside>
+</section>
+
+<!-- ───────── 0. 한 장 요약 ───────── -->
+<section>
+  <span class="tag">ONE SLIDE</span>
+  <h2>오늘 보여드릴 것</h2>
+  <div class="flow">
+    <div>📱 폰 크롬</div><i>→ 블루투스 →</i><div>🤖 오또 (Nano + 서보 4)</div><i>→</i><div>🕺 걷기 · 춤 · 표정 · 소리</div>
+  </div>
+  <div class="flow">
+    <div>🎧 K-pop MP3</div><i>→ 박자 분석 →</i><div>👯 OTTO CREW 여러 대 군무</div><i>→</i><div>⛓ 움직임을 토큰으로 기록</div>
+  </div>
+  <p class="sub">코드는 거의 다 AI(Claude Code)와 대화하며 짰습니다. 사람은 조립하고, 꽂고, 찍고, "다시 꽂았어 확인해봐"를 270번 했습니다.</p>
+</section>
+
+<!-- ───────── 1. 시작 ───────── -->
+<section>
+  <section class="sec"><span class="tag">PART 1</span><h1>시작</h1><p class="sub">왜 오또봇이었고, 계획은 어떻게 어긋났나</p></section>
+
+  <section><div class="pic"><img src="img/duck.jpg"><div class="cap"><b>원래 목표: 오리 로봇</b> · Open Duck Mini v2 (관절 14개)</div></div>
+    <aside class="notes">처음 만들고 싶었던 건 오리 로봇이었습니다. 관절 14개, 부품비 약 400유로, 모터와 전압 문제가 아직 정리되지 않았습니다.</aside></section>
+  <section><span class="tag">01 · 시작</span><p class="big">오리 로봇이 목표였다.<br>그래서 <span class="em">오또봇부터.</span></p>
+    <p class="sub">센서 읽기, 안전 정지, 무선 조종, 영점, AI 올리기는 관절 4개 로봇에서도 똑같이 연습할 수 있다.</p></section>
+
+  <section><div class="pic"><img src="img/gh-issues.jpg"><div class="cap"><b>GitHub 이슈 26개</b> · 첫날 짠 4주 계획 (NU40 + TinyML)</div></div></section>
+  <section><span class="tag">02 · 계획과 현실</span><p class="big">계획은 이슈 26개.<br>현실은 <span class="em">키트 하나</span>부터.</p>
+    <p class="sub">이슈는 하나도 닫히지 않았다. 진짜 기록은 작업일지와 커밋 85개에 그날그날 쌓였다.</p></section>
+</section>
+
+<!-- ───────── 2. 조립 · 배선 ───────── -->
+<section>
+  <section class="sec"><span class="tag">PART 2</span><h1>조립과 배선</h1><p class="sub">키트, 발목, 그리고 선 하나</p></section>
+
+  <section><div class="pic"><img src="img/assembly.jpg"><div class="cap"><b>조립한 오또 키트</b> · Nano + SG90 서보 4개 (골반 2, 발목 2)</div></div></section>
+  <section><span class="tag">03 · 조립</span><p class="big">앞으로 가랬더니<br><span class="em">뒤로</span> 걸었다.</p>
+    <p class="sub">키트의 좌우 서보 핀이 Otto 표준과 반대(D2 = 오른다리), 골반 방향도 뒤집혀 있었다. 카톡 영상을 찍어 한 관절씩 확인하고 코드를 실측에 맞췄다.</p></section>
+
+  <section><div class="pic"><img src="img/ankle.jpg"><div class="cap"><b>오또 발목 고치기</b> · 걷는 영상을 분석해 만든 그림 가이드</div></div></section>
+  <section><span class="tag">04 · 발목</span><p class="big">발이 안 들렸다.<br>발목이 <span class="em">헛돌고</span> 있었다.</p>
+    <p class="sub">서보 → 혼 → 나사 → 발판, 네 고리 중 하나만 헛돌아도 힘이 사라진다. 코드 문제처럼 보였지만 기구 문제였다. 목공본드로 고정.</p></section>
+
+  <section><div class="pic"><img src="img/sensor.jpg"><div class="cap"><b>센서 꽂는 곳</b> · 쉴드 사진 방향 그대로 그린 배선 그림</div></div></section>
+  <section><span class="tag">05 · 배선</span><p class="big">선 하나가<br><span class="em">하루</span>를 가져갔다.</p>
+    <p class="sub">부저는 선이 빠져 있었고, 초음파는 10번 재도 0cm, 블루투스 모듈은 핀 접촉 불량으로 꺼졌다. 그래서 펌웨어에 자동 점검 명령 <code>test</code>를 넣었다.</p></section>
+</section>
+
+<!-- ───────── 3. 전원 · 업로드 ───────── -->
+<section>
+  <section class="sec"><span class="tag">PART 3</span><h1>전원과 업로드</h1><p class="sub">걷다가 멈추는 이유</p></section>
+
+  <section><div class="pic"><img src="img/debug.jpg"><div class="cap"><b>오또 디버그 페이지</b> · 켠 횟수 · 리셋 원인 · 0.2초마다 전압 (주황 점선 = 4.3V 위험선)</div></div></section>
+  <section><span class="tag">06 · 전원</span><p class="big">걷다 멈춘 범인은 코드가 아니라<br><span class="em">서보 전원</span>.</p>
+    <p class="sub">차렷만 해도 5V → 4.15V, 건전지만이면 3.44V까지 떨어져 재시작. 도트 눈은 0.1V, 서보는 0.62V. 망간 → 알카라인 → USB 같이 꽂기까지 돌아서 찾았다.</p></section>
+
+  <section>
+    <span class="tag">07 · 업로드 · 개발 환경 기록</span>
+<pre class="log"><code>$ arduino-cli upload -p COM12 --fqbn arduino:avr:nano
+avrdude: stk500_getsync() attempt 1 of 10: not in sync
+<span class="bad">avrdude: stk500_getsync() attempt 10 of 10: not in sync</span>
+<span class="ok">→ 블루투스 TX · RX 두 선을 빼고 다시 업로드 성공</span>
+
+$ powershell.exe ...   (WSL에서 Windows 실행)
+<span class="bad">UtilAcceptVsock: accept4 failed 110</span>
+<span class="ok">→ wsl --shutdown, 출력은 파일로 리다이렉트</span>
+
+#B boot=2 rst=8 vcc=4708
+<span class="note">→ rst=8은 워치독 고장이 아니라 리셋 핀(업로드 · USB 연결)</span>
+
+COM15 open: <span class="bad">세마포 제한 시간 만료</span>
+<span class="note">→ 블루투스 모듈 전원이 꺼져 있다는 뜻</span></code></pre>
+  </section>
+  <section><span class="tag">07 · 업로드</span><p class="big">같은 오류 <span class="em">세 번째</span>부터는<br>기록이 답을 줬다.</p>
+    <p class="sub">"not in sync"는 11/22 · 25 · 27 세 번 반복됐고 원인은 매번 블루투스 TX·RX. 세 번째는 작업일지를 보고 바로 선을 뺐다.</p></section>
+</section>
+
+<!-- ───────── 4. 무선 · 웹 ───────── -->
+<section>
+  <section class="sec"><span class="tag">PART 4</span><h1>무선과 웹</h1><p class="sub">폰, 무대, 지갑, 보드, 저작권</p></section>
+
+  <section><div class="pic"><img src="img/remote.jpg"><div class="cap"><b>오또 리모컨</b> · 앱 없이 폰 크롬에서 바로</div></div></section>
+  <section><span class="tag">08 · 무선</span><p class="big">앱 없이 <span class="em">폰 웹</span>으로 조종.</p>
+    <p class="sub">BLE 모듈을 새로 사야 하는 줄 알았는데, 크롬 Web Serial이 클래식 블루투스(JDY-31)도 연다. 데스크톱 크롬 117+, 안드로이드 137+. 아이폰은 안 된다.</p></section>
+
+  <section><div class="pic"><img src="img/live.jpg"><div class="cap"><b>OTTO LIVE</b> · three.js 무대, K-pop 느낌 루틴, MIDI · MP3 내 노래</div></div></section>
+  <section><span class="tag">09 · 무대 화면</span><p class="big">화려하게 만들었더니<br>폰에서 <span class="em">깜빡였다</span>.</p>
+    <p class="sub">흐린 유리 여러 겹 · 빛 번짐 · 2배 해상도 + 주소창이 오르내릴 때마다 다시 그리기. 폰은 가벼운 화면, 느리면 자동 전환.</p></section>
+
+  <section><div class="pic"><img src="img/map.jpg"><div class="cap"><b>오또 피지컬 AI 지도</b> · 움직임 기록 → 서명 → 솔라나 devnet "Otto Moment" 토큰</div></div></section>
+  <section><span class="tag">10 · 블록체인</span><p class="big">TX를 눌렀는데<br><span class="em">아무 일도</span> 없었다.</p>
+    <p class="sub">devnet 발행은 성공했지만, 새 브라우저의 수수료 지갑은 잔액 0. 창이 열렸다 바로 닫혔다. 지금은 "수수료 지갑이 비어 있어요"와 할 일을 먼저 보여준다.</p></section>
+</section>
+
+<!-- ───────── 5. 누코드 NU40 ───────── -->
+<section>
+  <section class="sec"><span class="tag">PART 5 · NUCODE</span><h1>NU40 DK와 오또</h1><p class="sub">보드 안의 키, 몸의 기울기, 디지털 쌍둥이</p></section>
+
+  <section><div class="pic"><img src="img/twin.jpg"><div class="cap"><b>오또 쌍둥이</b> · 실물 각도(#A) + NU40 IMU 기울기 → 3D 캐릭터가 따라 움직임</div></div>
+    <aside class="notes">NU40 DK(nRF52840)에 IMU를 붙여 오또 몸의 기울기를 재고, 보드 안에서 만든 키로 움직임 기록에 서명하게 했습니다. 블루투스 이름에 지갑 앞자리를 붙였습니다.</aside></section>
+  <section><span class="tag">11 · NU40이 해 준 것</span>
+    <div class="flow" style="font-size:.7em">
+      <div>🧭 IMU 기울기<br><small>넘어짐 · 자세</small></div><i>+</i>
+      <div>🔑 보드 안 지갑 키<br><small>움직임에 서명</small></div><i>+</i>
+      <div>📡 BLE<br><small>이름에 지갑 앞자리</small></div><i>→</i>
+      <div>⛓ Anchor 프로그램<br><small>서명 검사 · 기록 · 보상</small></div>
+    </div>
+    <p class="sub">하드웨어 지갑을 가진 로봇: "이 움직임은 이 몸에서 나왔다"를 증명하는 실험.</p></section>
+
+  <section><span class="tag">12 · 보드 관리</span><p class="big">펌웨어를<br><span class="em">엉뚱한 보드</span>에 올렸다.</p>
+    <p class="sub">지갑이 든 NU40(95BC)인 줄 알고 올렸는데 다른 보드(ADF1)였다. 새 키가 생겼고 IMU가 없어 멈췄다. → 올리기 전에 <code>id</code>와 블루투스 이름부터 확인.</p></section>
+
+  <section><span class="tag">13 · 데모 판단</span><p class="big">오늘 데모에서는<br>NU40을 <span class="em">잠시 뺐다</span>.</p>
+    <p class="sub">블루투스 두 개 동시 연결 · 보드 구분 · 전원까지 겹치면 무대에서 변수가 너무 많다. 데모는 Nano 오또 + 웹으로 단순하게, NU40 펌웨어 · Anchor 코드는 기록에 남겨 다음 단계로.</p>
+    <aside class="notes">12월 4일 커밋 05390f9에서 NU40 연결을 웹과 펌웨어에서 분리했습니다. 실패가 아니라 데모 안정성을 위한 판단입니다. 다음 단계에서 TinyML 넘어짐 감지와 함께 다시 붙입니다.</aside></section>
+</section>
+
+<!-- ───────── 6. CREW ───────── -->
+<section>
+  <section class="sec"><span class="tag">PART 6</span><h1>여러 대가 함께</h1><p class="sub">OTTO CREW · 새 오또봇 2호</p></section>
+
+  <section><div class="pic"><img src="img/crew-dance.jpg"><div class="cap"><b>OTTO CREW</b> · 진짜 + 가상 오또 · 칼군무 · 거울 · 파도 · 센터 · 대형</div></div></section>
+  <section><span class="tag">14 · 군무</span><p class="big">노래 한 곡에<br><span class="em">여러 대</span>가 같은 박자로.</p>
+    <p class="sub">MP3를 넣으면 브라우저가 BPM과 첫 박을 찾는다(REDRED 121 · NEON 86.7 · 연애의 조건 123). 오또마다 블루투스 지연을 "앞당기기"로 보정.</p></section>
+
+  <section><div class="pic"><img src="img/video.jpg"><div class="cap"><b>🎬 영상에서 안무 배우기</b> · 박자 + 사람 자세 → 오또 4관절 안무</div></div></section>
+  <section><span class="tag">15 · 만들지 않은 것</span><p class="big">만들 수 있어도<br><span class="em">넣지 않은</span> 것.</p>
+    <p class="sub">유튜브 mp3 추출은 약관 · 저작권 때문에 만들지 않았다. 영상은 끼워 넣어 재생만, 분석은 브라우저 안에서. 128BPM 시험 영상을 127.98~128.03으로 잡았다.</p></section>
+
+  <section><span class="tag">16 · UX</span>
+    <div class="chat">
+      <p class="me">이거 ux가 너무 복잡해 나는 그냥 버튼 눌러서 오또봇이 춤추는 걸 보고 싶은데..</p>
+      <p>곡 카드를 누르면 바로 춤, 다시 누르면 멈춤. BPM · 첫 박 · MIDI · 영상은 전부 ⚙ 안으로.</p>
+    </div>
+    <p class="big" style="font-size:1.5em;margin-top:.8em">기능 10개보다 <span class="em">버튼 하나</span>.</p></section>
+
+  <section><div class="pic"><img src="img/robot-front.webp" style="max-height:580px"><div class="cap"><b>새 오또봇 2호</b> · 3D 프린트 몸체, 서보 4개를 90°에 고정한 상태</div></div></section>
+  <section>
+    <span class="tag">17 · 새 오또봇 연결 로그 (12/02)</span>
+<pre class="log"><code>COM11 - USB-SERIAL CH340
+<span class="bad">COM11 open FAIL: 시스템에 부착된 장치가 작동하지 않습니다 (31)</span>
+20:56:37.780 COM11 붙음 → 20:56:38.202 끊김
+20:56:39.274 COM11 붙음 → 20:56:43.607 끊김
+<span class="ok">[bridge] opened COM11 · 포트를 한 번만 열고 유지</span>
+#B boot=88 vcc=5115
+>>> i   D3 → 왼다리(골반) 흔들림
+<span class="bad">#B boot=89 vcc=4829   ← 서보가 움직이자 재부팅</span>
+<span class="note">trim +10 → 다리 그대로 · AA 2개(3V)로는 SG90이 힘을 못 씀 → 6V</span></code></pre>
+  </section>
+  <section><span class="tag">17 · 영점</span><p class="big">다리가 30~45° 꼬였다.<br><span class="em">트림</span>으로는 못 맞춘다.</p>
+    <p class="sub">트림 한도는 ±30°. 서보를 90°에 고정한 채 다리를 다시 끼우는 게 먼저, 트림은 마지막.</p></section>
+</section>
+
+<!-- ───────── 7. AI와 개발 ───────── -->
+<section>
+  <section class="sec"><span class="tag">PART 7</span><h1>AI와 대화로 만든 로봇</h1><p class="sub">13개 세션에서 배운 것</p></section>
+
+  <section>
+    <span class="tag">18 · 숫자로 본 3주</span>
+    <div class="stats">
+      <div class="stat"><b>13</b><span>대화 세션</span></div>
+      <div class="stat"><b>~270</b><span>내가 보낸 질문 · 지시</span></div>
+      <div class="stat"><b>85</b><span>커밋 (main 합치기 8번)</span></div>
+      <div class="stat"><b>18</b><span>하루 최다 커밋 (11/23 전원 디버그)</span></div>
+    </div>
+    <div class="timeline">
+      <div><b>11/11</b>계획 · 저장소</div>
+      <div><b>11/14–20</b>조립 · 첫 걸음 · 발목</div>
+      <div><b>11/21–23</b>전원 · 블루투스 · 디버그</div>
+      <div><b>11/25–27</b>쌍둥이 · OTTO LIVE · devnet</div>
+      <div><b>11/28–29</b>MIDI · Anchor · NU40</div>
+      <div><b>12/02–04</b>CREW · 2호기 · MP3</div>
+    </div>
+  </section>
+
+  <section><span class="tag">19 · 가장 많이 한 말</span>
+    <div class="chat">
+      <p class="me">그림으로 알려줘</p>
+      <p class="me">한글로 해줘</p>
+      <p class="me">다시 꽂았어 확인해봐</p>
+      <p class="me">이렇게 나온다 (사진 · 영상 · 시리얼 로그 붙여넣기)</p>
+    </div>
+    <p class="sub">AI가 코드와 그림 가이드를 쓰고, 사람은 눈 · 손 · 카메라가 됐다. 사진과 영상, 로그를 넘길수록 빨리 풀렸다.</p></section>
+
+  <section><div class="pic"><img src="img/gh-commits.jpg"><div class="cap"><b>GitHub 커밋 기록</b> · 무엇을 시도했고 무엇이 실패했는지 매번 남김</div></div></section>
+  <section><span class="tag">20 · 시행착오가 남긴 규칙</span>
+    <p class="big" style="font-size:1.4em">같은 실수는 <span class="em">두 번</span>까지만.</p>
+    <ol class="rules">
+      <li>서보 전원은 보드와 따로, GND만 묶는다</li>
+      <li>업로드할 땐 블루투스 TX · RX를 뺀다</li>
+      <li>보드마다 이름표: COM 번호 · 블루투스 이름 · 지갑</li>
+      <li>추측 말고 기록: 켠 횟수 · 리셋 원인 · 전압</li>
+      <li>영점은 90°에서 조립부터, 트림은 마지막</li>
+      <li>포트는 한 곳만 연다 (크롬 탭 · IDE · 스크립트)</li>
+    </ol></section>
+</section>
+
+<!-- ───────── 데모 ───────── -->
+<section data-background-gradient="radial-gradient(circle at 50% 30%,#4a1a5a,#0b0b10 70%)">
+  <span class="tag">LIVE DEMO</span>
+  <h1 style="font-size:2.4em">이제 <span class="grad">춤춥니다</span></h1>
+  <div class="links">
+    <a href="https://hex-aragon.github.io/otto-duck-lab/web/otto-crew.html" target="_blank">👯 OTTO CREW · 여러 대 군무</a>
+    <a href="https://hex-aragon.github.io/otto-duck-lab/web/otto-pet.html" target="_blank">🎤 OTTO LIVE · 한 대 무대 + 토큰</a>
+    <a href="https://hex-aragon.github.io/otto-duck-lab/web/otto-nano.html" target="_blank">📱 오또 리모컨 · 폰으로 걷기</a>
+  </div>
+  <p class="sub">순서: ① 리모컨으로 걷기 · 표정 ② OTTO CREW에서 REDRED 카드 → 군무 ③ 🌀 한 바퀴 · 🦵 발차기</p>
+  <aside class="notes">데모 전 점검: 크롬에서 다른 OTTO 탭 닫기(포트는 한 곳만), 블루투스 TX·RX 꽂혀 있는지, 서보 6V 전원, MP3 보관함에 세 곡 들어 있는지. 안 되면 USB 케이블 버튼으로 연결.</aside>
+</section>
+
+<!-- ───────── 다음 ───────── -->
+<section>
+  <span class="tag">NEXT</span>
+  <h2>다음 단계</h2>
+  <div class="flow" style="font-size:.66em">
+    <div>🤖×4<br><small>오또 4대 블루투스 군무</small></div>
+    <div>🧠 NU40 + TinyML<br><small>IMU로 넘어짐 · 제스처 인식</small></div>
+    <div>🔊 DFPlayer<br><small>오또 몸에서 진짜 노래</small></div>
+    <div>🦆 Open Duck Mini v2<br><small>배운 기본기로 오리 로봇</small></div>
+  </div>
+  <p class="sub">기록 전체: github.com/hex-aragon/otto-duck-lab · docs/작업일지</p>
+</section>
+
+<section data-background-gradient="radial-gradient(circle at 50% 50%,#3a1650,#0b0b10 70%)">
+  <p class="big">관절 4개로도<br><span class="grad">충분히 배울 수 있었다.</span></p>
+  <p class="sub">감사합니다 🙇</p>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+Reveal.initialize({hash:true,slideNumber:'c/t',transition:'fade',backgroundTransition:'fade',width:1280,height:720,margin:.05,plugins:[RevealNotes]});
+</script>
+</body>
+</html>
