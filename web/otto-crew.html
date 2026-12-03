@@ -35,7 +35,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .btn.pri{background:linear-gradient(135deg,#ff5fa2,#8b7bff);border:0;color:#fff}
 .btn.x{color:var(--red)}
 .btn:disabled{opacity:.4;cursor:default}
-#bottom{left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));padding:12px;display:grid;gap:10px}
 .lbl{font-size:11px;font-weight:700;color:var(--dim);letter-spacing:.08em;margin-bottom:5px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{padding:7px 12px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.04);font-size:13px;font-weight:600}
@@ -59,37 +58,21 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .g6{background:linear-gradient(135deg,#f093fb,#f5576c)} .g7{background:linear-gradient(135deg,#f9c80e,#f86624)} .g8{background:linear-gradient(135deg,#43e97b,#1fa2ff)} .g9{background:linear-gradient(135deg,#232526,#e0218a)}
 .tile.orig{background:rgba(255,255,255,.05);border:1px solid var(--stroke);flex-basis:120px}
 .tile.add{background:transparent;border:1px dashed rgba(255,255,255,.28);flex-basis:110px;opacity:.9}
-.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.np{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}
-.np .art{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;font-size:18px}
-.npt{min-width:0;flex:1} .npt b{display:block;font-size:15px;line-height:1.2} .npt small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prog{height:3px;border-radius:2px;background:rgba(255,255,255,.1);margin-top:5px;overflow:hidden} .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5fa2,#8b7bff)}
-.btn.big{padding:11px 22px;font-size:15px;font-weight:800;border-radius:12px}
-.btn.ic{width:40px;height:40px;padding:0;font-size:16px;display:grid;place-items:center;border-radius:11px}
+.btn.ic{width:38px;height:38px;padding:0;font-size:15px;display:grid;place-items:center;border-radius:11px}
 .seg{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--stroke);border-radius:11px;padding:3px;gap:2px}
 .seg .chip{border:0;background:none;border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap}
 .seg .chip small{display:none} .seg .chip.sel{background:#fff;color:#111}
-.morebox{display:none;gap:8px;flex-direction:column;border-top:1px solid var(--stroke);padding-top:9px}
-#bottom.more .morebox{display:flex} .morebox .btn{padding:7px 12px!important;font-size:13px!important} #bottom.more #more{background:#fff;color:#111}
-body.drop #bottom{box-shadow:0 0 0 2px var(--pink)}
-.fold{display:none}
 /* 폰: 아래 패널은 화면 아래 1/3 안, 버튼 줄은 옆으로 밀기, 접기 가능 · 배우기·크루 창은 전체 화면 */
 @media (max-width:760px){
   #top{left:10px;right:10px;top:max(8px,env(safe-area-inset-top))}
   .brand{padding:6px 10px;gap:6px} .brand b{font-size:13px;letter-spacing:.08em} .brand .tag{display:none} .brand a{font-size:11px}
   #learnBtn,#crewBtn{padding:7px 10px!important;font-size:13px}
-  #bottom{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:10px;gap:8px;max-height:46dvh;overflow:auto}
   .grid3{grid-template-columns:1fr;gap:6px}
   .lbl{margin-bottom:3px;font-size:10px}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px;-webkit-overflow-scrolling:touch}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;padding:6px 11px;font-size:12px} .chip small{font-size:9px}
   .go .btn{padding:9px 13px;font-size:14px}
-  #status{flex-basis:100%;font-size:11px}
-  .fold{display:inline-block;margin-left:auto}
-  .bar{gap:6px} .np{flex-basis:100%} .btn.big{flex:1} .seg{overflow-x:auto;scrollbar-width:none;max-width:100%}
-  .tile{flex-basis:118px;height:58px;padding:8px 9px} .tile b{font-size:13px}
-  #bottom.min .songrow,#bottom.min .seg,#bottom.min .morebox,#bottom.min #status{display:none}
   #learn,#crew{left:0;right:0;top:0;bottom:0;width:auto;max-height:none;border-radius:0;padding:max(12px,env(safe-area-inset-top)) 12px 16px;z-index:9}
   body.sheet #bottom,body.sheet #top{display:none}
   #lrow{grid-template-columns:1fr} #skel{width:100%;height:auto;aspect-ratio:16/9;max-width:220px}
@@ -98,7 +81,6 @@ body.drop #bottom{box-shadow:0 0 0 2px var(--pink)}
 .vids{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .go{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .go .btn{padding:10px 18px;font-size:15px}
-#status{font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #bubble{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:4;padding:8px 14px;border-radius:14px;background:rgba(0,0,0,.55);font-weight:600;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 input[type=number]{background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--stroke);border-radius:8px;padding:5px 7px;font:inherit}
 #learn{z-index:7;top:64px;left:16px;width:min(660px,calc(100vw - 32px));max-height:calc(100vh - 300px);overflow:auto;padding:12px;display:none}
@@ -115,7 +97,6 @@ input[type=number]{background:rgba(255,255,255,.07);color:var(--fg);border:1px s
 label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 #learnBtn,#crewBtn,.brand a,.brand b{white-space:nowrap}
 @media (max-width:760px){
-  #bottom{overflow-x:hidden;overflow-y:auto;grid-template-columns:minmax(0,1fr)}
   .grid3{grid-template-columns:minmax(0,1fr)} .grid3>div{min-width:0} #skel{max-width:160px!important}
   #learn,#crew{left:0;right:0;top:0;bottom:0;width:auto;max-height:none}
   #lrow{grid-template-columns:1fr} #skel{width:100%;max-width:240px;height:auto}
@@ -124,20 +105,46 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
   .brand a{display:none} .brand b{letter-spacing:.04em} #top>span{gap:6px!important}
   #top>span{flex-shrink:0}
 }
-/* ── 단순 화면 ── */
-.sbox{margin-bottom:0}
-#songs.songrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;overflow-x:hidden;overflow-y:auto;max-height:min(34vh,300px);scroll-snap-type:none;padding:2px}
-#songs .tile{height:64px;width:auto;flex:none}
-#bottom .bar{flex-wrap:nowrap}
-#bottom .fold{display:none}
-#bottom.min #songs,#bottom.min .morebox,#bottom.min #status{display:none}
+/* ── 아래 독: 얇은 한 줄(탭 + 버튼 줄). 무대를 가리지 않게 ── */
+#bottom{left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));width:min(980px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#bottom>*{pointer-events:auto}
+.dock{background:rgba(18,20,30,.62);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:8px 10px 10px;position:relative;overflow:hidden}
+.dock .prog{position:absolute;left:0;right:0;top:0;height:3px;background:transparent} .dock .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff5fa2,#8b7bff,#3fe0ff);transition:width .25s linear}
+.dtabs{display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.dtab{padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.dtab.sel{background:#fff;color:#111}
+.np{flex:1;min-width:0;text-align:right;padding:0 6px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np b{color:var(--fg);font-weight:700;margin-right:6px}
+.pane{display:none}.pane.sel{display:block}
+.keys,.songrow{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px;-webkit-overflow-scrolling:touch}
+.keys::-webkit-scrollbar{display:none}
+.key{flex:0 0 auto;min-width:64px;height:54px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:700;scroll-snap-align:start;transition:transform .12s,background .12s}
+.key i{font-style:normal;font-size:19px;line-height:1.1}
+.key:hover{background:rgba(255,255,255,.14)} .key:active{transform:scale(.94)}
+.key.on{background:linear-gradient(135deg,#ff5fa2,#8b7bff);border-color:transparent}
+.key.note{min-width:46px;background:rgba(255,255,255,.92);color:#111} .key.note i{font-size:13px;color:#8b7bff}
+.ksep{flex:0 0 1px;background:rgba(255,255,255,.12);margin:6px 3px}
+#songs .tile{flex:0 0 138px;height:54px;padding:7px 10px;border-radius:14px}
+#songs .tile b{font-size:13px} #songs .tile small{font-size:10.5px}
+#songs .tile.orig{flex-basis:124px} #songs .tile.add{flex-basis:96px}
+#songs .tile.playing::after{left:auto;right:9px;top:8px;bottom:auto}
+.find{flex:0 0 auto;display:flex;align-items:center;gap:4px;height:54px;padding:0 10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);font-size:15px}
+.find input{width:84px;background:none;border:0;color:var(--fg);font:inherit;font-size:13px;outline:0;transition:width .2s}
+.find input:focus,.find input:not(:placeholder-shown){width:150px}
+.find span{font-size:10px;color:var(--dim)}
+.morebox{display:none;flex-direction:column;gap:8px;padding:12px;max-height:min(46vh,420px);overflow:auto;background:rgba(18,20,30,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.1);border-radius:18px}
+#bottom.more .morebox{display:flex} .morebox .btn{padding:7px 12px!important;font-size:13px!important} #bottom.more #more{background:#fff;color:#111}
+body.drop .dock{box-shadow:0 0 0 2px var(--pink)}
+#status{position:fixed;z-index:6;left:50%;top:max(66px,calc(env(safe-area-inset-top) + 58px));transform:translateX(-50%);max-width:min(680px,calc(100vw - 24px));padding:6px 12px;border-radius:12px;background:rgba(0,0,0,.5);font-size:12px;color:#dfe3f0;transition:opacity .4s;pointer-events:none;white-space:normal;text-align:center}
+#status:empty{opacity:0}
+#bubble{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 118px)}
 @media (max-width:760px){
-  #songs.songrow{grid-template-columns:repeat(2,minmax(0,1fr));max-height:32dvh;margin:0}
-  #songs .tile{height:58px}
-  #bottom .fold{display:grid}
-  .np{flex-basis:auto}
-  #bottom.more #songs,#bottom.more .sbox input,#bottom.more #songN{display:none}   /* ⚙ 연 동안은 설정만 */
-  #bottom.more .sbox{justify-content:flex-end}
+  #bottom{width:calc(100vw - 16px);bottom:max(8px,env(safe-area-inset-bottom))}
+  .dock{padding:7px 8px 8px;border-radius:18px} .dtab{padding:6px 10px;font-size:12.5px} .np small{display:none}
+  .key{height:50px;min-width:58px} #songs .tile{flex-basis:124px;height:50px} .find{height:50px}
+  .morebox{max-height:52dvh}
+  #status{font-size:11px;top:max(52px,calc(env(safe-area-inset-top) + 46px))}
+  #bubble{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 108px)}
 }
 </style>
 </head>
@@ -177,22 +184,13 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
     오또마다 블루투스 이름이 달라야 해요 (JDY-31 <code>AT+NAME</code>). 크롬·엣지 PC에서 여러 대 동시 연결.
     느린 오또는 '앞당기기'를 올려 박자를 맞춰요.</div>
 </div>
-<div class="hud panel" id="bottom">
-  <!-- 단순 화면: 찾기 → 카드 누르면 바로 춤(다시 누르면 멈춤). 나머지는 전부 ⚙ 안 -->
-  <div class="sbox"><input id="songQ" type="search" placeholder="🔍 노래 · 가수 찾기 (레드, 뉴진스, BTS…)" autocomplete="off"><span id="songN"></span>
-    <button class="btn ic" id="more" title="설정: 한 바퀴 · 발차기 · 안무 방식 · 대형 · 박자 · MP3 · 영상">⚙</button>
-    <button class="btn ic fold" id="fold">▾</button></div>
-  <div class="songrow" id="songs"></div>
-  <div class="bar">
-    <div class="np"><div class="art" id="npArt"></div><div class="npt"><b id="npName">-</b><small id="npSub"></small><div class="prog"><i id="npProg"></i></div></div></div>
-    <button class="btn pri big" id="play">▶ 춤</button>
-    <button class="btn ic" id="stop" title="멈춤">■</button>
-  </div>
-  <div class="morebox" id="myBox">
-    <div class="go"><button class="btn" id="spin">🌀 다 같이 한 바퀴</button><button class="btn" id="kickAll">🦵 다 같이 발차기</button></div>
+<div class="hud" id="bottom">
+  <!-- 아래 독: 🎵 춤(곡 카드 누르면 바로 춤 · 다시 누르면 멈춤) · 🕹 동작 · 🔔 소리·표정. 세부 설정은 ⚙ 안 -->
+<div class="morebox" id="myBox">
+    <div class="lbl" style="margin:0">⚙ 세부 설정</div>
     <div class="go"><span class="lbl" style="margin:0">안무 방식</span><div class="seg" id="modes"></div></div>
     <div class="go"><span class="lbl" style="margin:0">대형</span><div class="seg" id="forms"></div></div>
-    <div class="go">
+    <div class="go myonly">
       <button class="btn" id="myFile">🎧 MP3 넣기</button><input type="file" id="myPick" accept="audio/*,.mp3" multiple hidden>
       <button class="btn" id="myDel">🗑 이 곡 MP3 빼기</button>
       <button class="btn" id="tap">👆 박자 탭</button>
@@ -200,8 +198,8 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
       <button class="btn" id="myMidi">🎼 MIDI 멜로디</button><input type="file" id="myMidiPick" accept=".mid,.midi,audio/midi" hidden>
     </div>
     <div class="go">
-      <label class="chk">BPM <input id="myBpm" type="number" min="60" max="200" step="0.1" style="width:76px"></label>
-      <label class="chk">첫 박 <input id="myOff" type="number" min="0" step="10" style="width:76px">ms</label>
+      <label class="chk myonly">BPM <input id="myBpm" type="number" min="60" max="200" step="0.1" style="width:76px"></label>
+      <label class="chk myonly">첫 박 <input id="myOff" type="number" min="0" step="10" style="width:76px">ms</label>
       <span id="myMelBox" style="display:none;gap:6px;flex-wrap:wrap;align-items:center">
         <select id="myTrk" style="max-width:180px;padding:6px;border-radius:8px;background:#11131c;color:var(--fg);border:1px solid var(--stroke)"></select>
         <label class="chk">옥타브 <input id="myOct" type="number" min="-2" max="2" step="1" style="width:48px"></label>
@@ -211,8 +209,21 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
     </div>
     <span class="st" id="myInfo" style="font-size:12px;color:var(--dim)"></span>
   </div>
-  <div id="status">가상 오또 3대로 미리 볼 수 있어요.</div>
+    <div class="dock">
+    <div class="prog"><i id="npProg"></i></div>
+    <div class="dtabs">
+      <button class="dtab sel" data-p="dance">🎵 춤</button><button class="dtab" data-p="move">🕹 동작</button><button class="dtab" data-p="sound">🔔 소리·표정</button>
+      <span class="np"><b id="npName">-</b><small id="npSub"></small></span><i id="npArt" hidden></i>
+      <button class="btn ic" id="stop" title="멈춤 · 차렷">■</button>
+      <button class="btn ic" id="more" title="세부 설정: 안무 방식 · 대형 · 박자 · MP3 · MIDI · 영상">⚙</button>
+      <button id="play" hidden></button><button id="fold" hidden></button>
+    </div>
+    <div class="pane sel" data-p="dance"><div class="songrow"><label class="find">🔍<input id="songQ" type="search" placeholder="노래 찾기" autocomplete="off"><span id="songN"></span></label><div class="keys" id="songs" style="padding:0;flex:1;min-width:0"></div></div></div>
+    <div class="pane" data-p="move"><div class="keys" id="moves"></div></div>
+    <div class="pane" data-p="sound"><div class="keys" id="sounds"></div></div>
+  </div>
 </div>
+<div id="status"></div>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -413,17 +424,15 @@ function play(opt={}){
   if(music&&si>=0&&!my) stopMusic=playMusic(si,total/1000,T0);
   else if(music&&my&&buf) stopMusic=playBuffer(buf,T0-cfg.off);
   else if(my&&!opt.T0&&!opt.clock){ const a=countIn(T0,beat), b=music&&mel&&vi<0?playMel(mel,T0):null; stopMusic=()=>{ a(); b&&b(); }; }
-  show={bpm,clock,plans,total,timer,period:120000/bpm,stopMusic,media:!!opt.clock,si,planFor:k=>opt.plans?opt.plans(k):segsFor(si,sel.mode,k,crew.length,bpm,lenMs)};
+  show={bpm,clock,plans,total,timer,period:120000/bpm,stopMusic,media:!!opt.clock,si,tag:opt.tag,planFor:k=>opt.plans?opt.plans(k):segsFor(si,sel.mode,k,crew.length,bpm,lenMs)};
   if(opt.clock){ const t0=clock(); if(t0>0) resync(t0); }
-  const name=opt.plans?'한 바퀴':my?my.name:SONGS[si].name;
+  const name=opt.plans?(opt.tag||'동작'):my?my.name:SONGS[si].name;
   if(!opt.plans){ say(`${name} · ${MODES.find(x=>x.id===sel.mode).name} · ${n}대 🎤`);
     status(`${Math.round(bpm*10)/10} BPM · ${Math.round(total/1000)}초 · 진짜 ${crew.filter(m=>m.kind==='real'&&m.on).length}대 + 가상 ${crew.filter(m=>m.kind==='sim').length}대`
       +(my&&store.get('learn.'+my.key,null)?' · 🎬 영상에서 배운 안무':'')+(my&&!buf&&!opt.T0&&!opt.clock?' · 4박 세고 시작해요. 음악은 유튜브 등에서 같이 틀어요':'')); }
 }
-function stop(){ if(!show) return; clearInterval(show.timer); show.stopMusic&&show.stopMusic(); show=null; markSong(); crew.forEach(m=>{ cmd(m,'x'); cmd(m,'a 100'); }); }
+function stop(){ if(!show) return; clearInterval(show.timer); show.stopMusic&&show.stopMusic(); show=null; markSong(); markMoves(); crew.forEach(m=>{ cmd(m,'x'); cmd(m,'a 100'); }); }
 // 🌀 다 같이 한 바퀴: 거울 방식이면 짝수 번은 반대로
-$('spin').onclick=()=>{ audio(); const d=6000; play({bpm:120,plans:k=>[{act:sel.mode==='mirror'&&k%2?'spin_r':'spin_l',start:sel.mode==='canon'?k*500:0,dur:d}]}); say('다 같이 한 바퀴~ 🌀'); };
-$('kickAll').onclick=()=>{ audio(); play({bpm:120,plans:k=>[{act:'kick',start:sel.mode==='canon'?k*400:0,dur:2400},{act:'kick',start:(sel.mode==='canon'?k*400:0)+2400,dur:2400}]}); say('다 같이 발차기! 🦵'); };
 $('play').onclick=async()=>{ audio(); const my=sel.song>=SONGS.length?curMy():null;
   if(my&&!myBuf[my.key]){ status(my.name+' 불러오는 중…'); try{ await ensureBuf(my); }catch(e){ status('MP3를 못 불러왔어요: '+e.message); } }
   play(); markSong(); };
@@ -475,22 +484,24 @@ const myBuf={};
 const canvas=$('stage'), lite=matchMedia('(pointer:coarse)').matches||innerWidth<720;
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!lite});
 renderer.setPixelRatio(Math.min(devicePixelRatio,lite?1.5:2)); renderer.outputColorSpace=THREE.SRGBColorSpace;
-renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.95; renderer.shadowMap.enabled=!lite;
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x07080c); scene.fog=new THREE.Fog(0x07080c,20,42);
-scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=0.55;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.18; renderer.shadowMap.enabled=!lite;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x141826); scene.fog=new THREE.Fog(0x141826,24,48);
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),0.04).texture; scene.environmentIntensity=0.8;
 const camera=new THREE.PerspectiveCamera(36,1,0.1,100); camera.position.set(0,5.2,17);
 const controls=new OrbitControls(camera,canvas); controls.target.set(0,-0.4,0); controls.enableDamping=true; controls.enablePan=false;
 controls.minDistance=8; controls.maxDistance=26; controls.maxPolarAngle=Math.PI*0.49;
-scene.add(new THREE.HemisphereLight(0xc9d4ff,0x1a1020,0.4));
-const key=new THREE.DirectionalLight(0xfff3e6,1.6); key.position.set(5,10,8); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+scene.add(new THREE.HemisphereLight(0xdfe6ff,0x2a2038,1.0));
+const front=new THREE.PointLight(0xffffff,60,40,1.6); front.position.set(0,6,12); scene.add(front);
+const topL=new THREE.SpotLight(0xfff6ee,90,30,0.75,0.6,1.4); topL.position.set(0,12,2); scene.add(topL);
+const key=new THREE.DirectionalLight(0xfff3e6,2.3); key.position.set(5,10,8); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
 Object.assign(key.shadow.camera,{left:-9,right:9,top:9,bottom:-9}); scene.add(key);
 const rimA=new THREE.SpotLight(0xff4fb0,30,30,0.6,0.7,1.6); rimA.position.set(-8,8,-6); scene.add(rimA);
 const rimB=new THREE.SpotLight(0x3fe0ff,30,30,0.6,0.7,1.6); rimB.position.set(8,8,-6); scene.add(rimB);
 // 폰은 가벼운 재질 (투명 코팅 계산 생략)
 const PhysM=lite?class extends THREE.MeshStandardMaterial{ constructor(o){ const c={...o}; for(const k of ['clearcoat','clearcoatRoughness','sheen','sheenColor','sheenRoughness']) delete c[k]; super(c); } }:THREE.MeshPhysicalMaterial;
-const floor=new THREE.Mesh(new THREE.CircleGeometry(40,96),new THREE.MeshStandardMaterial({color:0x0b0c12,roughness:0.42,metalness:0.55}));
+const floor=new THREE.Mesh(new THREE.CircleGeometry(40,96),new THREE.MeshStandardMaterial({color:0x1a1e2c,roughness:0.5,metalness:0.4}));
 floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
-const disc=new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.4,0.12,96),new PhysM({color:0x14161f,roughness:0.18,metalness:0.6,clearcoat:1}));
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.4,0.12,96),new PhysM({color:0x2a3044,roughness:0.18,metalness:0.6,clearcoat:1}));
 disc.position.y=0.06; disc.receiveShadow=true; scene.add(disc);
 const ringMat=new THREE.MeshBasicMaterial({color:0xff5fa2,toneMapped:false});
 const ring=new THREE.Mesh(new THREE.TorusGeometry(7.3,0.035,12,200),ringMat); ring.rotation.x=Math.PI/2; ring.position.y=0.125; scene.add(ring);
@@ -540,6 +551,7 @@ function makeBot(color){
 }
 // 지금 동작 → 표정 (안무에 표정이 있으면 그것), 쉴 땐 가끔 깜빡
 function faceFor(b,act,seg,now){
+  if(b.faceHold&&now<b.faceHold.until) return b.faceHold.f;
   if(now>b.blinkAt){ if(now<b.blinkAt+140) return FACE_I.blink; b.blinkAt=now+2500+Math.random()*3500; }
   if(seg&&seg.face&&FACE_I[seg.face]!=null) return FACE_I[seg.face];
   if(act.startsWith('pose')) return FACE_I.heart; if(act.startsWith('spin')||act==='kick') return FACE_I.surprise;
@@ -839,7 +851,7 @@ renderSongs();
 function myShow(){ const my=sel.song>=SONGS.length?MY[sel.song-SONGS.length]:null, j=my?MY.indexOf(my):-1;
   $('npArt').className='art '+(my?'g'+(j%10):'tile orig'); $('npArt').textContent=my?'♪':'🎵';
   $('npName').textContent=my?my.name:SONGS[sel.song].name;
-  document.querySelectorAll('#myBox .go:first-child .btn, #myBox .go:nth-child(2) label:not(:last-child)').forEach(b=>b.style.display=my?'':'none');
+  document.querySelectorAll('#myBox .myonly').forEach(b=>b.style.display=my?'':'none');
   if(!my){ $('npSub').textContent=`오또 오리지널 · ${SONGS[sel.song].bpm} BPM · 🎤 1번 오또가 부저로 노래`; $('myInfo').textContent=''; return; }
   const c0=myCfg(my.key), L=libMeta[my.key], B=myBuf[my.key];
   $('npSub').textContent=`${my.by} · `+(B||L?`🎧 ${fmtTime(B?B.duration:L.dur)}`:'MP3 없음 → 4박 세고 시작 (⚙에서 넣기)')+` · ${Math.round(c0.bpm*10)/10} BPM`;
@@ -880,15 +892,13 @@ addEventListener('dragover',e=>{ if([...e.dataTransfer.items].some(i=>i.kind==='
 addEventListener('dragleave',e=>{ if(!e.relatedTarget) document.body.classList.remove('drop'); });
 addEventListener('drop',e=>{ e.preventDefault(); document.body.classList.remove('drop'); addFiles(e.dataTransfer.files); });
 // ⚙ 세부 설정 열기 (기억)
-const setMore=v=>{ $('bottom').classList.toggle('more',v); store.set('more',v); }; $('more').onclick=()=>setMore(!$('bottom').classList.contains('more')); setMore(store.get('more',false));
+const setMore=v=>{ $('bottom').classList.toggle('more',v); store.set('more',v); }; $('more').onclick=()=>setMore(!$('bottom').classList.contains('more')); setMore(false);
 // 진행 막대
 setInterval(()=>{ $('npProg').style.width=show?Math.max(0,Math.min(100,show.clock()/show.total*100))+'%':'0'; },250);
 myShow();
 $('myVid').onclick=async()=>{ const i=sel.song-SONGS.length; $('lSong').value=i; openSheet('learn',true); showVids(); drawTL(); if(canScreen) getPose().catch(()=>{});
   const L=store.get('learn.'+MY[i].key,null), id=L&&L.src.type==='yt'?L.src.id:MY[i].vids[MY[i].vids.length-1].id; $('ytUrl').value='https://youtu.be/'+id; await loadYT(id); };
 // 폰: 아래 패널 접기 (기억)
-const setFold=v=>{ $('bottom').classList.toggle('min',v); $('fold').textContent=v?'▴':'▾'; store.set('fold',v); };
-$('fold').onclick=()=>setFold(!$('bottom').classList.contains('min')); setFold(false);   // 늘 펼친 채로 시작 (카드가 안 보이면 누를 게 없음)
 importShare();
 $('myBpm').onchange=e=>saveMy({bpm:Math.max(60,Math.min(200,+e.target.value||120))});
 $('myOff').onchange=e=>saveMy({off:Math.max(0,+e.target.value||0)});
@@ -916,7 +926,39 @@ $('tap').onclick=()=>{ audio(); const t=performance.now(); if(taps.length&&t-tap
 chips('modes',MODES,'mode',x=>`${x.name}<small>${x.sub}</small>`);
 chips('forms',FORMS,'form',x=>x.name);
 let bubT=0; function say(t){ $('bubble').textContent=t; $('bubble').style.opacity=1; clearTimeout(bubT); bubT=setTimeout(()=>$('bubble').style.opacity=0,3500); }
-function status(t){ $('status').textContent=t; }
+let stT=0; function status(t){ $('status').textContent=t; clearTimeout(stT); if(t) stT=setTimeout(()=>$('status').textContent='',7000); }
+
+// ═══════════ 아래 독: 탭 · 🕹 동작 · 🔔 소리·표정 ═══════════
+const setTab=p=>{ document.querySelectorAll('.dtab').forEach(b=>b.classList.toggle('sel',b.dataset.p===p)); document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('sel',x.dataset.p===p)); store.set('tab',p); };
+document.querySelectorAll('.dtab').forEach(b=>b.onclick=()=>setTab(b.dataset.p)); setTab(store.get('tab','dance'));
+// 기본 동작: 누르면 크루 전체(진짜 + 가상)가 그 동작. 같은 버튼 또는 ■ = 차렷
+const MOVES=[['walk_fwd','⬆️','앞으로',4000],['walk_back','⬇️','뒤로',4000],['turn_left','↩️','왼쪽',4000],['turn_right','↪️','오른쪽',4000],['spin_l','🌀','한 바퀴',6000],
+  ['bounce','🐰','통통',4000],['updown','↕️','위아래',4000],['swing','🎐','흔들',4000],['tiptoe','🩰','까치발',4000],['wave','🌊','웨이브',4000],['twist','🌪️','트위스트',4000],
+  ['shuffle','👟','셔플',4000],['moonwalk_left','🌙','문워크←',4000],['moonwalk_right','🌙','문워크→',4000],['kick','🦵','발차기',4000],['pose_l','💃','포즈 L',2000],['pose_r','🕺','포즈 R',2000],['home','🧍','차렷',0]];
+$('moves').innerHTML=MOVES.map(([a,e,n])=>`<button class="key" data-a="${a}"><i>${e}</i>${n}</button>`).join('');
+function markMoves(){ document.querySelectorAll('#moves .key').forEach(b=>b.classList.toggle('on',!!show&&show.si===-1&&show.tag===b.dataset.a)); }
+document.querySelectorAll('#moves .key').forEach(b=>b.onclick=()=>{ audio(); const [a,,n,d]=MOVES.find(x=>x[0]===b.dataset.a);
+  if(a==='home'||show&&show.tag===a){ stop(); say('차렷!'); return; }
+  play({bpm:120,tag:a,plans:k=>[{act:sel.mode==='mirror'&&k%2?(MIRROR[a]||a):a,start:sel.mode==='canon'?k*400:0,dur:d}]}); markMoves(); say(n+'!'); });
+// 소리: 진짜 오또는 부저(n 음 ms), 진짜가 없으면 노트북·폰 스피커로 삑삑. 표정은 크루 모두
+function beep(f,ms,at){ const a=audio(), o=a.createOscillator(), g=a.createGain(); o.type='square'; o.frequency.value=f; g.gain.setValueAtTime(0.05,at); g.gain.setValueAtTime(0,at+ms/1000*0.95); o.connect(g).connect(a.destination); o.start(at); o.stop(at+ms/1000); }
+let buzzT=[];
+function buzz(seq,face){ buzzT.forEach(clearTimeout); buzzT=[]; const reals=crew.filter(m=>m.kind==='real'&&m.on), a=audio(), t0=a.currentTime+0.03; let t=0;
+  for(const [f,ms] of seq){ if(f>0){ if(reals.length) buzzT.push(setTimeout(()=>reals.forEach(m=>cmd(m,`n ${f} ${Math.round(ms*0.92)}`)),t)); else beep(f,ms*0.92,t0+t/1000); } t+=ms; }
+  if(face) setFace(face,Math.max(1500,t+600)); }
+function setFace(f,ms=3000){ const now=performance.now(); crew.forEach(m=>{ m.bot.faceHold={f:FACE_I[f],until:now+ms}; cmd(m,'e '+f); }); }
+const NOTES=[['도',523],['레',587],['미',659],['파',698],['솔',784],['라',880],['시',988],['도',1047]];
+const SFX=[['🔔','삐!',[[1319,140]],'surprise'],['😄','기쁨',[[784,90],[988,90],[1175,90],[1568,220]],'happy'],['😢','슬픔',[[659,260],[587,260],[523,520]],'sad'],
+  ['😮','놀람',[[523,55],[784,55],[1047,55],[1568,180]],'surprise'],['💗','하트',[[1047,120],[0,60],[1319,260]],'heart'],['🚨','사이렌',[[880,260],[660,260],[880,260],[660,260],[880,260],[660,260]],'surprise']];
+const FACEB=[['🙂','웃음','smile'],['😆','신남','happy'],['😢','슬픔','sad'],['😮','놀람','surprise'],['❤️','하트','heart'],['👀','눈','eyes']];
+$('sounds').innerHTML=NOTES.map(([n,f])=>`<button class="key note" data-f="${f}"><i>♪</i>${n}</button>`).join('')+'<span class="ksep"></span>'
+  +SFX.map(([e,n],i)=>`<button class="key" data-sfx="${i}"><i>${e}</i>${n}</button>`).join('')+'<span class="ksep"></span>'
+  +SONGS.map((x,i)=>`<button class="key" data-mel="${i}"><i>🎶</i>${x.name.split(' ')[0]}</button>`).join('')+'<span class="ksep"></span>'
+  +FACEB.map(([e,n,f])=>`<button class="key" data-face="${f}"><i>${e}</i>${n}</button>`).join('');
+document.querySelectorAll('#sounds [data-f]').forEach(b=>b.onclick=()=>buzz([[+b.dataset.f,300]]));
+document.querySelectorAll('#sounds [data-sfx]').forEach(b=>b.onclick=()=>{ const [,n,seq,f]=SFX[+b.dataset.sfx]; buzz(seq,f); say(n+'!'); });
+document.querySelectorAll('#sounds [data-mel]').forEach(b=>b.onclick=()=>{ const s=SONGS[+b.dataset.mel], e8=60000/s.bpm/2; buzz(s.notes.map(([f,n])=>[f,n*e8]),'happy'); say('🎶 '+s.name); });
+document.querySelectorAll('#sounds [data-face]').forEach(b=>b.onclick=()=>{ setFace(b.dataset.face,4000); });
 for(let i=0;i<3;i++) addMember('sim');
 </script>
 </body>
