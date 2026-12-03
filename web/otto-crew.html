@@ -124,6 +124,21 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
   .brand a{display:none} .brand b{letter-spacing:.04em} #top>span{gap:6px!important}
   #top>span{flex-shrink:0}
 }
+/* ── 단순 화면 ── */
+.sbox{margin-bottom:0}
+#songs.songrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;overflow-x:hidden;overflow-y:auto;max-height:min(34vh,300px);scroll-snap-type:none;padding:2px}
+#songs .tile{height:64px;width:auto;flex:none}
+#bottom .bar{flex-wrap:nowrap}
+.fold{display:none}
+#bottom.min #songs,#bottom.min .morebox,#bottom.min #status{display:none}
+@media (max-width:760px){
+  #songs.songrow{grid-template-columns:repeat(2,minmax(0,1fr));max-height:32dvh;margin:0}
+  #songs .tile{height:58px}
+  .fold{display:grid}
+  .np{flex-basis:auto}
+  #bottom.more #songs,#bottom.more .sbox input,#bottom.more #songN{display:none}   /* ⚙ 연 동안은 설정만 */
+  #bottom.more .sbox{justify-content:flex-end}
+}
 </style>
 </head>
 <body>
@@ -163,20 +178,20 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
     느린 오또는 '앞당기기'를 올려 박자를 맞춰요.</div>
 </div>
 <div class="hud panel" id="bottom">
-  <div class="sbox"><input id="songQ" type="search" placeholder="🔍 노래 · 가수 찾기 (예: 레드, 뉴진스, BTS)" autocomplete="off"><span id="songN"></span></div>
+  <!-- 단순 화면: 찾기 → 카드 누르면 바로 춤(다시 누르면 멈춤). 나머지는 전부 ⚙ 안 -->
+  <div class="sbox"><input id="songQ" type="search" placeholder="🔍 노래 · 가수 찾기 (레드, 뉴진스, BTS…)" autocomplete="off"><span id="songN"></span>
+    <button class="btn ic" id="more" title="설정: 한 바퀴 · 발차기 · 안무 방식 · 대형 · 박자 · MP3 · 영상">⚙</button>
+    <button class="btn ic fold" id="fold">▾</button></div>
   <div class="songrow" id="songs"></div>
   <div class="bar">
     <div class="np"><div class="art" id="npArt"></div><div class="npt"><b id="npName">-</b><small id="npSub"></small><div class="prog"><i id="npProg"></i></div></div></div>
-    <button class="btn pri big" id="play">▶ 다 같이 춤</button>
     <button class="btn ic" id="stop" title="멈춤">■</button>
-    <button class="btn ic" id="spin" title="다 같이 한 바퀴">🌀</button>
-    <button class="btn ic" id="kickAll" title="다 같이 발차기">🦵</button>
-    <div class="seg" id="modes" title="안무 방식"></div>
-    <div class="seg" id="forms" title="대형"></div>
-    <button class="btn ic" id="more" title="박자 · MP3 · MIDI · 영상">⚙</button>
-    <button class="btn ic fold" id="fold">▾</button>
+    <button class="btn pri big" id="play" hidden>▶ 다 같이 춤</button>
   </div>
   <div class="morebox" id="myBox">
+    <div class="go"><button class="btn" id="spin">🌀 다 같이 한 바퀴</button><button class="btn" id="kickAll">🦵 다 같이 발차기</button></div>
+    <div class="go"><span class="lbl" style="margin:0">안무 방식</span><div class="seg" id="modes"></div></div>
+    <div class="go"><span class="lbl" style="margin:0">대형</span><div class="seg" id="forms"></div></div>
     <div class="go">
       <button class="btn" id="myFile">🎧 MP3 넣기</button><input type="file" id="myPick" accept="audio/*,.mp3" multiple hidden>
       <button class="btn" id="myDel">🗑 이 곡 MP3 빼기</button>
