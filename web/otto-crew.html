@@ -129,12 +129,12 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
 #songs.songrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;overflow-x:hidden;overflow-y:auto;max-height:min(34vh,300px);scroll-snap-type:none;padding:2px}
 #songs .tile{height:64px;width:auto;flex:none}
 #bottom .bar{flex-wrap:nowrap}
-.fold{display:none}
+#bottom .fold{display:none}
 #bottom.min #songs,#bottom.min .morebox,#bottom.min #status{display:none}
 @media (max-width:760px){
   #songs.songrow{grid-template-columns:repeat(2,minmax(0,1fr));max-height:32dvh;margin:0}
   #songs .tile{height:58px}
-  .fold{display:grid}
+  #bottom .fold{display:grid}
   .np{flex-basis:auto}
   #bottom.more #songs,#bottom.more .sbox input,#bottom.more #songN{display:none}   /* ⚙ 연 동안은 설정만 */
   #bottom.more .sbox{justify-content:flex-end}
@@ -185,8 +185,8 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
   <div class="songrow" id="songs"></div>
   <div class="bar">
     <div class="np"><div class="art" id="npArt"></div><div class="npt"><b id="npName">-</b><small id="npSub"></small><div class="prog"><i id="npProg"></i></div></div></div>
+    <button class="btn pri big" id="play">▶ 춤</button>
     <button class="btn ic" id="stop" title="멈춤">■</button>
-    <button class="btn pri big" id="play" hidden>▶ 다 같이 춤</button>
   </div>
   <div class="morebox" id="myBox">
     <div class="go"><button class="btn" id="spin">🌀 다 같이 한 바퀴</button><button class="btn" id="kickAll">🦵 다 같이 발차기</button></div>
@@ -296,9 +296,9 @@ function addMember(kind,write){
   if(crew.length>=6){ say('무대는 6대까지!'); return null; }
   const m={id:nextId++,kind,write,on:kind==='sim',lead:store.get('lead'+crew.length,0),color:COLORS[crew.length%COLORS.length],
     name:(kind==='sim'?'가상 ':'오또 ')+(crew.length+1),bot:makeBot(COLORS[crew.length%COLORS.length]),lastA:0,ang:[90,90,90,90]};
-  crew.push(m); place(); renderCrew(); return m;
+  crew.push(m); place(); renderCrew(); if(show&&show.planFor) show.plans=crew.map((x,k)=>show.planFor(k)); return m;
 }
-function removeMember(m){ const i=crew.indexOf(m); if(i<0) return; crew.splice(i,1); scene.remove(m.bot.root); try{ m.close&&m.close(); }catch(e){} place(); renderCrew(); }
+function removeMember(m){ const i=crew.indexOf(m); if(i<0) return; crew.splice(i,1); scene.remove(m.bot.root); if(show&&show.planFor){ show.plans=crew.map((x,k)=>show.planFor(k)); crew.forEach(x=>x.sid=null); } try{ m.close&&m.close(); }catch(e){} place(); renderCrew(); }
 function renderCrew(){
   $('crewN').textContent=crew.length;
   $('mems').innerHTML=crew.map((m,k)=>`<div class="mem" data-id="${m.id}">
@@ -367,14 +367,7 @@ function play(opt={}){
   let T0=opt.T0||now+500;
   if(my&&!opt.T0&&!opt.clock) T0=buf?now+600+cfg.off:now+500+4*beat;   // 파일 있으면 첫 박 위치만큼, 없으면 4박 세고 시작
   const clock=opt.clock||(()=>performance.now()-T0);
-  const q=[];
-  crew.forEach((m,k)=>{ if(m.kind!=='real') return; const L=m.lead; let amp=100, face='';
-    q.push({t:-380,m,c:'bpm '+Math.round(bpm)},{t:-370,m,c:'a 100'});
-    for(const g of plans[k]){
-      if(g.amp!=null&&g.amp!==amp){ amp=g.amp; q.push({t:g.start-L-6,m,c:'a '+amp}); }
-      if(g.face&&g.face!==face){ face=g.face; q.push({t:g.start-L-3,m,c:'e '+face}); }
-      q.push({t:g.start-L,m,c:`dn ${ACTIONS.indexOf(realAct(g.act))} ${Math.round(g.dur+150)}`}); }
-    q.push({t:total+120-L,m,c:'x'},{t:total+140-L,m,c:'a 100'}); });
+  const q=[];   // 멜로디(부저)만. 동작은 아래 drive()가 오또마다 그때그때 보냄
   // 멜로디는 기본 4곡만, 첫 번째 진짜 오또(🎤) 부저 한 대
   if(vi>=0&&si>=0&&!my){ const m=crew[vi], s=SONGS[si], e8=beat/2, loop=32*e8; for(let base=0;base<total;base+=loop){ let t=base;
     for(const [f,b] of s.notes){ if(t>=total) break; q.push({t:t-m.lead,m,c:`n ${f} ${Math.max(30,Math.round(b*e8*0.9))}`}); t+=b*e8; } } }
@@ -383,23 +376,32 @@ function play(opt={}){
   if(vi>=0&&mel){ const m=crew[vi]; for(const [t,f,d] of mel) q.push({t:t-m.lead,m,c:`n ${f} ${d}`}); }
   q.sort((a,b)=>a.t-b.t);
   // 지금 시각 t에 맞춰 다시 맞춤: 각 오또에 지금 동작을 남은 시간만큼 보내고, 큐를 그 뒤부터
-  const resync=t=>{ crew.forEach((m,k)=>{ if(m.kind!=='real') return; const g=plans[k].find(x=>t>=x.start&&t<x.start+x.dur);
-      if(g){ if(g.amp!=null) cmd(m,'a '+g.amp); cmd(m,`dn ${ACTIONS.indexOf(realAct(g.act))} ${Math.round(g.start+g.dur-t+150)}`); } else cmd(m,'x'); });
-    qi=q.findIndex(o=>o.t>t+10); if(qi<0) qi=q.length; };
+  const showId=Math.random();
+  // 오또 한 대: 처음(또는 도중 합류 · 건너뛰기) → bpm + 지금 동작을 남은 시간만큼, 그 뒤로는 동작이 바뀔 때마다 dn
+  const syncM=(m,k,t)=>{ const plan=show.plans[k]; m.sid=showId; m.amp=null; m.face=''; m.done=false; cmd(m,'bpm '+Math.round(bpm));
+    let j=plan.findIndex(x=>t+m.lead<x.start+x.dur); if(j<0){ m.pi=plan.length; return; }
+    const g=plan[j]; if(t+m.lead>=g.start){ sendSeg(m,g,g.start+g.dur-t-m.lead); j++; } m.pi=j; };
+  const sendSeg=(m,g,dur)=>{ const amp=g.amp??100; if(amp!==m.amp){ m.amp=amp; cmd(m,'a '+amp); } if(g.face&&g.face!==m.face){ m.face=g.face; cmd(m,'e '+g.face); }
+    cmd(m,`dn ${ACTIONS.indexOf(realAct(g.act))} ${Math.round(dur+150)}`); };
+  const drive=t=>{ crew.forEach((m,k)=>{ if(m.kind!=='real'||!m.on||!show||!show.plans[k]) return;
+    if(m.sid!==showId){ syncM(m,k,t); return; }
+    const plan=show.plans[k]; while(m.pi<plan.length&&plan[m.pi].start-m.lead<=t+10){ const g=plan[m.pi++]; sendSeg(m,g,g.dur); }
+    if(!m.done&&t>total+120-m.lead){ m.done=true; cmd(m,'x'); cmd(m,'a 100'); } }); };
+  const resync=t=>{ crew.forEach(m=>{ m.sid=null; }); drive(t); qi=q.findIndex(o=>o.t>t+10); if(qi<0) qi=q.length; };
   let qi=0, lastT=null, still=performance.now(), paused=false;
-  if(opt.clock){ const t0=clock(); if(t0>0) resync(t0); }   // 영상 중간에서 시작: 지난 명령을 한꺼번에 보내지 않고 지금 동작부터
   const timer=setInterval(()=>{ const t=clock();
     if(opt.clock){
       if(lastT!=null&&(t<lastT-300||t>lastT+1500)) resync(t);                 // 앞뒤로 건너뛰기
       if(lastT!=null&&Math.abs(t-lastT)<0.5){ if(!paused&&performance.now()-still>400){ paused=true; crew.forEach(m=>cmd(m,'x')); } }
       else { if(paused){ paused=false; resync(t); } still=performance.now(); } }
     lastT=t; if(paused) return;
-    while(qi<q.length&&q[qi].t<=t+10){ const o=q[qi++]; cmd(o.m,o.c); } },8);
+    drive(t); while(qi<q.length&&q[qi].t<=t+10){ const o=q[qi++]; cmd(o.m,o.c); } },8);
   let stopMusic=null;
   if(music&&si>=0&&!my) stopMusic=playMusic(si,total/1000,T0);
   else if(music&&my&&buf) stopMusic=playBuffer(buf,T0-cfg.off);
   else if(my&&!opt.T0&&!opt.clock){ const a=countIn(T0,beat), b=music&&mel&&vi<0?playMel(mel,T0):null; stopMusic=()=>{ a(); b&&b(); }; }
-  show={bpm,clock,plans,total,timer,period:120000/bpm,stopMusic,media:!!opt.clock,si};
+  show={bpm,clock,plans,total,timer,period:120000/bpm,stopMusic,media:!!opt.clock,si,planFor:k=>opt.plans?opt.plans(k):segsFor(si,sel.mode,k,crew.length,bpm,lenMs)};
+  if(opt.clock){ const t0=clock(); if(t0>0) resync(t0); }
   const name=opt.plans?'한 바퀴':my?my.name:SONGS[si].name;
   if(!opt.plans){ say(`${name} · ${MODES.find(x=>x.id===sel.mode).name} · ${n}대 🎤`);
     status(`${Math.round(bpm*10)/10} BPM · ${Math.round(total/1000)}초 · 진짜 ${crew.filter(m=>m.kind==='real'&&m.on).length}대 + 가상 ${crew.filter(m=>m.kind==='sim').length}대`
@@ -489,19 +491,46 @@ const M={shell:new PhysM({color:0xeee7df,roughness:0.38,clearcoat:1,clearcoatRou
   graphite:new PhysM({color:0x2a2d38,roughness:0.35,metalness:0.4}),limb:new PhysM({color:0xdfe2ea,roughness:0.28,metalness:0.15,clearcoat:0.8}),
   visor:new PhysM({color:0x0b0d14,roughness:0.08,clearcoat:1}),ring:new PhysM({color:0xd9dde6,roughness:0.18,metalness:1}),
   lens:new PhysM({color:0x050608,roughness:0.05,clearcoat:1})};
+const FACES=[[0,0,0,0,0,0,0,0],[0,0x66,0x66,0x66,0,0,0x3C,0],[0,0,0,0x66,0,0,0x3C,0],[0,0x66,0x66,0,0,0x42,0x3C,0],
+ [0,0x66,0x99,0,0,0x7E,0x3C,0],[0,0x66,0x66,0,0,0x3C,0x42,0],[0,0x66,0x66,0,0x18,0x24,0x24,0x18],[0,0x66,0xFF,0xFF,0x7E,0x3C,0x18,0],
+ [0x18,0x3C,0x7E,0xDB,0x18,0x18,0x18,0x18],[0x18,0x18,0x18,0x18,0xDB,0x7E,0x3C,0x18],[0x10,0x30,0x60,0xFF,0xFF,0x60,0x30,0x10],
+ [0x08,0x0C,0x06,0xFF,0xFF,0x06,0x0C,0x08],[0x81,0x42,0x24,0x18,0x18,0x24,0x42,0x81],[255,255,255,255,255,255,255,255]];
+const FACE_I={off:0,eyes:1,blink:2,smile:3,happy:4,sad:5,surprise:6,heart:7};
+// 오또 펫(OTTO LIVE)과 같은 귀여운 모델: 둥근 몸 · 금속 눈 + 빛나는 눈동자 · 볼터치 · 8×8 LED 표정 · 안테나 · 발. 멤버마다 색이 다름
+const PG={iris:new THREE.RingGeometry(0.1,0.135,40),hl:new THREE.CircleGeometry(0.05,16),blush:new THREE.CircleGeometry(0.11,24),
+  led:new RoundedBoxGeometry(0.062,0.062,0.025,2,0.012)};
+const hlM=new THREE.MeshBasicMaterial({color:0xffffff}), blushM=new THREE.MeshBasicMaterial({color:0xff6fa8,transparent:true,opacity:0.55});
 function makeBot(color){
   const root=new THREE.Group(), body=new THREE.Group(); root.add(body); root.scale.setScalar(S); scene.add(root);
-  const foot=new PhysM({color,roughness:0.3,clearcoat:1}), glow=new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(2),toneMapped:false});
+  const col=new THREE.Color(color), foot=new PhysM({color,roughness:0.3,clearcoat:1,clearcoatRoughness:0.1});
+  const glow=new THREE.MeshBasicMaterial({color:col.clone().multiplyScalar(2),toneMapped:false});
   const add=(g,m,x,y,z,p=body)=>{ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.castShadow=true; p.add(o); return o; };
   add(G.body,M.shell,0,HIP+1.2,0); add(G.visor,M.visor,0,HIP+1.18,0.9); add(G.belt,M.graphite,0,HIP+0.07,0);
-  [-0.46,0.46].forEach(x=>{ add(G.eye,M.ring,x,HIP+1.53,0.96); const l=add(G.lens,M.lens,x,HIP+1.53,0.96); l.rotation.x=Math.PI/2; });
-  const mo=add(G.mouth,glow,0,HIP+1.05,0.96); mo.rotation.z=Math.PI;
+  const irisM=new THREE.MeshBasicMaterial({color:col.clone().lerp(new THREE.Color(0x3fe0ff),0.35).multiplyScalar(1.6),toneMapped:false}), eyes=[];
+  [-0.46,0.46].forEach(x=>{ const g=new THREE.Group(); g.position.set(x,HIP+1.53,0.96); body.add(g);
+    g.add(new THREE.Mesh(G.eye,M.ring)); const l=new THREE.Mesh(G.lens,M.lens); l.rotation.x=Math.PI/2; g.add(l);
+    const iris=new THREE.Mesh(PG.iris,irisM); iris.position.z=0.035; g.add(iris);
+    const hl=new THREE.Mesh(PG.hl,hlM); hl.position.set(0.09,0.09,0.04); g.add(hl); eyes.push({g,iris}); });
+  [-0.72,0.72].forEach(x=>{ const bl=new THREE.Mesh(PG.blush,blushM); bl.position.set(x,HIP+1.18,0.95); body.add(bl); });
+  const leds=new THREE.InstancedMesh(PG.led,new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),64);
+  const on=col.clone().multiplyScalar(3), off=col.clone().multiplyScalar(0.08);
+  { const mx=new THREE.Matrix4(); let k=0; for(let r=0;r<8;r++)for(let c=0;c<8;c++){ mx.setPosition(-0.2625+c*0.075,HIP+1.06-r*0.075,0.955); leds.setMatrixAt(k,mx); leds.setColorAt(k,off); k++; } }
+  body.add(leds);
   add(G.ant,M.graphite,0,HIP+2.35,0); add(G.bulb,glow,0,HIP+2.6,0);
   const joints=[]; [[-0.6,0],[0.6,1]].forEach(([x,i])=>{ const hip=new THREE.Group(); hip.position.set(x,HIP,0); body.add(hip);
     add(G.leg,M.limb,0,-0.42,0,hip); const ankle=new THREE.Group(); ankle.position.y=-0.82; hip.add(ankle);
     add(G.foot,foot,x<0?-0.12:0.12,-0.12,0.15,ankle); joints[i]={hip,ankle}; });
-  return {root,body,joints,cur:[90,90,90,90],home:new THREE.Vector3(),spot:0};
+  const bot={root,body,joints,eyes,cur:[90,90,90,90],home:new THREE.Vector3(),spot:0,face:-1,blinkAt:performance.now()+2000+Math.random()*3000};
+  bot.setFace=f=>{ if(f===bot.face) return; bot.face=f; const rows=FACES[f]||FACES[0];
+    for(let r=0;r<8;r++)for(let c=0;c<8;c++) leds.setColorAt(r*8+c,(rows[r]&(0x80>>c))?on:off); leds.instanceColor.needsUpdate=true; };
+  bot.setFace(FACE_I.smile); return bot;
 }
+// 지금 동작 → 표정 (안무에 표정이 있으면 그것), 쉴 땐 가끔 깜빡
+function faceFor(b,act,seg,now){
+  if(now>b.blinkAt){ if(now<b.blinkAt+140) return FACE_I.blink; b.blinkAt=now+2500+Math.random()*3500; }
+  if(seg&&seg.face&&FACE_I[seg.face]!=null) return FACE_I[seg.face];
+  if(act.startsWith('pose')) return FACE_I.heart; if(act.startsWith('spin')||act==='kick') return FACE_I.surprise;
+  return act==='home'?FACE_I.smile:FACE_I.happy; }
 function place(){
   const n=crew.length, f=sel.form;
   crew.forEach((m,k)=>{ let x=0,z=0;
@@ -521,12 +550,14 @@ let last=performance.now();
 function frame(now){
   requestAnimationFrame(frame); const dt=Math.min(0.05,(now-last)/1000); last=now; controls.update();
   const t=show?show.clock():-1;
-  crew.forEach((m,k)=>{ const b=m.bot; let tgt=[90,90,90,90], act='home';
+  crew.forEach((m,k)=>{ const b=m.bot; let tgt=[90,90,90,90], act='home', curSeg=null;
     if(m.kind==='real'&&now-m.lastA<400) tgt=m.ang;   // 진짜 오또가 알려 준 각도
     else if(!show&&learnLive) tgt=learnLive;          // 영상 배우는 중: 춤추는 사람을 실시간으로 흉내
-    else if(show&&t>=0){ const seg=show.plans[k].find(s=>t>=s.start&&t<s.start+s.dur); if(seg){ act=seg.act; tgt=angAt(act,t-seg.start,show.period).map(v=>90+(v-90)*(seg.amp??100)/100); m.spinP=act.startsWith('spin')?(act==='spin_l'?1:-1)*(t-seg.start)/seg.dur:0; } }
+    else if(show&&t>=0){ const seg=show.plans[k].find(s=>t>=s.start&&t<s.start+s.dur); if(seg){ curSeg=seg; act=seg.act; tgt=angAt(act,t-seg.start,show.period).map(v=>90+(v-90)*(seg.amp??100)/100); m.spinP=act.startsWith('spin')?(act==='spin_l'?1:-1)*(t-seg.start)/seg.dur:0; } }
     if(!show) m.spinP=0;
     for(let i=0;i<4;i++) b.cur[i]+=(tgt[i]-b.cur[i])*Math.min(1,dt*14);
+    b.setFace(faceFor(b,act,curSeg,now));
+    { const bp=show?Math.max(0,Math.cos(2*Math.PI*(t/(60000/show.bpm))))**6:0, sc=1+0.22*bp; b.eyes.forEach(e=>e.iris.scale.setScalar(sc)); }
     const [hl,hr,fl,fr]=b.cur, D=Math.PI/180;
     b.joints[0].hip.rotation.y=(hl-90)*D; b.joints[1].hip.rotation.y=-(hr-90)*D;
     b.joints[0].ankle.rotation.z=(fl-90)*D*0.8; b.joints[1].ankle.rotation.z=(fr-90)*D*0.8;
@@ -759,7 +790,7 @@ function importShare(){ const m=location.hash.match(/^#c=([\w-]+)/); if(!m) retu
   sel.song=SONGS.length+MY.indexOf(my); store.set('song',sel.song); $('lSong').value=MY.indexOf(my);
   setTimeout(()=>{ renderSongs(); myShow(); drawTL(); showVids(); openSheet('learn',true); say(my.name+' 안무를 받았어요! ② 영상이랑 같이 춤 💃'); },300); }catch(e){ say('안무 링크를 못 읽었어요'); } }
 const nudge=d=>{ const k=lKey(), c=myCfg(k); store.set('my.'+k,{...c,off:Math.max(0,c.off+d)}); drawTL(); say(d<0?'오또가 조금 빨리 ◀':'오또가 조금 늦게 ▶'); };
-window.__otto={buildChoreo,beatsOf};   // 시험용
+window.__otto={buildChoreo,beatsOf,addMember:(...a)=>addMember(...a)};   // 시험용
 $('sMinus').onclick=()=>nudge(-20); $('sPlus').onclick=()=>nudge(20);
 { const last=store.get('ytLast',null); if(last) $('ytUrl').value='https://youtu.be/'+last; }
 
@@ -844,7 +875,7 @@ $('myVid').onclick=async()=>{ const i=sel.song-SONGS.length; $('lSong').value=i;
   const L=store.get('learn.'+MY[i].key,null), id=L&&L.src.type==='yt'?L.src.id:MY[i].vids[MY[i].vids.length-1].id; $('ytUrl').value='https://youtu.be/'+id; await loadYT(id); };
 // 폰: 아래 패널 접기 (기억)
 const setFold=v=>{ $('bottom').classList.toggle('min',v); $('fold').textContent=v?'▴':'▾'; store.set('fold',v); };
-$('fold').onclick=()=>setFold(!$('bottom').classList.contains('min')); setFold(store.get('fold',false));
+$('fold').onclick=()=>setFold(!$('bottom').classList.contains('min')); setFold(false);   // 늘 펼친 채로 시작 (카드가 안 보이면 누를 게 없음)
 importShare();
 $('myBpm').onchange=e=>saveMy({bpm:Math.max(60,Math.min(200,+e.target.value||120))});
 $('myOff').onchange=e=>saveMy({off:Math.max(0,+e.target.value||0)});
