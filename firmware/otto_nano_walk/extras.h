@@ -4,9 +4,6 @@
 //   도트  DIN D12, CLK D11, CS D10   (라이브러리 없이 직접 신호를 만든다)
 //   부저  A0                         (능동 부저면 소리 높낮이 없이 "삐"만 남)
 //   초음파 Trig D8, Echo D9
-//
-// NU40로 옮길 때는 이 파일의 핀 번호만 바꾸면 된다. 단 NU40은 3.3V라서
-// 초음파 Echo(5V)는 저항 분압(예: 1kΩ/2kΩ)으로 낮춰서 넣어야 한다.
 #pragma once
 #include <Arduino.h>
 #include <avr/pgmspace.h>

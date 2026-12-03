@@ -41,7 +41,6 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px}
     <div class="row">
       <button class="go" id="cOtto">📱 오또 연결 (블루투스)</button>
       <button id="cOttoCom">💻 오또 USB/COM</button>
-      <button id="cNu">🧭 NU40 연결 (USB)</button>
       <button id="sim">🎮 로봇 없이 미리 보기</button>
     </div>
     <div class="help" id="status">오또를 연결하면 실물이 움직이는 대로 캐릭터가 따라 움직여요. 데모·장애물 피하기처럼 오또가 혼자 움직여도 따라가요.</div>
@@ -53,7 +52,6 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px}
     <div class="stats">
       <div>오또 전압<b id="vcc">-</b></div>
       <div>최저<b id="vmin">-</b></div>
-      <div>몸 기울기 (NU40)<b id="tilt">-</b></div>
       <div>받는 속도<b id="rate">-</b></div>
     </div>
   </section>
@@ -75,15 +73,12 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:14px}
       <label class="chk"><input type="checkbox" data-flip="3"> 오른발 반대</label>
     </div>
     <div class="row">
-      <label class="chk"><input type="checkbox" id="flipP"> 앞뒤 기울기 반대</label>
-      <label class="chk"><input type="checkbox" id="flipR"> 좌우 기울기 반대</label>
       <label class="chk"><input type="checkbox" id="walkMove" checked> 걸으면 자리 옮기기 (추정)</label>
     </div>
     <div class="row">
-      <button id="zero">NU40 지금 자세를 똑바로로</button>
       <button id="center">캐릭터 가운데로</button>
     </div>
-    <div class="help">다리·발 각도와 표정은 Nano가 실제로 서보에 준 값(#A 줄)이고, 몸 기울기는 NU40 IMU가 잰 값이에요. 걸어서 옮긴 자리는 IMU로 잴 수 없어서 걸음 수로 어림한 값이에요.</div>
+    <div class="help">다리·발 각도와 표정은 Nano가 실제로 서보에 준 값(#A 줄)이고, 걸어서 옮긴 자리는 걸음 수로 어림한 값이에요.</div>
   </details>
 
   <details class="card">
@@ -118,7 +113,7 @@ shadow.rotation.x=-Math.PI/2; shadow.position.y=0.01; scene.add(shadow);
 
 const place=new THREE.Group(); scene.add(place);          // 바닥 위치 + 방향 (걸음으로 어림)
 const lift=new THREE.Group(); place.add(lift);            // 발이 바닥에 닿게 높이 맞춤
-const tiltG=new THREE.Group(); lift.add(tiltG);           // NU40 몸 기울기
+const tiltG=new THREE.Group(); lift.add(tiltG);           // 몸통 (다리 위)
 const HIP_Y=1.05;
 // 몸통(머리) : 오또 키트처럼 네모난 머리
 const head=new THREE.Mesh(new THREE.BoxGeometry(2.2,1.9,1.7),M(0xf2c14e)); head.position.y=HIP_Y+1.15; tiltG.add(head);
@@ -162,9 +157,6 @@ addEventListener('resize',resize); resize();
 const tgtAng=[90,90,90,90], curAng=[90,90,90,90];
 let flips=store.get('flips',[false,false,false,false]);
 document.querySelectorAll('[data-flip]').forEach(c=>{const i=+c.dataset.flip; c.checked=flips[i]; c.onchange=()=>{flips[i]=c.checked; store.set('flips',flips);};});
-$('flipP').checked=store.get('flipP',false); $('flipR').checked=store.get('flipR',false);
-$('flipP').onchange=e=>store.set('flipP',e.target.checked); $('flipR').onchange=e=>store.set('flipR',e.target.checked);
-let tilt={p:0,r:0}, tiltCur={p:0,r:0}, tiltRaw=null, tiltZero=store.get('zero',{p:0,r:0}), nuSeen=0;
 let source=null, action='home', period=1000, face=1, heading=0, lastA=0, aCount=0;
 
 let actT0=0;
@@ -184,8 +176,6 @@ let tPrev=performance.now();
   const s=i=>(flips[i]?-1:1)*(curAng[i]-90)*Math.PI/180;
   joints[0].hip.rotation.y=s(0); joints[1].hip.rotation.y=s(1);
   joints[0].ankle.rotation.z=s(2); joints[1].ankle.rotation.z=s(3);
-  tiltCur.p+=(tilt.p-tiltCur.p)*k; tiltCur.r+=(tilt.r-tiltCur.r)*k;
-  tiltG.rotation.set(($('flipP').checked?-1:1)*tiltCur.p*Math.PI/180,0,-($('flipR').checked?-1:1)*tiltCur.r*Math.PI/180);
   // 가장 낮은 발이 바닥에 닿게
   lift.position.y=0; place.updateMatrixWorld(true);
   let minY=1e9; feet.forEach(f=>{box.setFromObject(f); minY=Math.min(minY,box.min.y);});
@@ -230,20 +220,6 @@ const onOtto=lineSplitter(line=>{
   const m=line.match(/^> (\w+) x\d+, 주기 (\d+)ms/); if(m){ period=+m[2]; setAction(m[1]); }
   if(/끝, 차렷|> 차렷/.test(line)) setAction('home');
 });
-const onNu=lineSplitter(line=>{
-  log('[NU40] '+line);
-  // 지금 NU40 펌웨어: "[IMU] ax=.. ay=.. az=.. g"  (나중 우리 펌웨어: "#T <pitch> <roll>")
-  let p,r;
-  const m=line.match(/ax=(-?[\d.]+)\s+ay=(-?[\d.]+)\s+az=(-?[\d.]+)/);
-  if(m){ const ax=+m[1],ay=+m[2],az=+m[3]; p=Math.atan2(ax,Math.hypot(ay,az))*180/Math.PI; r=Math.atan2(ay,az)*180/Math.PI; }
-  const t=line.match(/^#T (-?[\d.]+) (-?[\d.]+)/); if(t){ p=+t[1]; r=+t[2]; }
-  if(p===undefined) return;
-  tiltRaw={p,r}; nuSeen=performance.now();
-  const w=a=>((a+540)%360)-180;
-  tilt={p:w(p-tiltZero.p), r:w(r-tiltZero.r)};
-  $('tilt').textContent=`앞뒤 ${tilt.p.toFixed(0)}° · 좌우 ${tilt.r.toFixed(0)}°`;
-});
-$('zero').onclick=()=>{ if(tiltRaw){ tiltZero={...tiltRaw}; store.set('zero',tiltZero); } };
 setInterval(()=>{ $('rate').textContent=aCount+'번/초'; $('rate').className=aCount>=5?'ok':aCount?'warn':''; aCount=0; },1000);
 
 // ───────── 연결 ─────────
@@ -268,10 +244,6 @@ async function connectOtto(opts,label){
 }
 $('cOtto').onclick=()=>connectOtto({allowedBluetoothServiceClassIds:[SPP],filters:[{bluetoothServiceClassId:SPP}]},'블루투스');
 $('cOttoCom').onclick=()=>connectOtto({allowedBluetoothServiceClassIds:[SPP]},'USB/COM');
-$('cNu').onclick=async()=>{
-  try{ await openPort({},115200,onNu); $('status').textContent='NU40 연결됨 ✔ 몸 기울기를 받아요. 오또 몸에 똑바로 붙인 뒤 "맞추기 → 지금 자세를 똑바로로"를 눌러 주세요.'; }
-  catch(e){ $('status').textContent='NU40 연결 실패: '+e.message; }
-};
 async function send(c){
   if(source==='otto' && ottoWriter){ try{ await ottoWriter(enc.encode(c+'\n')); log('> '+c); }catch(e){ log('보내기 실패: '+e.message); } return; }
   if(source==='sim'){ simCommand(c); return; }
