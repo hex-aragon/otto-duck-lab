@@ -41,6 +41,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .chip{padding:7px 12px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.04);font-size:13px;font-weight:600}
 .chip.sel{background:#fff;color:#111;border-color:#fff}
 .chip small{display:block;font-size:10px;font-weight:500;opacity:.65}
+.sbox{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.sbox input{flex:1;min-width:0;background:rgba(255,255,255,.07);color:var(--fg);border:1px solid var(--stroke);border-radius:10px;padding:8px 11px;font:inherit;font-size:14px}
+.sbox span{font-size:11px;color:var(--dim);white-space:nowrap}
 .songrow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;padding:2px 2px 4px}
 .songrow::-webkit-scrollbar{display:none}
 .tile{flex:0 0 136px;height:66px;border-radius:13px;padding:9px 11px;text-align:left;position:relative;color:#fff;scroll-snap-align:start;opacity:.78;transition:transform .15s,opacity .15s,box-shadow .15s}
@@ -118,6 +121,8 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
   #lrow{grid-template-columns:1fr} #skel{width:100%;max-width:240px;height:auto}
   #lrow .go{flex-wrap:wrap} #learn .go .btn{font-size:13px;padding:8px 11px}
   .vids .btn{font-size:12px;text-align:left}
+  .brand a{display:none} .brand b{letter-spacing:.04em} #top>span{gap:6px!important}
+  #top>span{flex-shrink:0}
 }
 </style>
 </head>
@@ -157,6 +162,7 @@ label.chk{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mut
     느린 오또는 '앞당기기'를 올려 박자를 맞춰요.</div>
 </div>
 <div class="hud panel" id="bottom">
+  <div class="sbox"><input id="songQ" type="search" placeholder="🔍 노래 · 가수 찾기 (예: 레드, 뉴진스, BTS)" autocomplete="off"><span id="songN"></span></div>
   <div class="songrow" id="songs"></div>
   <div class="bar">
     <div class="np"><div class="art" id="npArt"></div><div class="npt"><b id="npName">-</b><small id="npSub"></small><div class="prog"><i id="npProg"></i></div></div></div>
@@ -728,6 +734,18 @@ const nudge=d=>{ const k=lKey(), c=myCfg(k); store.set('my.'+k,{...c,off:Math.ma
 window.__otto={buildChoreo,beatsOf};   // 시험용
 $('sMinus').onclick=()=>nudge(-20); $('sPlus').onclick=()=>nudge(20);
 { const last=store.get('ytLast',null); if(last) $('ytUrl').value='https://youtu.be/'+last; }
+
+// ── 🔍 노래 찾기: 이름 · 가수(한글 별칭 포함)로 카드(.tile)를 숨기기만 함. 엔터면 첫 곡 바로 춤 ──
+const ALIAS={redred:'레드레드 코르티스',neon:'네온 에이투오 라이트',love:'연애의 조건 베스티',gangnam:'강남스타일 싸이',dynamite:'다이너마이트 방탄 bts',butter:'버터 방탄 bts',
+  ddudu:'뚜두뚜두 블랙핑크',hypeboy:'하입보이 뉴진스',apt:'아파트 로제 브루노마스',lovedive:'러브다이브 아이브',supershy:'슈퍼샤이 뉴진스'};
+const norm=t=>String(t||'').toLowerCase().replace(/[\s·.\-_'’]/g,'');
+function songText(i){ const x=i<SONGS.length?SONGS[i]:MY[i-SONGS.length]; return norm((x.name||'')+(x.by||'')+(x.key?ALIAS[x.key]||'':'')+(i<SONGS.length?'오또오리지널':'')); }
+function filterSongs(){ const q=norm($('songQ').value); let n=0, first=null;
+  document.querySelectorAll('#songs .tile[data-v]').forEach(el=>{ const ok=!q||songText(+el.dataset.v).includes(q); el.style.display=ok?'':'none'; if(ok){ n++; if(first==null) first=el; } });
+  $('songN').textContent=q?`${n}곡`:''; return first; }
+$('songQ').oninput=()=>{ filterSongs(); $('songs').scrollLeft=0; };
+$('songQ').onkeydown=e=>{ if(e.key==='Enter'){ const f=filterSongs(); if(f){ f.click(); e.target.blur(); $('play').click(); } } };   // 엔터 = 고르고 바로 춤
+new MutationObserver(()=>{ if($('songQ').value) filterSongs(); }).observe($('songs'),{childList:true});
 
 // ═══════════ UI ═══════════
 const sel={song:store.get('song',SONGS.length+3),mode:store.get('mode','mirror'),form:store.get('form','v')};
