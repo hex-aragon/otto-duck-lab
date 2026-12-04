@@ -30,6 +30,15 @@
 .reveal .fix .p b{color:#ff7a7a} .reveal .fix .s b{color:var(--mint)}
 .reveal .fix i{align-self:center;font-style:normal;font-size:1.6em;color:var(--pink)}
 .reveal .easy{display:inline-block;margin-top:.9em;font-size:.56em;color:#ffd36b;background:#ffd36b14;border:1px dashed #ffd36b55;border-radius:12px;padding:.4em .9em}
+/* 유튜브 쇼츠 (세로 영상) + 오른쪽 글 */
+.reveal .yt{display:flex;height:660px;gap:56px;align-items:center;justify-content:center;text-align:left}
+.reveal .ytw{flex:0 0 auto;height:640px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 30px 80px #000c;border:1px solid #ffffff22}
+.reveal .ytw iframe{width:100%;height:100%;border:0;display:block;margin:0}
+.reveal .ytt{flex:0 1 640px}
+.reveal .ytt .fix{grid-template-columns:1fr;gap:10px;font-size:.62em}
+.reveal .ytt .fix i{justify-self:center;font-size:1.2em}
+.reveal .ytt .sub{margin:.8em 0 0}
+.reveal .grid.c4 figure{height:250px}
 /* 영상 자리 */
 .reveal .vid{position:relative;width:1000px;max-width:100%;aspect-ratio:16/9;margin:0 auto;border-radius:16px;overflow:hidden;background:#111118;border:1px solid #ffffff18;box-shadow:0 20px 60px #000a}
 .reveal .vid video{width:100%;height:100%;object-fit:contain;display:block;margin:0;background:#000}
@@ -95,7 +104,6 @@
 <body>
 <div class="reveal"><div class="slides">
 
-<!-- ═════════ 표지 ═════════ -->
 <section data-background-gradient="radial-gradient(circle at 70% 40%,#3a1650,#0b0b10 65%)">
   <div style="display:flex;align-items:center;justify-content:center;gap:80px;text-align:left">
     <div style="flex:0 1 600px">
@@ -114,7 +122,6 @@
   <aside class="notes">안녕하세요, 부스 B1 오또봇 펫 팀입니다. 두 발로 걷고 박자에 맞춰 춤추는 작은 로봇을 만들었습니다. 오늘은 이 로봇이 춤추기까지 막혔던 문제와 푼 방법을, 사진 한 장과 문장 한 줄씩 보여드리겠습니다.</aside>
 </section>
 
-<!-- ═════════ 팀 ═════════ -->
 <section>
   <span class="tag">TEAM</span>
   <h2>만든 사람</h2>
@@ -127,9 +134,8 @@
   <p class="sub">코드는 대부분 AI(Claude Code)와 대화하며 짰고, 사람은 조립하고 · 꽂고 · 찍고 · 확인했습니다.</p>
 </section>
 
-<!-- ═════════ 오또봇이 뭐예요? ═════════ -->
 <section>
-  <span class="tag">01 · 오또봇이 뭐예요?</span>
+  <span class="tag">오또봇이 뭐예요?</span>
   <svg viewBox="0 0 760 400" width="760" height="400" style="margin:0 auto;display:block" font-family="Noto Sans KR" font-size="20">
     <rect x="270" y="20" width="220" height="170" rx="34" fill="#f1ebe3"/>
     <rect x="292" y="44" width="176" height="122" rx="16" fill="#12141c"/>
@@ -153,17 +159,8 @@
   <aside class="notes">오또봇은 오픈소스 로봇 설계 "Otto"를 바탕으로 했습니다. 관절이 4개뿐입니다. 골반 두 개는 다리를 앞뒤로 돌리고, 발목 두 개는 발을 기울여서 들어 올립니다. 이 네 개를 박자에 맞춰 순서대로 움직이면 걷기도 되고 춤도 됩니다.</aside>
 </section>
 
-<!-- 🎬 영상 1 -->
-<section data-autoplay>
-  <span class="tag">🎬 VIDEO · 걷기</span>
-  <div class="vid"><video src="video/walk.mp4" controls muted playsinline preload="metadata"></video>
-    <div class="ph"><b>🎬</b>영상 넣을 자리<code>docs/demoday/video/walk.mp4</code><small>오또가 앞으로 걷는 10초</small></div></div>
-  <div class="vcap"><b>발목이 발을 들고, 골반이 다리를 내민다</b> · 이걸 왼발 · 오른발 번갈아</div>
-</section>
-
-<!-- ═════════ 어떻게 동작하나 ═════════ -->
 <section>
-  <span class="tag">02 · 어떻게 동작하나요</span>
+  <span class="tag">어떻게 동작하나요</span>
   <div class="flow" style="font-size:.7em">
     <div>💻 노트북 · 📱 폰<br><small>웹 페이지 (앱 설치 없음)</small></div><i>→ USB · 블루투스 →</i>
     <div>🧠 아두이노<br><small>"통통 2초!"</small></div><i>→</i>
@@ -174,8 +171,7 @@
   <p class="sub">노래 MP3를 넣으면 웹이 빠르기(BPM)와 첫 박을 찾고, 박마다 <code>bpm 121</code> · <code>dn 10 2000</code> 같은 짧은 글자 명령을 오또에 보냅니다.</p>
 </section>
 
-<!-- ═════════ PART 0: 상자에서 오또까지 ═════════ -->
-  <section id="build-story">
+<section id="build-story">
     <h2>걷기에서 춤까지</h2>
     <div class="cards" style="grid-template-columns:repeat(2,1fr);text-align:left">
       <div class="card"><b>서보 네 개로 첫 걸음</b>처음엔 뒤로 걸었다. 관절을 하나씩 움직여 방향을 맞추니 걷기는 금방 됐다.</div>
@@ -184,7 +180,8 @@
       <div class="card"><b>USB와 블루투스를 따로 시험</b>펌웨어를 올릴 때는 블루투스 TX·RX 선을 뺐다. JDY-31의 클래식 SPP와 NU40의 BLE는 연결 방식이 달랐고, 기기와 브라우저마다 확인이 필요했다.</div>
     </div>
   </section>
-  <section id="assembly-photos"><h2>상자를 열고 첫 전원 연결</h2>
+
+<section id="assembly-photos"><h2>상자를 열고 첫 전원 연결</h2>
     <div class="grid" style="grid-template-columns:1fr 1fr">
       <figure><img src="img/kit-cover.jpg" alt=""><figcaption>설명서와 나무 판</figcaption></figure>
       <figure><img src="img/unboxing.jpg" alt=""><figcaption>키트를 열었을 때</figcaption></figure>
@@ -192,94 +189,101 @@
       <figure><img src="img/usb-first.jpg" alt=""><figcaption>USB를 처음 연결한 모습</figcaption></figure>
     </div>
   </section>
-  <section><h2>나무 프레임과 제어 보드 조립</h2>
-    <div class="grid" style="grid-template-columns:1fr 1fr">
+
+<section><h2>나무 프레임 · 보드 · 발목 · 도트 조립</h2>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr)">
       <figure><img src="img/manual-assembly.jpg" alt=""><figcaption>조립 순서</figcaption></figure>
       <figure><img src="img/plate.jpg" alt=""><figcaption>서보 받침판</figcaption></figure>
       <figure><img src="img/assembly-head.jpg" alt=""><figcaption>머리 상자</figcaption></figure>
       <figure><img src="img/nano-shield.jpg" alt=""><figcaption>아두이노 나노와 확장 쉴드</figcaption></figure>
-    </div>
-  </section>
-  <section><h2>발목과 다리, 도트 얼굴 연결</h2>
-    <div class="grid" style="grid-template-columns:1fr 1fr">
       <figure><img src="img/manual-wiring.jpg" alt=""><figcaption>회로 연결 그림</figcaption></figure>
       <figure><img src="img/feet.jpg" alt=""><figcaption>발목 서보</figcaption></figure>
       <figure><img src="img/assembly-body.jpg" alt=""><figcaption>몸통과 다리</figcaption></figure>
       <figure><img src="img/assembly-dot.jpg" alt=""><figcaption>도트 매트릭스 장착</figcaption></figure>
     </div>
   </section>
-  <section><h2>완성된 오또봇</h2>
+
+<section><h2>완성된 오또봇</h2>
     <div class="grid tall" style="grid-template-columns:1fr 1fr;max-width:850px">
       <figure><img src="img/otto-wood.jpg" alt=""><figcaption>조립을 마친 나무 오또봇</figcaption></figure>
       <figure><img src="img/otto-lit.jpg" alt=""><figcaption>도트 얼굴이 켜진 오또봇</figcaption></figure>
     </div>
   </section>
 
-<!-- ═════════ PART: 막힌 것과 푼 것 ═════════ -->
-  <section class="sec"><span class="tag">PART 1</span><h1>막힌 것 → 푼 것</h1><p class="sub">초보자 눈높이로, 사진 한 장 · 문장 한 줄씩</p></section>
+<section>
+<div class="yt">
+  <div class="ytw"><iframe data-src="https://www.youtube.com/embed/aZUVeJzN78Y?rel=0&playsinline=1&mute=1&loop=1&playlist=aZUVeJzN78Y&enablejsapi=1" data-autoplay allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="처음 걷던 날"></iframe></div>
+  <div class="ytt"><span class="tag">🎬 처음 걷던 날</span>
+    <p class="big">서보 4개로<br><span class="ok">첫 걸음</span>.</p>
+    <p class="sub">발목이 발을 들고, 골반이 다리를 내민다. 이걸 왼발 · 오른발 번갈아.</p>
+    <p class="sub" style="font-size:.5em;margin-top:1em"><a href="https://www.youtube.com/shorts/aZUVeJzN78Y" target="_blank">youtube.com/shorts/aZUVeJzN78Y</a></p></div>
+</div>
+  <aside class="notes">조립하고 처음 걸린 날입니다. 서보 모터 네 개, 발목 두 개와 골반 두 개만으로 걷습니다.</aside>
+</section>
 
-  <!-- 1 방향 -->
-  <section><div class="pic"><img src="img/assembly-body.jpg"><div class="cap"><b>다리부터 단 오또</b> · 서보 4개만으로 먼저 걷기</div></div></section>
-  <section><span class="tag">03 · 첫 걸음</span><p class="big">걷기는 <span class="ok">금방</span> 됐다.<br>처음엔 <span class="em">뒤로</span> 걸었지만.</p>
-    <div class="fix"><div class="p"><b>문제</b>키트의 왼쪽 · 오른쪽 모터 선이 설명서와 반대로 꽂혀 있었다.</div><i>→</i>
-      <div class="s"><b>해결</b>영상을 찍어 관절 하나씩 움직여 보고, 코드를 실제 모습에 맞췄다.</div></div></section>
+<section>
+<div class="yt">
+  <div class="ytw"><iframe data-src="https://www.youtube.com/embed/j8cCcXGVVQI?rel=0&playsinline=1&mute=1&loop=1&playlist=j8cCcXGVVQI&enablejsapi=1" data-autoplay allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="뒤로 걷기"></iframe></div>
+  <div class="ytt"><span class="tag">🎬 뒤로 걷기</span>
+    <p class="big" style="font-size:1.6em">앞으로 가랬더니<br><span class="em">뒤로</span> 걸었다.</p>
+    <div class="fix"><div class="p"><b>문제</b>왼쪽 · 오른쪽 모터 선이 설명서와 반대로 꽂혀 있었다.</div><i>↓</i>
+      <div class="s"><b>해결</b>관절을 하나씩 움직이며 영상을 찍고, 코드를 실제 모습에 맞췄다.</div></div>
+    <p class="sub" style="font-size:.5em;margin-top:1em"><a href="https://www.youtube.com/shorts/j8cCcXGVVQI" target="_blank">youtube.com/shorts/j8cCcXGVVQI</a></p></div>
+</div>
+  <aside class="notes">앞으로 가라고 했는데 뒤로 걸었습니다. 모터 선 방향이 설명서와 달랐고, 관절 하나씩 움직여 보며 맞췄습니다.</aside>
+</section>
 
-  <!-- 2 발목 -->
-  <section><div class="pic"><img src="img/feet.jpg"><div class="cap"><b>발목 서보와 날개(혼)</b> · 여기가 미끄러지면 발이 안 들림</div></div></section>
-  <section><span class="tag">04 · 발목</span><p class="big">발이 안 들렸다.<br>발목이 <span class="em">헛돌고</span> 있었다.</p>
-    <div class="fix"><div class="p"><b>문제</b>모터는 도는데, 모터와 발판을 잇는 날개(혼)가 미끄러졌다.</div><i>→</i>
-      <div class="s"><b>해결</b>나사를 다시 조이고 본드로 고정. 코드가 아니라 기구 문제였다.</div></div></section>
+<section>
+<div class="yt">
+  <div class="ytw"><iframe data-src="https://www.youtube.com/embed/IYZtSqPBrVo?rel=0&playsinline=1&mute=1&loop=1&playlist=IYZtSqPBrVo&enablejsapi=1" data-autoplay allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="발 관절 잘못"></iframe></div>
+  <div class="ytt"><span class="tag">🎬 발 관절 잘못</span>
+    <p class="big" style="font-size:1.6em">발이 안 들렸다.<br>발목이 <span class="em">헛돌았다</span>.</p>
+    <div class="fix"><div class="p"><b>문제</b>모터는 도는데 모터와 발판을 잇는 날개(혼)가 미끄러지고, 각도도 어긋났다.</div><i>↓</i>
+      <div class="s"><b>해결</b>나사를 다시 조이고 고정, 발목 각도를 다시 맞췄다. 코드가 아니라 기구 문제.</div></div>
+    <p class="sub" style="font-size:.5em;margin-top:1em"><a href="https://www.youtube.com/shorts/IYZtSqPBrVo" target="_blank">youtube.com/shorts/IYZtSqPBrVo</a></p></div>
+</div>
+  <aside class="notes">발 관절이 잘못 조립된 모습입니다. 모터는 도는데 발이 안 들렸고, 나사와 각도를 다시 맞춰 해결했습니다.</aside>
+</section>
 
-  <!-- 3 배선 -->
-  <section><div class="pic"><img src="img/manual-wiring.jpg"><div class="cap"><b>설명서 회로 연결 그림</b> · 서보 4 · 도트 · 초음파 · 부저 · 블루투스</div></div></section>
-  <section><span class="tag">05 · 선</span><p class="big">선 하나가<br><span class="em">하루</span>를 가져갔다.</p>
+<section>
+<div class="yt">
+  <div class="ytw"><iframe data-src="https://www.youtube.com/embed/pmKu4AL7N7s?rel=0&playsinline=1&mute=1&loop=1&playlist=pmKu4AL7N7s&enablejsapi=1" data-autoplay allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="왼쪽 · 오른쪽 걷기"></iframe></div>
+  <div class="ytt"><span class="tag">🎬 왼쪽 · 오른쪽 걷기</span>
+    <p class="big" style="font-size:1.6em">드디어<br><span class="ok">왼쪽 · 오른쪽</span>으로.</p>
+    <p class="sub">방향과 발목을 맞추니 앞 · 뒤 · 좌 · 우 걷기가 모두 됐다. 이제 부품을 더 붙일 차례.</p>
+    <p class="sub" style="font-size:.5em;margin-top:1em"><a href="https://www.youtube.com/shorts/pmKu4AL7N7s" target="_blank">youtube.com/shorts/pmKu4AL7N7s</a></p></div>
+</div>
+  <aside class="notes">방향과 발목을 고치고 나서 왼쪽, 오른쪽으로도 걷게 됐습니다. 여기서 부저, 도트, 초음파를 더 붙이면서 다음 문제가 시작됩니다.</aside>
+</section>
+
+<section><span class="tag">선</span><p class="big">선 하나가<br><span class="em">하루</span>를 가져갔다.</p>
     <div class="fix"><div class="p"><b>문제</b>부저 선 빠짐, 초음파는 늘 0cm, 블루투스는 핀이 헐거워 꺼짐.</div><i>→</i>
       <div class="s"><b>해결</b>오또에 <code>test</code> 명령을 넣어 부품을 하나씩 자동 점검.</div></div></section>
 
-<!-- ═════════ PART: 전원 ═════════ -->
-  <section class="sec"><span class="tag">PART 2</span><h1>전원 · 전압</h1><p class="sub">가장 오래 걸린 문제</p></section>
-
-  <section><div class="grid tall" style="grid-template-columns:1fr 1fr;max-width:820px">
-      <figure><img src="img/wiring-bt.jpg"><figcaption>도트 · 초음파 · 부저 · 블루투스까지</figcaption></figure>
-      <figure><img src="img/otto-lit.jpg"><figcaption>다 붙인 오또</figcaption></figure></div></section>
-  <section><span class="tag">06 · 부품을 더 붙이자</span><p class="big">부저 · 도트 · 초음파를 붙이니<br>걷다가 <span class="em">꺼졌다</span>.</p>
+<section><span class="tag">부품을 더 붙이자</span><p class="big">부저 · 도트 · 초음파를 붙이니<br>걷다가 <span class="em">꺼졌다</span>.</p>
     <p class="sub">서보만 있을 땐 잘 걷던 오또가, 부품이 늘자 걷다 멈추고 처음부터 다시 켜졌다.</p></section>
-  <section><div class="pic"><img src="../nucode-demo/img/debug.jpg"><div class="cap"><b>오또 디버그 페이지</b> · 켠 횟수 · 재시작 원인 · 0.2초마다 전압 (주황 점선 = 4.3V 위험선)</div></div></section>
-  <section><span class="tag">07 · 전압 디버그</span><p class="big">범인은 코드가 아니라<br><span class="em">전압</span>이었다.</p>
+
+<section><div class="pic"><img src="../nucode-demo/img/debug.jpg"><div class="cap"><b>오또 디버그 페이지</b> · 켠 횟수 · 재시작 원인 · 0.2초마다 전압 (주황 점선 = 4.3V 위험선)</div></div></section>
+
+<section><span class="tag">전압 디버그</span><p class="big">범인은 코드가 아니라<br><span class="em">전압</span>이었다.</p>
     <div class="fix"><div class="p"><b>문제</b>모터가 힘을 쓰면 전압이 5V → 4.15V, 건전지만 쓰면 3.44V까지 떨어져 아두이노가 꺼졌다 켜졌다.</div><i>→</i>
       <div class="s"><b>해결</b>오또가 켤 때마다 번호 · 재시작 원인 · 전압을 로그로 찍게 해서, 언제 떨어지는지 눈으로 확인.</div></div>
     <span class="easy">💡 쉽게 말하면: 모터 4개가 한꺼번에 전기를 먹어서, 머리(아두이노)가 잠깐 정전된 것</span>
     <aside class="notes">가장 오래 걸린 문제입니다. 오또가 걷다가 갑자기 멈추고 처음부터 다시 시작했습니다. 코드를 의심했는데, 오또가 켜질 때마다 켠 횟수와 전압을 기록하게 했더니 모터가 움직일 때 전압이 뚝 떨어지는 게 보였습니다. 건전지를 바꾸고 전원을 나누니 해결됐습니다.</aside></section>
 
-  <section><span class="tag">08 · 디버그 로그</span>
-<pre class="log"><code>#B boot=88 vcc=5115        <span class="note">← 켠 횟수 88번째, 전압 5.1V</span>
->>> i   D3 → 왼다리 흔들기
-<span class="bad">#B boot=89 vcc=4829        ← 모터가 움직이자 다시 켜짐</span>
-
-차렷만 해도   5.00V → <span class="bad">4.15V</span>
-건전지만      <span class="bad">3.44V</span>  → 재시작
-도트 눈 켜기  -0.1V · 서보 움직이기 -0.62V
-<span class="ok">→ 알카라인 + 전원 분리 + 전압 기록 = 안 꺼짐</span></code></pre>
-    <p class="sub">"추측 말고 기록" — 켤 때마다 번호와 전압을 남기니 원인이 바로 보였다.</p></section>
-
-  <section><h2>USB 첫 전원과 별도 DC 잭</h2>
+<section><h2>USB 첫 전원과 별도 DC 잭</h2>
     <div class="grid tall" style="grid-template-columns:1fr 1fr;max-width:850px">
       <figure><img src="img/first-power.jpg" alt=""><figcaption>USB로 나노에 처음 전원을 넣고 LED를 확인했다.</figcaption></figure>
       <figure><img src="img/wiring-bt.jpg" alt=""><figcaption>쉴드의 DC 전원 잭에 건전지 홀더를 연결했다.</figcaption></figure>
     </div>
   </section>
-  <section><span class="tag">09 · 전원 연결</span><p class="big">건전지 홀더를 꽂을 곳이 없었다.<br><span class="em">잭</span>을 따로 구했다.</p>
+
+<section><span class="tag">전원 연결</span><p class="big">건전지 홀더를 꽂을 곳이 없었다.<br><span class="em">잭</span>을 따로 구했다.</p>
     <div class="fix"><div class="p"><b>문제</b>키트 건전지 홀더는 선만 나와 있어서 쉴드 전원 구멍(DC 잭)에 바로 못 꽂았다. USB 전기만으로는 모터 힘이 모자랐다.</div><i>→</i>
       <div class="s"><b>해결</b>DC 잭 커넥터를 따로 구해 건전지 홀더와 연결 → 쉴드에 꽂아 모터 전기를 따로 공급. 망간 → 알카라인 건전지.</div></div>
     <span class="easy">💡 USB는 머리(아두이노)용, 건전지는 다리(모터)용으로 나눈 것</span></section>
 
-<!-- ═════════ PART: 연결 ═════════ -->
-  <section class="sec"><span class="tag">PART 3</span><h1>연결 · 업로드</h1><p class="sub">선 두 가닥과 포트 하나</p></section>
-
-  <section><div class="grid tall" style="grid-template-columns:1fr 1fr;max-width:820px">
-      <figure><img src="img/bt-module.jpg"><figcaption>블루투스 모듈 (JDY-31)</figcaption></figure>
-      <figure><img src="img/shield-bt.jpg"><figcaption>쉴드의 RX · TX · 5V · GND 자리</figcaption></figure></div></section>
-  <section><span class="tag">10 · 업로드</span>
+<section><span class="tag">업로드</span>
 <pre class="log"><code>$ arduino-cli upload -p COM11 --fqbn arduino:avr:nano
 <span class="bad">avrdude: stk500_getsync() attempt 10 of 10: not in sync</span>
 <span class="ok">→ 블루투스 모듈 TX · RX 두 선을 빼고 다시 → 성공</span></code></pre>
@@ -288,7 +292,7 @@
       <div class="s"><b>해결</b>올릴 때는 블루투스 선을 뺀다. 같은 오류가 세 번 나서 규칙이 됐다.</div></div>
     <span class="easy">💡 한 전화선에 두 사람이 동시에 말하면 아무 말도 안 들리는 것과 같아요</span></section>
 
-  <section><span class="tag">11 · 블루투스도 종류가 다르다</span><p class="big" style="font-size:1.5em">같은 "블루투스"인데<br><span class="em">말하는 방식</span>이 달랐다.</p>
+<section><span class="tag">블루투스도 종류가 다르다</span><p class="big" style="font-size:1.5em">같은 "블루투스"인데<br><span class="em">말하는 방식</span>이 달랐다.</p>
     <table class="cmp">
       <tr><th></th><th>클래식 블루투스 (SPP)</th><th>저전력 블루투스 (BLE)</th></tr>
       <tr><td>우리 부품</td><td>JDY-31 모듈 (오또 명령)</td><td>누코드 NU40 보드 (기울기 · 서명)</td></tr>
@@ -298,17 +302,12 @@
     </table>
     <p class="sub">브라우저 · 운영체제 버전마다 되는 게 달라서, 노트북 · 안드로이드 · 아이폰을 하나씩 시험해야 했다.</p></section>
 
-  <section><div class="pic"><img src="img/crew-panel.jpg"><div class="cap"><b>크루 연결 창</b> · 연결하면 오또가 "대답 OK ✅"를 보내 줌 · 🕺 춤 시험 버튼</div></div></section>
-  <section><span class="tag">12 · 연결됐는데 춤을 안 춘다</span><p class="big">"연결됨"이라는데<br>오또는 <span class="em">가만히</span>.</p>
+<section><span class="tag">연결됐는데 춤을 안 춘다</span><p class="big">"연결됨"이라는데<br>오또는 <span class="em">가만히</span>.</p>
     <div class="fix"><div class="p"><b>문제</b>브라우저가 USB · 블루투스 포트를 둘 다 쥐고 있었고, 명령이 오또까지 가지 않았다.</div><i>→</i>
       <div class="s"><b>해결</b>포트는 한 곳만 연다. 연결하면 오또의 대답(전압)을 받아 "대답 OK ✅ / 대답 없음 ⚠"를 바로 보여 준다.</div></div>
     <aside class="notes">데모 직전에 겪은 문제입니다. 화면엔 연결됐다고 나오는데 오또가 안 움직였습니다. 그래서 연결하자마자 오또에게 말을 걸고, 대답이 오는지로 진짜 연결을 확인하게 바꿨습니다.</aside></section>
 
-<!-- ═════════ PART: 춤 ═════════ -->
-  <section class="sec"><span class="tag">PART 4</span><h1>여러 대가 함께 춤</h1><p class="sub">OTTO CREW</p></section>
-
-  <section><div class="pic"><img src="img/crew-dance.jpg"><div class="cap"><b>OTTO CREW</b> · 노래 카드를 누르면 진짜 오또 + 가상 오또가 같이 춤</div></div></section>
-  <section><span class="tag">13 · 군무</span><p class="big">노래 한 곡에<br><span class="em">여러 대</span>가 같은 박자로.</p>
+<section><span class="tag">군무</span><p class="big">노래 한 곡에<br><span class="em">여러 대</span>가 같은 박자로.</p>
     <div class="cards" style="grid-template-columns:repeat(4,1fr)">
       <div class="card"><span class="ic">🪖</span><b>칼군무</b><small>모두 같은 동작</small></div>
       <div class="card"><span class="ic">🪞</span><b>거울</b><small>짝수 번째는 좌우 반대</small></div>
@@ -317,20 +316,22 @@
     </div>
     <p class="sub">대형도 일자 · V자 · 원으로 바꿀 수 있어요. 실물 로봇이 없어도 가상 오또 세 대가 춤춥니다.</p></section>
 
-  <section id="web-connect"><h2 style="font-size:1.5em">웹 사용법 ① · 오또 연결</h2>
+<section id="web-connect"><h2 style="font-size:1.5em">웹 사용법 ① · 오또 연결</h2>
     <div class="guide"><div class="shot"><img src="img/guide-connect.jpg" alt="오또 크루 USB 연결 창과 대답 OK 표시"><b style="left:95.4%;top:4.4%">1</b><b style="left:91.3%;top:57.5%">2</b><b style="left:89.5%;top:35.9%">3</b><b style="left:71.5%;top:46.3%">4</b><b style="left:87.5%;top:46.3%">5</b></div>
     <div class="steps"><p><i>1</i><b>👥 크루</b>를 눌러 연결 창 열기</p>
       <p><i>2</i><b>🔌 USB 케이블</b> (또는 ＋ 블루투스) → 목록에서 오또 포트 고르기<small>USB-SERIAL CH340 · 블루투스는 COM 번호</small></p>
       <p><i>3</i><b>대답 OK ✅</b>가 뜨면 진짜 연결<small>"대답 없음 ⚠"이면 포트 · 선 확인</small></p>
       <p><i>4</i><b>🕺 춤 시험</b> → 오또가 2.5초 통통</p>
       <p><i>5</i><b>🛡 안 넘어지게</b>는 켠 채로</p></div></div></section>
-  <section id="web-dance"><h2 style="font-size:1.5em">웹 사용법 ② · 노래 고르면 바로 춤</h2>
+
+<section id="web-dance"><h2 style="font-size:1.5em">웹 사용법 ② · 노래 고르면 바로 춤</h2>
     <div class="guide"><div class="shot"><img src="img/guide-dance.jpg" alt="오또 크루의 MP3 추가, 곡 카드, 멈춤 및 설정 버튼"><b style="left:27.9%;top:88.8%">1</b><b style="left:37.9%;top:88.8%">2</b><b style="left:82.7%;top:80.5%">3</b><b style="left:85.9%;top:80.5%">4</b></div>
     <div class="steps"><p><i>1</i><b>＋ MP3</b>로 노래 파일 넣기<small>처음 한 번만 · 이 브라우저에 저장</small></p>
       <p><i>2</i><b>곡 카드</b> 누르면 바로 춤<small>다시 누르면 멈춤 · 🔍 로 노래 찾기</small></p>
       <p><i>3</i><b>■</b> 다 같이 차렷</p>
       <p><i>4</i><b>⚙</b> 안무 방식(칼군무 · 거울 · 파도 · 센터) · 대형(일자 · V자 · 원)</p></div></div></section>
-  <section id="web-log"><h2 style="font-size:1.5em">웹 사용법 ③ · 동작 · 소리 · 로그</h2>
+
+<section id="web-log"><h2 style="font-size:1.5em">웹 사용법 ③ · 동작 · 소리 · 로그</h2>
     <div class="guide"><div class="shot"><img src="img/guide-move.jpg" alt="동작 탭과 가로로 펼친 오또 로그 창"><b style="left:19.9%;top:85%">1</b><b style="left:43%;top:92.8%">2</b><b style="left:26.4%;top:85%">3</b><b style="left:88.6%;top:4.4%">4</b><b style="left:50%;top:70.4%">5</b></div>
     <div class="steps"><p><i>1</i><b>🕹 동작</b> 탭</p>
       <p><i>2</i>버튼 하나 = 크루 전체가 4초<small>앞으로 · 한 바퀴 · 통통 · 문워크 · 포즈 … 18개 · 옆으로 밀기</small></p>
@@ -341,53 +342,14 @@
 <span class="ok">←</span> 트림: 왼다리(골반)=0 오른다리(골반)=0 왼발=0 오른발=0
 <span class="ok">←</span> 주기 1000ms, 진폭 100%, 최고 속도 150도/초</code></pre>
   </section>
-  <!-- 🎬 영상 2 -->
-  <section data-autoplay>
-    <span class="tag">🎬 VIDEO · 군무</span>
-    <div class="vid"><video src="video/crew.mp4" controls muted playsinline preload="metadata"></video>
-      <div class="ph"><b>🎬</b>영상 넣을 자리<code>docs/demoday/video/crew.mp4</code><small>진짜 오또 + 화면 속 오또가 같이 춤추는 모습</small></div></div>
-    <div class="vcap"><b>진짜 오또와 화면 속 오또가 같은 박자로</b></div>
-  </section>
 
-  <section><span class="tag">14 · 박자 찾기</span><p class="big">APT.가 <span class="em">99</span> BPM?<br>진짜는 149.</p>
-    <div class="fix"><div class="p"><b>문제</b>MP3에서 박자를 자동으로 찾았더니 2/3배로 잘못 잡는 곡이 있었다. NEON은 너무 느려 오또가 굼떴다.</div><i>→</i>
-      <div class="s"><b>해결</b>곡 목록의 BPM 근처에서만 찾기. 느린 곡은 오또 발놀림만 두 배 빠르게.</div></div>
-    <span class="easy">💡 BPM = 1분에 박자가 몇 번 오는지. 박수 치는 빠르기예요</span></section>
-
-  <section><div class="pic"><img src="img/crew-moves.jpg"><div class="cap"><b>아래 버튼 한 줄</b> · 🎵 춤 · 🕹 동작 18개 · 🔔 소리·표정</div></div></section>
-  <section><span class="tag">16 · 화면</span>
-    <div class="chat">
-      <p class="me">ux가 너무 복잡해 나는 그냥 버튼 눌러서 오또봇이 춤추는 걸 보고 싶은데..</p>
-      <p>곡 카드를 누르면 바로 춤, 다시 누르면 멈춤. 나머지 설정은 전부 ⚙ 안으로.</p>
-    </div>
-    <p class="big" style="font-size:1.5em;margin-top:.8em">기능 10개보다 <span class="em">버튼 하나</span>.</p></section>
-
-  <section><span class="tag">17 · 넘어짐</span><p class="big">관절을 너무 꺾어서<br>자꾸 <span class="em">넘어졌다</span>.</p>
+<section><span class="tag">넘어짐</span><p class="big">관절을 너무 꺾어서<br>자꾸 <span class="em">넘어졌다</span>.</p>
     <div class="fix"><div class="p"><b>문제</b>USB 선 · 모듈 무게까지 달린 채로 발을 크게 들고 몸을 기울이니 휘청.</div><i>→</i>
       <div class="s"><b>해결</b>🛡 안전 모드: 발목 움직임을 60%로, 다리는 80%로. 오또 안에 저장돼 켤 때마다 적용.</div></div>
     <aside class="notes">데모 하루 전 문제입니다. 춤이 화려할수록 넘어졌습니다. 펌웨어에 safe 명령을 넣어 발목을 덜 꺾게 했고, 크루 화면에 "안 넘어지게" 체크를 기본으로 켰습니다.</aside></section>
 
-  <!-- 🎬 영상 3 -->
-  <section data-autoplay>
-    <span class="tag">🎬 VIDEO · 안전 모드 전 / 후</span>
-    <div class="vid"><video src="video/safe.mp4" controls muted playsinline preload="metadata"></video>
-      <div class="ph"><b>🎬</b>영상 넣을 자리<code>docs/demoday/video/safe.mp4</code><small>안전 모드 끄고 휘청 → 켜고 안정</small></div></div>
-    <div class="vcap"><b>덜 꺾어도 춤 느낌은 그대로</b></div>
-  </section>
-
-<!-- ═════════ 부품 · AI ═════════ -->
 <section>
-  <span class="tag">18 · 쓴 부품</span>
-  <h2>쓴 부품</h2>
-  <div class="chips">
-    <span>🧠 아두이노 나노</span><span>🟦 누코드 보드 (NU40)</span><span>🦿 서보모터 × 4</span><span>😊 도트 매트릭스</span>
-    <span>🔔 부저</span><span>📡 블루투스 모듈 (JDY-31)</span><span>📏 초음파 센서</span><span>🧭 IMU 센서</span>
-  </div>
-  <p class="sub">누코드 보드(NU40)는 IMU로 몸 기울기를 재고 움직임에 서명하는 실험까지 했고, 오늘 데모는 안정성을 위해 나노 오또 + 웹으로 단순하게 보여 드립니다.</p>
-</section>
-
-<section>
-  <span class="tag">19 · AI와 대화로 만든 로봇</span>
+  <span class="tag">AI와 대화로 만든 로봇</span>
   <div class="stats">
     <div class="stat"><b>94</b><span>커밋 (11/11 ~ 12/04)</span></div>
     <div class="stat"><b>13+</b><span>Claude Code 대화 세션</span></div>
@@ -402,20 +364,6 @@
   <p class="sub">AI가 코드와 그림 가이드를 쓰고, 사람은 눈 · 손 · 카메라가 됐다.</p>
 </section>
 
-<section>
-  <span class="tag">20 · 시행착오가 남긴 규칙</span>
-  <p class="big" style="font-size:1.4em">같은 실수는 <span class="em">두 번</span>까지만.</p>
-  <ol class="rules">
-    <li>모터 전원은 따로, 전압은 늘 기록한다</li>
-    <li>프로그램 올릴 땐 블루투스 선을 뺀다</li>
-    <li>포트는 한 곳만 연다 (크롬 탭 · IDE · 스크립트)</li>
-    <li>"연결됨"보다 "대답 왔음"을 믿는다</li>
-    <li>화려함보다 안 넘어지는 게 먼저</li>
-    <li>버튼은 적게, 누르면 바로</li>
-  </ol>
-</section>
-
-<!-- ═════════ 부스 ═════════ -->
 <section data-background-gradient="radial-gradient(circle at 50% 30%,#4a1a5a,#0b0b10 70%)">
   <span class="tag">부스 <span class="booth">B1</span> 에서 해 보세요</span>
   <div style="display:flex;gap:50px;align-items:center;text-align:left">
@@ -435,18 +383,6 @@
   <p class="sub" style="font-size:.8em">① 🕹 동작: 앞으로 · 한 바퀴 ② 🎵 REDRED 카드 → 군무 ③ 🔔 하트 소리 · 표정</p>
   <p class="sub"><a href="https://hex-aragon.github.io/otto-duck-lab/web/otto-crew.html" target="_blank">hex-aragon.github.io/otto-duck-lab/web/otto-crew.html</a></p>
   <aside class="notes">데모 전 점검: 크롬에서 다른 오또 탭 닫기(포트는 한 곳만) · USB면 블루투스 선 빼기 · 건전지 · 크루 창에 "대답 OK ✅" · 🛡 안 넘어지게 켬 · MP3 10곡 들어 있는지(카드에 🎧).</aside>
-</section>
-
-<section>
-  <span class="tag">NEXT</span>
-  <h2>다음 단계</h2>
-  <div class="flow" style="font-size:.66em">
-    <div>🤖×4<br><small>오또 여러 대 블루투스 군무</small></div>
-    <div>🧠 누코드 보드 + AI<br><small>IMU로 넘어짐 · 제스처 인식</small></div>
-    <div>🔊 스피커<br><small>오또 몸에서 진짜 노래</small></div>
-    <div>🦆 오리 로봇<br><small>배운 기본기로 관절 14개</small></div>
-  </div>
-  <p class="sub">기록 전체: github.com/hex-aragon/otto-duck-lab · 팀 페이지: nucoders-demoday.vercel.app/t/duck</p>
 </section>
 
 <section data-background-gradient="radial-gradient(circle at 50% 50%,#3a1650,#0b0b10 70%)">
