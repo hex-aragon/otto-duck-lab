@@ -15,7 +15,7 @@
  *   u s m k [주기 수]          위아래(앞뒤 흔들) · 좌우 흔들 · 문워크 · 까치발(잔걸음)
  *   dn <동작 번호> <ms>        크루 웹 춤: 1 앞 2 뒤 3 왼 4 오 5 updown 6 swing 7 문워크L 8 문워크R
  *                              9 tiptoe 10 bounce 11 wave 12 twist 13 shuffle 14 pose_l 15 pose_r 16 kick
- *   bpm <n>   p <ms>   a <0~100>   show   v <10~100>  바퀴 최고 속도 상한 (EEPROM, 기본 40 — USB 전원용)
+ *   bpm <n>   p <ms>   a <0~100>   show   v <10~100>  바퀴 최고 속도 상한 (EEPROM, 기본 10 — USB 전원용, 고개도 같이 작게)
  *   x · h  멈춤(차렷)          off  서보 힘 빼기          wheels on|off  바퀴 끄고 고개만
  *   mode off|guard|follow|line|react    dist  거리 · 바닥 센서
  *   dbg [on|off]  전압 대답    safe …  (받기만, 항상 천천히 출발)    i  하드웨어 정보
@@ -37,8 +37,8 @@ static inline int wheelAngleR(int v) { return 88 - v / 4; }
 
 static const int16_t RAMP_PER_TICK = 3;    // 20ms마다 바퀴 속도 최대 변화 (갑자기 켜서 전류가 몰리는 것 막기)
 static const int16_t HEAD_PER_TICK = 3;    // 20ms마다 고개 최대 변화 (도)
-// 바퀴 최고 속도 상한 % (v 명령, EEPROM 저장). USB 전원만 쓸 때는 낮게: 기본 40
-static const uint8_t EE_VMAX_ADDR = 42, EE_VMAX_MAGIC = 0x5C, VMAX_DEFAULT = 40;
+// 바퀴 최고 속도 상한 % (v 명령, EEPROM 저장). USB 전원만 쓸 때는 낮게: 기본 10 (소리 거의 안 남)
+static const uint8_t EE_VMAX_ADDR = 42, EE_VMAX_MAGIC = 0x5C, VMAX_DEFAULT = 10;
 uint8_t vmaxPct = VMAX_DEFAULT;
 
 Servo wl, wr, head;
@@ -129,7 +129,7 @@ void tickServos() {
 void drive(int16_t f, int16_t t, int16_t h) {   // 세기(a) 적용
   tgtF = (long)f * ampPct / 100;
   tgtT = (long)t * ampPct / 100;
-  tgtHead = 90 + (long)(h - 90) * ampPct / 100;
+  tgtHead = 90 + (long)(h - 90) * ampPct / 100 * max(vmaxPct, (uint8_t)20) / 100;   // 고개도 상한 따라 작게 (최소 20%)
   servosOff = false;
 }
 void stopAll() { curAct = ACT_HOME; drive(0, 0, 90); }
