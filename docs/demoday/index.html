@@ -71,6 +71,11 @@
 .reveal .team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:1em}
 .reveal .team div{background:#16161f;border:1px solid #ffffff14;border-radius:18px;padding:22px 14px;font-size:.56em}
 .reveal .team .av{width:84px;height:84px;border-radius:50%;margin:0 auto .5em;display:grid;place-items:center;font-size:1.9em;font-weight:900;color:#fff}
+.reveal .team>div{display:flex;flex-direction:column;align-items:center}
+.reveal .team .av{padding:0!important;flex:0 0 auto}
+.reveal .team .bot{display:inline-block;margin-top:auto;padding:.3em .8em;border-radius:999px;font-style:normal;font-size:.95em;font-weight:700;color:#fff;background:#ff5fc824;border:1px solid #ff5fc866}
+.reveal .team .bot.car{background:#4fe3f024;border-color:#4fe3f066}
+.reveal .team span{margin-bottom:.8em}
 .reveal .team b{display:block;font-size:1.35em;color:#fff} .reveal .team span{color:var(--dim);display:block;margin-top:.3em;line-height:1.5}
 .reveal .booth{font-family:'JetBrains Mono',monospace;display:inline-block;padding:.15em .6em;border-radius:10px;background:var(--pink);color:#fff;font-weight:700}
 .reveal .qr{background:#fff;border-radius:14px;padding:10px;display:inline-block;line-height:0}
@@ -126,12 +131,12 @@
   <span class="tag">TEAM</span>
   <h2>만든 사람</h2>
   <div class="team">
-    <div><div class="av" style="background:linear-gradient(135deg,#ff5fc8,#8f7bff)">학</div><b>서학용</b><span>아이디어 제안<br>오또 · 웹 개발</span></div>
-    <div><div class="av" style="background:linear-gradient(135deg,#4fe3f0,#3a7bd5)">영</div><b>노영현</b><span>웹과 똑같이 움직이는<br>오또 아이디어</span></div>
-    <div><div class="av" style="background:linear-gradient(135deg,#ffc35c,#ff7a3d)">유</div><b>장유경</b><span>초반 기획<br>방향 정리</span></div>
-    <div><div class="av" style="background:linear-gradient(135deg,#5cf0a8,#1fa2ff)">나</div><b>김나경</b><span>노래 · 콘텐츠</span></div>
+    <div><div class="av" style="background:linear-gradient(135deg,#ff5fc8,#8f7bff)">학</div><b>서학용</b><span>아이디어 제안<br>오또 · 웹 개발</span><i class="bot">🦿 오또봇 · 걷기</i></div>
+    <div><div class="av" style="background:linear-gradient(135deg,#4fe3f0,#3a7bd5)">영</div><b>노영현</b><span>웹과 똑같이 움직이는<br>오또 아이디어</span><i class="bot car">🚗 오또봇 · 자율주행</i></div>
+    <div><div class="av" style="background:linear-gradient(135deg,#ffc35c,#ff7a3d)">유</div><b>장유경</b><span>초반 기획<br>방향 정리</span><i class="bot">🦿 오또봇 · 걷기</i></div>
+    <div><div class="av" style="background:linear-gradient(135deg,#5cf0a8,#1fa2ff)">나</div><b>김나경</b><span>노래 · 콘텐츠</span><i class="bot">🦿 오또봇 · 걷기</i></div>
   </div>
-  <p class="sub">코드는 대부분 AI(Claude Code)와 대화하며 짰고, 사람은 조립하고 · 꽂고 · 찍고 · 확인했습니다.</p>
+  <p class="sub">네 명 모두 각자 오또봇을 만들었어요. 코드는 대부분 AI(Claude Code)와 대화하며 짰고, 사람은 조립하고 · 꽂고 · 찍고 · 확인했습니다.</p>
 </section>
 
 <section>
