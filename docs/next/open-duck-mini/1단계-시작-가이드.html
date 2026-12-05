@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈미니덕 v2 · 1단계 시작 가이드 (서보 2개 + 보드)</title>
+<style>
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#1d2324;--muted:#5d6869;--line:#d9ddd8;--duck:#e3a008;--duck-soft:#fff4d6;--duck-ink:#7a5400;
+ --blue:#2a6fdb;--red:#d23b2f;--ok:#2f7d4f;--ok-soft:#e3f2e8;--warn:#b5541b;--warn-soft:#fbe9dd;
+ --f:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--m:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141819;--paper:#1c2223;--ink:#e7ebe8;--muted:#9aa5a4;--line:#2e3638;--duck:#f2b42a;--duck-soft:#3a2f12;--duck-ink:#f6cf72;
+ --blue:#6aa2ff;--red:#ff7a6e;--ok:#6cc58f;--ok-soft:#173226;--warn:#f0965c;--warn-soft:#3a2416;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 var(--f);padding:28px max(16px,env(safe-area-inset-left)) 64px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance} h1{font-size:1.8rem} h2{font-size:1.3rem} h3{font-size:1.05rem}
+p{margin:0} a{color:var(--duck-ink)}
+.eyebrow{font:600 .78rem var(--m);letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.lede{color:var(--muted);max-width:64ch}
+section{display:flex;flex-direction:column;gap:14px}
+.small{font-size:.86rem;color:var(--muted)}
+code,pre{font-family:var(--m);font-size:.88em}
+code{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{margin:0;background:#1d2324;color:#e7ebe8;border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.55}
+pre .c{color:#9aa5a4}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted);background:var(--bg)} tr:last-child td{border-bottom:0}
+td.n{font-family:var(--m);white-space:nowrap}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.note{background:var(--duck-soft);border:1px solid var(--duck);border-radius:8px;padding:12px 14px}
+.warn{background:var(--warn-soft);border-radius:8px;padding:12px 16px}
+.ok{background:var(--ok-soft);border-radius:8px;padding:12px 16px}
+.warn ul,.ok ul,.note ul{margin:4px 0 0;padding-left:1.2em}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;gap:12px}
+.steps>li::before{content:counter(s);font:600 .85rem var(--m);width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+.steps>li>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.tag{display:inline-block;font:600 .75rem var(--m);padding:1px 8px;border-radius:99px;background:var(--duck-soft);color:var(--duck-ink);border:1px solid var(--duck)}
+.t{fill:var(--ink);font:13px var(--f)} .tb{fill:var(--ink);font:700 14px var(--f)} .tm{fill:var(--muted);font:12px var(--f)}
+.bx{fill:var(--paper);stroke:var(--ink);stroke-width:1.5} .bxd{fill:var(--duck-soft);stroke:var(--duck);stroke-width:1.5}
+.bxo{fill:var(--ok-soft);stroke:var(--ok);stroke-width:1.5}
+.ar{stroke:var(--muted);stroke-width:1.6;fill:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">Open Duck Mini v2 · 1단계 · 2026-12-05</span>
+  <h1>받은 부품으로 오픈미니덕 v2 개발 시작하기</h1>
+  <p class="lede">서보 2개와 버스 서보 보드만 있어도 할 수 있는 일이 많습니다. 이 단계의 목표는 <b>"14개를 사도 되는지"</b>를 숫자로 확인하는 것입니다. 오리 전체 프로젝트에서 가장 큰 위험(서보가 시뮬레이션만큼 빠른가, 이슈 #48)을 2만 원어치 실험으로 먼저 확인합니다.</p>
+  <p class="small">함께 보기: <a href="서보-2개-연결도.html">서보 2개 연결도</a> · <a href="단계-구매-가이드.html">구매 순서</a> · <a href="../../duck-learn/04-servo.html">오리 학교 04 서보 STS3215</a> · <a href="../../duck-learn/index.html">오리 학교</a></p>
+</header>
+
+<section>
+  <h2>1. 받은 것 확인 (사진 기준)</h2>
+  <div class="grid2">
+    <div class="card"><span class="tag">ST-3215-C001</span><h3>서보 A · 오리 원본 계열</h3>
+      <p>토크 16.5 kg·cm (6V) / 19.5 kg·cm (7.4V)<br>속도 0.238 s/60° (6V) / 0.192 s/60° (7.4V)<br>= <b>4.4 rad/s (6V) · 5.45 rad/s (7.4V)</b>, 기어 1:345</p>
+      <p class="small">오리 학습(BAM 모델)과 이슈 #48이 기준으로 삼는 모델입니다.</p></div>
+    <div class="card"><span class="tag">ST-3215-C044</span><h3>서보 B · 빠르고 힘이 약한 기어</h3>
+      <p>토크 12.5 kg·cm (6V) / 16 kg·cm (7.4V)<br>속도 0.137 s/60° (6V) / 0.116 s/60° (7.4V)<br>= <b>7.6 rad/s (6V) · 9.0 rad/s (7.4V)</b>, 기어 1:191</p>
+      <p class="small">원래 계획은 C001 2개였는데 한 개가 C044로 왔습니다. 오히려 비교 실험에 좋습니다(아래 3장).</p></div>
+    <div class="card"><span class="tag">보드</span><h3>버스 서보 보드 (Bus Servo Adapter (A)로 보임)</h3>
+      <p>USB-C로 PC와 연결, DC 잭 또는 초록 나사 단자로 서보 전원, A/B 점퍼.</p>
+      <p class="small">"마이크로웨이브 보드"가 아니라 <b>버스 서보 어댑터</b>입니다. 상품명에 Waveshare / Bus Servo Adapter가 맞는지 포장을 확인하세요. 꽂으면 COM 포트가 하나 새로 생깁니다.</p></div>
+  </div>
+  <div class="warn"><b>아직 없는 것 (이것만 더 있으면 바로 시작)</b>
+    <ul>
+      <li><b>서보 전원</b>: DC 6V~7.4V, 2A 이상, 플러그 5.5×2.1mm. 가변 벤치 전원(7.2~7.4V, 전류 제한 2A)이 가장 좋고, 6V 어댑터도 됩니다. <b>7.5V 이상 · 9~12V 어댑터는 금지</b> (보드 표기 9~12.6V는 12V 서보용).</li>
+      <li><b>USB-C 데이터 케이블</b> (충전 전용 케이블은 COM 포트가 안 생김)</li>
+      <li>서보 연결 케이블은 서보 상자에 들어 있는지 확인 (보통 1개씩)</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>2. 오픈미니덕 v2 "개발"의 전체 그림과 지금 위치</h2>
+  <p>오리 개발은 세 줄기입니다. 지금 부품으로 <b>하드웨어 줄기의 1단계</b>를 하고, 나머지 두 줄기는 PC만으로 동시에 진행합니다.</p>
+  <div class="fig">
+    <svg viewBox="0 0 860 300" role="img" aria-label="세 줄기 개발 흐름: 하드웨어, 시뮬레이션, 코드">
+      <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+      <text class="tb" x="10" y="40">하드웨어</text>
+      <rect class="bxo" x="100" y="16" width="150" height="44" rx="8"/><text class="tb" x="112" y="36">1단계 ★ 지금</text><text class="tm" x="112" y="52">서보 2개 속도 측정</text>
+      <rect class="bx" x="280" y="16" width="150" height="44" rx="8"/><text class="t" x="292" y="36">2단계</text><text class="tm" x="292" y="52">다리 하나 (서보 5)</text>
+      <rect class="bx" x="460" y="16" width="150" height="44" rx="8"/><text class="t" x="472" y="36">3단계</text><text class="tm" x="472" y="52">전신 조립 (14개)</text>
+      <rect class="bx" x="640" y="16" width="200" height="44" rx="8"/><text class="t" x="652" y="36">4~5단계</text><text class="tm" x="652" y="52">영점 · 걷기 · 배터리</text>
+      <path class="ar" d="M250 38H278" marker-end="url(#a)"/><path class="ar" d="M430 38H458" marker-end="url(#a)"/><path class="ar" d="M610 38H638" marker-end="url(#a)"/>
+
+      <text class="tb" x="10" y="140">시뮬레이션</text>
+      <rect class="bxd" x="100" y="116" width="230" height="44" rx="8"/><text class="t" x="112" y="136">공개 정책을 MuJoCo로 보기</text><text class="tm" x="112" y="152">PC, GPU 불필요</text>
+      <rect class="bx" x="360" y="116" width="230" height="44" rx="8"/><text class="t" x="372" y="136">Playground로 직접 학습</text><text class="tm" x="372" y="152">엔비디아 GPU (Colab 가능)</text>
+      <rect class="bx" x="620" y="116" width="220" height="44" rx="8"/><text class="t" x="632" y="136">내 서보 측정값 넣어 재학습</text><text class="tm" x="632" y="152">sim2real 차이 줄이기</text>
+      <path class="ar" d="M330 138H358" marker-end="url(#a)"/><path class="ar" d="M590 138H618" marker-end="url(#a)"/>
+
+      <text class="tb" x="10" y="240">코드</text>
+      <rect class="bxd" x="100" y="216" width="230" height="44" rx="8"/><text class="t" x="112" y="236">sts_bench.py로 서보 다루기</text><text class="tm" x="112" y="252">패킷 · 레지스터 이해</text>
+      <rect class="bx" x="360" y="216" width="230" height="44" rx="8"/><text class="t" x="372" y="236">Runtime 설치 · 읽기 (PC)</text><text class="tm" x="372" y="252">configure_motor · 50Hz 고리</text>
+      <rect class="bx" x="620" y="216" width="220" height="44" rx="8"/><text class="t" x="632" y="236">이슈 #48 측정 보고 · PR</text><text class="tm" x="632" y="252">오픈소스 기여</text>
+      <path class="ar" d="M330 238H358" marker-end="url(#a)"/><path class="ar" d="M590 238H618" marker-end="url(#a)"/>
+      <path class="ar" d="M175 62V112" stroke-dasharray="4 4" marker-end="url(#a)"/><path class="ar" d="M730 214V162" stroke-dasharray="4 4" marker-end="url(#a)"/>
+      <text class="tm" x="182" y="92">측정값</text><text class="tm" x="737" y="192">측정값</text>
+    </svg>
+  </div>
+  <p class="small">노란 칸은 이번 주에 할 일, 초록 칸이 지금 부품으로 하는 일입니다. 점선: 1단계 측정값이 시뮬레이션 비교와 이슈 #48 보고로 이어집니다.</p>
+</section>
+
+<section>
+  <h2>3. 왜 C001과 C044를 비교하면 좋은가</h2>
+  <p>정책(신경망)은 서보가 최고 약 <b>5.24 rad/s</b>로 돈다고 가정하고 학습됐습니다. 그런데 C001로 만든 사람들은 실제로 <b>약 2.7 rad/s</b>밖에 안 나왔다고 보고했습니다(이슈 #48). 원인 후보는 두 가지입니다.</p>
+  <div class="fig">
+    <svg viewBox="0 0 760 250" role="img" aria-label="사양 속도와 보고된 속도 비교 막대">
+      <text class="tm" x="10" y="20">rad/s (7.4V 무부하)</text>
+      <line x1="200" y1="30" x2="200" y2="230" stroke="var(--line)"/>
+      <!-- 1 rad/s = 55px -->
+      <text class="t" x="10" y="58">정책이 가정한 속도</text><rect x="200" y="42" width="288" height="24" rx="4" fill="var(--duck)"/><text class="t" x="496" y="59">5.24</text>
+      <text class="t" x="10" y="98">C001 사양</text><rect x="200" y="82" width="300" height="24" rx="4" fill="var(--blue)"/><text class="t" x="508" y="99">5.45</text>
+      <text class="t" x="10" y="138">C001 보고 (이슈 #48)</text><rect x="200" y="122" width="149" height="24" rx="4" fill="var(--red)"/><text class="t" x="357" y="139">≈ 2.7</text>
+      <text class="t" x="10" y="178">C044 사양</text><rect x="200" y="162" width="497" height="24" rx="4" fill="var(--blue)" opacity=".55"/><text class="t" x="705" y="179">9.0</text>
+      <text class="t" x="10" y="218">내 측정값</text><rect x="200" y="202" width="520" height="24" rx="4" fill="none" stroke="var(--muted)" stroke-dasharray="5 4"/><text class="tm" x="212" y="219">← sts_bench.py speed 결과를 여기에</text>
+    </svg>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>후보 ① 설정 문제</h3><p>레지스터 85(최대 가속도) 공장값 50이 서보를 느리게 만든다는 제작 기록이 있습니다. 0으로 바꾸면 따라가는 지연이 200ms → 80ms로 줄었다는 보고. → <b>85번을 바꾸기 전후로 재 보면 확인됩니다.</b></p></div>
+    <div class="card"><h3>후보 ② 서보 자체가 느림</h3><p>85번을 0으로 해도 C001이 사양보다 많이 느리다면, 같은 보드 · 같은 전원에서 C044와 비교해 "보드 · 전원 문제인지, C001 문제인지"를 가를 수 있습니다.</p></div>
+  </div>
+  <p class="small">출처: 이 저장소의 원본 이슈 정리(<a href="단계-구매-조립-가이드.md">단계 구매 · 조립 가이드</a>), jyxddd 제작 노트(검증 안 된 개인 기록). 숫자는 공식 문서가 아닙니다.</p>
+</section>
+
+<section>
+  <h2>4. 따라 하기</h2>
+  <ol class="steps">
+    <li><div>
+      <h3>PC 준비 (부품 오기 전에도 가능)</h3>
+      <p>윈도우 PowerShell에서 저장소 폴더로 이동해 pyserial이 있는지 보고, 스크립트 자체 시험을 돌립니다.</p>
+<pre>cd C:\Users\Robert\Documents\work\otto-duck-lab
+python -m pip install pyserial
+python tools\duck\sts_bench.py selftest     <span class="c"># "selftest 통과" 나오면 OK</span></pre>
+    </div></li>
+    <li><div>
+      <h3>서보를 책상에 고정, 혼은 비우기</h3>
+      <p>양면테이프나 클램프로 몸통을 고정합니다. 혼(돌아가는 원판)에는 아무것도 달지 않습니다. 서보에 <b>마스킹 테이프로 "C001", "C044"</b>라고 적어 두세요. 겉모양이 똑같습니다.</p>
+    </div></li>
+    <li><div>
+      <h3>보드 연결 · COM 포트 찾기</h3>
+      <p>점퍼를 <b>B (USB → SERVO)</b>에 꽂고, 전원은 끈 상태로 <b>C001 하나만</b> 보드에 꽂습니다. USB-C로 PC에 연결한 뒤:</p>
+<pre>python tools\duck\sts_bench.py ports        <span class="c"># 새로 생긴 COM 번호 확인 (예: COM5)</span></pre>
+      <p class="small">새 포트가 없으면 드라이버 문제입니다. 장치 관리자에서 "알 수 없는 장치" 이름(CH340 / CH343 등)을 확인해 드라이버를 설치합니다.</p>
+    </div></li>
+    <li><div>
+      <h3>전원 켜고 찾기 → 기록 → ID 바꾸기</h3>
+<pre>python tools\duck\sts_bench.py COM5 scan                    <span class="c"># 보통 [1]</span>
+python tools\duck\sts_bench.py COM5 info --id 1 --save      <span class="c"># 펌웨어 · 전압 · 85번 값</span>
+python tools\duck\sts_bench.py COM5 backup --id 1           <span class="c"># 공장 설정 통째로 저장</span>
+python tools\duck\sts_bench.py COM5 setid --id 1 --new 22   <span class="c"># C001 → ID 22</span></pre>
+      <p>전원을 <b>끄고</b> C001을 뺀 뒤 C044만 꽂고 같은 순서로 <code>--new 23</code>. 마지막으로 둘 다 꽂고 <code>scan</code>에서 <code>[22, 23]</code>이 나오면 통과.</p>
+      <p class="small">setid는 버스에 서보가 하나만 있을 때만 동작하도록 막아 두었습니다. 새 서보는 모두 ID 1이라 둘을 같이 꽂으면 신호가 부딪칩니다.</p>
+    </div></li>
+    <li><div>
+      <h3>속도 측정 ① 공장 설정 그대로</h3>
+<pre>python tools\duck\sts_bench.py COM5 speed --id 22 --label C001-7.4V
+python tools\duck\sts_bench.py COM5 speed --id 23 --label C044-7.4V</pre>
+      <p>180°를 3번 왕복하며 위치를 2~5ms마다 읽어 <b>최고 속도(rad/s)</b>, <b>첫 움직임까지 시간</b>, <b>90% 도달 시간</b>을 계산합니다. 결과 JSON · CSV는 <code>docs/next/open-duck-mini/시험결과/</code>에 저장됩니다.</p>
+    </div></li>
+    <li><div>
+      <h3>속도 측정 ② 레지스터 85 = 0</h3>
+<pre>python tools\duck\sts_bench.py COM5 set85 --id 22 --value 0
+python tools\duck\sts_bench.py COM5 speed --id 22 --label C001-7.4V
+<span class="c"># C044(23)도 똑같이. 원래대로 돌리려면 --value 50 (info에서 본 공장값)</span></pre>
+      <p class="small">85번은 1바이트입니다. 스크립트는 1바이트로만 쓰고, EEPROM 잠금을 풀었다가 다시 잠가 전원을 꺼도 값이 남습니다.</p>
+    </div></li>
+    <li><div>
+      <h3>(가능하면) 6V와 7.4V 둘 다</h3>
+      <p>벤치 전원이 있으면 6.0V와 7.4V에서 각각 재서 사양표 두 줄과 비교합니다. 전압이 높을수록 빨라야 정상입니다. info에 나오는 <code>volt_V</code>가 실제 서보가 받는 전압입니다.</p>
+    </div></li>
+  </ol>
+</section>
+
+<section>
+  <h2>5. 결과 판단 (관문 1)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>C001 7.4V · 85=0 최고 속도</th><th>뜻</th><th>다음</th></tr></thead>
+    <tbody>
+      <tr><td class="n">≥ 4.7 rad/s<br>(가정의 90% 이상)</td><td>정책 가정과 거의 맞음. 이슈 #48은 설정 문제였을 가능성</td><td>✅ 2단계(서보 3개 더 + 파이 + 다리 출력물) 구매</td></tr>
+      <tr><td class="n">3.5 ~ 4.7</td><td>조금 느림. 걷기는 되지만 넘어지기 쉬울 수 있음</td><td>⚠️ 측정값을 BAM 모델에 넣어 재학습 계획 세우고 진행</td></tr>
+      <tr><td class="n">&lt; 3.5</td><td>#48 보고와 같음. C044와 비교해 보드 · 전원 문제인지 확인</td><td>⛔ 14개 구매 보류, 디스코드 · 이슈 #48에 측정값 공유하고 답 기다리기</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">기준선은 이 페이지에서 정한 실무 기준입니다(정책 가정 5.24 rad/s 대비 비율). 원본 프로젝트가 정한 기준은 아닙니다.</p>
+  <div class="note"><b>결과가 어떻든 오픈소스 기여가 됩니다.</b> 이슈 #48에는 아직 "펌웨어 버전 + 85번 전후 + 같은 보드에서 C001 · C044 비교" 데이터가 없습니다. 측정이 끝나면 결과 폴더의 JSON을 알려 주세요. 영어 댓글 초안과 그래프를 만들어 드리겠습니다.</div>
+</section>
+
+<section>
+  <h2>6. 기다리는 동안 PC로 할 일</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>할 일</th><th>왜</th><th>참고</th></tr></thead>
+    <tbody>
+      <tr><td>오리 학교 01 → 04 강의 듣고 퀴즈</td><td>전원 · 서보 · 패킷 개념을 알아야 측정 결과를 해석함</td><td><a href="../../duck-learn/index.html">오리 학교</a></td></tr>
+      <tr><td>Open_Duck_Mini_Runtime 저장소 받아 PC에 설치, <code>configure_motor.py</code> 읽기</td><td>sts_bench.py가 하는 일을 원본은 어떻게 하는지 비교</td><td>github.com/apirrone/Open_Duck_Mini_Runtime</td></tr>
+      <tr><td>공개 정책을 MuJoCo에서 걷게 해 보기</td><td>관절 속도가 실제로 얼마나 필요한지 눈으로 확인</td><td>Open_Duck_Playground</td></tr>
+      <tr><td>3D 출력 계획 (다리 하나 분량)</td><td>2단계에 바로 필요</td><td><a href="단계-구매-조립-가이드.md">단계 구매 · 조립 가이드</a></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>꼭 지킬 것</h2>
+  <div class="warn"><ul>
+    <li>전원이 켜진 채 서보 선을 꽂거나 빼지 않습니다.</li>
+    <li>7.4V를 넘기지 않습니다. 9~12V 어댑터는 서보를 망가뜨립니다.</li>
+    <li>DC 잭과 나사 단자에 동시에 전원을 넣지 않습니다.</li>
+    <li>측정 중 서보가 뜨거워지면(info의 temp 60℃ 이상) 쉬게 합니다.</li>
+    <li>스크립트가 멈춰도 마지막에 힘을 빼도록 해 두었지만, 이상하면 바로 전원을 끕니다.</li>
+  </ul></div>
+  <p class="small">확인하지 못한 것: 보드의 정확한 제품명과 USB 칩, 서보 상자 속 케이블 수. sts_bench.py는 실물 없이 패킷 계산만 시험했습니다(selftest). 첫 연결 때 결과를 알려 주시면 맞춰 고치겠습니다.</p>
+</section>
+
+</div>
+</body>
+</html>
