@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>15 LeRobot 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="15">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">DR4R 준비반 · Lesson 15 · 25분</span>
+  <h1>LeRobot 지도</h1>
+  <p class="lead">Hugging Face의 로봇 학습 라이브러리. 데이터 기록부터 학습 · 평가 · 공유까지 한 흐름으로 묶어 줍니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> LeRobot의 네 부분(로봇 · 데이터셋 · 정책 · 학습/평가)과 Hugging Face Hub가 어떻게 이어지는지 설명할 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">구성</span>
+  <h2>LeRobot = 로봇 학습의 공통 부품함</h2>
+  <div class="fig"><svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="로봇 연결부에서 기록한 데이터셋이 Hub에 올라가고, 정책 학습에 쓰이며, 학습된 정책을 다시 로봇에서 평가하는 고리">
+    <defs><marker id="b5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-green" x="20" y="90" width="190" height="90" rx="12"/><text class="tb" x="115" y="124" text-anchor="middle">로봇 · 원격조종</text><text class="tm" x="115" y="146" text-anchor="middle">SO-100/101 팔 등</text><text class="tm" x="115" y="164" text-anchor="middle">카메라 · 모터 연결</text>
+    <rect class="s-blue" x="260" y="20" width="200" height="90" rx="12"/><text class="tb" x="360" y="54" text-anchor="middle">데이터셋</text><text class="tm" x="360" y="76" text-anchor="middle">LeRobotDataset 형식</text><text class="tm" x="360" y="94" text-anchor="middle">표 데이터 + 영상</text>
+    <rect class="s-box" x="510" y="20" width="160" height="90" rx="12"/><text class="tb" x="590" y="54" text-anchor="middle">🤗 Hub</text><text class="tm" x="590" y="76" text-anchor="middle">데이터 · 모델 공유</text>
+    <rect class="s-duck" x="510" y="160" width="200" height="90" rx="12"/><text class="tb" x="610" y="194" text-anchor="middle">정책 학습</text><text class="tm" x="610" y="216" text-anchor="middle">ACT · Diffusion · SmolVLA</text><text class="tm" x="610" y="234" text-anchor="middle">강화학습(HIL-SERL) 등</text>
+    <rect class="s-green" x="260" y="160" width="200" height="90" rx="12"/><text class="tb" x="360" y="194" text-anchor="middle">평가</text><text class="tm" x="360" y="216" text-anchor="middle">실물 · 시뮬레이터에서</text><text class="tm" x="360" y="234" text-anchor="middle">성공률 재기</text>
+    <path class="s-ln" d="M210 120 L256 80" marker-end="url(#b5)"/><path class="s-ln" d="M460 65 L506 65" marker-end="url(#b5)"/><path class="s-ln" d="M590 110 L605 156" marker-end="url(#b5)"/><path class="s-ln" d="M510 205 L464 205" marker-end="url(#b5)"/><path class="s-ln" d="M260 205 L214 160" marker-end="url(#b5)"/>
+  </svg></div>
+  <p class="src">정책 종류 · 지원 로봇 목록은 버전마다 늘어나므로 공식 문서(huggingface.co/docs/lerobot)에서 확인하세요.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">데이터셋</span>
+  <h2>LeRobotDataset: 에피소드 · 프레임 · 영상</h2>
+  <div class="cols">
+    <div class="tbl"><table>
+      <thead><tr><th>이름</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td><code>observation.state</code></td><td>관절 각도 6개</td></tr>
+        <tr><td><code>observation.images.front</code></td><td>앞 카메라 영상 (동영상 파일로 저장)</td></tr>
+        <tr><td><code>action</code></td><td>목표 관절 6개</td></tr>
+        <tr><td><code>episode_index · frame_index · timestamp</code></td><td>몇 번째 시연의 몇 번째 프레임인지</td></tr>
+        <tr><td><code>task</code></td><td>"빨간 블록을 컵에 넣어" 같은 언어 지시 (VLA용)</td></tr>
+      </tbody>
+    </table></div>
+    <div class="box">
+      <ul class="pts">
+        <li>표 데이터와 영상을 나눠 저장해 크기를 줄이고, Hub에서 바로 내려받거나 스트리밍</li>
+        <li>다른 사람 데이터셋으로 바로 학습해 볼 수 있음 → <b>로봇이 없어도 시작 가능</b></li>
+        <li>SmolVLA는 이런 커뮤니티 데이터셋으로 사전학습됐다고 소개됨</li>
+      </ul>
+      <p class="src">필드 이름은 대표적인 예입니다. 데이터셋마다 다를 수 있습니다.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">정책 고르기</span>
+  <h2>LeRobot에 있는 대표 정책</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>정책</th><th>배우는 방식</th><th>특징</th><th>강의</th></tr></thead>
+    <tbody>
+      <tr><td><b>ACT</b></td><td>모방학습</td><td>행동 묶음 · 트랜스포머, 가볍고 빠름</td><td>14</td></tr>
+      <tr><td><b>Diffusion Policy</b></td><td>모방학습</td><td>잡음에서 행동을 그려 냄. 여러 해법이 있는 작업에 강함</td><td>—</td></tr>
+      <tr><td><b>SmolVLA</b></td><td>모방학습 (VLA)</td><td>약 4.5억 파라미터, 언어 지시를 이해</td><td>16</td></tr>
+      <tr><td><b>π0 계열</b></td><td>모방학습 (VLA)</td><td>큰 VLA, 흐름 매칭 행동 생성</td><td>16</td></tr>
+      <tr><td><b>HIL-SERL (SAC)</b></td><td>강화학습 + 사람 개입</td><td>실물에서 짧은 시간에 성공률을 올림</td><td>17</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><b>고르는 기준:</b> 언어 지시가 필요 없는 단일 작업이면 ACT부터. 여러 작업을 말로 시키려면 VLA. 성공률을 끝까지 끌어올려야 하면 강화학습으로 다듬기.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">작업 흐름</span>
+  <h2>처음 해 보는 순서</h2>
+  <ol class="pts">
+    <li class="f"><b>설치:</b> Python 가상환경 + LeRobot. 기능별 추가 설치(예: 강화학습용 <code>[hilserl]</code>)가 있습니다</li>
+    <li class="f"><b>로봇 없이:</b> Hub의 공개 데이터셋을 내려받아 시각화 → ACT 작게 학습 → 시뮬레이터 평가</li>
+    <li class="f"><b>로봇 연결:</b> 모터 ID · 영점 설정(STS3215면 강의 04와 같은 과정), 리더 · 팔로워 보정</li>
+    <li class="f"><b>기록:</b> 원격조종으로 에피소드 수십 개 기록 → Hub에 올림</li>
+    <li class="f"><b>학습 · 평가:</b> GPU에서 학습 → 실물에서 성공률 기록 → 실패 영상 분석</li>
+  </ol>
+  <div class="warn f">명령 이름과 옵션은 버전이 바뀌며 자주 달라졌습니다. 블로그 글의 명령을 그대로 복사하지 말고 <b>설치한 버전의 공식 문서</b>를 따르세요.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">미세조정</span>
+  <h2>큰 모델은 조금만 고쳐 쓰기: LoRA</h2>
+  <div class="cols even">
+    <div class="box"><h3>전체 미세조정</h3><p>모델의 모든 숫자를 다시 학습. 메모리 · 시간이 많이 듦.</p></div>
+    <div class="box"><h3>LoRA (PEFT)</h3><p>원래 숫자는 얼리고, 작은 덧붙임 행렬만 학습. LeRobot 문서에 SmolVLA를 LoRA로 미세조정하는 예가 있습니다(예: rank 64).</p></div>
+  </div>
+  <div class="key"><b>왜 중요?</b> 사전학습된 VLA를 내 로봇 · 내 작업에 맞출 때, 적은 GPU로도 시도할 수 있게 해 줍니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/3</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">로봇이 없어도 LeRobot 공부를 시작할 수 있는 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) 로봇이 필요 없는 라이브러리라서</button><button class="opt" type="button">2) 시뮬레이터만 지원해서</button><button class="opt" type="button">3) Hub의 공개 데이터셋으로 학습 · 시뮬레이터 평가를 해 볼 수 있어서</button><button class="opt" type="button">4) 정책이 미리 다 학습돼 있어서</button></div>
+    <div class="explain"><p class="verdict"></p><p>다른 사람이 올린 LeRobotDataset을 내려받아 학습하고, 지원되는 시뮬레이션 환경에서 평가할 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/3</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">LeRobotDataset에서 VLA 학습에 특히 필요한 항목은?</p>
+    <div class="opts"><button class="opt" type="button">1) frame_index</button><button class="opt" type="button">2) task (언어 지시)</button><button class="opt" type="button">3) 파일 이름</button><button class="opt" type="button">4) 배터리 전압</button></div>
+    <div class="explain"><p class="verdict"></p><p>VLA는 영상 + 언어 지시를 함께 보고 행동을 냅니다. 그래서 각 에피소드에 무슨 작업인지 문장으로 적혀 있어야 합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/3</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">LoRA 미세조정의 장점은?</p>
+    <div class="opts"><button class="opt" type="button">1) 데이터가 필요 없다</button><button class="opt" type="button">2) 모델이 더 커진다</button><button class="opt" type="button">3) 언어를 더 잘 이해한다</button><button class="opt" type="button">4) 원래 숫자를 얼리고 작은 부분만 학습해 메모리 · 시간을 아낀다</button></div>
+    <div class="explain"><p class="verdict"></p><p>작은 덧붙임 행렬만 학습하므로 적은 GPU로 큰 모델을 내 작업에 맞출 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>MicroDuck 데이터를 LeRobotDataset 형식으로 모으면 무엇이 좋을까?</summary><div>같은 도구로 시각화 · 공유 · 학습할 수 있고, 실물과 시뮬레이터 기록을 같은 필드 이름(관측 · 행동)으로 맞추면 sim2real 차이를 바로 비교할 수 있습니다. 시즌 9의 "실물과 가상의 데이터 형식 맞추기"와 연결됩니다.</div></details>
+  <details class="think"><summary>STS3215 서보 2개로 LeRobot과 연결해 볼 수 있는 작은 실험은?</summary><div>서보 하나를 관절 하나짜리 "미니 팔"로 보고, 손으로 다른 서보(리더)를 돌리면 따라 움직이게 해 보는 원격조종 실험입니다. 관절 상태와 목표를 기록하면 데이터셋 구조를 직접 체험할 수 있습니다. 단 LeRobot의 팔 설정을 그대로 쓰는 게 아니라 학습용 실험입니다.</div></details>
+  <p><a href="16-vla-smolvla.html">다음 강의: 16 VLA와 SmolVLA →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>
