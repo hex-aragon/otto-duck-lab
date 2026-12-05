@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>14 모방학습과 ACT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="14">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">DR4R 준비반 · Lesson 14 · 30분</span>
+  <h1>모방학습과 ACT</h1>
+  <p class="lead">사람이 보여 준 동작을 따라 배우는 방법. 로봇 팔 조작에서 가장 먼저 쓰는 길이고, VLA의 바탕이기도 합니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> 행동 복제의 약점(오차 누적)과, ACT가 "행동 묶음"으로 그 약점을 줄이는 방법을 설명할 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">데이터 모으기</span>
+  <h2>원격조종으로 시연 기록하기</h2>
+  <div class="fig"><svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사람이 리더 팔을 손으로 움직이면 팔로워 팔이 똑같이 따라 움직이고, 카메라 영상과 관절 각도가 함께 기록되어 데이터셋이 된다">
+    <defs><marker id="b4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-box" x="20" y="60" width="160" height="90" rx="10"/><text class="tb" x="100" y="96" text-anchor="middle">사람 손</text><text class="tm" x="100" y="118" text-anchor="middle">리더 팔을 움직임</text>
+    <rect class="s-blue" x="230" y="60" width="160" height="90" rx="10"/><text class="tb" x="310" y="96" text-anchor="middle">리더 팔</text><text class="tm" x="310" y="118" text-anchor="middle">관절 각도 읽기</text>
+    <rect class="s-duck" x="440" y="60" width="160" height="90" rx="10"/><text class="tb" x="520" y="96" text-anchor="middle">팔로워 팔</text><text class="tm" x="520" y="118" text-anchor="middle">같은 각도로 따라감</text>
+    <rect class="s-green" x="660" y="40" width="220" height="130" rx="10"/><text class="tb" x="770" y="72" text-anchor="middle">데이터셋 (에피소드 50개 등)</text><text class="t" x="770" y="98" text-anchor="middle">카메라 영상</text><text class="t" x="770" y="120" text-anchor="middle">관절 상태 (관측)</text><text class="t" x="770" y="142" text-anchor="middle">목표 관절 (행동)</text>
+    <path class="s-ln" d="M180 105 L226 105" marker-end="url(#b4)"/><path class="s-ln" d="M390 105 L436 105" marker-end="url(#b4)"/><path class="s-ln" d="M600 105 L656 105" marker-end="url(#b4)"/>
+  </svg></div>
+  <div class="key"><b>재미있는 연결:</b> LeRobot이 미는 저가 팔 SO-100 · SO-101은 <b>Feetech STS3215 서보</b>를 씁니다. 지금 시험하려고 산 바로 그 서보입니다. 강의 04의 버스 통신 · 레지스터 지식이 그대로 통합니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">행동 복제</span>
+  <h2>가장 단순한 모방: 관측 → 행동을 따라 하기</h2>
+  <div class="cols">
+    <div class="box">
+      <p><b>행동 복제(Behavior Cloning)</b>는 지도학습입니다. "이 영상 · 관절 상태일 때 사람은 이렇게 움직였다"를 정답으로 신경망을 학습합니다.</p>
+      <div class="formula">정책(관측) ≈ 사람의 행동</div>
+    </div>
+    <div class="warn">
+      <p><b>약점: 오차가 쌓인다.</b> 조금 틀리면 사람이 본 적 없는 상황으로 들어가고, 거기선 더 틀립니다. 이것을 <b>분포 이동(covariate shift)</b> · 오차 누적이라 부릅니다.</p>
+    </div>
+  </div>
+  <div class="fig"><svg viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사람 시연 경로와 로봇 경로: 처음엔 가깝다가 작은 오차가 쌓여 점점 멀어진다">
+    <path d="M40 120 C 250 120, 450 60, 860 50" fill="none" stroke="var(--green)" stroke-width="4"/>
+    <path d="M40 120 C 250 124, 450 90, 860 150" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="8 5"/>
+    <text class="td" x="700" y="42" style="fill:var(--green)">사람 시연</text>
+    <text class="td" x="640" y="148" style="fill:var(--red)">로봇: 작은 오차 → 낯선 상황 → 더 큰 오차</text>
+  </svg></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">해결 방법들</span>
+  <h2>오차 누적을 줄이는 아이디어</h2>
+  <div class="grid3">
+    <div class="box"><h3>데이터 더 · 다양하게</h3><p>실수에서 되돌아오는 시연도 기록. 가장 단순하고 효과적.</p></div>
+    <div class="box"><h3>DAgger</h3><p>로봇이 직접 해 보다 틀린 상황에서 사람이 정답을 알려 주고 데이터에 추가. 사람 개입이 필요.</p></div>
+    <div class="box"><h3>행동 묶음 (Action Chunking)</h3><p>한 번에 한 걸음이 아니라 <b>앞으로 여러 스텝의 행동</b>을 한꺼번에 예측 → 판단 횟수가 줄어 오차가 덜 쌓임. <b>ACT의 핵심</b></p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">ACT</span>
+  <h2>ACT: Action Chunking with Transformers</h2>
+  <div class="fig"><svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="카메라 영상과 관절 상태가 이미지 인코더와 트랜스포머로 들어가 앞으로 k스텝의 행동 묶음을 한 번에 출력">
+    <defs><marker id="b4b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-blue" x="20" y="40" width="150" height="60" rx="8"/><text class="t" x="95" y="75" text-anchor="middle">카메라 영상</text>
+    <rect class="s-blue" x="20" y="140" width="150" height="60" rx="8"/><text class="t" x="95" y="175" text-anchor="middle">관절 상태</text>
+    <rect class="s-box" x="220" y="40" width="150" height="60" rx="8"/><text class="t" x="295" y="68" text-anchor="middle">이미지 인코더</text><text class="tm" x="295" y="86" text-anchor="middle">(ResNet 등)</text>
+    <rect class="s-duck" x="420" y="60" width="200" height="120" rx="12"/><text class="tb" x="520" y="104" text-anchor="middle">트랜스포머</text><text class="tm" x="520" y="126" text-anchor="middle">(학습 땐 CVAE로</text><text class="tm" x="520" y="144" text-anchor="middle">사람마다 다른 스타일 흡수)</text>
+    <path class="s-ln" d="M170 70 L216 70" marker-end="url(#b4b)"/><path class="s-ln" d="M370 70 L416 90" marker-end="url(#b4b)"/><path class="s-ln" d="M170 170 L416 150" marker-end="url(#b4b)"/>
+    <g>
+      <rect class="s-green" x="670" y="50" width="40" height="140" rx="4"/><rect class="s-green" x="716" y="50" width="40" height="140" rx="4"/><rect class="s-green" x="762" y="50" width="40" height="140" rx="4"/><rect class="s-green" x="808" y="50" width="40" height="140" rx="4"/>
+      <text class="td" x="690" y="124" text-anchor="middle">t</text><text class="td" x="736" y="124" text-anchor="middle">t+1</text><text class="td" x="782" y="124" text-anchor="middle">…</text><text class="td" x="828" y="124" text-anchor="middle">t+k</text>
+    </g>
+    <path class="s-ln" d="M620 120 L666 120" marker-end="url(#b4b)"/>
+    <text class="tm" x="760" y="214" text-anchor="middle">행동 묶음 k개를 한 번에</text>
+  </svg></div>
+  <ul class="pts">
+    <li>저가 양팔 로봇 ALOHA로 정밀 작업(배터리 끼우기 등)을 보여 준 연구에서 나왔습니다 (Zhao et al., 2023)</li>
+    <li><b>시간 앙상블:</b> 매 스텝 새로 예측한 묶음들이 겹치는 부분을 평균 내 움직임을 부드럽게</li>
+    <li>LeRobot에 구현돼 있어 SO-101 팔로 따라 해 볼 수 있습니다</li>
+  </ul>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">작업 흐름</span>
+  <h2>시연 → 학습 → 평가</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>단계</th><th>할 일</th><th>자주 하는 실수</th></tr></thead>
+    <tbody>
+      <tr><td>1 기록</td><td>같은 작업을 수십 번 원격조종으로 시연</td><td>조명 · 카메라 위치가 매번 바뀜, 실패한 시연을 섞음</td></tr>
+      <tr><td>2 확인</td><td>데이터셋 영상을 다시 보며 이상한 에피소드 삭제</td><td>확인 없이 바로 학습</td></tr>
+      <tr><td>3 학습</td><td>ACT 학습 (GPU 권장)</td><td>학습 손실만 보고 끝냄</td></tr>
+      <tr><td>4 평가</td><td>실물에서 N번 시도해 <b>성공률</b> 기록</td><td>한두 번 성공하고 "된다"고 판단</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><b>실험 기준 세우기(이론 팀의 일):</b> 몇 번 시도해서, 무엇을 성공으로 볼지, 조건을 어떻게 고정할지 먼저 정합니다. 오리 학교 강의 10의 "시연 10회 중 9회" 같은 기준과 같은 생각입니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/3</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">행동 복제(BC)에서 "오차가 쌓인다"는 문제가 생기는 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) GPU가 느려서</button><button class="opt" type="button">2) 작은 실수로 사람이 보여 준 적 없는 상황에 들어가 더 틀리게 되어서</button><button class="opt" type="button">3) 카메라가 하나라서</button><button class="opt" type="button">4) 보상이 없어서 학습이 안 되어서</button></div>
+    <div class="explain"><p class="verdict"></p><p>학습 데이터는 사람이 잘한 경로뿐이라, 조금 벗어나면 낯선 상황이 됩니다. 이를 분포 이동(covariate shift)이라 합니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/3</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">ACT의 "Action Chunking"은 무엇일까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 행동을 작게 자르기</button><button class="opt" type="button">2) 영상을 여러 장 합치기</button><button class="opt" type="button">3) 서보를 여러 개로 나누기</button><button class="opt" type="button">4) 앞으로 여러 스텝의 행동을 한 번에 예측하기</button></div>
+    <div class="explain"><p class="verdict"></p><p>k스텝의 행동 묶음을 한 번에 내서 판단 횟수를 줄이고, 겹치는 예측을 평균(시간 앙상블)해 부드럽게 움직입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/3</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">SO-100 · SO-101 로봇 팔이 쓰는 서보는?</p>
+    <div class="opts"><button class="opt" type="button">1) Feetech STS3215</button><button class="opt" type="button">2) 다이나믹셀 XL330</button><button class="opt" type="button">3) SG90</button><button class="opt" type="button">4) MG996R</button></div>
+    <div class="explain"><p class="verdict"></p><p>오픈미니덕 v2와 같은 STS3215입니다. 1단계에서 산 서보로 팔 관절도 시험해 볼 수 있습니다(기어비 · 전압은 팔 키트 사양 확인).</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>걷기는 강화학습, 팔 조작은 모방학습을 많이 쓰는 이유는?</summary><div>걷기는 균형 · 접촉이 빠르게 바뀌어 사람이 시연하기 어렵고, 시뮬레이터에서 넘어져도 공짜로 연습할 수 있어 강화학습이 맞습니다. 팔 조작은 사람이 원격조종으로 쉽게 시연할 수 있고, 물체 · 영상이 얽힌 장면을 시뮬레이션으로 똑같이 만들기 어려워 실물 시연 데이터가 유리합니다.</div></details>
+  <details class="think"><summary>시연 50개로 학습했는데 성공률이 낮다. 무엇부터 볼까?</summary><div>① 시연 품질(머뭇거림 · 실패 섞임) ② 조건 일관성(조명 · 카메라 · 물체 위치) ③ 평가 조건이 시연 범위 안인지 ④ 행동 묶음 길이 등 설정. 데이터를 더 모으기 전에 영상을 다시 보며 원인을 좁히는 게 먼저입니다.</div></details>
+  <p><a href="15-lerobot.html">다음 강의: 15 LeRobot 지도 →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>
