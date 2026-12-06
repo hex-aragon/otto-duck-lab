@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나사 단자에 건전지 선 물리기 (사진 기준 상세)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f3;color:#1d2324;font:16px/1.6 "IBM Plex Sans KR","Malgun Gothic",system-ui,sans-serif;padding:20px 14px 48px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1{margin:0;font-size:1.6rem}
+.step{background:#fff;border:1px solid #d9ddd8;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.step h2{margin:0;font-size:1.2rem;display:flex;gap:10px;align-items:center}
+.n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#1d2324;color:#fff;flex:none}
+p{margin:0}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif}
+.b{font-size:20px;font-weight:700}.m{font-size:16px}.s{font-size:13.5px;fill:#5d6869}
+.w{fill:#e9efe9}.ok{background:#e3f2e8;border-radius:10px;padding:12px 16px}.warn{background:#fbe9dd;border-radius:10px;padding:12px 16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🔩 나사 단자에 건전지 선 물리기 — 보내 준 사진 기준</h1>
+<div class="ok"><b>사진 확인 결과</b>: 보드는 <b>Waveshare Bus Servo Adapter (A) V1.1</b>이 맞습니다. 초록 단자 옆에 <b>DC+ (위, DC 잭 쪽)</b>, <b>DC− (아래, USB-C 쪽)</b>라고 적혀 있습니다.<br>
+걱정한 "빠지지 않을까?" → 나사를 끝까지 조이면 안쪽 금속판이 구리를 꽉 눌러서 <b>당겨도 안 빠집니다.</b> 빠지는 건 대부분 덜 조였거나 구리가 너무 짧을 때입니다.</div>
+
+<div class="step">
+  <h2><span class="n">1</span>내 보드에서 초록 단자 위치 (위에서 본 그림)</h2>
+  <svg viewBox="0 0 860 470">
+    <rect x="250" y="20" width="430" height="390" rx="14" fill="#1b1f1f"/>
+    <text x="430" y="50" class="m w">Bus Servo Adapter (A)</text>
+    <!-- DC jack -->
+    <rect x="255" y="60" width="120" height="110" rx="6" fill="#0c0c0c" stroke="#555"/>
+    <circle cx="315" cy="115" r="22" fill="#222" stroke="#777"/>
+    <text x="270" y="190" class="s w" style="fill:#cfd6d2">DC 잭 (안 씀)</text>
+    <!-- green terminal -->
+    <rect x="210" y="205" width="110" height="130" rx="6" fill="#4caf6a" stroke="#e9efe9" stroke-width="2"/>
+    <circle cx="275" cy="240" r="22" fill="#c9cfcb"/><line x1="260" y1="232" x2="290" y2="248" stroke="#555" stroke-width="4"/>
+    <circle cx="275" cy="300" r="22" fill="#c9cfcb"/><line x1="260" y1="292" x2="290" y2="308" stroke="#555" stroke-width="4"/>
+    <rect x="212" y="228" width="22" height="24" fill="#15361f"/><rect x="212" y="288" width="22" height="24" fill="#15361f"/>
+    <text x="335" y="247" class="b" fill="#ff8a7e">DC+</text>
+    <text x="335" y="307" class="b w">DC−</text>
+    <!-- usb -->
+    <rect x="235" y="350" width="110" height="50" rx="8" fill="#888"/>
+    <text x="252" y="381" class="m">USB-C</text>
+    <!-- jumpers -->
+    <rect x="470" y="300" width="28" height="22" rx="3" fill="#f2a020"/><rect x="470" y="326" width="28" height="22" rx="3" fill="#f2a020"/>
+    <text x="510" y="320" class="s w" style="fill:#cfd6d2">주황 점퍼</text>
+    <!-- servo ports -->
+    <rect x="600" y="70" width="70" height="110" rx="4" fill="#e8e4da"/><rect x="600" y="200" width="70" height="110" rx="4" fill="#e8e4da"/>
+    <text x="560" y="130" class="s w" style="fill:#cfd6d2">서보</text><text x="560" y="260" class="s w" style="fill:#cfd6d2">서보</text>
+    <!-- wires coming in -->
+    <path d="M20 232 H212" stroke="#d23b2f" stroke-width="8"/>
+    <path d="M20 300 H212" stroke="#111" stroke-width="8"/>
+    <text x="20" y="220" class="b" fill="#d23b2f">빨강 → DC+ 구멍</text>
+    <text x="20" y="330" class="b">검정 → DC− 구멍</text>
+    <text x="20" y="440" class="s">선은 보드 바깥(왼쪽)에서 초록 블록의 옆 구멍으로 들어갑니다.</text>
+    <text x="20" y="460" class="s">나사는 위를 보고 있어서 드라이버를 위에서 돌립니다.</text>
+  </svg>
+</div>
+
+<div class="step">
+  <h2><span class="n">2</span>건전지 선 끝 만들기 (두 선 모두)</h2>
+  <svg viewBox="0 0 860 330">
+    <text x="20" y="30" class="m">지금: 두 선이 작은 스위치에 붙어 있음</text>
+    <rect x="20" y="45" width="120" height="70" rx="8" fill="#222"/><text x="40" y="87" class="m w">홀더</text>
+    <path d="M140 65 H470" stroke="#d23b2f" stroke-width="7"/><path d="M140 95 H470" stroke="#111" stroke-width="7"/>
+    <rect x="470" y="52" width="60" height="56" rx="4" fill="#ddd" stroke="#555"/><text x="478" y="135" class="s">스위치 (잘라 버림)</text>
+    <line x1="440" y1="40" x2="440" y2="120" stroke="#111" stroke-width="3" stroke-dasharray="6 5"/><text x="420" y="36" style="font-size:26px">✂️</text>
+    <text x="560" y="70" class="m">① 스위치 바로 앞에서</text><text x="560" y="95" class="m">   두 선 모두 자르기</text>
+
+    <text x="20" y="175" class="m">② 끝 껍질 7mm 벗기기</text>
+    <rect x="20" y="190" width="250" height="18" rx="9" fill="#d23b2f"/>
+    <path d="M268 193 H330 M268 199 H332 M268 205 H330" stroke="#c98a3a" stroke-width="3"/>
+    <text x="280" y="230" class="s">7mm</text>
+
+    <text x="370" y="175" class="m">③ 구리를 손으로 꼬기</text>
+    <rect x="370" y="190" width="200" height="18" rx="9" fill="#d23b2f"/>
+    <path d="M568 199 q8 -8 16 0 t16 0 t16 0 t16 0" stroke="#c98a3a" stroke-width="5" fill="none"/>
+
+    <text x="650" y="175" class="m">④ 반으로 접기 (두껍게)</text>
+    <rect x="650" y="190" width="130" height="18" rx="9" fill="#d23b2f"/>
+    <path d="M778 194 H812 q10 5 0 10 H778" stroke="#c98a3a" stroke-width="5" fill="none"/>
+    <text x="650" y="235" class="s">선이 가늘어서 접어 두면</text><text x="650" y="255" class="s">나사가 더 단단히 물어요 ★</text>
+    <text x="20" y="300" class="s">껍질 벗기기: 가위 날로 껍질만 살짝 집어 한 바퀴 돌린 뒤 끝 쪽으로 당기기. 손톱깎이도 OK.</text>
+    <text x="20" y="320" class="s">작업 중에는 건전지 하나를 빼 두세요. 빨강·검정 구리가 닿으면 합선.</text>
+  </svg>
+</div>
+
+<div class="step">
+  <h2><span class="n">3</span>단자 속은 이렇게 생겼어요 (옆에서 자른 그림)</h2>
+  <svg viewBox="0 0 860 300">
+    <!-- open -->
+    <text x="60" y="30" class="b">ⓐ 나사 풀면 → 입 벌림</text>
+    <rect x="60" y="45" width="260" height="210" rx="8" fill="#4caf6a"/>
+    <rect x="150" y="45" width="80" height="22" fill="#c9cfcb"/><rect x="180" y="67" width="20" height="70" fill="#9aa"/>
+    <rect x="120" y="137" width="140" height="14" fill="#b8b8b8"/>
+    <rect x="60" y="160" width="200" height="40" fill="#15361f"/>
+    <rect x="120" y="200" width="140" height="14" fill="#b8b8b8"/>
+    <text x="95" y="285" class="s">금속판 사이가 벌어져 구멍이 열림</text>
+    <path d="M0 180 H150" stroke="#d23b2f" stroke-width="10"/><path d="M150 180 H215" stroke="#c98a3a" stroke-width="10"/>
+    <text x="0" y="128" class="s">선 밀어 넣기 →</text>
+    <!-- closed -->
+    <text x="500" y="30" class="b">ⓑ 나사 조이면 → 꽉 깨묾</text>
+    <rect x="500" y="45" width="260" height="210" rx="8" fill="#4caf6a"/>
+    <rect x="590" y="45" width="80" height="22" fill="#c9cfcb"/><rect x="620" y="67" width="20" height="98" fill="#9aa"/>
+    <rect x="560" y="165" width="140" height="14" fill="#b8b8b8"/>
+    <path d="M440 186 H590" stroke="#d23b2f" stroke-width="10"/><path d="M590 186 H655" stroke="#c98a3a" stroke-width="8"/>
+    <rect x="560" y="193" width="140" height="14" fill="#b8b8b8"/>
+    <text x="520" y="285" class="s">금속판이 내려와 구리를 눌러 고정</text>
+    <text x="780" y="120" class="s">⟳ 오른쪽으로</text><text x="780" y="140" class="s">끝까지</text>
+  </svg>
+</div>
+
+<div class="step">
+  <h2><span class="n">4</span>순서대로 (빨강 먼저, 그다음 검정)</h2>
+  <svg viewBox="0 0 860 250">
+    <g font-size="16">
+      <rect x="10" y="20" width="200" height="200" rx="10" fill="#f5f6f3" stroke="#d9ddd8"/>
+      <text x="25" y="50" class="b">① 풀기</text><text x="25" y="85" class="m">위쪽 나사(DC+)를</text><text x="25" y="110" class="m">드라이버로</text><text x="25" y="135" class="m">왼쪽으로 3바퀴 ⟲</text><text x="25" y="175" class="s">구멍 안이 보일 만큼</text>
+
+      <rect x="225" y="20" width="200" height="200" rx="10" fill="#f5f6f3" stroke="#d9ddd8"/>
+      <text x="240" y="50" class="b">② 넣기</text><text x="240" y="85" class="m">빨간 선 구리를</text><text x="240" y="110" class="m">위쪽 옆 구멍에</text><text x="240" y="135" class="m">끝까지 밀어 넣기</text><text x="240" y="175" class="s">빨간 껍질이 구멍 입구에</text><text x="240" y="195" class="s">닿을 만큼 깊이</text>
+
+      <rect x="440" y="20" width="200" height="200" rx="10" fill="#f5f6f3" stroke="#d9ddd8"/>
+      <text x="455" y="50" class="b">③ 조이기</text><text x="455" y="85" class="m">선을 손으로 잡은 채</text><text x="455" y="110" class="m">오른쪽으로 ⟳</text><text x="455" y="135" class="m">더 안 돌 때까지</text><text x="455" y="175" class="s">세게, 하지만 나사가</text><text x="455" y="195" class="s">뭉개질 정도는 X</text>
+
+      <rect x="655" y="20" width="195" height="200" rx="10" fill="#f5f6f3" stroke="#d9ddd8"/>
+      <text x="670" y="50" class="b">④ 당겨 보기</text><text x="670" y="85" class="m">살짝 당겨서</text><text x="670" y="110" class="m">안 빠지면 OK ✅</text><text x="670" y="135" class="m">빠지면 ①부터 다시</text><text x="670" y="175" class="s">검은 선도 아래쪽</text><text x="670" y="195" class="s">(DC−)에 똑같이</text>
+    </g>
+  </svg>
+</div>
+
+<div class="warn"><b>⚠️ 마지막 확인</b><br>
+• 빨강 = <b>DC+ (위, DC 잭 쪽)</b>, 검정 = <b>DC− (아래, USB-C 쪽)</b>. 반대로 넣으면 보드가 망가질 수 있어요.<br>
+• 구리가 단자 밖으로 길게 삐져나와 서로 닿지 않게 하기.<br>
+• 서보는 C001(1:345) 하나만 꽂기 → 빼 둔 건전지 다시 넣기 → "전원 넣었어"<br>
+• 드라이버가 없으면: 다이소 정밀 드라이버 세트(일자 2~3mm).</div>
+</div>
+</body>
+</html>
