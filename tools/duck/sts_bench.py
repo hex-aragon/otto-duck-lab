@@ -68,9 +68,14 @@ class Bus:
         return self._read_reply(sid)
 
     def _read_reply(self, sid):
+        # read(64)는 64바이트가 올 때까지 timeout만큼 기다려 느리다(샘플 30ms).
+        # 도착한 만큼만 바로 읽어 응답 한 번을 1~2ms 안에 끝낸다.
         buf, end = b"", time.perf_counter() + 0.05
         while time.perf_counter() < end:
-            buf += self.s.read(64)
+            n = self.s.in_waiting
+            if not n:
+                continue
+            buf += self.s.read(n)
             i = buf.find(b"\xff\xff")
             if i >= 0 and len(buf) >= i + 4:
                 n = buf[i + 3]
@@ -303,7 +308,7 @@ def main():
     ap.add_argument("--value", type=int, help="set85: 새 값 (0~254)")
     ap.add_argument("--angle", type=float, default=180, help="speed: 왕복 각도 (기본 180°)")
     ap.add_argument("--reps", type=int, default=3)
-    ap.add_argument("--dur", type=float, default=1.0, help="speed: 한 번 움직일 때 기록 시간(초)")
+    ap.add_argument("--dur", type=float, default=2.0, help="speed: 한 번 움직일 때 기록 시간(초)")
     ap.add_argument("--label", default="", help="결과 파일 이름표 (예: C001-7.4V)")
     ap.add_argument("--save", action="store_true", help="info: JSON으로 저장")
     a = ap.parse_args()
