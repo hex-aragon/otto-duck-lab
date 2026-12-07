@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>18 AI Agent와 통합</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="18">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">DR4R 준비반 · Lesson 18 · 30분</span>
+  <h1>AI Agent와<br>통합 구현</h1>
+  <p class="lead">시즌 9의 최종 목표. 목표를 이해하고, 행동을 고르고, 결과를 확인하고, 실패하면 다시 하는 로봇 시스템을 설계합니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> Agent 고리를 그리고, 그 안에 강화학습 정책 · VLA · 성공 판별기 · 언어 모델이 어디에 들어가는지 설명할 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">Agent 고리</span>
+  <h2>인식 → 계획 → 행동 → 확인 → 재시도</h2>
+  <div class="fig"><svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="목표를 받아 인식하고 계획을 세워 기술을 실행하고 결과를 확인해 성공이면 다음, 실패면 원인을 보고 재시도하는 순환">
+    <defs><marker id="b8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-box" x="20" y="120" width="140" height="60" rx="10"/><text class="tb" x="90" y="146" text-anchor="middle">목표</text><text class="tm" x="90" y="166" text-anchor="middle">"공을 골대로"</text>
+    <rect class="s-blue" x="220" y="30" width="160" height="70" rx="10"/><text class="tb" x="300" y="60" text-anchor="middle">① 인식</text><text class="tm" x="300" y="82" text-anchor="middle">카메라 · 센서 · 상태</text>
+    <rect class="s-duck" x="460" y="30" width="160" height="70" rx="10"/><text class="tb" x="540" y="60" text-anchor="middle">② 계획</text><text class="tm" x="540" y="82" text-anchor="middle">어떤 기술을 어떤 순서로</text>
+    <rect class="s-green" x="700" y="120" width="180" height="70" rx="10"/><text class="tb" x="790" y="150" text-anchor="middle">③ 행동</text><text class="tm" x="790" y="172" text-anchor="middle">기술 실행 (정책 · VLA)</text>
+    <rect class="s-blue" x="460" y="210" width="160" height="70" rx="10"/><text class="tb" x="540" y="240" text-anchor="middle">④ 확인</text><text class="tm" x="540" y="262" text-anchor="middle">성공 판별 · 측정</text>
+    <rect class="s-red" x="220" y="210" width="160" height="70" rx="10"/><text class="tb" x="300" y="240" text-anchor="middle">⑤ 재시도</text><text class="tm" x="300" y="262" text-anchor="middle">원인 보고 다른 방법</text>
+    <path class="s-ln" d="M160 140 L216 80" marker-end="url(#b8)"/><path class="s-ln" d="M380 65 L456 65" marker-end="url(#b8)"/><path class="s-ln" d="M620 80 L700 135" marker-end="url(#b8)"/><path class="s-ln" d="M700 180 L624 235" marker-end="url(#b8)"/><path class="s-ln" d="M460 245 L384 245" marker-end="url(#b8)"/>
+    <path class="s-ln-d" d="M300 210 L300 104" marker-end="url(#b8)"/>
+    <text class="td" x="700" y="270">성공 → 다음 목표</text>
+  </svg></div>
+  <p>모집 글의 표현 그대로입니다: "환경을 인식하고 목표에 따라 행동을 결정하며 실행 결과를 바탕으로 다음 행동을 수행". 초기엔 단일 행동, 이후 목표 이해 · 행동 선택 · 결과 확인 · 재시도로 넓혀 갑니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">층 나누기</span>
+  <h2>느린 머리, 빠른 몸</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>층</th><th>무엇</th><th>속도</th><th>예</th></tr></thead>
+    <tbody>
+      <tr><td>계획 (머리)</td><td>언어 모델(LLM) · VLA가 목표를 기술 순서로</td><td>초 단위</td><td>"공 찾기 → 다가가기 → 차기 → 확인"</td></tr>
+      <tr><td>기술 (팔다리 습관)</td><td>강화학습 정책 · ACT · VLA</td><td>수십 ms</td><td>걷기 정책(50Hz), 공 차기 정책, 부리로 집기</td></tr>
+      <tr><td>제어 (반사)</td><td>서보 내부 위치 제어</td><td>ms 이하</td><td>STS3215 · XL330의 P 제어 (강의 04 · 05)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><b>설계 원칙:</b> 빠른 고리는 작고 확실하게(정책 · 서보), 느린 고리에서 똑똑하게(LLM · VLA). 느린 쪽이 멈춰도 로봇은 넘어지지 않아야 합니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">기술 목록</span>
+  <h2>Agent가 부르는 "기술"을 함수처럼</h2>
+  <div class="cols">
+    <pre># 설명용 의사코드 (특정 라이브러리 아님)
+skills = {
+  "walk_to":  walk_policy,      # RL, 50Hz
+  "kick":     kick_policy,      # RL
+  "pick":     smolvla_policy,   # VLA + 언어
+  "look_for": detector,         # 카메라
+}
+
+def run(goal):
+    plan = planner(goal, skills.keys(), observe())
+    for step in plan:
+        for attempt in range(3):
+            skills[step.name](**step.args)
+            if success_check(step):   # 판별기
+                break
+            plan = replan(goal, failure=step)</pre>
+    <div class="box">
+      <ul class="pts">
+        <li>기술마다 <b>입력 · 성공 조건 · 실패 신호</b>를 정해 둠</li>
+        <li>계획기는 기술 이름과 설명만 보고 순서를 고름 (LLM 도구 호출과 같은 생각)</li>
+        <li><b>success_check</b>는 강의 17의 보상 판별기와 같은 역할</li>
+        <li>재시도 횟수 · 시간 제한 · 비상 정지는 꼭 코드로</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">실물 · 가상 연결</span>
+  <h2>같은 Agent를 시뮬레이터와 실물에서</h2>
+  <div class="fig"><svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent와 기술이 같은 명령 · 관측 인터페이스를 통해 시뮬레이터 또는 실물 로봇 중 하나에 연결된다">
+    <defs><marker id="b8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-duck" x="20" y="70" width="220" height="80" rx="12"/><text class="tb" x="130" y="104" text-anchor="middle">Agent + 기술</text><text class="tm" x="130" y="126" text-anchor="middle">같은 코드</text>
+    <rect class="s-box" x="320" y="60" width="240" height="100" rx="12"/><text class="tb" x="440" y="96" text-anchor="middle">공통 인터페이스</text><text class="t" x="440" y="120" text-anchor="middle">명령 · 관측의 이름 · 단위 ·</text><text class="t" x="440" y="140" text-anchor="middle">순서 · 주기를 똑같이</text>
+    <rect class="s-blue" x="650" y="20" width="230" height="70" rx="10"/><text class="tb" x="765" y="52" text-anchor="middle">시뮬레이터</text><text class="tm" x="765" y="72" text-anchor="middle">MuJoCo · mjlab</text>
+    <rect class="s-green" x="650" y="130" width="230" height="70" rx="10"/><text class="tb" x="765" y="162" text-anchor="middle">실물 MicroDuck</text><text class="tm" x="765" y="182" text-anchor="middle">모터 · 센서</text>
+    <path class="s-ln" d="M240 110 L316 110" marker-end="url(#b8b)"/><path class="s-ln" d="M560 95 L646 60" marker-end="url(#b8b)"/><path class="s-ln" d="M560 125 L646 160" marker-end="url(#b8b)"/>
+  </svg></div>
+  <ul class="pts">
+    <li>시뮬레이터에서 Agent 전체를 수백 번 돌려 실패 유형을 먼저 모음</li>
+    <li>실물 결과와 같은 기록 형식(예: LeRobotDataset 필드)으로 남겨 바로 비교</li>
+    <li>차이가 나면 강의 10의 진단표처럼 원인 후보를 좁힘 (지연 · 모터 · 센서 축 · 조명)</li>
+  </ul>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">vibe coding</span>
+  <h2>AI 코딩 도구로 빨리 만들기, 대신 검증은 사람이</h2>
+  <div class="cols even">
+    <div class="box"><h3>잘 맞는 일</h3><ul class="pts"><li>시각화 · 대시보드 · 웹 조종 앱 (오또 웹 리모컨처럼)</li><li>데이터 변환 · 기록 스크립트</li><li>실험 반복 · 결과 표 만들기</li><li>문서 · 퀴즈 · 이 강의 같은 학습 자료</li></ul></div>
+    <div class="box"><h3>조심할 일</h3><ul class="pts"><li>모터에 바로 명령을 보내는 코드: 한계 · 비상 정지를 사람이 확인</li><li>하드웨어 사실(핀 · 전압 · 레지스터)은 데이터시트로 검증</li><li>"돌아간다"와 "맞다"는 다름: 측정값으로 확인</li></ul></div>
+  </div>
+  <div class="key"><b>경험 그대로:</b> 오또 · 에어 밴드 · 오리 학교를 AI 도구와 함께 만들며 쌓은 방식(작게 만들고, 실물로 확인하고, 기록하기)이 시즌 9의 vibe coding 과제에 바로 쓰입니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">내 준비 계획</span>
+  <h2>시즌 9 시작(12/19) 전에 할 일</h2>
+  <ol class="pts">
+    <li class="f">강의 08 · 12 · 14 · 16 · 17을 한 번씩 보고 퀴즈 풀기</li>
+    <li class="f">오픈미니덕 1단계 서보 시험 → 측정 기록을 포트폴리오에 추가</li>
+    <li class="f">LeRobot 설치, Hub 공개 데이터셋 하나 내려받아 시각화</li>
+    <li class="f">ROS2 튜토리얼로 토픽 발행 · 구독 한 번 해 보기 (강의 13 예시)</li>
+    <li class="f">사전 질문 답 쓰기: 주당 시간, 전문 분야 + GitHub Pages 링크, 직장인 과정 참여 여부</li>
+    <li class="f">첫 모임에서 물어볼 것: GPU 자원, MicroDuck 대수 · 대여, 팀 배정 방식</li>
+  </ol>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/3</span>
+  <div class="quiz" data-answer="3">
+    <p class="q">Agent 구조에서 50Hz 걷기 정책은 어느 층에 둘까요?</p>
+    <div class="opts"><button class="opt" type="button">1) 계획 층 (LLM)</button><button class="opt" type="button">2) 서보 내부</button><button class="opt" type="button">3) 기술 층 (빠른 정책)</button><button class="opt" type="button">4) 클라우드</button></div>
+    <div class="explain"><p class="verdict"></p><p>걷기는 20ms마다 반응해야 하는 기술입니다. 계획 층(LLM)은 "어디로 걸을지"만 정하고, 걷기 자체는 빠른 정책이 맡습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/3</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">Agent의 "결과 확인" 단계에 쓸 수 있는 것은?</p>
+    <div class="opts"><button class="opt" type="button">1) 카메라 영상으로 성공을 판정하는 분류기 (보상 판별기와 같은 역할)</button><button class="opt" type="button">2) 서보 ID</button><button class="opt" type="button">3) 학습률</button><button class="opt" type="button">4) 배터리 용량</button></div>
+    <div class="explain"><p class="verdict"></p><p>HIL-SERL의 보상 판별기처럼 성공 여부를 자동으로 판단하는 모델이나 측정이 필요합니다. 그래야 재시도를 결정할 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/3</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">시뮬레이터와 실물에서 같은 Agent 코드를 쓰려면 가장 먼저 맞춰야 하는 것은?</p>
+    <div class="opts"><button class="opt" type="button">1) 화면 색</button><button class="opt" type="button">2) 팀원 수</button><button class="opt" type="button">3) 파일 이름</button><button class="opt" type="button">4) 명령 · 관측의 이름 · 단위 · 순서 · 주기</button></div>
+    <div class="explain"><p class="verdict"></p><p>인터페이스가 같아야 시뮬레이터와 실물을 바꿔 끼울 수 있고, 결과를 같은 형식으로 비교할 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>"공을 골대에 넣어" Agent를 MicroDuck으로 만든다면 기술 목록은?</summary><div>look_for(공 · 골대 찾기, 카메라) → walk_to(공 뒤로 이동, 걷기 정책) → align(방향 맞추기, 제자리 회전) → kick(공 차기 정책) → check(공이 골대 쪽으로 갔나, 카메라 판별) → 실패면 공 위치 다시 찾고 반복. 각 기술의 성공 조건을 숫자로 정하는 게 핵심입니다.</div></details>
+  <details class="think"><summary>시즌 9가 끝날 때 내 결과물은 무엇이면 좋을까?</summary><div>예: ① MicroDuck 기술 하나(또는 오픈미니덕 v2)를 시뮬 → 실물로 옮긴 기록과 sim2real 차이 분석 ② 그 과정을 담은 오픈소스 저장소 · 문서(오리 학교 확장) ③ 원본 프로젝트에 보낸 이슈 · PR. 랩의 목표 결과물(오픈소스 · 도서)과 맞닿습니다.</div></details>
+  <p><a href="index.html">← 오리 학교 처음으로</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>

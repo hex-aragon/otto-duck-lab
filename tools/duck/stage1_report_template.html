@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1단계 측정 보고서 · 서보 2개로 무엇을 했나 (2026-12-07)</title>
+<style>
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#1d2324;--muted:#5d6869;--line:#d9ddd8;--duck:#e3a008;--duck-soft:#fff4d6;--duck-ink:#7a5400;--ok-soft:#e3f2e8;--warn-soft:#fbe9dd;--blue:#2a6fdb;--red:#d23b2f;
+ --f:"IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--m:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 var(--f);padding:28px 16px 64px}
+.wrap{max-width:940px;margin:0 auto;display:flex;flex-direction:column;gap:38px}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance} h1{font-size:1.85rem} h2{font-size:1.35rem} h3{font-size:1.05rem}
+p{margin:0} a{color:var(--duck-ink)}
+section{display:flex;flex-direction:column;gap:14px}
+.eyebrow{font:600 .78rem var(--m);letter-spacing:.08em;color:var(--muted)}
+.lede{color:var(--muted);max-width:66ch}
+.small{font-size:.86rem;color:var(--muted)}
+code{font-family:var(--m);font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+pre{margin:0;background:#1d2324;color:#e7ebe8;border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.6 var(--m)}
+pre .c{color:#9aa5a4}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.note{background:var(--duck-soft);border:1px solid var(--duck);border-radius:8px;padding:12px 16px}
+.ok{background:var(--ok-soft);border-radius:8px;padding:12px 16px}
+.warn{background:var(--warn-soft);border-radius:8px;padding:12px 16px}
+ul,ol{margin:4px 0 0;padding-left:1.3em}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);background:var(--bg);position:sticky;top:0}
+td.n{font-family:var(--m);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.small{font-size:.8rem;color:var(--muted)}
+tr.diff td{background:#fff4d6}
+.scroll{max-height:520px;overflow:auto}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.ax{fill:#5d6869;font:12px var(--f)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--muted);margin-top:6px}
+.legend i,.dot{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.t{fill:#1d2324;font:13.5px var(--f)} .tb{fill:#1d2324;font:700 14.5px var(--f)} .tm{fill:#5d6869;font:12.5px var(--f)} .tw{fill:#fff;font:13px var(--f)} .tmono{fill:#1d2324;font:600 15px var(--m)}
+.toc a{display:inline-block;margin:2px 10px 2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">OPEN DUCK MINI V2 · 1단계 책상 시험 · 2026-12-07</span>
+  <h1>서보 2개로 오늘 무엇을 했나 — 처음부터 원본 데이터까지</h1>
+  <p class="lede">"레지스터"가 무엇인지부터, PC가 서보에게 실제로 보낸 바이트, 측정 방법, 원본 숫자 전부를 한 페이지에 모았습니다. 표와 그래프의 숫자는 <code>시험결과/</code> 폴더의 JSON · CSV에서 스크립트가 직접 계산한 값입니다(손으로 옮겨 적지 않음).</p>
+  <p class="small toc">바로 가기:
+    <a href="#s0">한 줄 요약</a><a href="#s1">서보 속</a><a href="#s2">레지스터</a><a href="#s3">패킷</a><a href="#s4">ID · 버스</a>
+    <a href="#s5">작업 순서</a><a href="#s6">측정 방법</a><a href="#s7">결과 · 그래프</a><a href="#s8">레지스터 85</a><a href="#s9">원본 레지스터 표</a><a href="#s10">한계</a><a href="#s11">파일</a></p>
+</header>
+
+<section id="s0">
+  <h2>0. 한 줄 요약</h2>
+  <div class="ok"><b>서보 2개 모두 정상이고 사양 속도의 93~97%가 나왔다. C001만 공장 설정(레지스터 85 = 50) 때문에 속도를 아주 천천히 올려서, 최고 속도까지 0.5초가 걸렸다. 85를 0으로 바꾸니 0.12초로 줄었다(최고 속도 자체는 같음).</b> → 오리 14개 서보를 사도 될 근거, 그리고 원본 프로젝트 이슈 #48("C001이 느리다")의 유력한 원인.</div>
+  <div class="fig"><svg viewBox="0 0 900 150" role="img" aria-label="오늘 한 일 순서">
+    <g>
+      <rect x="10" y="20" width="130" height="64" rx="8" fill="#e3f2e8" stroke="#2f7d4f"/><text class="tb" x="22" y="44">① 연결</text><text class="tm" x="22" y="66">USB · 건전지 · 서보</text>
+      <rect x="160" y="20" width="130" height="64" rx="8" fill="#e3f2e8" stroke="#2f7d4f"/><text class="tb" x="172" y="44">② 찾기 scan</text><text class="tm" x="172" y="66">"1번 있니?"</text>
+      <rect x="310" y="20" width="130" height="64" rx="8" fill="#e3f2e8" stroke="#2f7d4f"/><text class="tb" x="322" y="44">③ 기록 info</text><text class="tm" x="322" y="66">칸 0~90 백업</text>
+      <rect x="460" y="20" width="130" height="64" rx="8" fill="#fff4d6" stroke="#e3a008"/><text class="tb" x="472" y="44">④ 측정 speed</text><text class="tm" x="472" y="66">공장 설정</text>
+      <rect x="610" y="20" width="130" height="64" rx="8" fill="#fff4d6" stroke="#e3a008"/><text class="tb" x="622" y="44">⑤ 85 → 0</text><text class="tm" x="622" y="66">다시 측정</text>
+      <rect x="760" y="20" width="130" height="64" rx="8" fill="#e3f2e8" stroke="#2f7d4f"/><text class="tb" x="772" y="44">⑥ 번호 바꾸기</text><text class="tm" x="772" y="66">1 → 22 / 23</text>
+    </g>
+    <text class="tm" x="10" y="115">C001에 ①~⑥ → 서보를 C044로 바꿔 ②~⑥ 반복 → 마지막에 둘 다 꽂아 [22, 23] 확인 · 같이 움직이기</text>
+    <text class="tm" x="10" y="138">초록 = 준비 · 설정, 노랑 = 측정</text>
+  </svg></div>
+</section>
+
+<section id="s1">
+  <h2>1. 서보 속에는 작은 컴퓨터가 있다</h2>
+  <p>오또에 쓴 SG90 같은 일반 서보는 PWM 신호의 "길이"만 알아듣습니다. STS3215는 다릅니다. 안에 <b>작은 컴퓨터(마이크로컨트롤러)</b>가 있어서, 숫자로 된 명령을 받고 대답도 합니다.</p>
+  <div class="fig"><svg viewBox="0 0 900 230" role="img" aria-label="서보 내부 구조">
+    <rect x="10" y="20" width="880" height="190" rx="14" fill="#151515"/>
+    <text class="tw" x="24" y="44">STS3215 서보 몸통 속</text>
+    <rect x="30" y="60" width="170" height="120" rx="10" fill="#2a3b3a"/><text class="tw" x="46" y="90">① 통신 칩</text><text class="tw" x="46" y="114">선 하나로 PC와</text><text class="tw" x="46" y="134">대화 (1Mbps)</text>
+    <rect x="230" y="60" width="210" height="120" rx="10" fill="#3b3420"/><text class="tw" x="246" y="90">② 작은 컴퓨터</text><text class="tw" x="246" y="114">레지스터 칸 0~86</text><text class="tw" x="246" y="134">"목표 위치"를 보고</text><text class="tw" x="246" y="154">모터를 얼마나 돌릴지 계산</text>
+    <rect x="470" y="60" width="130" height="120" rx="10" fill="#2a3b3a"/><text class="tw" x="486" y="90">③ 모터</text><text class="tw" x="486" y="114">빠르게 돌지만</text><text class="tw" x="486" y="134">힘이 약함</text>
+    <rect x="630" y="60" width="130" height="120" rx="10" fill="#2a3b3a"/><text class="tw" x="646" y="90">④ 기어</text><text class="tw" x="646" y="114">C001 1:345</text><text class="tw" x="646" y="134">C044 1:191</text>
+    <rect x="790" y="60" width="85" height="120" rx="10" fill="#2a3b3a"/><text class="tw" x="800" y="90">⑤ 각도</text><text class="tw" x="800" y="114">센서</text><text class="tw" x="800" y="134">0~4095</text>
+    <path d="M200 120H228M440 120H468M600 120H628M760 120H788" stroke="#e3a008" stroke-width="3"/>
+    <path d="M832 182 V200 H335 V182" stroke="#6aa2ff" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+    <text class="tm" x="520" y="198" style="fill:#9fc0ff">현재 각도를 계속 컴퓨터에 알려 줌 (되먹임)</text>
+  </svg></div>
+  <div class="grid">
+    <div class="box"><b>기어비 1:345</b>: 모터가 345바퀴 돌 때 바깥 축이 1바퀴. 그래서 느리지만 힘이 셉니다(C001). 1:191은 덜 줄이니 빠르고 힘이 약합니다(C044).</div>
+    <div class="box"><b>각도 0~4095</b>: 한 바퀴(360°)를 4096칸으로 나눕니다. 1칸 = 0.088°. "2048"은 반 바퀴, 가운데입니다.</div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>2. 레지스터 = 서보 속 번호 붙은 사물함</h2>
+  <p>서보 속 작은 컴퓨터는 설정과 상태를 <b>번호가 붙은 칸</b>에 적어 둡니다. 이 칸을 <b>레지스터</b>라고 부릅니다. 칸마다 0~255 사이 숫자 하나(1바이트)가 들어갑니다. PC는 "5번 칸 읽어 줘", "42번 칸에 이 숫자 써 줘"처럼 칸 번호로 대화합니다.</p>
+  <div class="fig"><svg viewBox="0 0 900 300" role="img" aria-label="레지스터 사물함 그림">
+    <text class="tb" x="10" y="24">EEPROM 칸 (0~39 · 85 등) — 전원을 꺼도 기억</text>
+    <g>
+      <rect x="10" y="36" width="100" height="70" rx="6" fill="#fff4d6" stroke="#e3a008"/><text class="tm" x="20" y="56">5번</text><text class="tmono" x="20" y="84">ID = 1</text>
+      <rect x="120" y="36" width="100" height="70" rx="6" fill="#fff4d6" stroke="#e3a008"/><text class="tm" x="130" y="56">6번</text><text class="tmono" x="130" y="84">속도 0</text>
+      <rect x="230" y="36" width="110" height="70" rx="6" fill="#fff4d6" stroke="#e3a008"/><text class="tm" x="240" y="56">14번 최대 전압</text><text class="tmono" x="240" y="84">80</text>
+      <rect x="350" y="36" width="100" height="70" rx="6" fill="#fff4d6" stroke="#e3a008"/><text class="tm" x="360" y="56">33번 모드</text><text class="tmono" x="360" y="84">0</text>
+      <rect x="460" y="36" width="130" height="70" rx="6" fill="#fff4d6" stroke="#d23b2f" stroke-width="2.5"/><text class="tm" x="470" y="56">85번 최대 가속도</text><text class="tmono" x="470" y="84">50</text>
+      <text class="tm" x="610" y="64">→ "성격 · 설정"</text><text class="tm" x="610" y="84">한 번 정하면 계속 유지</text>
+    </g>
+    <text class="tb" x="10" y="140">RAM 칸 (40~70) — 전원 끄면 지워짐</text>
+    <g>
+      <rect x="10" y="152" width="100" height="70" rx="6" fill="#e8f0fb" stroke="#2a6fdb"/><text class="tm" x="20" y="172">40번 힘</text><text class="tmono" x="20" y="200">0/1</text>
+      <rect x="120" y="152" width="140" height="70" rx="6" fill="#e8f0fb" stroke="#2a6fdb"/><text class="tm" x="130" y="172">42~43번 목표 위치</text><text class="tmono" x="130" y="200">3072</text>
+      <rect x="270" y="152" width="140" height="70" rx="6" fill="#e8f0fb" stroke="#2a6fdb"/><text class="tm" x="280" y="172">56~57번 현재 위치</text><text class="tmono" x="280" y="200">1027</text>
+      <rect x="420" y="152" width="100" height="70" rx="6" fill="#e8f0fb" stroke="#2a6fdb"/><text class="tm" x="430" y="172">62번 전압</text><text class="tmono" x="430" y="200">60</text>
+      <rect x="530" y="152" width="100" height="70" rx="6" fill="#e8f0fb" stroke="#2a6fdb"/><text class="tm" x="540" y="172">55번 잠금</text><text class="tmono" x="540" y="200">1</text>
+      <text class="tm" x="650" y="180">→ "지금 명령 · 지금 상태"</text><text class="tm" x="650" y="200">계속 바뀜</text>
+    </g>
+    <text class="tm" x="10" y="250">큰 숫자는 두 칸을 씁니다: 값 = 낮은 칸 + 높은 칸 × 256.  예) 현재 위치 56번 = 3, 57번 = 0 → 3 + 0×256 = 3</text>
+    <text class="tm" x="10" y="272">예) 최대 각도 11번 = 255, 12번 = 15 → 255 + 15×256 = 4095 (= 360°)</text>
+    <text class="tm" x="10" y="294">전압 62번 = 60 → 60 × 0.1V = 6.0V.  최대 전압 14번 = 80 → 8.0V</text>
+  </svg></div>
+  <div class="note"><b>잠금(55번)</b>: EEPROM 칸은 실수로 바뀌지 않게 잠겨 있습니다. 바꿀 때는 ① 55번에 0을 써서 잠금 풀기 → ② 원하는 칸 쓰기 → ③ 55번에 1을 써서 다시 잠그기. 오늘 ID와 85번을 바꿀 때 이 순서를 썼고, 그래서 건전지를 뺐다 꽂아도 값이 남아 있었습니다.</div>
+</section>
+
+<section id="s3">
+  <h2>3. PC가 서보에게 보낸 "편지"(패킷) — 실제 바이트</h2>
+  <p>PC와 서보는 정해진 모양의 짧은 편지를 주고받습니다. 아래는 오늘 실제로 보낸 것과 같은 바이트입니다(16진수).</p>
+  <div class="fig"><svg viewBox="0 0 900 250" role="img" aria-label="패킷 구조">
+    <text class="tb" x="10" y="22">"1번 서보야, 56번 칸부터 2칸 읽어 줘" (현재 위치 읽기)</text>
+    <g>
+      <rect x="10" y="36" width="110" height="56" rx="6" fill="#eee"/><text class="tmono" x="26" y="70">FF FF</text>
+      <rect x="130" y="36" width="70" height="56" rx="6" fill="#fff4d6"/><text class="tmono" x="152" y="70">01</text>
+      <rect x="210" y="36" width="70" height="56" rx="6" fill="#eee"/><text class="tmono" x="232" y="70">04</text>
+      <rect x="290" y="36" width="70" height="56" rx="6" fill="#e8f0fb"/><text class="tmono" x="312" y="70">02</text>
+      <rect x="370" y="36" width="130" height="56" rx="6" fill="#e3f2e8"/><text class="tmono" x="400" y="70">38 02</text>
+      <rect x="510" y="36" width="70" height="56" rx="6" fill="#fbe9dd"/><text class="tmono" x="532" y="70">BE</text>
+    </g>
+    <g class="tm">
+      <text class="tm" x="10" y="112">시작 표시</text>
+      <text class="tm" x="130" y="112">받는 서보</text><text class="tm" x="130" y="128">ID = 1</text>
+      <text class="tm" x="210" y="112">뒤 길이</text><text class="tm" x="210" y="128">4바이트</text>
+      <text class="tm" x="290" y="112">명령</text><text class="tm" x="290" y="128">2 = 읽기</text>
+      <text class="tm" x="370" y="112">내용: 0x38 = 56번 칸,</text><text class="tm" x="370" y="128">2칸</text>
+      <text class="tm" x="510" y="112">확인용 합</text><text class="tm" x="510" y="128">(체크섬)</text>
+    </g>
+    <text class="tb" x="10" y="170">서보의 대답:  FF FF  01  04  00  03 00  F7</text>
+    <text class="tm" x="10" y="192">01 = 1번이 대답, 00 = 오류 없음, 03 00 = 56번 3 · 57번 0 → 위치 3 (거의 0°)</text>
+    <text class="tm" x="10" y="216">체크섬: 01+04+02+38+02 = 0x41 → 비트를 뒤집으면 0xBE. 서보가 같은 계산을 해서 다르면 "중간에 깨진 편지"로 보고 버림</text>
+    <text class="tm" x="10" y="240">명령 번호: 1 = 대답해 봐(PING) · 2 = 읽기(READ) · 3 = 쓰기(WRITE)</text>
+  </svg></div>
+  <div class="tbl"><table>
+    <thead><tr><th>오늘 한 일</th><th>보낸 바이트</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>서보 찾기 (scan)</td><td class="n">FF FF 01 02 01 FB</td><td>"1번 있니?" — 0번부터 253번까지 차례로 물어보고, 대답한 번호를 모음</td></tr>
+      <tr><td>잠금 풀기</td><td class="n">FF FF 01 04 03 37 00 C0</td><td>1번의 55번(0x37) 칸에 0 쓰기</td></tr>
+      <tr><td>ID 바꾸기</td><td class="n">FF FF 01 04 03 05 16 DC</td><td>1번의 5번 칸에 22(0x16) 쓰기 → 이 순간부터 이 서보는 22번</td></tr>
+      <tr><td>다시 잠그기</td><td class="n">FF FF 16 04 03 37 01 AA</td><td>이제 <b>22번(0x16)</b>에게 55번 칸 = 1</td></tr>
+      <tr><td>85번 바꾸기 (잠금 풀고)</td><td class="n">FF FF 16 04 03 55 00 8D</td><td>85번(0x55) 칸에 0 쓰기. 1바이트만!</td></tr>
+      <tr><td>움직이기</td><td class="n">FF FF 16 09 03 2A 00 0C 00 00 00 00 A7</td><td>42번(0x2A)부터 6칸: 목표 위치 3072(0x0C00) · 시간 0 · 속도 0(최대)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">85번을 2칸으로 잘못 쓰면 86번까지 덮어써서 엉뚱한 설정이 바뀝니다. 실제로 rustypot 라이브러리에 이 버그가 있었고 PR #129로 고쳐졌습니다. 그래서 sts_bench.py는 85번을 1칸으로만 씁니다.</p>
+</section>
+
+<section id="s4">
+  <h2>4. ID와 버스 — 왜 하나씩 꽂았나</h2>
+  <div class="fig"><svg viewBox="0 0 900 200" role="img" aria-label="버스와 ID 충돌">
+    <text class="tb" x="10" y="24">❌ 새 서보 둘 다 ID 1</text>
+    <rect x="10" y="40" width="110" height="50" rx="6" fill="#23302f"/><text class="tw" x="40" y="70">PC</text>
+    <line x1="120" y1="65" x2="420" y2="65" stroke="#2a6fdb" stroke-width="4"/>
+    <rect x="200" y="85" width="90" height="44" rx="6" fill="#151515"/><text class="tw" x="214" y="112">ID 1</text>
+    <rect x="320" y="85" width="90" height="44" rx="6" fill="#151515"/><text class="tw" x="334" y="112">ID 1</text>
+    <line x1="245" y1="65" x2="245" y2="85" stroke="#2a6fdb" stroke-width="3"/><line x1="365" y1="65" x2="365" y2="85" stroke="#2a6fdb" stroke-width="3"/>
+    <text class="tm" x="10" y="160">"1번?" 하면 둘이 동시에 대답 → 선 위에서 신호가 섞여 아무것도 못 알아들음</text>
+    <text class="tb" x="480" y="24">✅ 하나씩 꽂아 번호를 바꾼 뒤</text>
+    <rect x="480" y="40" width="110" height="50" rx="6" fill="#23302f"/><text class="tw" x="510" y="70">PC</text>
+    <line x1="590" y1="65" x2="890" y2="65" stroke="#2a6fdb" stroke-width="4"/>
+    <rect x="670" y="85" width="90" height="44" rx="6" fill="#151515"/><text class="tw" x="680" y="112">ID 22</text>
+    <rect x="790" y="85" width="90" height="44" rx="6" fill="#151515"/><text class="tw" x="800" y="112">ID 23</text>
+    <line x1="715" y1="65" x2="715" y2="85" stroke="#2a6fdb" stroke-width="3"/><line x1="835" y1="65" x2="835" y2="85" stroke="#2a6fdb" stroke-width="3"/>
+    <text class="tm" x="480" y="160">"22번?"엔 C001만, "23번?"엔 C044만 대답. 오리는 이렇게 14개를 한 줄로 씀</text>
+    <text class="tm" x="480" y="182">오리 원본 번호표: 왼다리 20~24, 오른다리 10~14, 머리 30~33</text>
+  </svg></div>
+  <p class="small">오늘 정한 22 · 23은 원본 번호표에서 "왼쪽 엉덩이 앞뒤(22)", "왼쪽 무릎(23)" 자리입니다. C044는 오리 다리에 쓰지 않으므로, 2단계에서 99처럼 안 겹치는 번호로 바꿔 두면 헷갈리지 않습니다.</p>
+</section>
+
+<section id="s5">
+  <h2>5. 실제 작업 순서 (실행한 명령 그대로)</h2>
+<pre><span class="c"># 준비: AA 알카라인 4개 → 보드 나사 단자 DC+ / DC−, 서보 1개만, USB-C(데이터 케이블)</span>
+<span class="c"># 처음 꽂은 USB-C는 충전 전용이라 PC에 아무것도 안 생겼고, 케이블을 바꾸니 COM24(CH343 칩)</span>
+python tools\duck\sts_bench.py ports                       <span class="c"># COM24 확인</span>
+python tools\duck\sts_bench.py COM24 scan                  <span class="c"># → [1]</span>
+python tools\duck\sts_bench.py COM24 info   --id 1 --save  <span class="c"># 펌웨어 · 전압 · 85번 읽어 저장</span>
+python tools\duck\sts_bench.py COM24 backup --id 1         <span class="c"># 칸 0~90 전부 저장 (되돌리기용)</span>
+python tools\duck\sts_bench.py COM24 speed  --id 1 --label factory-6V   <span class="c"># 공장 설정 측정</span>
+python tools\duck\sts_bench.py COM24 set85  --id 1 --value 0            <span class="c"># 85번 50 → 0</span>
+python tools\duck\sts_bench.py COM24 speed  --id 1 --label r85zero-6V   <span class="c"># 다시 측정</span>
+python tools\duck\sts_bench.py COM24 setid  --id 1 --new 22             <span class="c"># C001 = 22번</span>
+<span class="c"># 건전지 빼고 → 케이블을 C044로 옮기고 → 건전지 넣고, 위 과정을 반복 (85 공장값 250 → 0, ID 23)</span>
+<span class="c"># 마지막: 둘 다 꽂고 scan → [22, 23], 둘에게 같은 목표 위치 → 함께 움직임 확인</span></pre>
+</section>
+
+<section id="s6">
+  <h2>6. 속도는 어떻게 쟀나</h2>
+  <ol>
+    <li>41번(가속도) = 0, 40번(힘) = 1로 두고, 목표 위치를 1024(90°) → 3072(270°)로 바꿔 <b>180°</b> 돌게 합니다. 반대로도 돌려 3번 왕복(6번 움직임).</li>
+    <li>명령을 보낸 순간부터 2초 동안 56번(현재 위치)을 <b>쉬지 않고</b> 읽습니다. 평균 0.37ms마다 한 번, 움직임 하나에 약 5,000번.</li>
+    <li>읽은 (시간, 위치)로 계산합니다.
+      <ul>
+        <li><b>최고 속도</b>: 15ms 구간마다 "움직인 칸 × 0.00153 rad ÷ 시간"을 구해 가장 큰 값. 6번 중 가운데 값을 대표값으로.</li>
+        <li><b>첫 움직임</b>: 전체 거리의 2%를 지난 시각 (명령 → 실제로 움직이기 시작까지의 지연)</li>
+        <li><b>10→90%</b>: 거리의 10%에서 90%까지 걸린 시간, <b>90% 도달</b>: 명령부터 90%까지</li>
+      </ul></li>
+  </ol>
+  <div class="warn"><b>버린 첫 측정</b>: 처음 C001 공장 설정 측정은 위치를 <b>{{BAD_MS}}ms</b>마다 한 번밖에 못 읽었습니다(스크립트가 대답을 64바이트 올 때까지 기다리는 실수). 그래서 180°를 다 돌기 전에 다음 명령을 보내 결과({{BAD_PEAK}} rad/s)가 틀렸습니다. 도착한 바이트만 바로 읽게 고친 뒤 다시 쟀고, 아래 표에는 고친 뒤 측정만 넣었습니다. 원본 파일은 기록으로 남겨 두었습니다.</div>
+</section>
+
+<section id="s7">
+  <h2>7. 결과</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>조건 (AA 6V, 무부하)</th><th>85번</th><th>최고 속도 rad/s</th><th>첫 움직임 ms</th><th>최고 속도까지 ms</th><th>10→90% ms</th><th>90% 도달 ms</th><th>읽기 간격 ms</th><th>측정 후 전압 V</th><th>샘플 수</th><th>원본 CSV</th></tr></thead>
+    <tbody>
+{{RES_ROWS}}
+    </tbody>
+  </table></div>
+  <p class="small">값은 6번 움직임의 가운데 값. 사양(6V): C001 0.238 s/60° = 4.40 rad/s, C044 0.137 s/60° = 7.64 rad/s. 1 rad/s ≈ 9.55 rpm.</p>
+
+  <h3>그래프 1. 명령 뒤 각도 변화 (각 조건의 두 번째 "올라가기" 움직임)</h3>
+  <div class="fig">{{POS_SVG}}</div>
+  <p class="small">빨강(C001 공장)은 처음에 거의 안 움직이다가 점점 기울기가 커집니다. 속도를 아주 천천히 올리기 때문입니다. 노랑(C001 85=0)은 금방 최고 속도에 올라 약 250ms 먼저 도착합니다. 파랑 · 초록(C044)은 둘이 거의 겹칩니다(85를 바꿔도 차이 없음).</p>
+
+  <h3>그래프 2. 속도 변화 (15ms 구간 기울기)</h3>
+  <div class="fig">{{VEL_SVG}}</div>
+  <p class="small"><b>이 그래프가 핵심입니다.</b> 빨강(C001 공장)은 최고 속도(약 4.2)까지 오르는 데 약 0.4~0.5초가 걸립니다. 노랑(85=0)은 0.1초 안팎이면 올라갑니다. 최고 속도 자체(높이)는 같습니다. 즉 85번은 "최고 속도"가 아니라 <b>"얼마나 빨리 최고 속도에 오르나(가속)"</b>를 막고 있었습니다. 표의 "최고 속도까지 ms" = 속도가 그 움직임 최고값의 90%에 처음 닿은 시각.<br>C001은 85=0이어도 6V에서 5.24(정책 가정)에 못 미칩니다. 하지만 정책은 7.4V 기준이고, 속도는 전압에 거의 비례하므로 7.4V에서는 약 4.28 × 7.4/6.0 ≈ 5.3 rad/s로 예상됩니다(아직 실측 안 함).</p>
+</section>
+
+<section id="s8">
+  <h2>8. 레지스터 85는 무엇을 했나</h2>
+  <div class="grid">
+    <div class="box"><b>비유</b>: 85번은 "출발할 때 얼마나 세게 밟을지" 상한입니다. 50이면 살살 밟아서 천천히 속도를 올리고, 0이면 제한 없이 바로 최고 힘을 냅니다.</div>
+    <div class="box"><b>C001 공장값 50</b>: 가속이 제한돼 최고 속도까지 오래 걸림(그래프 2 빨강). 2% 움직이는 데 160ms → 0으로 바꾸니 54ms. 최고 속도는 거의 같음(+2%). 즉 <b>"느린" 게 아니라 "굼뜬"</b> 것.</div>
+    <div class="box"><b>C044 공장값 250</b>: 이미 거의 제한이 없어 0으로 바꿔도 39 → 38ms로 그대로. 같은 회사 서보인데 공장값이 다름.</div>
+  </div>
+  <div class="note"><b>왜 오리에서 중요한가</b>: 오리는 1초에 50번(20ms마다) 새 목표 각도를 보냅니다. 서보가 명령을 받고 160ms 뒤에야 움직이면, 정책 입장에서는 8번의 명령이 지나도록 다리가 반응하지 않는 셈입니다. 시뮬레이션에서 배운 것과 실제가 달라져 넘어지기 쉽습니다. 제작자 jyxddd 기록(85: 50 → 0, 지연 200 → 80ms)과 같은 경향을 오늘 직접 확인했습니다.</div>
+</section>
+
+<section id="s9">
+  <h2>9. 원본: 두 서보의 레지스터 전부 (공장 상태 백업)</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>항목</th><th>C001 (1:345)</th><th>C044 (1:191)</th></tr></thead>
+    <tbody>{{INFO_ROWS}}</tbody>
+  </table></div>
+  <div class="warn"><b>새로 알게 된 것: C001의 최대 전압(14번) = 8.0V.</b> 오리 원본은 18650 배터리 2개(완충 8.4V)를 씁니다. 8.4V는 8.0V보다 높아서 과전압 보호가 걸릴 수 있습니다. 원본 이슈 #51("8.4V 괜찮나?", 답 없이 닫힘)과 이어지는 단서입니다. <b>아직 확인 안 한 가설</b>이며, 배터리 단계(5단계) 전에 꼭 시험해야 합니다. C044는 12.0V로 설정돼 있어 다릅니다.</div>
+  <p>아래는 백업 파일에 있는 칸 0~86 전부입니다. <span style="background:#fff4d6;padding:0 4px">노란 줄</span>은 두 서보가 다른 칸입니다. 이름은 Feetech STS 메모리 표 기준이고, 71번 이후는 공식 표에 설명이 없어 비워 두었습니다(85 · 86은 커뮤니티 이름). 공장 백업이므로 ID(5번)는 둘 다 1, 85번은 50 / 250입니다. 지금은 5번이 22 / 23, 85번이 0으로 바뀌어 있습니다.</p>
+  <div class="tbl scroll"><table>
+    <thead><tr><th>칸</th><th>이름</th><th>종류</th><th>C001</th><th>C044</th><th>설명</th></tr></thead>
+    <tbody>
+{{REG_TABLE}}
+    </tbody>
+  </table></div>
+  <p class="small">56~57 · 63 · 67~68처럼 "현재 상태" 칸은 백업한 순간의 값이라 두 서보가 다른 것이 정상입니다(위치 · 온도). 설정이 진짜로 다른 칸: 13 · 14 · 18 · 24 · 28 · 38 · 81 · 84 · 85 · 86.</p>
+</section>
+
+<section id="s10">
+  <h2>10. 이번 측정의 한계 (아직 모르는 것)</h2>
+  <ul>
+    <li><b>6V만 쟀습니다.</b> 정책 기준 7.4V는 전원이 없어 못 쟀고, 5.3 rad/s는 비례 계산한 예상값입니다.</li>
+    <li><b>무부하</b>입니다. 다리 무게가 걸리면 느려집니다(2단계에서 확인).</li>
+    <li>서보마다 1개씩만 쟀습니다. 같은 C001이라도 개체 차이가 있을 수 있습니다.</li>
+    <li>시간은 PC가 USB로 읽은 시각입니다. "첫 움직임"에는 USB · 통신 지연(대략 1ms 미만 추정)이 조금 섞여 있습니다.</li>
+    <li>"최고 속도"는 15ms 구간 기울기입니다. 구간 길이를 바꾸면 값이 조금 달라집니다.</li>
+    <li>85 · 86 · 81 · 84번의 정확한 뜻은 Feetech 공식 문서에서 확인하지 못했습니다.</li>
+  </ul>
+</section>
+
+<section id="s11">
+  <h2>11. 원본 파일</h2>
+  <p>모두 저장소의 <code>docs/next/open-duck-mini/시험결과/</code>에 있습니다.</p>
+  <ul>
+    <li><code>*-info-id1.json</code>: 펌웨어 · 전압 · 설정 요약 (C001 23:22, C044 23:34)</li>
+    <li><code>*-backup-id1.json</code>: 칸 0~90 공장값 전부 (되돌릴 때 사용)</li>
+    <li><code>*-speed-*.json</code>: 움직임 6번 각각의 최고 속도 · 지연 · 샘플 수</li>
+    <li><code>*-speed-*.csv</code>: 모든 원본 샘플 (rep, dir, t_s, pos_step) — 엑셀로 열 수 있음</li>
+    <li>측정 프로그램: <code>tools/duck/sts_bench.py</code>, 이 보고서 생성기: <code>tools/duck/make_stage1_report.py</code></li>
+  </ul>
+  <p class="small">함께 보기: <a href="1단계-시작-가이드.html">1단계 시작 가이드</a> · <a href="2단계-준비.html">2단계 준비</a> · <a href="이슈48-보고-초안.md">이슈 #48 보고 초안</a> · <a href="../../duck-learn/04-servo.html">오리 학교 04 서보</a></p>
+</section>
+
+</div>
+</body>
+</html>

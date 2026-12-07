@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>11 DR4R 시즌 9 한눈에 보기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="deck.css"></head>
+<body data-lesson="11">
+<main class="deck">
+
+<section class="slide title-slide"><div class="in">
+  <span class="kicker">DR4R 준비반 · Lesson 11 · 20분</span>
+  <h1>DR4R 시즌 9<br>한눈에 보기</h1>
+  <p class="lead">모두의연구소 DR4R(Deep learning and Reinforcement learning for Real world) 시즌 9가 무엇을 하는지, 어떤 지식이 필요한지 지도를 그립니다.</p>
+  <div class="key"><b>이 강의를 마치면</b> 시즌 9의 목표 · 팀 구성 · 커리큘럼을 설명하고, 강의 12~18을 어떤 순서로 볼지 정할 수 있습니다.</div>
+  <p class="src">출처: 모두의연구소 DR4R (Season 9) LAB 모집 페이지 내용을 정리했습니다. 이 사이트는 랩과 관계없는 개인 학습 자료입니다.</p>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">기본 정보</span>
+  <h2>시즌 9 개요</h2>
+  <div class="cols">
+    <div class="tbl"><table>
+      <tbody>
+        <tr><th>기간</th><td>12월 19일 ~ 5월 31일, 매주 토요일 10:30~12:30</td></tr>
+        <tr><th>장소</th><td>모두의연구소 강남캠퍼스, 30명</td></tr>
+        <tr><th>한 줄 소개</th><td>Physical AI Study and Implementation</td></tr>
+        <tr><th>로봇</th><td><b>MicroDuck</b> (실물 + 가상환경)</td></tr>
+        <tr><th>주요 주제</th><td>Microbot 기반 강화학습, <b>LeRobot</b>으로 VLA와 강화학습 결합</td></tr>
+        <tr><th>최종 목표</th><td>실물과 가상환경을 잇는 <b>AI Agent</b></td></tr>
+        <tr><th>결과물</th><td>오픈소스, 도서</td></tr>
+      </tbody>
+    </table></div>
+    <div class="key"><b>오리 학교와의 연결:</b> 강의 01~10에서 배운 오픈미니덕 v2와 MicroDuck은 같은 제작자(Antoine Pirrone, Pollen Robotics)의 형제 로봇입니다. 강화학습 · sim2real · BAM 모터 모델 · ONNX 실행이라는 뼈대가 같습니다.</div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">큰 그림</span>
+  <h2>논문 → 가상환경 → 실물 → 다시 개선</h2>
+  <div class="fig"><svg viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이론 팀이 방법을 제안하고, 시뮬 팀이 가상환경에서 구현 · 검증하고, HW 팀이 실물에 적용하고, 실패 원인을 분석해 다시 이론으로 돌아가는 순환">
+    <defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="s-hd"/></marker></defs>
+    <rect class="s-blue" x="20" y="70" width="220" height="100" rx="12"/><text class="tb" x="130" y="104" text-anchor="middle">이론 팀</text><text class="t" x="130" y="128" text-anchor="middle">논문 분석 · 알고리즘 선정</text><text class="t" x="130" y="148" text-anchor="middle">보상 설계 · 실험 기준</text>
+    <rect class="s-duck" x="340" y="70" width="220" height="100" rx="12"/><text class="tb" x="450" y="104" text-anchor="middle">시뮬 · 응용 팀</text><text class="t" x="450" y="128" text-anchor="middle">실물에 대응하는 가상환경</text><text class="t" x="450" y="148" text-anchor="middle">학습 · 검증 · AI Agent 응용</text>
+    <rect class="s-green" x="660" y="70" width="220" height="100" rx="12"/><text class="tb" x="770" y="104" text-anchor="middle">HW 팀</text><text class="t" x="770" y="128" text-anchor="middle">조립 · 구동 · 센서 연동</text><text class="t" x="770" y="148" text-anchor="middle">통신 · 제어 인터페이스</text>
+    <path class="s-ln" d="M240 120 L336 120" marker-end="url(#b1)"/><path class="s-ln" d="M560 120 L656 120" marker-end="url(#b1)"/>
+    <path class="s-ln-d" d="M770 170 L770 225 L130 225 L130 174" marker-end="url(#b1)"/>
+    <text class="td" x="450" y="218" text-anchor="middle">동작 차이 · 실패 원인 분석 → 모델 · 환경 개선</text>
+    <text class="tm" x="450" y="40" text-anchor="middle">세 팀이 하나의 공동 과제 · 정기 통합 실험 · 실물과 가상의 명령 · 관측 형식을 맞춤</text>
+  </svg></div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">커리큘럼</span>
+  <h2>6개월 흐름과 필요한 강의</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>시기</th><th>랩 활동</th><th>미리 볼 강의</th></tr></thead>
+    <tbody>
+      <tr><td>1~2주</td><td>오리엔테이션, 목표 설정, 자기소개</td><td>11 (지금)</td></tr>
+      <tr><td>3~4주</td><td>Microbot 구현, SW · 모델 분석, agent · vibe coding 환경 구축</td><td>12 MicroDuck · 13 ROS2 · 18 Agent</td></tr>
+      <tr><td>2~3개월</td><td>VLA 모델 분석 및 실행 평가</td><td>14 모방학습 · 15 LeRobot · 16 VLA</td></tr>
+      <tr><td>4~5개월</td><td>강화학습 분석 및 실행 평가, vibe coding 앱, agent 기능</td><td>08 · 09 · 17 실물 강화학습</td></tr>
+      <tr><td>6개월</td><td>통합 구현</td><td>18 AI Agent · 10 sim2real</td></tr>
+    </tbody>
+  </table></div>
+  <div class="box">
+    <h3>직장인 권장 사전 과정 (11/14 ~ 12/5)</h3>
+    <ul class="pts">
+      <li>로봇 제어 기초: ROS2 기반 로봇 제어 → 강의 13</li>
+      <li>로봇 프로그래밍: 강화학습과 HIL-SERL → 강의 17</li>
+      <li>로봇 경로 계획 및 최적화: 모방학습과 ACT → 강의 14</li>
+      <li>실제 로봇 AI 피킹: VLA와 SmolVLA → 강의 16</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">핵심 용어 미리 보기</span>
+  <h2>시즌 9의 다섯 단어</h2>
+  <div class="grid3">
+    <div class="box"><h3>강화학습 (RL)</h3><p>시행착오와 보상으로 행동을 개선. 걷기 같은 운동 제어에 강함. 강의 08 · 17</p></div>
+    <div class="box"><h3>모방학습 (IL)</h3><p>사람의 시연을 따라 배움. ACT가 대표. 강의 14</p></div>
+    <div class="box"><h3>VLA</h3><p>영상 + 언어 지시 → 로봇 행동. SmolVLA가 대표. 강의 16</p></div>
+    <div class="box"><h3>LeRobot</h3><p>Hugging Face의 로봇 학습 라이브러리. 데이터 · 정책 · 로봇 · 학습 도구 모음. 강의 15</p></div>
+    <div class="box"><h3>AI Agent</h3><p>인식 → 계획 → 행동 → 결과 확인 → 재시도를 스스로 하는 시스템. 강의 18</p></div>
+    <div class="box"><h3>sim2real</h3><p>가상에서 배운 것을 실물로 옮기며 생기는 차이를 줄이는 일. 강의 10</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">내 자리 찾기</span>
+  <h2>지금까지 한 일로 보는 내 강점</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>이미 해 본 것</th><th>시즌 9에서 쓰이는 곳</th><th>어울리는 팀</th></tr></thead>
+    <tbody>
+      <tr><td>오또봇: 서보 · 전원 · 블루투스 · 웹 리모컨</td><td>구동기 연동, 통신 · 제어 인터페이스</td><td>HW</td></tr>
+      <tr><td>에어 밴드: NU40 IMU 방향 추정, BLE, 펌웨어</td><td>센서 연동, 실시간 데이터</td><td>HW</td></tr>
+      <tr><td>에어 밴드 TinyML: 데이터 수집 · 학습 · 내보내기</td><td>데이터 파이프라인, 모델 배포</td><td>시뮬 · 응용</td></tr>
+      <tr><td>오픈미니덕 v2: 서보 측정 계획, 오리 학교</td><td>sim2real 분석, 실험 기준 · 기록</td><td>이론 · HW</td></tr>
+      <tr><td>웹 앱 · 3D 화면 (오또 쌍둥이 등)</td><td>vibe coding 앱, 결과 시각화</td><td>시뮬 · 응용</td></tr>
+    </tbody>
+  </table></div>
+  <div class="key"><b>사전 질문 준비:</b> "전문 분야와 포트폴리오" 질문에는 위 표와 GitHub Pages 주소(오또 · 에어 밴드 · 오리 학교)를 그대로 쓸 수 있습니다.</div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 1/3</span>
+  <div class="quiz" data-answer="2">
+    <p class="q">시즌 9에서 쓰는 실물 로봇은?</p>
+    <div class="opts"><button class="opt" type="button">1) 오픈미니덕 v2</button><button class="opt" type="button">2) MicroDuck</button><button class="opt" type="button">3) 오또봇</button><button class="opt" type="button">4) 휴머노이드 G1</button></div>
+    <div class="explain"><p class="verdict"></p><p>모집 글에 MicroDuck을 활용해 실물과 가상환경에서 기능을 구현한다고 적혀 있습니다. 오픈미니덕 v2는 같은 제작자의 더 큰 형제 로봇입니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 2/3</span>
+  <div class="quiz" data-answer="4">
+    <p class="q">실물과 가상환경의 "제어 명령 및 관측 데이터 형식을 맞춘다"는 말이 중요한 이유는?</p>
+    <div class="opts"><button class="opt" type="button">1) 파일 크기를 줄이려고</button><button class="opt" type="button">2) 팀원 수를 맞추려고</button><button class="opt" type="button">3) 시뮬레이터를 빨리 돌리려고</button><button class="opt" type="button">4) 가상에서 학습한 정책을 코드 수정 없이 실물에 그대로 올리려고</button></div>
+    <div class="explain"><p class="verdict"></p><p>정책은 관측 숫자의 순서 · 단위 · 부호를 학습 때 그대로 기대합니다(강의 07의 입력 101개와 같은 이야기). 형식이 같아야 sim과 real을 바꿔 끼우며 비교할 수 있습니다.</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">퀴즈 3/3</span>
+  <div class="quiz" data-answer="1">
+    <p class="q">"모방학습으로 습득한 행동을 실제 경험과 강화학습으로 개선한다"에서 순서가 맞는 것은?</p>
+    <div class="opts"><button class="opt" type="button">1) 사람 시연으로 시작 → 실제로 해 보며 보상으로 더 좋게</button><button class="opt" type="button">2) 보상으로 시작 → 사람 시연으로 마무리</button><button class="opt" type="button">3) 둘 다 동시에 처음부터</button><button class="opt" type="button">4) 시뮬레이터 없이 이론만</button></div>
+    <div class="explain"><p class="verdict"></p><p>시연으로 그럴듯한 출발점을 얻고, 강화학습으로 성공률 · 속도를 높이는 흐름입니다. HIL-SERL이 이 방식의 대표 예입니다(강의 17).</p></div>
+  </div>
+</div></section>
+
+<section class="slide"><div class="in">
+  <span class="kicker">생각해 보기</span>
+  <h2>스스로 답해 보고 펼쳐 보세요</h2>
+  <details class="think"><summary>나는 HW · 시뮬 · 이론 중 어느 팀이 맞을까?</summary><div>실물 장비를 만지고 고치는 게 즐겁다면 HW, 코드로 환경과 앱을 만드는 게 즐겁다면 시뮬 · 응용, 논문을 읽고 실험을 설계 · 해석하는 게 즐겁다면 이론입니다. 지금까지 한 일(서보 · IMU · 펌웨어 · 웹)을 보면 HW로 시작해 시뮬 · 응용으로 넓히는 길이 자연스럽습니다.</div></details>
+  <details class="think"><summary>"일주일에 얼마나 시간을 쓸 수 있나" 질문에 어떻게 답할까?</summary><div>토요일 모임 2시간 외에 개인 실습 시간을 구체적으로 적습니다(예: 평일 저녁 2회 × 2시간). 그리고 이미 진행 중인 오픈미니덕 v2 시험을 랩 주제와 연결해 쓸 수 있다고 덧붙이면 좋습니다.</div></details>
+  <p><a href="12-microduck.html">다음 강의: 12 MicroDuck과 microduck_rl →</a></p>
+</div></section>
+
+</main>
+<script src="deck.js"></script>
+</body></html>

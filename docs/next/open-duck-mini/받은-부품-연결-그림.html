@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>받은 부품 연결 그림 · 서보 2개 + 버스 서보 보드</title>
+<style>
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#1d2324;--muted:#5d6869;--line:#d9ddd8;--duck:#e3a008;--duck-soft:#fff4d6;--ok:#2f7d4f;--ok-soft:#e3f2e8;--warn:#b5541b;--warn-soft:#fbe9dd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 "IBM Plex Sans KR",system-ui,"Malgun Gothic",sans-serif;padding:24px 16px 48px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+h1{margin:0;font-size:1.6rem} h2{margin:0;font-size:1.2rem}
+p{margin:0} .muted{color:var(--muted);font-size:.9rem}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:700px;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.ok{background:var(--ok-soft);border-radius:8px;padding:12px 16px}
+.warn{background:var(--warn-soft);border-radius:8px;padding:12px 16px}
+ul{margin:4px 0 0;padding-left:1.2em}
+svg text{font-family:"IBM Plex Sans KR","Malgun Gothic",sans-serif}
+.t{fill:#1d2324;font-size:14px} .tb{fill:#1d2324;font-size:15px;font-weight:700} .tm{fill:#5d6869;font-size:12.5px}
+.tw{fill:#e9efe9;font-size:12.5px} .twb{fill:#fff;font-size:14px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>받은 부품 연결 그림</h1>
+  <p class="muted">Feetech STS3215 서보 2개(C001 · C044) + 버스 서보 보드 · 2026-12-06 사진 기준</p>
+</header>
+
+<section>
+  <h2>그림 1. 오늘 연결: C001 하나만</h2>
+  <div class="fig"><svg viewBox="0 0 900 430" role="img" aria-label="노트북, 보드, C001 서보 연결">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5d6869"/></marker>
+    </defs>
+    <!-- 노트북 -->
+    <rect x="20" y="40" width="170" height="110" rx="8" fill="#e6e8e5" stroke="#1d2324" stroke-width="1.5"/>
+    <rect x="34" y="52" width="142" height="80" rx="4" fill="#fff" stroke="#5d6869"/>
+    <text class="tb" x="60" y="98">노트북 (PC)</text>
+    <rect x="5" y="150" width="200" height="12" rx="4" fill="#c9cdc8" stroke="#1d2324"/>
+    <!-- USB 선 -->
+    <path d="M190 100 C 260 100, 250 92, 318 92" stroke="#7a7f86" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <text class="tm" x="200" y="80">USB-C 케이블</text>
+    <text class="tm" x="200" y="122">(신호만)</text>
+
+    <!-- 보드 -->
+    <rect x="320" y="40" width="270" height="230" rx="10" fill="#23302f" stroke="#1d2324" stroke-width="1.5"/>
+    <text class="twb" x="380" y="255">버스 서보 보드</text>
+    <rect x="310" y="78" width="30" height="28" rx="4" fill="#b9bec4" stroke="#e9efe9"/><text class="tw" x="346" y="97">USB-C</text>
+    <rect x="420" y="46" width="62" height="34" rx="4" fill="#3f9b5a" stroke="#e9efe9"/><text class="tw" x="424" y="96">나사 단자</text>
+    <circle cx="436" cy="63" r="6" fill="#23302f"/><circle cx="466" cy="63" r="6" fill="#23302f"/>
+    <rect x="515" y="46" width="62" height="40" rx="4" fill="#111" stroke="#e9efe9"/><text class="tw" x="524" y="102">DC 잭</text>
+    <circle cx="546" cy="66" r="9" fill="#333" stroke="#e9efe9"/>
+    <!-- 점퍼 -->
+    <rect x="360" y="130" width="14" height="22" rx="2" fill="#f2c400"/><rect x="380" y="130" width="14" height="22" rx="2" fill="#f2c400"/>
+    <text class="tw" x="352" y="172">노란 점퍼 2개</text><text class="tw" x="352" y="188">→ 둘 다 B 쪽</text>
+    <!-- 서보 포트 -->
+    <rect x="470" y="196" width="44" height="26" rx="3" fill="#f1efe6" stroke="#e9efe9"/>
+    <rect x="530" y="196" width="44" height="26" rx="3" fill="#f1efe6" stroke="#e9efe9"/>
+    <text class="tw" x="470" y="186">서보 포트 ×2</text>
+
+    <!-- 케이블: 보드 → C001 -->
+    <path d="M492 222 C 492 330, 640 330, 700 300" stroke="#d23b2f" stroke-width="3" fill="none"/>
+    <path d="M496 222 C 496 336, 644 336, 703 305" stroke="#1d2324" stroke-width="3" fill="none"/>
+    <path d="M488 222 C 488 324, 636 324, 697 295" stroke="#f4f4f4" stroke-width="3" fill="none" style="filter:drop-shadow(0 0 1px #888)"/>
+    <text class="tm" x="520" y="360">흰 · 빨강 · 검정 3핀 케이블 (서보 상자에 1개씩)</text>
+
+    <!-- C001 서보 -->
+    <rect x="680" y="200" width="190" height="120" rx="8" fill="#151515" stroke="#1d2324"/>
+    <circle cx="830" cy="230" r="14" fill="#c9a24a"/><text class="tw" x="700" y="230">STS3215</text>
+    <text class="twb" x="700" y="252">7.4V 1:345 = C001</text>
+    <rect x="690" y="280" width="20" height="16" rx="2" fill="#f1efe6"/><rect x="714" y="280" width="20" height="16" rx="2" fill="#f1efe6"/>
+    <text class="tw" x="744" y="294">옆면 포트 2개</text>
+
+    <!-- C044 대기 -->
+    <rect x="680" y="40" width="190" height="110" rx="8" fill="#151515" stroke="#1d2324" opacity=".35"/>
+    <text class="tw" x="700" y="82" opacity=".8">7.4V 1:191 = C044</text>
+    <text class="tw" x="700" y="104" opacity=".8">아직 꽂지 않음 ⏸</text>
+
+    <!-- 전원 -->
+    <rect x="300" y="300" width="180" height="70" rx="8" fill="#fbe9dd" stroke="#b5541b" stroke-dasharray="6 4"/>
+    <text class="t" x="312" y="326">서보 전원 (나중에)</text>
+    <text class="tm" x="312" y="346">AA 4개 홀더 6V → 나사 단자</text>
+    <text class="tm" x="312" y="363">또는 6V 어댑터 → DC 잭</text>
+    <text class="tm" x="20" y="410">① USB-C 연결 → ② 점퍼 B → ③ 서보 1개 → ④ 마지막에 전원. 전원이 켜진 채 서보 선을 꽂고 빼지 않기.</text>
+  </svg></div>
+</section>
+
+<section>
+  <h2>그림 2. "아무 데나 꽂아도 되나?" → 네, 같은 선입니다</h2>
+  <div class="fig"><svg viewBox="0 0 900 250" role="img" aria-label="버스 연결: 포트는 모두 같은 선">
+    <rect x="20" y="40" width="200" height="140" rx="10" fill="#23302f"/>
+    <text class="twb" x="70" y="70">보드</text>
+    <rect x="50" y="120" width="56" height="30" rx="3" fill="#f1efe6"/><rect x="130" y="120" width="56" height="30" rx="3" fill="#f1efe6"/>
+    <text class="tw" x="56" y="108">포트 1  =  포트 2</text>
+    <!-- 버스 선 -->
+    <line x1="78" y1="150" x2="78" y2="215" stroke="#2a6fdb" stroke-width="3"/><line x1="158" y1="150" x2="158" y2="215" stroke="#2a6fdb" stroke-width="3"/>
+    <line x1="60" y1="215" x2="860" y2="215" stroke="#2a6fdb" stroke-width="5"/>
+    <text class="t" x="250" y="240" fill="#2a6fdb">안에서 모두 한 줄로 이어진 선 (버스) — 서보는 "번호(ID)"로 구분</text>
+    <!-- 서보 1 -->
+    <rect x="330" y="50" width="200" height="110" rx="8" fill="#151515"/>
+    <text class="twb" x="350" y="85">C001 · 번호 22</text>
+    <rect x="350" y="120" width="30" height="22" rx="2" fill="#f1efe6"/><rect x="390" y="120" width="30" height="22" rx="2" fill="#f1efe6"/>
+    <text class="tw" x="430" y="137">A = B</text>
+    <line x1="365" y1="142" x2="365" y2="215" stroke="#2a6fdb" stroke-width="3"/>
+    <!-- 서보 2 -->
+    <rect x="620" y="50" width="200" height="110" rx="8" fill="#151515"/>
+    <text class="twb" x="640" y="85">C044 · 번호 23</text>
+    <rect x="640" y="120" width="30" height="22" rx="2" fill="#f1efe6"/><rect x="680" y="120" width="30" height="22" rx="2" fill="#f1efe6"/>
+    <text class="tw" x="720" y="137">A = B</text>
+    <line x1="655" y1="142" x2="655" y2="215" stroke="#2a6fdb" stroke-width="3"/>
+  </svg></div>
+  <div class="grid">
+    <div class="card"><b>보드 포트 2개</b><br>어느 쪽에 꽂아도 같습니다.</div>
+    <div class="card"><b>서보 옆면 포트 2개</b><br>어느 쪽에 꽂아도 같습니다. 남은 구멍은 다음 서보를 줄줄이 잇는 용도입니다(기차처럼).</div>
+    <div class="card"><b>케이블 2개</b><br>양쪽 끝이 똑같아서 방향 상관없습니다. 커넥터는 한 방향으로만 들어가니 억지로 밀지 마세요.</div>
+  </div>
+</section>
+
+<section>
+  <h2>그림 3. 단, 처음엔 하나씩</h2>
+  <div class="warn">
+    <b>새 서보는 둘 다 번호가 1입니다.</b> 둘을 같이 꽂으면 PC가 "1번" 하고 부를 때 둘이 동시에 대답해 신호가 부딪칩니다.
+    <ul>
+      <li>1차: C001만 꽂기 → 번호 1 → 22로 바꾸기</li>
+      <li>2차: 전원 끄고 C001 빼고, C044만 꽂기 → 1 → 23</li>
+      <li>3차: 둘 다 꽂기 (보드 포트 2개에 하나씩, 또는 서보끼리 이어서) → 22 · 23 둘 다 대답하면 성공</li>
+    </ul>
+  </div>
+  <div class="ok"><b>사진 2의 지금 상태:</b> 보드 포트 2개에 케이블 2개를 꽂아 둔 것은 괜찮습니다. 서보 쪽은 <b>C001(1:345)에만</b> 꽂고, C044(1:191) 쪽 케이블 끝은 비워 두세요.</div>
+</section>
+</div>
+</body>
+</html>

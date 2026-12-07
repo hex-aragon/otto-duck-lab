@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈미니덕 v2 작업일지 · 다음 구매 목록</title>
+<style>
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#1d2324;--muted:#5d6869;--line:#d9ddd8;--duck:#e3a008;--duck-soft:#fff4d6;--duck-ink:#7a5400;--ok:#2f7d4f;--ok-soft:#e3f2e8;--warn-soft:#fbe9dd;--blue:#2a6fdb;
+ --f:"IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--m:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#141819;--paper:#1c2223;--ink:#e7ebe8;--muted:#9aa5a4;--line:#2e3638;--duck:#f2b42a;--duck-soft:#3a2f12;--duck-ink:#f6cf72;--ok:#6cc58f;--ok-soft:#173226;--warn-soft:#3a2416;--blue:#6aa2ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 var(--f);padding:28px 16px 64px}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
+h1,h2,h3{margin:0;line-height:1.3;text-wrap:balance} h1{font-size:1.85rem} h2{font-size:1.3rem} h3{font-size:1.05rem}
+p{margin:0} a{color:var(--duck-ink)}
+section{display:flex;flex-direction:column;gap:12px}
+.eyebrow{font:600 .78rem var(--m);letter-spacing:.08em;color:var(--muted)}
+.lede{color:var(--muted);max-width:64ch} .small{font-size:.86rem;color:var(--muted)}
+code{font-family:var(--m);font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.ok{background:var(--ok-soft);border-radius:8px;padding:12px 16px}
+.warn{background:var(--warn-soft);border-radius:8px;padding:12px 16px}
+.note{background:var(--duck-soft);border:1px solid var(--duck);border-radius:8px;padding:12px 16px}
+ul,ol{margin:4px 0 0;padding-left:1.3em}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:.92rem}
+th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted);background:var(--bg)} tr:last-child td{border-bottom:0}
+td.n{font-family:var(--m);white-space:nowrap}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.tl li{position:relative;padding-left:22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--paper);border:3px solid var(--duck)}
+.tl li.done::before{background:var(--ok);border-color:var(--ok)}
+.tl ul{list-style:disc;padding-left:1.3em}.tl ul li{padding-left:0}.tl ul li::before{display:none}
+.tl .d{font:600 .85rem var(--m);color:var(--muted)}
+.tl h3{margin:2px 0 4px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tag{display:inline-block;white-space:nowrap;font:600 .72rem var(--m);padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.must{background:var(--duck-soft);border-color:var(--duck);color:var(--duck-ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">OPEN DUCK MINI V2 · 작업일지 · 마지막 갱신 2026-12-07</span>
+  <h1>🦆 오픈미니덕 v2 작업일지</h1>
+  <p class="lede">무엇을 언제 했고, 무엇을 알게 됐고, 다음에 무엇을 사야 하는지 한 곳에 모읍니다. 자세한 숫자는 각 날짜의 링크(보고서 · 원본 데이터)에 있습니다.</p>
+  <div class="ok"><b>지금 위치: 1단계(서보 2개 책상 시험) 완료 ✅ → 2단계(다리 하나) 구매 준비</b></div>
+</header>
+
+<section>
+  <h2>📅 기록</h2>
+  <ul class="tl">
+    <li class="done"><span class="d">2026-11-04 ~ 11-06</span><h3>계획 세우기</h3>
+      <p>원본 문서 번역, 국내 부품 가격 조사, 비용 계획 3안. 원본 이슈 #48(C001 서보가 시뮬레이션보다 느리다는 보고)이 가장 큰 위험이라는 것을 확인.</p>
+      <p class="small"><a href="국내-제작-계획.md">국내 제작 계획</a> · <a href="번역/README.md">번역 문서</a></p></li>
+    <li class="done"><span class="d">2026-11-22 ~ 11-24</span><h3>"한 번에 다 사지 않는다" 단계 구매 계획</h3>
+      <p>서보 2개 → 5개 → 14개로 나눠, 단계마다 시험을 통과해야 다음 돈을 쓰는 방식. 1단계 서보를 알리 Feetech 공식 스토어 C001로 결정.</p>
+      <p class="small"><a href="단계-구매-가이드.html">구매 순서</a> · <a href="단계-구매-조립-가이드.md">단계 구매 · 조립 가이드</a> · <a href="서보-2개-연결도.html">서보 2개 연결도</a></p></li>
+    <li class="done"><span class="d">2026-11 말</span><h3>1단계 주문 (알리)</h3>
+      <p>Feetech STS3215 <b>옵션 ST-3215-C001 × 2</b> (₩52,055) + Waveshare Bus Servo Adapter (A) (₩9,460) = 약 ₩61,500.</p></li>
+    <li class="done"><span class="d">2026-12-05</span><h3>부품 도착 — 그런데 하나는 C044</h3>
+      <p>상자 코드 확인: ST-3215-<b>C001</b> 1개 + ST-3215-<b>C044</b> 1개. 몸통 글씨도 "7.4V 1:345"와 "7.4V 1:191". 주문은 C001 2개였으므로 <b>하나가 다르게 옴</b>. 보드는 Waveshare Bus Servo Adapter (A) V1.1.</p>
+      <p class="small"><a href="1단계-시작-가이드.html">1단계 시작 가이드</a></p></li>
+    <li class="done"><span class="d">2026-12-06</span><h3>연결 공부 · 전원 만들기</h3>
+      <p>보드 포트는 아무 데나 꽂아도 됨(버스), 처음엔 서보 하나씩. 오또에 쓰던 AA 4개 홀더 선이 끊어져서, 스위치 앞에서 자르고 피복을 벗겨 보드 나사 단자(DC+ 위 · DC− 아래)에 물림. 납땜 없이 해결.</p>
+      <p class="small"><a href="받은-부품-연결-그림.html">연결 그림</a> · <a href="건전지-연결-그림.html">건전지 연결</a> · <a href="나사단자-상세-그림.html">나사 단자 상세</a></p></li>
+    <li class="done"><span class="d">2026-12-07</span><h3>첫 측정 — 1단계 완료</h3>
+      <ul>
+        <li>처음 USB-C 케이블은 <b>충전 전용</b>이라 PC가 보드를 못 찾음 → 데이터 케이블로 바꾸니 COM24</li>
+        <li>C001: 펌웨어 3.10, 레지스터 85 공장값 <b>50</b>. 최고 속도 4.19 rad/s, 최고 속도까지 <b>500ms</b> → 85=0으로 바꾸니 4.28 rad/s, <b>121ms</b></li>
+        <li>C044: 85 공장값 250, 7.03 → 7.10 rad/s (바꿔도 차이 없음)</li>
+        <li>번호: C001 = 22, C044 = 23. 둘 다 꽂고 [22, 23] 응답, 함께 움직이기 성공</li>
+        <li>발견: C001 최대 전압 설정(14번) = <b>8.0V</b> (C044는 12.0V)</li>
+      </ul>
+      <p class="small"><a href="1단계-측정-보고서.html">📊 1단계 측정 보고서 (레지스터 설명 · 그래프 · 원본 데이터)</a> · <a href="이슈48-보고-초안.md">이슈 #48 보고 초안</a> · <a href="2단계-준비.html">2단계 준비</a></p></li>
+    <li><span class="d">다음</span><h3>2단계: 왼쪽 다리 하나 (서보 5개)</h3>
+      <p>아래 구매 목록 → 7.4V 재측정 → 서보 4개 설정 → 다리 출력 · 조립 → 받침대에서 기본 자세.</p></li>
+  </ul>
+</section>
+
+<section id="q">
+  <h2>❓ 산 것이 BOM 부품이 맞나? 과전압 문제는 왜 나오나?</h2>
+  <div class="grid">
+    <div class="card"><h3>C001 = BOM 부품 ✅</h3>
+      <p>원본 부품표(BOM)의 서보는 <b>STS3215 7.4V 1:345 = C001</b>입니다. 정책 학습에 쓴 서보 모델(BAM)도 이 서보 기준입니다. 받은 C001은 맞게 산 것이고, 측정해 보니 정상이었습니다.</p></div>
+    <div class="card"><h3>C044 = BOM 부품 아님 ⚠️</h3>
+      <p>1:191 기어의 빠른 변형입니다. 주문은 C001 2개였는데 하나가 C044로 왔습니다. <b>알리 주문 내역의 옵션을 확인</b>해서, 정말 C001로 주문했다면 판매자에게 교환 · 부분 환불을 요청할 수 있습니다(사진: 상자 코드 · 몸통 글씨).</p></div>
+  </div>
+  <div class="note">
+    <b>과전압 이야기는 "잘못 사서"가 아니라, BOM의 서보와 BOM의 배터리 조합에서 생기는 질문입니다.</b>
+    <ol>
+      <li>BOM 배터리는 리튬 배터리 2개를 이은 것(2S)입니다. 이름은 "7.4V"지만 <b>완전히 충전하면 8.4V</b>, 쓰다 보면 7.4V → 6.x V로 내려갑니다.</li>
+      <li>서보 안에는 "몇 V가 넘으면 위험하니 멈춰라"라는 기준이 적힌 칸(14번 레지스터)이 있습니다. 오늘 읽어 보니 <b>C001은 80 = 8.0V</b>였습니다.</li>
+      <li>8.4V &gt; 8.0V이므로, <b>막 충전한 배터리</b>로 켜면 서보가 "과전압"으로 판단해 오류를 내거나 힘을 뺄 <b>수도</b> 있습니다. 몇 분 써서 8.0V 아래로 내려가면 괜찮아질 것으로 예상합니다.</li>
+      <li>원본 저장소에도 같은 질문(이슈 #51 "8.4V 괜찮나?")이 있었는데 <b>답 없이 닫혔습니다.</b> 잘 걷는 사람들이 있으니 실제로는 문제가 없거나(부하가 걸리면 전압이 내려감), 사람들이 모르고 지나갔을 수 있습니다.</li>
+    </ol>
+    <p><b>지금 할 일은 없습니다.</b> 배터리는 5단계(마지막)이고, 그 전까지는 벤치 전원 7.4V를 씁니다. 2단계에서 벤치 전원으로 7.8 → 8.0 → 8.2V를 올려 보며 서보가 실제로 멈추는지 확인해 두면, 이 질문에 처음으로 숫자로 답할 수 있습니다(→ 또 하나의 오픈소스 기여).</p>
+  </div>
+  <div class="fig" style="background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto">
+    <svg viewBox="0 0 860 210" style="display:block;width:100%;min-width:620px;height:auto" role="img" aria-label="배터리 전압과 서보 기준">
+      <text x="10" y="20" style="font:12.5px var(--f);fill:#5d6869">전압 (V)</text>
+      <line x1="60" y1="170" x2="840" y2="170" stroke="#999"/>
+      <!-- scale 6.0..8.6 -> x 60..840 : 300px/V -->
+      <g style="font:12px var(--f);fill:#5d6869">
+        <text x="56" y="190">6.0</text><text x="206" y="190">6.5</text><text x="356" y="190">7.0</text><text x="476" y="190">7.4</text><text x="656" y="190">8.0</text><text x="776" y="190">8.4</text>
+      </g>
+      <rect x="60" y="120" width="720" height="34" rx="6" fill="#2a6fdb" opacity=".18"/>
+      <text x="70" y="142" style="font:13px var(--f);fill:#1d2324">2S 배터리가 쓰이는 범위 (방전 ~6V ↔ 완충 8.4V)</text>
+      <line x1="480" y1="40" x2="480" y2="170" stroke="#2f7d4f" stroke-width="3"/><text x="486" y="56" style="font:700 13px var(--f);fill:#2f7d4f">7.4V 서보 표기 · 정책 기준</text>
+      <line x1="660" y1="70" x2="660" y2="170" stroke="#d23b2f" stroke-width="3"/><text x="654" y="86" text-anchor="end" style="font:700 13px var(--f);fill:#d23b2f">C001 과전압 기준 8.0V</text>
+      <rect x="660" y="120" width="120" height="34" fill="#d23b2f" opacity=".35"/>
+      <text x="664" y="112" style="font:12px var(--f);fill:#d23b2f">막 충전했을 때만 이 구간</text>
+      <line x1="62" y1="40" x2="62" y2="170" stroke="#e3a008" stroke-width="3"/><text x="68" y="36" style="font:700 13px var(--f);fill:#a87500">오늘 측정 6.0V(AA)</text>
+    </svg>
+  </div>
+</section>
+
+<section id="buy">
+  <h2>🛒 다음 구매 목록 (2단계)</h2>
+  <p class="small">가격은 조사 시점에 판매 페이지에 표시된 값이고 견적이 아닙니다. 새로 확인하지 못한 가격은 "확인 필요"로 적었습니다.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>순서</th><th>품목</th><th>수량</th><th>참고 가격</th><th>꼭 확인할 것</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag must">지금</span></td><td><b>Feetech STS3215 C001</b> (7.4V 1:345)</td><td class="n">5<br><span class="small">(4 + 예비 1)</span></td><td>1단계 때 알리 공식 스토어 2개 ₩52,055 (개당 약 ₩26,000)</td><td>옵션 <b>ST-3215-C001</b> 선택 화면을 캡처. 받으면 상자 코드 · 몸통 "1:345" 확인. 왼다리 20 · 21 · 23 · 24번</td></tr>
+      <tr><td><span class="tag must">지금</span></td><td><b>가변 벤치 전원</b> (밀폐형, 0~30V · 5A 이상, 전압 · 전류 표시, 전류 제한)</td><td class="n">1</td><td>확인 필요</td><td>노출형 SMPS 금지. 7.4V 실측 · 과전압 시험 · 서보 5개 · 3~4단계까지 계속 씀</td></tr>
+      <tr><td><span class="tag must">지금</span></td><td>전원 → 보드 연결선 (바나나 플러그 → 악어 클립 또는 맨선)</td><td class="n">1쌍</td><td>확인 필요</td><td>보드 나사 단자에 물릴 수 있게 한쪽은 맨선/핀</td></tr>
+      <tr><td><span class="tag">출력 뒤</span></td><td>M3 열 인서트 · M3×6 나사 등</td><td class="n">다리 하나 분량</td><td>확인 필요</td><td>개수는 CAD에서 세기(원본 문서도 TODO)</td></tr>
+      <tr><td><span class="tag">출력 뒤</span></td><td>발 스위치 SS-10형</td><td class="n">2</td><td>개당 1,300원 (11/4 표시)</td><td>발 출력물 치수와 대조</td></tr>
+      <tr><td><span class="tag">3단계 전</span></td><td>Raspberry Pi Zero 2 W + microSD + OTG</td><td class="n">1</td><td>디바이스마트 27,720원 (11/4 표시, 입고 예정이었음)</td><td>Zero W · Pico 아님</td></tr>
+      <tr><td><span class="tag">3단계 전</span></td><td>Loctite 243 (파랑)</td><td class="n">1</td><td>확인 필요</td><td>금속-금속 나사에만</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">이미 있는 것(다시 안 삼): 버스 서보 보드, USB 데이터 케이블, 드라이버, C001 1개(22번), C044 1개. 3D 출력은 구매가 아니라 맡길 곳(지원 사업 · 유료 · 직접)을 정해야 합니다 — <a href="2단계-준비.html">2단계 준비</a>의 출력 목록 참고.</p>
+</section>
+
+<section>
+  <h2>📁 모든 자료</h2>
+  <ul>
+    <li><a href="1단계-측정-보고서.html">1단계 측정 보고서</a> — 레지스터 · 패킷 설명, 결과 그래프, 원본 레지스터 표</li>
+    <li><a href="2단계-준비.html">2단계 준비</a> — 서보 번호, 출력 목록, 작업 순서</li>
+    <li><a href="이슈48-보고-초안.md">이슈 #48 보고 초안</a> — 영어 + 한국어 (아직 안 올림)</li>
+    <li><a href="1단계-시작-가이드.html">1단계 시작 가이드</a> · <a href="받은-부품-연결-그림.html">연결 그림</a> · <a href="나사단자-상세-그림.html">나사 단자</a></li>
+    <li>원본 데이터: <code>시험결과/</code> 폴더 (JSON · CSV) · 측정 프로그램 <code>tools/duck/sts_bench.py</code></li>
+    <li><a href="../../duck-learn/index.html">오리 학교 (강의 18개)</a></li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>
