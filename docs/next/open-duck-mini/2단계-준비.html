@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈미니덕 v2 · 2단계 준비 (다리 하나, 서보 5개)</title>
+<style>
+:root{--bg:#f5f6f3;--paper:#fff;--ink:#1d2324;--muted:#5d6869;--line:#d9ddd8;--duck:#e3a008;--duck-soft:#fff4d6;--duck-ink:#7a5400;--ok-soft:#e3f2e8;--warn-soft:#fbe9dd;
+ --f:"IBM Plex Sans KR",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;--m:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.75 var(--f);padding:28px 16px 64px}
+.wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
+h1,h2,h3{margin:0;line-height:1.3} h1{font-size:1.8rem} h2{font-size:1.3rem}
+p{margin:0} a{color:var(--duck-ink)}
+section{display:flex;flex-direction:column;gap:12px}
+.eyebrow{font:600 .78rem var(--m);letter-spacing:.08em;color:var(--muted)}
+.lede{color:var(--muted);max-width:66ch} .small{font-size:.86rem;color:var(--muted)}
+code{font-family:var(--m);font-size:.88em;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;min-width:580px;font-size:.92rem}
+th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--muted);background:var(--bg)} tr:last-child td{border-bottom:0}
+td.n{font-family:var(--m);white-space:nowrap}
+.ok{background:var(--ok-soft);border-radius:8px;padding:12px 16px}
+.warn{background:var(--warn-soft);border-radius:8px;padding:12px 16px}
+.note{background:var(--duck-soft);border:1px solid var(--duck);border-radius:8px;padding:12px 16px}
+ul,ol{margin:4px 0 0;padding-left:1.3em}
+.fig{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.t{fill:#1d2324;font:13.5px var(--f)} .tb{fill:#1d2324;font:700 14.5px var(--f)} .tm{fill:#5d6869;font:12.5px var(--f)} .tw{fill:#fff;font:13px var(--f)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:10px">
+  <span class="eyebrow">OPEN DUCK MINI V2 · 2단계 준비 · 2026-12-07</span>
+  <h1>2단계: 왼쪽 다리 하나 만들기 (서보 5개)</h1>
+  <p class="lede">1단계에서 서보 하나가 제대로 움직이는 것을 확인했습니다. 2단계는 <b>다리 하나를 실제로 조립해 받침대에 매달고</b>, 오리의 기본 자세까지 움직여 보는 단계입니다. 걷기는 아직 하지 않습니다.</p>
+  <p class="small">근거: <a href="단계-구매-조립-가이드.md">단계 구매 · 조립 가이드</a>(11/22) 4장, 번역한 원본 문서(<a href="번역/Open_Duck_Mini/docs/print_guide.md">출력 안내</a> · <a href="번역/Open_Duck_Mini/docs/assembly_guide.md">조립 안내</a> · <a href="번역/Open_Duck_Mini/docs/configure_motors.md">모터 설정</a>), <a href="1단계-측정-보고서.html">1단계 측정 보고서</a>. 가격은 이 페이지에 새로 조사해 넣지 않았습니다.</p>
+</header>
+
+<section>
+  <h2>1. 관문 1 판정</h2>
+  <div class="ok"><b>조건부 통과 ✅</b> — C001이 6V 사양 속도의 97%(4.28 rad/s), 85=0으로 가속 문제 해결. 7.4V 환산 약 5.3 rad/s(정책 가정 5.24).<br>
+  <b>조건</b>: 7.4V 실측이 아직 없음. 2단계 전원(아래 ③)을 받으면 <b>가장 먼저 7.4V로 C001을 다시 재서</b> 4.7 rad/s 이상인지 확인합니다.</div>
+</section>
+
+<section>
+  <h2>2. 다리 하나 = 서보 5개, 번호는 정해져 있다</h2>
+  <div class="fig"><svg viewBox="0 0 900 330" role="img" aria-label="왼쪽 다리 서보 번호">
+    <text class="tb" x="20" y="24">왼쪽 다리 (원본 번호표 그대로)</text>
+    <rect x="300" y="40" width="300" height="34" rx="6" fill="#ddd"/><text class="t" x="410" y="62">몸통</text>
+    <g>
+      <rect x="380" y="84" width="140" height="36" rx="6" fill="#151515"/><text class="tw" x="392" y="107">20 엉덩이 돌리기</text>
+      <rect x="380" y="128" width="140" height="36" rx="6" fill="#151515"/><text class="tw" x="392" y="151">21 엉덩이 옆으로</text>
+      <rect x="380" y="172" width="140" height="36" rx="6" fill="#2f7d4f"/><text class="tw" x="392" y="195">22 엉덩이 앞뒤 ✅</text>
+      <rect x="380" y="216" width="140" height="36" rx="6" fill="#151515"/><text class="tw" x="392" y="239">23 무릎</text>
+      <rect x="380" y="260" width="140" height="36" rx="6" fill="#151515"/><text class="tw" x="392" y="283">24 발목</text>
+      <rect x="360" y="300" width="180" height="20" rx="4" fill="#e3a008"/><text class="t" x="420" y="315">발</text>
+    </g>
+    <text class="tm" x="560" y="195">← 오늘 만든 C001 (이미 22번!)</text>
+    <text class="tm" x="560" y="239">← 오늘 C044에 23번을 줬지만,</text>
+    <text class="tm" x="560" y="257">   C044는 다리에 안 씀 → 99번으로 옮김</text>
+    <text class="tm" x="20" y="120">필요한 C001: 20 · 21 · 23 · 24</text>
+    <text class="tm" x="20" y="140">= <tspan font-weight="700">4개 더</tspan> (+ 예비 1 권장)</text>
+    <text class="tm" x="20" y="180">원래 계획은 "C001 2개 + 3개"였지만</text>
+    <text class="tm" x="20" y="198">1개가 C044로 와서 4개가 필요</text>
+  </svg></div>
+</section>
+
+<section>
+  <h2>3. 살 것</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>#</th><th>품목</th><th>수량</th><th>왜</th><th>주의</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td><b>STS3215 C001</b> (7.4V 1:345)</td><td class="n">4 (+예비 1)</td><td>20 · 21 · 23 · 24번</td><td>옵션 코드 <b>ST-3215-C001</b> 꼭 확인. 이번처럼 C044가 섞이지 않게 상품 옵션 캡처해 두기</td></tr>
+      <tr><td>②</td><td>서보 케이블</td><td class="n">서보에 1개씩 포함</td><td>다리 안에서 줄줄이 연결</td><td>길이가 모자라면 추가</td></tr>
+      <tr><td>③</td><td><b>가변 벤치 전원</b> (밀폐형, 0~30V · 5A급, 전류 제한 · 표시)</td><td class="n">1</td><td>7.4V 실측 + 서보 5개 동시 + 3~4단계까지 계속 사용</td><td>220V 단자가 드러난 SMPS는 사지 않기. 출력에 바나나 → 나사 단자 선 필요</td></tr>
+      <tr><td>④</td><td>Raspberry Pi Zero 2 W + microSD + OTG</td><td class="n">1</td><td>오리의 두뇌(정책 실행). 2단계에서는 설치 · 추론 시간만</td><td>Zero W · Pico로 대체 금지. 급하지 않으면 3단계 직전에 사도 됨</td></tr>
+      <tr><td>⑤</td><td>발 스위치 (SS-10형 마이크로 스위치)</td><td class="n">2</td><td>발이 땅에 닿았는지</td><td>발 출력물 치수와 대조</td></tr>
+      <tr><td>⑥</td><td>M3 열 인서트 · M3×6 나사 등</td><td class="n">다리 하나 분량</td><td>출력물 조립</td><td>원본 문서도 개수 "TODO". Onshape CAD에서 세어야 함</td></tr>
+      <tr><td>⑦</td><td>Loctite 243 (파랑)</td><td class="n">1</td><td>금속-금속 나사 풀림 방지</td><td>플라스틱 나사엔 쓰지 않기</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">이미 있는 것: 버스 서보 보드(Waveshare A), C001 1개(22번), C044 1개, USB 데이터 케이블, 드라이버 세트. AA 건전지는 서보 1~2개 무부하 시험까지만 쓰고, 다리(부하 + 5개)는 ③ 전원으로 합니다.</p>
+</section>
+
+<section>
+  <h2>4. 3D 출력: 왼쪽 다리 분량</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>파일 (원본 print/ 폴더)</th><th>다리 하나</th><th>재료</th><th>어디</th></tr></thead>
+    <tbody>
+      <tr><td class="n">foot_top.stl</td><td class="n">1</td><td>PLA 15%</td><td>발</td></tr>
+      <tr><td class="n">foot_side.stl</td><td class="n">1</td><td>PLA 15%</td><td>발</td></tr>
+      <tr><td class="n">foot_bottom_pla.stl</td><td class="n">1</td><td>PLA 15%</td><td>발바닥 위층</td></tr>
+      <tr><td class="n">foot_bottom_tpu.stl</td><td class="n">1</td><td><b>TPU 40%</b></td><td>발바닥 (말랑)</td></tr>
+      <tr><td class="n">knee_to_ankle_left_sheet.stl</td><td class="n">2 *</td><td>PLA 15%</td><td>정강이 · 허벅지 판</td></tr>
+      <tr><td class="n">knee_to_ankle_right_sheet.stl</td><td class="n">2 *</td><td>PLA 15%</td><td>정강이 · 허벅지 판</td></tr>
+      <tr><td class="n">leg_spacer.stl</td><td class="n">2</td><td>PLA 15%</td><td>판 사이 간격</td></tr>
+      <tr><td class="n">left_roll_to_pitch.stl</td><td class="n">1</td><td>PLA 15%</td><td>엉덩이 (왼쪽 전용)</td></tr>
+      <tr><td class="n">roll_motor_bottom.stl</td><td class="n">1</td><td>PLA 15%</td><td>엉덩이</td></tr>
+      <tr><td class="n">roll_motor_top.stl</td><td class="n">1</td><td>PLA 15%</td><td>엉덩이 (20번 서보에 붙음)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">* 원본 목록은 두 다리 합쳐 left_sheet ×4, right_sheet ×4입니다. 다리마다 정강이 · 허벅지에 한 쌍씩 쓰는 것으로 보고 2개씩 나눴습니다(<b>추정</b>). 출력 전에 Onshape CAD에서 확인합니다. 받침대는 원본 <code>print/mods/v2_Jaimes_Mods</code>의 Stand를 참고하거나, 엉덩이 서보(20번)를 임시 판에 고정합니다.</p>
+  <div class="note"><b>먼저 발 체결부만 시험 출력</b>: 서보가 출력물 구멍에 잘 맞는지(공차) 확인한 뒤 나머지를 뽑습니다. 프린터는 에어 밴드와 같이 쓰니 일정을 맞춥니다.</div>
+</section>
+
+<section>
+  <h2>5. 2단계 작업 순서</h2>
+  <ol>
+    <li><b>7.4V 재측정</b>: 벤치 전원 7.4V · 전류 제한 2A → C001(22번) <code>speed</code> → 관문 1 확정</li>
+    <li><b>C044를 99번으로</b>: <code>setid --id 23 --new 99</code> (다리 번호와 안 겹치게)</li>
+    <li><b>새 C001 4개</b>: 하나씩 꽂아 <code>info</code> · <code>backup</code> → <b>85번 = 0</b> → 번호 20 · 21 · 23 · 24 (오늘과 똑같은 순서)</li>
+    <li><b>영점 맞추고 혼 끼우기</b>: 조립 <b>전에</b> 서보를 2048(가운데)로 보낸 상태에서 혼을 끼움 (원본 조립 안내 순서)</li>
+    <li><b>다리 조립</b>: 발 → 정강이 → 허벅지 → 엉덩이 (조립 안내 그대로). 22번(엉덩이 앞뒤)은 방향 주의</li>
+    <li><b>받침대에 매달고</b> 5개 동시 <code>scan</code> → [20, 21, 22, 23, 24]</li>
+    <li><b>기본 자세까지 천천히</b>: hip_pitch −0.63, knee 1.368, ankle −0.784 rad → 5분 굽혔다 펴기, 온도 · 전류 기록</li>
+    <li>(파이가 있으면) ONNX 추론 1회 시간 측정: 20ms 안이어야 1초에 50번</li>
+  </ol>
+  <p class="small">3 · 6 · 7번의 "여러 서보 한꺼번에 움직이기"는 <code>sts_bench.py COM24 move --ids 20,21,22,23,24 --deg 180</code>으로 할 수 있게 추가해 두었습니다(오늘 두 서보를 같이 움직인 방식). 기본 자세 각도로 천천히 보내는 기능은 2단계에서 더 붙입니다.</p>
+</section>
+
+<section>
+  <h2>6. 관문 2 (3단계로 넘어가는 기준)</h2>
+  <ul>
+    <li>걸림 · 뒤틀림 · 과열(60℃ 이상) 없음, 출력물 깨짐 없음</li>
+    <li>기본 자세에서 다리 하나 전류 기록 → "× 2 + 머리"로 14개 전원 크기 결정</li>
+    <li>(파이) 추론 시간 20ms 안</li>
+  </ul>
+  <div class="warn"><b>배터리 단계 전에 꼭 확인할 것</b>: C001의 최대 전압 설정(14번)이 <b>8.0V</b>였습니다. 원본은 2S 배터리(완충 8.4V)를 쓰므로 과전압 보호가 걸릴 수 있습니다(이슈 #51). 벤치 전원으로 7.8 → 8.0 → 8.2V를 천천히 올려 보며 서보가 멈추는 전압을 2단계에서 미리 재 두면 좋습니다.</div>
+</section>
+
+<section>
+  <h2>7. 정해야 할 것</h2>
+  <ul>
+    <li>벤치 전원을 지금 살지 (7.4V 실측과 2단계 모두 필요)</li>
+    <li>C001 4개를 어디서 살지 (1단계와 같은 알리 Feetech 공식 판매처면 같은 펌웨어일 가능성이 큼)</li>
+    <li>3D 출력: 가천메이커스 지원 · 유료 · 직접 중 어디로</li>
+    <li>DR4R 시즌 9(12/19 시작)는 MicroDuck을 씁니다. 오리 v2와 부품(STS3215 · 보드)이 겹치는지 첫 모임에서 확인</li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>

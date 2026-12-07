@@ -10,6 +10,7 @@ Runtime 설치 없이 pyserial만으로 ID 설정 · 레지스터 백업 · 속�
   python tools\\duck\\sts_bench.py COM5 setid --id 1 --new 22  # ID 바꾸기 (서보 하나만 꽂고)
   python tools\\duck\\sts_bench.py COM5 speed --id 22          # 무부하 최고 속도 · 지연 측정
   python tools\\duck\\sts_bench.py COM5 set85 --id 22 --value 0  # 레지스터 85(최대 가속도) 바꾸기
+  python tools\\duck\\sts_bench.py COM5 move --ids 22,23 --deg 180   # 여러 서보를 같은 각도로 (0~360°, 180=가운데)
   python tools\\duck\\sts_bench.py selftest                    # 하드웨어 없이 패킷 계산 확인
 
 결과(JSON · CSV)는 docs/next/open-duck-mini/시험결과/ 에 쌓인다.
@@ -283,6 +284,30 @@ def cmd_speed(a):
     save(tag + ".csv", "\n".join(rows) + "\n")
 
 
+def cmd_move(a):
+    """여러 서보를 같은 목표 각도로 보내고, --hold초 뒤 도착 위치를 보여 준 다음 힘을 뺀다."""
+    ids = [int(x) for x in a.ids.split(",")]
+    goal = max(0, min(4095, round(a.deg / 360 * STEPS)))
+    bus = Bus(a.port, a.baud)
+    try:
+        for i in ids:
+            bus.set(i, "accel", 0)
+            bus.set(i, "torque_enable", 1)
+        for i in ids:
+            bus.write(i, 42, [goal & 0xFF, goal >> 8, 0, 0, 0, 0])
+        time.sleep(a.hold)
+        for i in ids:
+            p = signed15(bus.get(i, "pos"))
+            print(f"ID {i}: 목표 {a.deg}° → 현재 {p * 360 / STEPS:.1f}° · {bus.get(i, 'volt') / 10}V · {bus.get(i, 'temp')}℃")
+    finally:
+        for i in ids:
+            try:
+                bus.set(i, "torque_enable", 0)
+            except IOError:
+                pass
+        bus.close()
+
+
 def cmd_selftest(_):
     assert packet(1, 1) == bytes.fromhex("ffff010201fb"), packet(1, 1).hex()          # PING ID1
     assert packet(1, 2, bytes([56, 2])) == bytes.fromhex("ffff0104023802be")          # 위치 읽기
@@ -301,7 +326,7 @@ def main():
         pass
     ap =argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("port", help="COM 포트 (예: COM5) 또는 ports / selftest")
-    ap.add_argument("cmd", nargs="?", choices=["scan", "info", "backup", "setid", "set85", "speed"])
+    ap.add_argument("cmd", nargs="?", choices=["scan", "info", "backup", "setid", "set85", "speed", "move"])
     ap.add_argument("--baud", type=int, default=1000000)
     ap.add_argument("--id", type=int, default=1)
     ap.add_argument("--new", type=int, help="setid: 새 ID")
@@ -310,6 +335,9 @@ def main():
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--dur", type=float, default=2.0, help="speed: 한 번 움직일 때 기록 시간(초)")
     ap.add_argument("--label", default="", help="결과 파일 이름표 (예: C001-7.4V)")
+    ap.add_argument("--ids", default="22", help="move: 서보 번호들 (예: 20,21,22)")
+    ap.add_argument("--deg", type=float, default=180, help="move: 목표 각도 0~360 (180 = 가운데)")
+    ap.add_argument("--hold", type=float, default=1.5, help="move: 힘을 주고 있을 시간(초)")
     ap.add_argument("--save", action="store_true", help="info: JSON으로 저장")
     a = ap.parse_args()
     if a.port in ("ports", "selftest"):
@@ -319,7 +347,7 @@ def main():
     if a.cmd == "setid" and a.new is None or a.cmd == "set85" and a.value is None:
         ap.error("setid는 --new, set85는 --value 가 필요합니다")
     {"scan": cmd_scan, "info": cmd_info, "backup": cmd_backup, "setid": cmd_setid,
-     "set85": cmd_set85, "speed": cmd_speed}[a.cmd](a)
+     "set85": cmd_set85, "speed": cmd_speed, "move": cmd_move}[a.cmd](a)
 
 
 if __name__ == "__main__":
