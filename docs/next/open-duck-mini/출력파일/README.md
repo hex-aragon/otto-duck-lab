@@ -64,3 +64,27 @@
 - 크몽 사이오드(https://kmong.com/gig/718388) 표시가: PLA 1g 60원, TPU 1g 100원 → 약 9,000~12,000원 + 기본금 · 택배비
 - 대행 업체마다 최소 주문(2만 원 안팎) · 기본료가 달라 **1~3만 원 예상, 견적 전까지 확정 아님**
 - 전신(BOM 기준 PLA 약 500g)은 같은 단가로 약 3~5만 원 예상
+
+## 출력 대행 의뢰 문구 (복사해서 보내기)
+
+```
+안녕하세요. 로봇 다리 부품 3D 출력 견적 부탁드립니다. STL 10개 첨부합니다.
+
+[PLA] 채움 15%, 레이어 0.2mm, 벽 3줄, 색상 무관, 서포트는 필요한 곳만
+- foot_top 1개 / foot_side 1개 / foot_bottom_pla 1개
+- knee_to_ankle_left_sheet 2개 / knee_to_ankle_right_sheet 2개
+- leg_spacer 2개 / left_roll_to_pitch 1개
+- roll_motor_bottom 1개 / roll_motor_top 1개
+  → PLA 총 13개
+
+[TPU] foot_bottom_tpu 1개, 채움 40% (TPU 95A 정도)
+
+요청사항
+1. 크기 100% 그대로 (서보모터와 M3 인서트가 끼워지는 부품이라 축소·확대 금지)
+2. 서포트 자국은 정리해 주시면 좋겠습니다
+3. TPU가 안 되면 PLA만이라도 견적 부탁드립니다
+4. 총 금액(택배비 포함)과 완료 예상일 알려주세요
+```
+
+- 보낼 파일: 이 폴더의 `왼쪽다리/` STL 10개 (zip으로 묶어 첨부)
+- 받으면: `roll_motor_bottom`에 C001 서보부터 끼워 맞는지 확인
