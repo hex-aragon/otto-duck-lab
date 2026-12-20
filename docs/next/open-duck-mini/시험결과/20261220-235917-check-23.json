@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "id": 23,
+      "ok": true,
+      "joint": "왼 knee",
+      "volt_V": 5.8,
+      "temp_C": 25,
+      "pos_deg": 179.8,
+      "r85": 0,
+      "mode": 0
+    }
+  ],
+  "problems": [
+    "ID 23 전압 5.8V (6.0~8.0V 밖)"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "rows": [
+    {
+      "id": 21,
+      "ok": true,
+      "joint": "왼 hip_roll",
+      "volt_V": 5.8,
+      "temp_C": 28,
+      "pos_deg": 180.3,
+      "r85": 0,
+      "mode": 0
+    }
+  ],
+  "problems": [
+    "ID 21 전압 5.8V (6.0~8.0V 밖)"
+  ]
+}
