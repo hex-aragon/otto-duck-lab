@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인서트 넣기 그림 설명</title>
+<style>
+:root{--bg:#0b1433;--ink:#eef1ff;--mut:#aab3d9;--card:#131f4a;--line:#24336e;--a:#f7e463;--b:#4fc1c6;--c:#e8452c;--g:#5ad17a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+a{color:var(--b)}.w{max-width:960px;margin:0 auto;padding:0 18px}
+h1{font-size:clamp(28px,6vw,42px);margin:18px 0 6px;line-height:1.15}h2{font-size:24px;margin:34px 0 10px}
+.lead{color:var(--mut);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+svg{width:100%;height:auto;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.step b{display:block;font-size:19px;color:var(--a);margin-top:6px}.step p{margin:4px 0;color:#d5daf5;font-size:15px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px}
+.opt{border-radius:16px;padding:14px;border:2px solid var(--line);background:var(--card)}
+.opt.best{border-color:var(--g)}.opt h3{margin:0 0 4px;font-size:20px}.opt .tag{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;margin-bottom:6px}
+.opt ul{margin:6px 0;padding-left:20px}
+.warn{border-color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}th{color:var(--a)}
+</style>
+</head>
+<body><div class="w">
+<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="assembly.html#step1">3D 조립 설명서 1단계</a></p>
+<h1>인서트 넣기, 그림으로</h1>
+<p class="lead">결론부터: <b>인서트는 열로 녹여 넣는 부품이라 불이나 열이 꼭 필요해요.</b> 불이 싫으면 전기 인두(1만 원대)를 쓰면 되고, 열을 아예 안 쓰려면 접착제 방법(아래 C)이 있어요.</p>
+
+<h2>1. 인서트가 뭐고, 왜 열이 필요해요?</h2>
+<div class="card">
+<svg viewBox="0 0 900 300" role="img" aria-label="인서트 모양, 구멍보다 조금 굵어서 열로 플라스틱을 녹여야 들어감">
+<g transform="translate(40,40)">
+ <text x="80" y="0" fill="#f7e463" font-size="20" font-weight="700" text-anchor="middle">인서트 (황동 너트)</text>
+ <rect x="40" y="20" width="80" height="110" rx="6" fill="#d8b04a"/>
+ <g stroke="#8a6a1a" stroke-width="4">
+  <line x1="40" y1="40" x2="120" y2="55"/><line x1="40" y1="60" x2="120" y2="75"/><line x1="40" y1="80" x2="120" y2="95"/><line x1="40" y1="100" x2="120" y2="115"/></g>
+ <rect x="65" y="20" width="30" height="110" fill="#0b1433" opacity=".85"/>
+ <text x="80" y="160" fill="#aab3d9" font-size="15" text-anchor="middle">겉: 오돌토돌 (톱니)</text>
+ <text x="80" y="182" fill="#aab3d9" font-size="15" text-anchor="middle">속: M3 나사산</text>
+ <text x="80" y="214" fill="#eef1ff" font-size="15" text-anchor="middle">바깥 약 4.5 mm</text>
+</g>
+<g transform="translate(330,40)">
+ <text x="110" y="0" fill="#f7e463" font-size="20" font-weight="700" text-anchor="middle">부품의 주황 구멍</text>
+ <rect x="0" y="20" width="220" height="150" fill="#4a5578"/>
+ <rect x="80" y="20" width="60" height="80" fill="#0b1433"/>
+ <text x="110" y="66" fill="#D85A30" font-size="16" text-anchor="middle" font-weight="700">4.0 mm</text>
+ <text x="110" y="200" fill="#aab3d9" font-size="15" text-anchor="middle">인서트보다 조금 좁다</text>
+ <text x="110" y="222" fill="#aab3d9" font-size="15" text-anchor="middle">→ 그냥은 안 들어감</text>
+</g>
+<g transform="translate(640,40)">
+ <text x="110" y="0" fill="#5ad17a" font-size="20" font-weight="700" text-anchor="middle">데워서 누르면</text>
+ <rect x="0" y="20" width="220" height="150" fill="#4a5578"/>
+ <rect x="72" y="20" width="76" height="86" fill="#e8452c" opacity=".55"/>
+ <rect x="76" y="20" width="68" height="80" rx="4" fill="#d8b04a"/>
+ <rect x="98" y="20" width="24" height="80" fill="#0b1433" opacity=".85"/>
+ <text x="110" y="200" fill="#aab3d9" font-size="15" text-anchor="middle">빨간 곳: 녹은 플라스틱이</text>
+ <text x="110" y="222" fill="#aab3d9" font-size="15" text-anchor="middle">톱니 사이로 들어가 굳음 = 꽉!</text>
+</g>
+</svg>
+<p style="margin:6px 0 0">PLA는 약 60℃부터 물러지고 200℃쯤에서 녹아요. 인서트를 뜨겁게 해서 누르면 둘레만 살짝 녹고, 식으면 톱니를 꽉 물어요. 그래서 <b>나사를 여러 번 풀었다 조여도 안 헐거워져요.</b> 플라스틱에 나사를 바로 박으면 몇 번 만에 헐거워져요.</p>
+</div>
+
+<h2>2. 방법 세 가지 비교</h2>
+<div class="cmp">
+<div class="opt best"><span class="tag" style="background:#5ad17a;color:#0b1433">추천</span><h3>A. 전기 인두</h3><ul><li>불 없음, 콘센트에 꽂기만</li><li>쿠팡 온도조절 인두 약 1만~1.6만 원, 로켓배송 다음 날</li><li>12개를 10분 안에, 가장 깔끔</li></ul></div>
+<div class="opt"><span class="tag" style="background:#f7e463;color:#0b1433">지금 바로</span><h3>B. 라이터 + 나사</h3><ul><li>집에 있는 걸로 됨</li><li>나사가 뜨거워서 펜치 필수</li><li>비뚤어지기 쉬움. 처음엔 남는 부품으로 연습</li></ul></div>
+<div class="opt"><span class="tag" style="background:#4fc1c6;color:#0b1433">열 없이</span><h3>C. 접착제로 붙이기</h3><ul><li>구멍을 살짝 넓히고 에폭시로 고정</li><li>불·열 전혀 없음</li><li>A·B보다 약하고 하루 굳혀야 함</li></ul></div>
+</div>
+
+<h2>3. 방법 A · 전기 인두 (추천)</h2>
+<div class="grid">
+<div class="step"><svg viewBox="0 0 200 160"><rect x="20" y="100" width="160" height="50" fill="#4a5578"/><rect x="80" y="100" width="40" height="22" fill="#0b1433"/><rect x="82" y="78" width="36" height="26" rx="3" fill="#d8b04a"/><text x="100" y="40" fill="#f7e463" font-size="15" text-anchor="middle">구멍 위에 올리기</text></svg><b>① 올리기</b><p>인서트를 구멍 위에 똑바로 세워요. 넓은 쪽이 위.</p></div>
+<div class="step"><svg viewBox="0 0 200 160"><rect x="20" y="100" width="160" height="50" fill="#4a5578"/><rect x="82" y="78" width="36" height="26" rx="3" fill="#d8b04a"/><path d="M100 70 L94 20 L106 20 Z" fill="#c0c0c0"/><rect x="88" y="0" width="24" height="22" fill="#333"/><text x="150" y="50" fill="#e8452c" font-size="15" text-anchor="middle">220℃</text></svg><b>② 인두 끝 대기</b><p>220℃로 맞춘 인두 끝을 인서트 구멍에 살짝 꽂아요.</p></div>
+<div class="step"><svg viewBox="0 0 200 160"><rect x="20" y="100" width="160" height="50" fill="#4a5578"/><rect x="78" y="100" width="44" height="26" fill="#e8452c" opacity=".55"/><rect x="82" y="100" width="36" height="24" rx="3" fill="#d8b04a"/><path d="M100 96 L94 46 L106 46 Z" fill="#c0c0c0"/><rect x="88" y="26" width="24" height="22" fill="#333"/><path d="M150 30 v40 m-8 -10 l8 10 l8 -10" stroke="#f7e463" stroke-width="4" fill="none"/></svg><b>③ 천천히 누르기</b><p>힘주지 말고 무게만 실어요. 3~5초면 스르륵 들어가요.</p></div>
+<div class="step"><svg viewBox="0 0 200 160"><rect x="20" y="100" width="160" height="50" fill="#4a5578"/><rect x="82" y="100" width="36" height="24" rx="3" fill="#d8b04a"/><line x1="20" y1="100" x2="180" y2="100" stroke="#5ad17a" stroke-width="3" stroke-dasharray="6 4"/><text x="100" y="60" fill="#5ad17a" font-size="15" text-anchor="middle">면과 같은 높이 ✓</text></svg><b>④ 멈추고 식히기</b><p>윗면과 같아지면 멈춰요. 10초 식히면 끝.</p></div>
+</div>
+
+<h2>4. 방법 B · 라이터 + 나사 (가이드의 ①~④)</h2>
+<p class="lead">"나사에 2~3바퀴"는 <b>M3 나사에 인서트를 2~3바퀴 돌려 끼워서, 나사를 손잡이처럼 쓴다</b>는 뜻이에요. 인서트가 작아서 손으로 들고 데울 수 없거든요.</p>
+<div class="grid">
+<div class="step"><svg viewBox="0 0 200 170"><rect x="92" y="10" width="16" height="110" fill="#c9c9c9"/><rect x="80" y="0" width="40" height="14" rx="3" fill="#9a9a9a"/><rect x="84" y="110" width="32" height="30" rx="3" fill="#d8b04a"/><path d="M135 125 a12 12 0 1 0 0.1 0" stroke="#f7e463" stroke-width="3" fill="none"/><text x="100" y="165" fill="#aab3d9" font-size="14" text-anchor="middle">나사 끝에 2~3바퀴만</text></svg><b>① 나사에 끼우기</b><p>M3 나사(10 mm 이상)에 인서트를 끝까지 말고 2~3바퀴만 돌려요.</p></div>
+<div class="step"><svg viewBox="0 0 200 170"><rect x="92" y="10" width="16" height="100" fill="#c9c9c9"/><rect x="80" y="0" width="40" height="14" rx="3" fill="#9a9a9a"/><rect x="84" y="100" width="32" height="30" rx="3" fill="#e89a3a"/><path d="M100 168 C80 150 88 140 100 132 C112 140 120 150 100 168 Z" fill="#ff8a3a"/><rect x="30" y="20" width="50" height="12" rx="4" fill="#555"/><text x="55" y="50" fill="#aab3d9" font-size="13" text-anchor="middle">펜치로 잡기</text></svg><b>② 라이터 5~10초</b><p>펜치로 나사 머리를 잡고, 인서트만 불꽃 위에서 5~10초 데워요.</p></div>
+<div class="step"><svg viewBox="0 0 200 170"><rect x="20" y="110" width="160" height="50" fill="#4a5578"/><rect x="92" y="10" width="16" height="104" fill="#c9c9c9"/><rect x="80" y="0" width="40" height="14" rx="3" fill="#9a9a9a"/><rect x="78" y="110" width="44" height="26" fill="#e8452c" opacity=".55"/><rect x="84" y="110" width="32" height="24" rx="3" fill="#e89a3a"/><path d="M150 20 v50 m-8 -10 l8 10 l8 -10" stroke="#f7e463" stroke-width="4" fill="none"/><text x="150" y="95" fill="#f7e463" font-size="13" text-anchor="middle">똑바로</text></svg><b>③ 똑바로 꾹</b><p>바로 구멍에 대고 수직으로 눌러요. 면과 같은 높이가 되면 멈춰요.</p></div>
+<div class="step"><svg viewBox="0 0 200 170"><rect x="20" y="110" width="160" height="50" fill="#4a5578"/><rect x="84" y="110" width="32" height="24" rx="3" fill="#d8b04a"/><rect x="92" y="10" width="16" height="70" fill="#c9c9c9"/><rect x="80" y="0" width="40" height="14" rx="3" fill="#9a9a9a"/><path d="M135 60 a14 14 0 1 1 -0.1 0" stroke="#4fc1c6" stroke-width="3" fill="none"/><text x="100" y="100" fill="#4fc1c6" font-size="13" text-anchor="middle">반대로 돌려 빼기</text></svg><b>④ 식으면 나사 빼기</b><p>30초 기다렸다가 나사만 반대로 돌려 빼요. 인서트는 남아요.</p></div>
+</div>
+<div class="card warn"><b style="color:#ff8a75">조심</b><ul style="margin:6px 0 0"><li>나사와 인서트가 아주 뜨거워요. 꼭 펜치로 잡고, 맨손으로 만지지 마세요.</li><li>10초 넘게 데우면 너무 뜨거워져 구멍이 녹아 커져요. 처음엔 5초로 시작해서, 안 들어가면 3초씩 더 데워요.</li><li>불꽃 그을음이 인서트에 묻어도 괜찮아요.</li><li>환기되는 곳에서, 불에 탈 물건은 치우고 하세요.</li></ul></div>
+
+<h2>5. 방법 C · 열 없이 접착제로</h2>
+<div class="card">
+<svg viewBox="0 0 900 230" role="img" aria-label="구멍을 조금 넓히고 에폭시를 바른 뒤 인서트를 넣는 3단계">
+<g transform="translate(20,20)"><rect x="0" y="40" width="240" height="120" fill="#4a5578"/><rect x="86" y="40" width="68" height="70" fill="#0b1433"/><text x="120" y="20" fill="#f7e463" font-size="17" text-anchor="middle">① 4.5 mm 날로 살짝 넓히기</text><text x="120" y="190" fill="#aab3d9" font-size="14" text-anchor="middle">깊이는 그대로 6 mm까지만</text></g>
+<g transform="translate(320,20)"><rect x="0" y="40" width="240" height="120" fill="#4a5578"/><rect x="86" y="40" width="68" height="70" fill="#0b1433"/><rect x="86" y="88" width="68" height="22" fill="#4fc1c6" opacity=".8"/><text x="120" y="20" fill="#f7e463" font-size="17" text-anchor="middle">② 에폭시 조금 넣기</text><text x="120" y="190" fill="#aab3d9" font-size="14" text-anchor="middle">이쑤시개로 바닥과 벽에</text></g>
+<g transform="translate(620,20)"><rect x="0" y="40" width="240" height="120" fill="#4a5578"/><rect x="88" y="40" width="64" height="68" rx="4" fill="#d8b04a"/><rect x="108" y="40" width="24" height="68" fill="#0b1433" opacity=".85"/><text x="120" y="20" fill="#f7e463" font-size="17" text-anchor="middle">③ 인서트 넣고 하루 굳히기</text><text x="120" y="190" fill="#aab3d9" font-size="14" text-anchor="middle">나사 구멍에 접착제 안 들어가게</text></g>
+</svg>
+<ul><li>먼저 인서트 바깥 지름을 재요(보통 4.5 mm 안팎). 구멍을 그보다 0.1 mm쯤만 크게 넓혀요.</li><li>순간접착제보다 <b>2액형 에폭시</b>(다이소에도 있어요)가 더 튼튼해요.</li><li>속 나사산에 접착제가 들어가면 나사가 안 들어가요. 넣을 때 위에서 M3 나사를 1바퀴 끼워 막아 두면 좋아요(나사에는 접착제가 묻지 않게).</li><li>다리 관절처럼 힘을 받는 곳이라 A나 B보다 약해요. 나중에 헐거워지면 인두로 다시 하면 돼요.</li></ul>
+</div>
+
+<h2>6. 어디에 넣어요? (왼다리 12개)</h2>
+<div class="card">
+<table><tr><th>부품</th><th>개수</th><th>위치</th></tr>
+<tr><td>발 바닥판 (PLA)</td><td>2</td><td>TPU 밑창 나사가 들어오는 구멍</td></tr>
+<tr><td>발 윗판 foot_top</td><td>2</td><td>아래쪽 양 끝</td></tr>
+<tr><td>leg_spacer × 2</td><td>8</td><td>리본 모양 양쪽 끝에 2개씩, 하나에 4개</td></tr>
+<tr><td><b>합계</b></td><td><b>12</b></td><td><a href="assembly.html#step1">3D 설명서 1단계</a>에서 주황 점으로 볼 수 있어요</td></tr></table>
+<p style="margin:8px 0 0;color:var(--mut);font-size:15px">left_roll_to_pitch에는 인서트 구멍이 없어요. 예전 가이드에 2개라고 잘못 적었던 걸 STL 다시 세어서 고쳤어요.</p>
+</div>
+<p style="color:var(--mut);font-size:14px;margin:30px 0">구멍 개수와 지름은 원본 STL(apirrone/Open_Duck_Mini v2)에서 계산했어요. 인서트 바깥 지름은 제품마다 달라서 직접 재 보세요.</p>
+</div></body></html>
