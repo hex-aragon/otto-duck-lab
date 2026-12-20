@@ -29,7 +29,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <div>
 <h1>오픈미니덕<br>빌드 기록</h1>
 <p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
-<span class="now">지금 단계: 왼쪽 다리 조립 · 인서트·나사 준비 완료</span>
+<span class="now">지금 단계: 왼쪽 다리 서보 설정 완료 · 관문 2 시험 준비</span>
 </div>
 <div class="fig">
 <svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
@@ -73,6 +73,41 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <h2>기록</h2>
 
 <!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1220-gate2">
+<div class="d">12.20<small>일요일</small></div>
+<div>
+<span class="tag">서보</span><span class="tag">관문 2</span>
+<h3>다리 서보 점검과 관문 2 시험 준비</h3>
+<p>서보 설정을 마쳤다. 다음은 <b>관문 2</b>: 왼다리를 받침대에 매달고 5분 동안 굽혔다 펴서, 걸리는 곳이 없고 서보가 60℃ 아래인지 보는 시험이다. 이걸 통과해야 오른다리·목 서보 8개(약 18만 원)를 산다. 손으로 재지 않도록 <code>sts_bench.py</code>에 <code>check</code>와 <code>flex</code> 명령을 넣었다.</p>
+<svg viewBox="0 0 560 250" role="img" aria-label="PC, 서보 보드, 벤치 전원, 받침대에 매단 왼다리 서보 20~24번 연결" style="width:100%;max-width:600px;height:auto;display:block;margin:10px 0">
+<rect x="10" y="30" width="96" height="60" rx="8" fill="#24336e"/><text x="58" y="66" text-anchor="middle" font-size="14" fill="#eef1ff">PC</text>
+<rect x="10" y="150" width="96" height="70" rx="8" fill="#24336e"/><text x="58" y="180" text-anchor="middle" font-size="13" fill="#eef1ff">벤치 전원</text><text x="58" y="200" text-anchor="middle" font-size="12" fill="#f7e463">7.4V · 3A 제한</text>
+<rect x="160" y="90" width="110" height="70" rx="8" fill="#3b4fd8"/><text x="215" y="120" text-anchor="middle" font-size="13" fill="#eef1ff">서보 보드</text><text x="215" y="140" text-anchor="middle" font-size="11" fill="#aab3d9">점퍼 B (USB)</text>
+<path d="M106 60 C140 60 140 110 160 110" stroke="#4fc1c6" stroke-width="3" fill="none"/><text x="120" y="50" font-size="11" fill="#4fc1c6">USB 데이터선</text>
+<path d="M106 185 C140 185 140 140 160 140" stroke="#e8452c" stroke-width="3" fill="none"/><text x="112" y="235" font-size="11" fill="#e8452c">+ 위 · − 아래 나사 단자</text>
+<rect x="330" y="10" width="200" height="12" rx="4" fill="#aab3d9"/><text x="430" y="40" text-anchor="middle" font-size="12" fill="#aab3d9">받침대 (발이 바닥에 안 닿게)</text>
+<line x1="430" y1="22" x2="430" y2="240" stroke="#24336e" stroke-width="18" stroke-linecap="round"/>
+<g font-size="13" font-weight="700" text-anchor="middle"><circle cx="430" cy="70" r="16" fill="#4fc1c6"/><text x="430" y="75" fill="#0b1433">20</text><circle cx="430" cy="112" r="16" fill="#4fc1c6"/><text x="430" y="117" fill="#0b1433">21</text><circle cx="430" cy="154" r="16" fill="#4fc1c6"/><text x="430" y="159" fill="#0b1433">22</text><circle cx="430" cy="196" r="16" fill="#4fc1c6"/><text x="430" y="201" fill="#0b1433">23</text><circle cx="430" cy="236" r="12" fill="#4fc1c6"/><text x="430" y="241" fill="#0b1433" font-size="11">24</text></g>
+<path d="M270 125 C320 125 330 70 414 70" stroke="#f7e463" stroke-width="3" fill="none"/><text x="300" y="100" font-size="11" fill="#f7e463">3핀 줄 하나로 줄줄이</text>
+<text x="465" y="160" font-size="11" fill="#aab3d9">서보끼리 이어 꽂기</text>
+</svg>
+<p><b>따라 하기</b> (PowerShell, 저장소 폴더에서. COM 번호는 <code>ports</code>로 확인, 지난번엔 COM24)</p>
+<ul>
+<li>① 전원 켜기 전에: 벤치 전원을 <b>7.4V, 전류 제한 3A</b>로 맞추고 출력을 끈 상태에서 나사 단자에 연결한다. 1단계에서 ID 23으로 바꿔 둔 <b>C044 서보는 꼭 빼 둔다</b>. 무릎(23번)과 번호가 같아서 둘이 같이 꽂혀 있으면 응답이 섞인다.</li>
+<li>② <code>python tools\duck\sts_bench.py COM24 check --save</code> → 20~24 다섯 줄이 다 나오고, 85번이 0, 모드 0, 전압 7.x V면 "모두 정상 ✅".</li>
+<li>③ 다리를 받침대에 매달고, 손으로 무릎이 살짝 굽은 가운데 자세를 잡아 둔다. 시험은 <b>지금 자세를 가운데</b>로 보고 그 양쪽으로 움직인다.</li>
+<li>④ 짧게 먼저 해 본다: <code>... flex --minutes 0.5 --amp 5</code>. 30초 동안 ±5°로 살살 움직인다. 이상한 소리나 걸림이 있으면 Ctrl+C (힘은 자동으로 빠진다).</li>
+<li>⑤ 본 시험: <code>... flex --label 관문2</code> → 5분 동안 ±10°, 2초에 한 번 굽혔다 펴기. 10초마다 최고 온도가 찍힌다.</li>
+</ul>
+<div class="kv"><span>통과: 5분을 다 채우고 "관문 2 통과 ✅"</span><span>자동 멈춤: 60℃ 이상</span><span>자동 멈춤: 목표와 12° 넘게 0.5초 이상 차이 (걸림)</span><span>토크 제한: 절반(500/1000)</span></div>
+<ul>
+<li>"걸림"으로 멈추면 그 관절의 서포트 자국, 나사가 너무 조였는지, 선이 끼었는지 본다. 고치고 ④부터 다시.</li>
+<li>"과열"이면 15분 식히고 <code>--amp 5</code>로 다시. 그래도 뜨거우면 그 관절이 뻑뻑하다는 뜻이다.</li>
+<li>결과(JSON · CSV)는 <code>docs/next/open-duck-mini/시험결과/</code>에 쌓인다. 통과하면 그 파일로 다음 글을 쓴다.</li>
+</ul>
+<p>하드웨어 없이 가짜 서보로 돌려서 통과·걸림 판정이 맞게 나오는 것까지 확인했다. 실제 다리로는 아직 안 돌렸다.</p>
+</div>
+</article>
 <article class="e" id="d-1220-screws">
 <div class="d">12.20<small>일요일</small></div>
 <div>
@@ -159,10 +194,10 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
-<li>서보 드라이버 보드를 PC에 연결하고, 서보 20~24번을 하나씩 ID 설정하기</li>
-<li>영점 상태에서 혼을 끼우고, 서보 몸통에 번호 적기</li>
-<li>leg_spacer 2개와 foot_top 4 mm 구멍에 M3 인서트 넣기 (라이터 또는 인두)</li>
+<li>C044 서보를 빼고, 벤치 전원 7.4V · 3A 제한으로 <code>check</code> 돌리기</li>
+<li>받침대에 매달고 30초 시험(<code>flex --minutes 0.5 --amp 5</code>) → 5분 본 시험(<code>flex --label 관문2</code>)</li>
 <li>허벅지 22번 서보 방향을 공식 사진과 비교하기</li>
+<li>관문 2를 통과하면 오른다리·목 서보 8개, 파이 Zero 2 WH, BNO055 주문 검토</li>
 <li>오른쪽 다리 부품을 X-Y 구멍 보정 0.1 mm로 출력하기</li>
 </ol>
 </div></section>
