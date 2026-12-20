@@ -29,7 +29,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <div>
 <h1>오픈미니덕<br>빌드 기록</h1>
 <p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
-<span class="now">지금 단계: 왼쪽 다리 서보 설정 완료 · 관문 2 시험 준비</span>
+<span class="now">지금 단계: 서보 6개 도착 · 번호 붙이기 → 조립</span>
 </div>
 <div class="fig">
 <svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
@@ -54,6 +54,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 .tools b{display:block;font-size:17px;color:var(--a)}.tools span{color:var(--mut);font-size:14px}
 </style>
 <nav class="w tools" aria-label="자료">
+<a href="assembly.html" style="border-color:#f7e463"><b>🛠 3D 조립 설명서 (단계별)</b><span>서보 번호 → 인서트 → 발 → 정강이 → 허벅지 → 고관절 → 점검</span></a>
 <a href="viewer.html"><b>3D 부품 뷰어</b><span>왼쪽 다리 부품 10종을 돌려 보며 구멍 확인</span></a>
 <a href="left-leg-guide.html"><b>왼쪽 다리 그림 가이드</b><span>구멍 지도, 인서트, 조립 순서, 체크리스트</span></a>
 <a href="beginner-guide.html"><b>왕초보 용어·순서</b><span>서보, 혼, 인서트, 영점이 뭔지부터</span></a>
@@ -73,6 +74,17 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <h2>기록</h2>
 
 <!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1220-assembly">
+<div class="d">12.20<small>일요일</small></div>
+<div>
+<span class="tag">조립</span><span class="tag">서보</span>
+<h3>서보 6개 도착, 3D 조립 설명서 만들기</h3>
+<p>새 C001 서보 6개가 왔다. 건전지를 넣으니 22번(C001)과 C044가 응답했고(6V, 85번=0 그대로), C044는 왼무릎 번호와 겹치지 않게 ID 23 → 99로 옮겼다. 22번과 99번 모두 200° → 180° 명령을 0.5° 안으로 따라왔다.</p>
+<p>조립은 <a href="assembly.html"><b>3D 조립 설명서</b></a>를 보며 한다. 원본 STL이 조립 위치 좌표를 그대로 갖고 있어서, 단계를 넘기면 그 단계 부품이 노랗게 날아와 제자리에 붙는다. 서보 축 자리는 빨간 원통과 번호로, 인서트 12곳은 주황 점으로 표시했다. 단계마다 준비물, 순서, 주의, 공식 사진, 체크 칸이 있다.</p>
+<div class="kv"><span>0 번호: 새 서보 4개 → 20·21·23·24, 2개는 오른다리용 보관</span><span>1 인서트 12개</span><span>2~3 발 + 24번</span><span>4 정강이</span><span>5 허벅지 · 22번 방향 주의</span><span>6 고관절</span><span>7 관문 2</span></div>
+<p>허벅지 판은 정강이 판과 같은 부품이다. STL 축 구멍으로 계산하면 발목축(z −222.3), 무릎축(−143.6), 고관절축(−64.9)이 78.7 mm 간격이라 정강이 판을 그만큼 올려 그렸다.</p>
+</div>
+</article>
 <article class="e" id="d-1220-gate2">
 <div class="d">12.20<small>일요일</small></div>
 <div>
@@ -194,11 +206,11 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
-<li>C044 서보를 빼고, 벤치 전원 7.4V · 3A 제한으로 <code>check</code> 돌리기</li>
-<li>받침대에 매달고 30초 시험(<code>flex --minutes 0.5 --amp 5</code>) → 5분 본 시험(<code>flex --label 관문2</code>)</li>
-<li>허벅지 22번 서보 방향을 공식 사진과 비교하기</li>
-<li>관문 2를 통과하면 오른다리·목 서보 8개, 파이 Zero 2 WH, BNO055 주문 검토</li>
-<li>오른쪽 다리 부품을 X-Y 구멍 보정 0.1 mm로 출력하기</li>
+<li>새 서보를 하나씩 꽂아 20 · 21 · 23 · 24번으로 바꾸기 (Claude가 실행)</li>
+<li>인서트 12개 넣기 → <a href="assembly.html#step1">설명서 1단계</a></li>
+<li>발 → 정강이 → 허벅지 → 고관절 조립 (22번 방향은 사진 찍어 확인)</li>
+<li>관문 2: <code>check</code> → 30초 시험 → 5분 <code>flex</code></li>
+<li>오른쪽 다리와 몸통 부품 출력 (X-Y 구멍 보정 0.1 mm)</li>
 </ol>
 </div></section>
 <footer class="w">부품 모델: <a href="https://github.com/apirrone/Open_Duck_Mini">apirrone/Open_Duck_Mini</a> (v2, Apache-2.0). STL 원본은 이 저장소의 v2 print 폴더에서 받았다. 조립 사진은 저장소의 docs/assembly_guide.md를 함께 보세요.</footer>
