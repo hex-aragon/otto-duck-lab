@@ -29,7 +29,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <div>
 <h1>오픈미니덕<br>빌드 기록</h1>
 <p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
-<span class="now">지금 단계: 왼쪽 다리 조립 · 서보 ID 설정 준비</span>
+<span class="now">지금 단계: 왼쪽 다리 조립 · 인서트·나사 준비 완료</span>
 </div>
 <div class="fig">
 <svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
@@ -73,6 +73,29 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <h2>기록</h2>
 
 <!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1220-screws">
+<div class="d">12.20<small>일요일</small></div>
+<div>
+<span class="tag">부품</span><span class="tag">조립</span>
+<h3>나사와 인서트 고르기</h3>
+<p>황동 인서트 세트와 M3 육각 나사 세트를 준비했다. 공식 가이드에 적힌 나사와 STL 구멍 깊이로 계산한 나사를 나눠서 정리했다.</p>
+<svg viewBox="0 0 520 210" role="img" aria-label="판을 지나 leg_spacer 인서트에 들어가는 M3 나사 단면" style="width:100%;max-width:560px;height:auto;display:block;margin:10px 0">
+<rect x="120" y="40" width="300" height="26" fill="#3b4fd8"/><text x="430" y="58" font-size="13" fill="#aab3d9">판 약 3 mm (3.2 mm 구멍)</text>
+<rect x="120" y="66" width="300" height="110" fill="#4a5578"/><text x="430" y="130" font-size="13" fill="#aab3d9">leg_spacer</text>
+<rect x="244" y="66" width="32" height="44" fill="#f7e463"/><text x="300" y="96" font-size="13" fill="#f7e463">인서트 (4 mm 구멍, 약 6 mm)</text>
+<rect x="252" y="110" width="16" height="66" fill="#0b1433"/><text x="300" y="150" font-size="13" fill="#aab3d9">2 mm 관통 (나사 끝 여유)</text>
+<rect x="236" y="18" width="48" height="22" rx="4" fill="#d9d9d9"/><rect x="253" y="40" width="14" height="62" fill="#d9d9d9"/>
+<text x="40" y="34" font-size="14" fill="#eef1ff" font-weight="700">M3×8</text><text x="40" y="54" font-size="12" fill="#aab3d9">머리 아래 8 mm</text>
+<text x="40" y="196" font-size="12" fill="#aab3d9">판 3 mm + 인서트에 5 mm 물림 = 8 mm</text>
+</svg>
+<div class="kv"><span>발 밑창 TPU + PLA 바닥판: M3×6 2개 (가이드)</span><span>몸통 위·아래판: M3×10 2개 (가이드)</span><span>서보 몸통·혼: 서보 상자에 든 나사 (가이드)</span><span>판 → leg_spacer 인서트: M3×8 (계산), 없으면 M3×10</span></div>
+<ul><li>인서트는 M3용만 쓴다. 세트 칸마다 M3 나사를 하나씩 돌려 넣어 보고, 잘 들어가는 칸이 M3다. 길이는 5 mm 이하(구멍 깊이 약 6 mm), 바깥 지름은 4~4.5 mm 정도를 고른다.</li>
+<li>왼쪽 다리 기준 leg_spacer 2개에 인서트 8개와 M3×8 나사 8개, foot_top에 인서트 2개가 들어간다.</li>
+<li>육각 너트는 다리 조립 가이드에 나오지 않아서 지금은 쓰지 않는다.</li>
+<li>M3 나사를 황동 인서트에 넣는 곳은 금속과 금속이 맞물리는 곳이라 록타이트 243을 써도 된다. 서보에 든 플라스틱 나사에는 바르지 않는다.</li></ul>
+<p>M3×8은 판 두께와 인서트 구멍 깊이를 STL에서 재서 계산한 길이다. 끼워 봤을 때 나사가 바닥에 닿아서 더 안 들어가면 M3×6으로 바꾼다.</p>
+</div>
+</article>
 <article class="e" id="d-1220-viewer">
 <div class="d">12.20<small>일요일</small></div>
 <div>
@@ -138,7 +161,7 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <ol>
 <li>서보 드라이버 보드를 PC에 연결하고, 서보 20~24번을 하나씩 ID 설정하기</li>
 <li>영점 상태에서 혼을 끼우고, 서보 몸통에 번호 적기</li>
-<li>leg_spacer 2개와 foot_top 등 4 mm 구멍에 인서트 넣기</li>
+<li>leg_spacer 2개와 foot_top 4 mm 구멍에 M3 인서트 넣기 (라이터 또는 인두)</li>
 <li>허벅지 22번 서보 방향을 공식 사진과 비교하기</li>
 <li>오른쪽 다리 부품을 X-Y 구멍 보정 0.1 mm로 출력하기</li>
 </ol>
