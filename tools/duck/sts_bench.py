@@ -92,16 +92,21 @@ class Bus:
     def ping(self, sid):
         return self._txrx(sid, self.PING) is not None
 
-    def read(self, sid, addr, n):
-        r = self._txrx(sid, self.READ, bytes([addr, n]))
-        if r is None or len(r[1]) != n:
-            raise IOError(f"ID {sid} 주소 {addr} 읽기 실패")
-        return r[1]
+    def read(self, sid, addr, n, tries=3):
+        for _ in range(tries):  # 건전지 전압이 낮으면 응답을 가끔 놓친다 → 다시 묻기
+            r = self._txrx(sid, self.READ, bytes([addr, n]))
+            if r is not None and len(r[1]) == n:
+                return r[1]
+            time.sleep(0.005)
+        raise IOError(f"ID {sid} 주소 {addr} 읽기 실패")
 
-    def write(self, sid, addr, data):
-        r = self._txrx(sid, self.WRITE, bytes([addr]) + bytes(data))
-        if sid != 0xFE and r is None:
-            raise IOError(f"ID {sid} 주소 {addr} 쓰기 응답 없음")
+    def write(self, sid, addr, data, tries=3):
+        for _ in range(tries):  # 같은 값을 다시 써도 안전하다
+            r = self._txrx(sid, self.WRITE, bytes([addr]) + bytes(data))
+            if sid == 0xFE or r is not None:
+                return
+            time.sleep(0.01)
+        raise IOError(f"ID {sid} 주소 {addr} 쓰기 응답 없음")
 
     def get(self, sid, name):
         a, n = REG[name]
@@ -197,7 +202,7 @@ def cmd_setid(a):
     bus.set(a.id, "torque_enable", 0)
     bus.eeprom(a.id, "id", a.new)
     time.sleep(0.05)
-    ok = bus.ping(a.new)
+    ok = any(bus.ping(a.new) or time.sleep(0.05) for _ in range(5))  # 바꾼 직후 잠깐 응답이 늦다
     bus.close()
     print(f"ID {a.id} → {a.new}: {'성공 ✅' if ok else '응답 없음 ❌ (전원 껐다 켜고 scan 해 보세요)'}")
 
