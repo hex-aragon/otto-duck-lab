@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈미니덕 다리 만들기 - 왕초보 그림 가이드</title>
+<meta name="claude:search" content="오픈미니덕 다리 만들기 왕초보 그림 가이드입니다. 용어, 구멍 뚫기, 인서트, 서보 번호 정하기, 혼 끼우기, 조립 순서를 그림과 체크리스트로 설명합니다.">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#222;--muted:#666;--line:#ddd;--teal:#0F6E56;--tealbg:#E1F5EE;--coral:#993C1D;--coralbg:#FAECE7;--amber:#854F0B;--amberbg:#FAEEDA;--blue:#185FA5;--bluebg:#E6F1FB}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:24px;margin:8px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:20px}
+.toc a{color:var(--blue);text-decoration:none}
+.toc ol{margin:6px 0 0;padding-left:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.step{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:6px}
+h2{font-size:20px;margin:4px 0 10px}
+h3{font-size:16px;margin:16px 0 6px}
+svg{width:100%;height:auto;display:block;margin:10px 0}
+.tip{background:var(--tealbg);color:#085041;border-radius:10px;padding:10px 14px;margin:10px 0}
+.warn{background:var(--coralbg);color:#712B13;border-radius:10px;padding:10px 14px;margin:10px 0}
+.note{background:var(--amberbg);color:#633806;border-radius:10px;padding:10px 14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:#f0efe9}
+ol.do li,ul.do li{margin:6px 0}
+.check{list-style:none;padding-left:0}
+.check li{padding:6px 0;border-bottom:1px dashed var(--line)}
+.check input{transform:scale(1.3);margin-right:8px}
+.term{display:grid;grid-template-columns:110px 1fr;gap:6px 12px}
+.term b{color:var(--teal)}
+code{background:#f0efe9;padding:1px 6px;border-radius:5px;font-size:14px}
+pre{background:#222;color:#eee;padding:12px;border-radius:10px;overflow-x:auto;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap"><a href="index.html" style="font-size:14px;color:#0F6E56">← 빌드 기록으로</a>
+<h1>오픈미니덕 다리 만들기</h1>
+<p class="sub">왕초보용 그림 가이드 · 위에서부터 순서대로 따라 하세요</p>
+
+<div class="toc"><b>순서</b>
+<ol>
+<li><a href="#s0">먼저 용어 알기</a></li>
+<li><a href="#s1">막힌 구멍 뚫기</a></li>
+<li><a href="#s2">인서트 넣기 (인두 없이)</a></li>
+<li><a href="#s3">서보 번호(ID) 정하기</a></li>
+<li><a href="#s4">혼 끼우기</a></li>
+<li><a href="#s5">다리 조립 (발 → 고관절)</a></li>
+<li><a href="#s6">마지막 점검</a></li>
+</ol></div>
+
+<!-- 0 -->
+<div class="card" id="s0">
+<span class="step">0단계</span>
+<h2>먼저 용어 알기</h2>
+<div class="term">
+<b>서보</b><span>로봇 관절을 움직이는 작은 모터. 다리 하나에 5개, 양쪽 합쳐 10개가 들어가요.</span>
+<b>혼</b><span>서보 위에 끼우는 동그란 플라스틱/금속 판. 여기에 부품을 나사로 고정해요.</span>
+<b>인서트</b><span>작은 황동(금색) 너트. 플라스틱 구멍에 박아 넣으면 나사가 튼튼하게 고정돼요.</span>
+<b>ID</b><span>서보마다 붙이는 번호. 컴퓨터가 "10번 움직여!"처럼 번호로 구분해요.</span>
+<b>영점</b><span>서보의 기준 위치(0도). 이 상태에서 조립해야 로봇이 똑바로 서요.</span>
+<b>드라이버 보드</b><span>컴퓨터와 서보를 연결해 주는 작은 기판. USB로 PC에 꽂아요.</span>
+</div>
+<svg viewBox="0 0 520 170" role="img" aria-label="서보, 혼, 인서트 모양">
+<rect x="30" y="50" width="120" height="80" rx="8" fill="#444"/>
+<circle cx="90" cy="50" r="26" fill="#ddd" stroke="#888"/>
+<circle cx="90" cy="50" r="5" fill="#888"/>
+<text x="90" y="155" text-anchor="middle" font-size="15">서보 + 혼(흰 원)</text>
+<line x1="125" y1="30" x2="110" y2="42" stroke="#999"/>
+<text x="128" y="28" font-size="13" fill="#666">← 혼</text>
+<g transform="translate(250,60)">
+<rect x="0" y="0" width="34" height="50" rx="4" fill="#E0B44C" stroke="#9a7420"/>
+<line x1="0" y1="10" x2="34" y2="16" stroke="#9a7420"/><line x1="0" y1="22" x2="34" y2="28" stroke="#9a7420"/><line x1="0" y1="34" x2="34" y2="40" stroke="#9a7420"/>
+<ellipse cx="17" cy="0" rx="9" ry="3" fill="#7a5a10"/>
+</g>
+<text x="267" y="155" text-anchor="middle" font-size="15">인서트 (황동 너트)</text>
+<rect x="380" y="60" width="110" height="60" rx="6" fill="#185FA5"/>
+<rect x="395" y="72" width="22" height="14" fill="#ccc"/>
+<rect x="455" y="100" width="10" height="10" fill="#fff"/><rect x="470" y="100" width="10" height="10" fill="#fff"/>
+<text x="435" y="155" text-anchor="middle" font-size="15">드라이버 보드</text>
+</svg>
+</div>
+
+<!-- 1 -->
+<div class="card" id="s1">
+<span class="step">1단계</span>
+<h2>막힌 구멍 뚫기</h2>
+<p>원래 모델에는 구멍이 끝까지 뚫려 있어요. 부품을 <b>눕혀서</b> 출력하면 구멍 천장이 처져서 막혀요. 아래처럼 드릴로 뚫어주면 돼요.</p>
+<svg viewBox="0 0 520 230" role="img" aria-label="leg_spacer 단면과 드릴 위치">
+<text x="260" y="22" text-anchor="middle" font-size="15" font-weight="bold">leg_spacer 부품을 반으로 자른 모습</text>
+<path d="M60 70 L460 70 L460 160 L60 160 Z M60 97 L125 97 L125 106 L395 106 L395 97 L460 97 L460 133 L395 133 L395 124 L125 124 L125 133 L60 133 Z" fill="#888" fill-rule="evenodd" stroke="#555"/>
+<rect x="180" y="106" width="160" height="18" fill="#F0997B"/>
+<text x="260" y="119" text-anchor="middle" font-size="12" fill="#712B13">막힌 곳</text>
+<line x1="15" y1="115" x2="80" y2="115" stroke="#1D9E75" stroke-width="4"/><polygon points="80,107 96,115 80,123" fill="#1D9E75"/>
+<line x1="505" y1="115" x2="440" y2="115" stroke="#1D9E75" stroke-width="4"/><polygon points="440,107 424,115 440,123" fill="#1D9E75"/>
+<text x="92" y="185" text-anchor="middle" font-size="14">입구 6mm</text>
+<text x="92" y="203" text-anchor="middle" font-size="13" fill="#666">4mm 날</text>
+<text x="260" y="185" text-anchor="middle" font-size="14">가운데 25mm</text>
+<text x="260" y="203" text-anchor="middle" font-size="13" fill="#666">2mm 날 (양쪽에서 반씩)</text>
+<text x="428" y="185" text-anchor="middle" font-size="14">입구 6mm</text>
+<text x="428" y="203" text-anchor="middle" font-size="13" fill="#666">4mm 날</text>
+</svg>
+<ol class="do">
+<li><b>4mm 날</b>로 양쪽 입구를 <b>6mm 깊이까지만</b> 뚫어요. (여기에 인서트가 들어가요)</li>
+<li><b>2mm 날</b>로 가운데를 왼쪽에서 반, 오른쪽에서 반 뚫어 만나게 해요.</li>
+</ol>
+<div class="tip">💡 드릴날 6mm 위치에 마스킹테이프를 감아두면 "여기까지만" 표시가 돼요.</div>
+<div class="warn">⚠️ 천천히 돌리세요. 빨리 돌리면 열 때문에 플라스틱이 녹아 날에 붙어요.</div>
+<h3>다음에 새로 출력할 때</h3>
+<svg viewBox="0 0 520 200" role="img" aria-label="눕혀서 출력과 세워서 출력 비교">
+<text x="130" y="22" text-anchor="middle" font-size="15" fill="#993C1D" font-weight="bold">✕ 눕혀서</text>
+<text x="390" y="22" text-anchor="middle" font-size="15" fill="#0F6E56" font-weight="bold">○ 세워서</text>
+<path d="M40 130 L220 130 L220 175 L40 175 Z M60 147 L200 147 L200 157 L60 157 Z" fill="#888" fill-rule="evenodd"/>
+<rect x="90" y="147" width="80" height="10" fill="#F0997B"/>
+<line x1="20" y1="178" x2="240" y2="178" stroke="#555" stroke-width="4"/>
+<path d="M368 40 L412 40 L412 175 L368 175 Z M385 40 L395 40 L395 175 L385 175 Z" fill="#888" fill-rule="evenodd"/>
+<line x1="300" y1="178" x2="480" y2="178" stroke="#555" stroke-width="4"/>
+<text x="130" y="196" text-anchor="middle" font-size="13" fill="#666">구멍 천장이 처져서 막힘</text>
+<text x="390" y="196" text-anchor="middle" font-size="13" fill="#666">구멍이 위아래로 깨끗</text>
+</svg>
+<div class="tip">💡 슬라이서에서 <b>X-Y 구멍 보정</b>을 0.1mm로 넣으면 작은 구멍이 덜 막혀요.</div>
+</div>
+
+<!-- 2 -->
+<div class="card" id="s2">
+<span class="step">2단계</span>
+<h2>인서트 넣기 (인두 없이 라이터로)</h2>
+<svg viewBox="0 0 520 220" role="img" aria-label="라이터로 인서트 달궈 넣는 4단계">
+<g font-size="14" text-anchor="middle">
+<!-- 1 -->
+<rect x="45" y="30" width="8" height="110" fill="#aaa"/><rect x="35" y="20" width="28" height="12" rx="3" fill="#888"/>
+<rect x="38" y="120" width="22" height="30" rx="3" fill="#E0B44C" stroke="#9a7420"/>
+<text x="49" y="185">① 나사에</text><text x="49" y="203">인서트 끼우기</text>
+<!-- 2 -->
+<rect x="165" y="20" width="8" height="110" fill="#aaa"/><rect x="155" y="10" width="28" height="12" rx="3" fill="#888"/>
+<rect x="158" y="110" width="22" height="30" rx="3" fill="#E24B4A"/>
+<path d="M169 172 Q155 160 165 148 Q169 156 173 148 Q183 160 169 172Z" fill="#EF9F27"/>
+<rect x="160" y="172" width="18" height="10" fill="#555"/>
+<text x="169" y="203">② 라이터로 5~10초</text>
+<!-- 3 -->
+<rect x="295" y="20" width="8" height="95" fill="#aaa"/><rect x="285" y="10" width="28" height="12" rx="3" fill="#888"/>
+<path d="M260 140 L340 140 L340 175 L260 175 Z M288 140 L310 140 L310 160 L288 160 Z" fill="#555" fill-rule="evenodd"/>
+<rect x="288" y="112" width="22" height="30" rx="3" fill="#E24B4A"/>
+<polygon points="299,60 290,75 308,75" fill="#1D9E75"/>
+<text x="299" y="203">③ 수직으로 꾹 누르기</text>
+<!-- 4 -->
+<path d="M390 140 L470 140 L470 175 L390 175 Z M418 140 L440 140 L440 160 L418 160 Z" fill="#555" fill-rule="evenodd"/>
+<rect x="418" y="140" width="22" height="20" fill="#E0B44C" stroke="#9a7420"/>
+<text x="429" y="125" fill="#0F6E56">표면과 같은 높이</text>
+<text x="429" y="203">④ 식으면 나사 빼기</text>
+</g>
+</svg>
+<ol class="do">
+<li>긴 M3 나사에 인서트를 <b>2~3바퀴만</b> 돌려 끼워요.</li>
+<li>라이터로 <b>인서트만</b> 5~10초 달궈요.</li>
+<li>구멍 위에 <b>똑바로 세워서</b> 천천히 눌러요. 표면과 같은 높이가 되면 멈춰요.</li>
+<li>10초 정도 그대로 잡고 식힌 다음, 나사만 풀어서 빼요.</li>
+</ol>
+<div class="warn">⚠️ 나사도 뜨거워져요! 장갑을 끼거나 펜치로 잡으세요. 너무 오래 달구면 구멍이 녹아서 커져요.</div>
+<div class="note">📦 leg_spacer 하나에 인서트 4개 (양쪽 끝 구멍에 2개씩) 들어가요.</div>
+</div>
+
+<!-- 3 -->
+<div class="card" id="s3">
+<span class="step">3단계</span>
+<h2>서보 번호(ID) 정하기</h2>
+<p>새 서보는 전부 같은 번호로 나와요. 그래서 <b>하나씩</b> 연결해서 번호를 바꿔줘야 해요. (이 단계는 Claude가 PC에서 대신 해줄 수 있어요)</p>
+<svg viewBox="0 0 520 190" role="img" aria-label="PC, 드라이버 보드, 전원, 서보 1개 연결도">
+<rect x="20" y="50" width="110" height="70" rx="6" fill="#ddd" stroke="#888"/><rect x="10" y="120" width="130" height="10" rx="3" fill="#aaa"/>
+<text x="75" y="90" text-anchor="middle" font-size="15">PC</text>
+<rect x="210" y="60" width="100" height="56" rx="6" fill="#185FA5"/>
+<text x="260" y="93" text-anchor="middle" font-size="13" fill="#fff">드라이버 보드</text>
+<line x1="140" y1="88" x2="210" y2="88" stroke="#333" stroke-width="3"/>
+<text x="175" y="78" text-anchor="middle" font-size="12">USB</text>
+<rect x="225" y="150" width="70" height="30" rx="4" fill="#EF9F27"/>
+<text x="260" y="170" text-anchor="middle" font-size="13">전원</text>
+<line x1="260" y1="116" x2="260" y2="150" stroke="#c00" stroke-width="3"/>
+<rect x="400" y="60" width="90" height="56" rx="6" fill="#444"/><circle cx="445" cy="60" r="16" fill="#ddd"/>
+<text x="445" y="98" text-anchor="middle" font-size="13" fill="#fff">서보 1개만!</text>
+<line x1="310" y1="88" x2="400" y2="88" stroke="#333" stroke-width="3"/>
+</svg>
+<div class="warn">⚠️ 서보는 반드시 <b>1개씩만</b> 꽂아요. 여러 개 꽂으면 번호가 꼬여요.</div>
+<h3>어느 서보가 몇 번?</h3>
+<svg viewBox="0 0 520 300" role="img" aria-label="다리 관절별 서보 번호">
+<rect x="160" y="10" width="200" height="40" rx="8" fill="#ddd" stroke="#888"/><text x="260" y="36" text-anchor="middle" font-size="15">몸통</text>
+<g font-size="13" text-anchor="middle">
+<!-- right leg (robot's right shown on left of picture? label explicitly) -->
+<text x="140" y="75" font-weight="bold">오른쪽 다리</text>
+<text x="380" y="75" font-weight="bold">왼쪽 다리</text>
+<circle cx="140" cy="95" r="14" fill="#1D9E75"/><text x="140" y="100" fill="#fff">10</text><text x="60" y="100">고관절 회전</text>
+<circle cx="140" cy="130" r="14" fill="#1D9E75"/><text x="140" y="135" fill="#fff">11</text><text x="60" y="135">고관절 옆</text>
+<circle cx="140" cy="165" r="14" fill="#D85A30"/><text x="140" y="170" fill="#fff">12</text><text x="60" y="170">허벅지</text>
+<circle cx="140" cy="210" r="14" fill="#1D9E75"/><text x="140" y="215" fill="#fff">13</text><text x="60" y="215">무릎</text>
+<circle cx="140" cy="255" r="14" fill="#1D9E75"/><text x="140" y="260" fill="#fff">14</text><text x="60" y="260">발목</text>
+<line x1="140" y1="109" x2="140" y2="116" stroke="#888" stroke-width="6"/><line x1="140" y1="144" x2="140" y2="151" stroke="#888" stroke-width="6"/><line x1="140" y1="179" x2="140" y2="196" stroke="#888" stroke-width="6"/><line x1="140" y1="224" x2="140" y2="241" stroke="#888" stroke-width="6"/>
+<rect x="110" y="272" width="60" height="12" rx="4" fill="#888"/>
+<circle cx="380" cy="95" r="14" fill="#1D9E75"/><text x="380" y="100" fill="#fff">20</text><text x="460" y="100">고관절 회전</text>
+<circle cx="380" cy="130" r="14" fill="#1D9E75"/><text x="380" y="135" fill="#fff">21</text><text x="460" y="135">고관절 옆</text>
+<circle cx="380" cy="165" r="14" fill="#D85A30"/><text x="380" y="170" fill="#fff">22</text><text x="460" y="170">허벅지</text>
+<circle cx="380" cy="210" r="14" fill="#1D9E75"/><text x="380" y="215" fill="#fff">23</text><text x="460" y="215">무릎</text>
+<circle cx="380" cy="255" r="14" fill="#1D9E75"/><text x="380" y="260" fill="#fff">24</text><text x="460" y="260">발목</text>
+<line x1="380" y1="109" x2="380" y2="116" stroke="#888" stroke-width="6"/><line x1="380" y1="144" x2="380" y2="151" stroke="#888" stroke-width="6"/><line x1="380" y1="179" x2="380" y2="196" stroke="#888" stroke-width="6"/><line x1="380" y1="224" x2="380" y2="241" stroke="#888" stroke-width="6"/>
+<rect x="350" y="272" width="60" height="12" rx="4" fill="#888"/>
+<line x1="140" y1="50" x2="140" y2="81" stroke="#888" stroke-width="6"/><line x1="380" y1="50" x2="380" y2="81" stroke="#888" stroke-width="6"/>
+</g>
+</svg>
+<table>
+<tr><th>관절</th><th>오른쪽</th><th>왼쪽</th></tr>
+<tr><td>hip_yaw (고관절 회전)</td><td>10</td><td>20</td></tr>
+<tr><td>hip_roll (고관절 옆)</td><td>11</td><td>21</td></tr>
+<tr><td>hip_pitch (허벅지)</td><td>12</td><td>22</td></tr>
+<tr><td>knee (무릎)</td><td>13</td><td>23</td></tr>
+<tr><td>ankle (발목)</td><td>14</td><td>24</td></tr>
+</table>
+<div class="tip">💡 번호를 정할 때마다 서보에 <b>네임펜이나 스티커로 번호를 적어두세요.</b> 나중에 안 헷갈려요.</div>
+<h3>실행 명령 (참고용)</h3>
+<pre>git clone https://github.com/apirrone/Open_Duck_Mini_Runtime
+cd Open_Duck_Mini_Runtime
+git checkout v2
+pip install -e .
+python configure_motor.py --id 10   ← 번호만 바꿔가며 1개씩</pre>
+<div class="note">⚙️ 실제 스크립트 위치나 옵션은 저장소 버전에 따라 다를 수 있어요. 막히면 화면을 캡처해서 물어보세요.</div>
+</div>
+
+<!-- 4 -->
+<div class="card" id="s4">
+<span class="step">4단계</span>
+<h2>혼 끼우기 (영점 맞추기)</h2>
+<svg viewBox="0 0 520 170" role="img" aria-label="영점 상태에서 혼 끼우기">
+<rect x="60" y="60" width="120" height="80" rx="8" fill="#444"/>
+<circle cx="120" cy="60" r="30" fill="none" stroke="#aaa" stroke-dasharray="4 4"/>
+<text x="120" y="160" text-anchor="middle" font-size="14">① 번호 설정 후 서보가 영점으로 멈춤</text>
+<polygon points="230,90 260,90 260,80 285,100 260,120 260,110 230,110" fill="#1D9E75"/>
+<rect x="340" y="60" width="120" height="80" rx="8" fill="#444"/>
+<circle cx="400" cy="60" r="30" fill="#ddd" stroke="#888"/>
+<line x1="400" y1="34" x2="400" y2="86" stroke="#555" stroke-width="3"/>
+<text x="400" y="160" text-anchor="middle" font-size="14">② 그 상태 그대로 혼을 꾹 끼움</text>
+</svg>
+<ul class="do">
+<li>번호를 설정하면 서보가 스스로 <b>영점</b>(기준 위치)으로 돌아가요.</li>
+<li>그때 <b>손으로 서보를 돌리지 말고</b> 혼만 끼우세요.</li>
+<li>살짝 비뚤어져도 괜찮아요. 나중에 프로그램에서 보정해요.</li>
+</ul>
+<div class="note">이미 조립을 해버렸다면? 다시 분해할 필요 없어요. 케이블만 하나씩 보드에 연결해서 번호를 정하면 돼요. 이때 다리가 갑자기 움직일 수 있으니 손으로 살짝 잡아주세요.</div>
+</div>
+
+<!-- 5 -->
+<div class="card" id="s5">
+<span class="step">5단계</span>
+<h2>다리 조립 순서 (아래에서 위로)</h2>
+<svg viewBox="0 0 520 380" role="img" aria-label="발부터 고관절까지 조립 순서">
+<g font-size="14">
+<rect x="150" y="300" width="220" height="50" rx="10" fill="#E1F5EE" stroke="#0F6E56"/><text x="260" y="322" text-anchor="middle" font-weight="bold">① 발</text><text x="260" y="341" text-anchor="middle" font-size="12" fill="#0F6E56">발목 서보 14 / 24</text>
+<rect x="150" y="220" width="220" height="50" rx="10" fill="#E1F5EE" stroke="#0F6E56"/><text x="260" y="242" text-anchor="middle" font-weight="bold">② 정강이</text><text x="260" y="261" text-anchor="middle" font-size="12" fill="#0F6E56">무릎 서보 13 / 23 + leg_spacer</text>
+<rect x="150" y="140" width="220" height="50" rx="10" fill="#FAECE7" stroke="#993C1D"/><text x="260" y="162" text-anchor="middle" font-weight="bold">③ 허벅지</text><text x="260" y="181" text-anchor="middle" font-size="12" fill="#993C1D">허벅지 서보 12 / 22 · 방향 주의!</text>
+<rect x="150" y="60" width="220" height="50" rx="10" fill="#FAECE7" stroke="#993C1D"/><text x="260" y="82" text-anchor="middle" font-weight="bold">④ 고관절</text><text x="260" y="101" text-anchor="middle" font-size="12" fill="#993C1D">서보 11/21 + 10/20</text>
+<rect x="190" y="8" width="140" height="34" rx="8" fill="#eee" stroke="#888"/><text x="260" y="30" text-anchor="middle">⑤ 몸통에 연결</text>
+<polygon points="260,298 252,284 268,284" fill="#888"/><line x1="260" y1="284" x2="260" y2="272" stroke="#888" stroke-width="3"/>
+<polygon points="260,218 252,204 268,204" fill="#888"/><line x1="260" y1="204" x2="260" y2="192" stroke="#888" stroke-width="3"/>
+<polygon points="260,138 252,124 268,124" fill="#888"/><line x1="260" y1="124" x2="260" y2="112" stroke="#888" stroke-width="3"/>
+<polygon points="260,58 252,48 268,48" fill="#888"/>
+</g>
+</svg>
+<h3>① 발</h3>
+<ul class="do"><li>바닥 두 장(말랑한 TPU + 단단한 PLA)을 <b>M3x6 나사 2개</b>로 합쳐요.</li><li>foot_top 부품에 인서트를 넣어요.</li><li>서보를 넣을 때 <b>서보 드라이버 쪽이 foot_top 방향</b>을 보게 해요.</li></ul>
+<h3>② 정강이</h3>
+<ul class="do"><li>leg_spacer에 인서트 4개 (양쪽 2개씩).</li><li>발 서보 케이블을 꽂고, 케이블을 <b>right_sheet</b> 판 쪽으로 빼서 정리해요.</li><li>판들을 leg_spacer에 나사로 고정해요.</li></ul>
+<h3>③ 허벅지</h3>
+<ul class="do"><li>정강이와 같은 방법으로 조립해요.</li><li><b>허벅지 서보(12/22) 방향이 매우 중요해요.</b> 공식 가이드 사진과 똑같은 방향인지 꼭 확인하세요.</li></ul>
+<h3>④ 고관절</h3>
+<ol class="do"><li>roll_to_pitch 부품을 달아요 (왼쪽/오른쪽은 사진으로 확인).</li><li>roll_motor_top을 고관절 회전 서보(10/20) <b>아래쪽에서</b> 나사로 고정해요. 아직 몸통에는 달지 마세요.</li><li>hip_roll을 달고 끼워 넣어요.</li><li>서보에 들어 있던 <b>플라스틱 나사</b>로 고정할 수 있는 곳은 다 고정해요.</li></ol>
+<h3>⑤ 몸통에 연결</h3>
+<ul class="do"><li>다리를 몸통에 달고, 반대쪽 다리도 똑같이 반복해요.</li></ul>
+<div class="warn">⚠️ 나사고정제(록타이트)는 <b>금속 나사 + 금속 부분</b>에만! 플라스틱 나사에는 절대 바르지 마세요.</div>
+<div class="note">📖 각 단계 실제 사진: GitHub <code>apirrone/Open_Duck_Mini</code> → v2 브랜치 → <code>docs/assembly_guide.md</code></div>
+</div>
+
+<!-- 6 -->
+<div class="card" id="s6">
+<span class="step">6단계</span>
+<h2>마지막 점검 (체크해 보세요)</h2>
+<ul class="check">
+<li><label><input type="checkbox"> 막힌 구멍 다 뚫었다</label></li>
+<li><label><input type="checkbox"> 인서트가 표면과 같은 높이로 들어갔다</label></li>
+<li><label><input type="checkbox"> 서보 10개 모두 번호를 정하고 몸에 적어뒀다</label></li>
+<li><label><input type="checkbox"> 혼을 영점 상태에서 끼웠다</label></li>
+<li><label><input type="checkbox"> 허벅지 서보(12/22) 방향을 사진과 비교했다</label></li>
+<li><label><input type="checkbox"> 관절을 손으로 돌렸을 때 걸리는 곳이 없다</label></li>
+<li><label><input type="checkbox"> 케이블이 관절에 끼지 않게 정리했다</label></li>
+</ul>
+<div class="tip">막히는 단계가 있으면 그 부분 사진을 찍어서 Claude에게 보여주세요.</div>
+</div>
+
+</div>
+</body>
+</html>
