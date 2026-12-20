@@ -1,0 +1,27 @@
+{
+  "rows": [
+    {
+      "id": 22,
+      "ok": true,
+      "joint": "왼 hip_pitch",
+      "volt_V": 5.9,
+      "temp_C": 24,
+      "pos_deg": 179.7,
+      "r85": 0,
+      "mode": 0
+    },
+    {
+      "id": 23,
+      "ok": true,
+      "joint": "왼 knee",
+      "volt_V": 6.0,
+      "temp_C": 23,
+      "pos_deg": 180.2,
+      "r85": 0,
+      "mode": 0
+    }
+  ],
+  "problems": [
+    "ID 22 전압 5.9V (6.0~8.0V 밖)"
+  ]
+}
