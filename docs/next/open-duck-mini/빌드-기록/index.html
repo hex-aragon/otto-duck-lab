@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오픈미니덕 빌드 기록</title>
+<meta name="claude:search" content="오픈미니덕 이족보행 로봇을 3D 프린터로 출력하고 조립하는 과정을 날짜순으로 쌓아가는 빌드 기록입니다. 각 글에 출력 설정, 실패 원인, 그림 가이드와 3D 부품 뷰어 링크가 붙습니다. 메이커 블로그, 개발 일지와 비슷합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#0b1433;--ink:#eef1ff;--mut:#aab3d9;--card:#131f4a;--line:#24336e;--a:#f7e463;--b:#4fc1c6;--c:#e8452c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Red Hat Text","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-serif;font-weight:800;line-height:1.08;margin:0}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:36px 0 28px}
+.hero h1{font-size:clamp(32px,6vw,52px)}.hero p{color:var(--mut);font-size:17px;max-width:34em}
+.now{display:inline-block;margin-top:14px;background:var(--a);color:#0b1433;border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px}
+.fig svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="w" style="padding-top:14px;font-size:14px"><a href="../../../../index.html">← otto-duck-lab 홈</a> · <a href="../작업일지.html">오픈미니덕 작업일지</a> · <a href="../2단계-준비.html">2단계 준비: 다리 하나</a></div>
+<header class="w hero">
+<div>
+<h1>오픈미니덕<br>빌드 기록</h1>
+<p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
+<span class="now">지금 단계: 왼쪽 다리 조립 · 서보 ID 설정 준비</span>
+</div>
+<div class="fig">
+<svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
+<rect x="150" y="14" width="120" height="40" rx="10" fill="#24336e"/><text x="210" y="40" text-anchor="middle" font-size="15" fill="#eef1ff">몸통</text>
+<line x1="210" y1="54" x2="210" y2="310" stroke="#3b4fd8" stroke-width="22" stroke-linecap="round"/>
+<g font-size="14" fill="#eef1ff">
+<circle cx="210" cy="84" r="20" fill="#4fc1c6"/><text x="210" y="89" text-anchor="middle" fill="#0b1433" font-weight="700">20</text><text x="246" y="89">고관절 회전</text>
+<circle cx="210" cy="132" r="20" fill="#4fc1c6"/><text x="210" y="137" text-anchor="middle" fill="#0b1433" font-weight="700">21</text><text x="246" y="137">고관절 옆</text>
+<circle cx="210" cy="188" r="20" fill="#e8452c"/><text x="210" y="193" text-anchor="middle" fill="#fff" font-weight="700">22</text><text x="246" y="193">허벅지 · 방향 주의</text>
+<circle cx="210" cy="246" r="20" fill="#f7e463"/><text x="210" y="251" text-anchor="middle" fill="#0b1433" font-weight="700">23</text><text x="246" y="251">무릎 · leg_spacer</text>
+<circle cx="210" cy="300" r="20" fill="#f7e463"/><text x="210" y="305" text-anchor="middle" fill="#0b1433" font-weight="700">24</text><text x="246" y="305">발목</text>
+</g>
+<rect x="150" y="322" width="140" height="18" rx="6" fill="#4fc1c6"/>
+<g font-size="12" fill="#aab3d9"><circle cx="30" cy="96" r="6" fill="#f7e463"/><text x="42" y="100">출력·구멍 정리 끝</text><circle cx="30" cy="120" r="6" fill="#4fc1c6"/><text x="42" y="124">출력 끝</text><circle cx="30" cy="144" r="6" fill="#e8452c"/><text x="42" y="148">확인 필요</text></g>
+</svg>
+</div>
+</header>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding-bottom:26px}
+.tools a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink)}
+.tools b{display:block;font-size:17px;color:var(--a)}.tools span{color:var(--mut);font-size:14px}
+</style>
+<nav class="w tools" aria-label="자료">
+<a href="viewer.html"><b>3D 부품 뷰어</b><span>왼쪽 다리 부품 10종을 돌려 보며 구멍 확인</span></a>
+<a href="left-leg-guide.html"><b>왼쪽 다리 그림 가이드</b><span>구멍 지도, 인서트, 조립 순서, 체크리스트</span></a>
+<a href="beginner-guide.html"><b>왕초보 용어·순서</b><span>서보, 혼, 인서트, 영점이 뭔지부터</span></a>
+</nav>
+
+<style>
+.log h2{font-size:28px;padding:10px 0 16px}
+.e{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding:20px 0}
+.d{font-family:"Red Hat Display",sans-serif;font-size:22px;color:var(--b)}.d small{display:block;font:13px "Red Hat Text",sans-serif;color:var(--mut)}
+.e h3{margin:0 0 6px;font-size:19px}.e p{margin:6px 0;color:#d5daf5}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;margin-right:6px;background:#24336e;color:var(--a)}
+.kv{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.kv span{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:14px}
+.e ul{margin:6px 0;padding-left:20px;color:#d5daf5}
+@media(max-width:600px){.e{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<main class="w log">
+<h2>기록</h2>
+
+<!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1220-viewer">
+<div class="d">12.20<small>일요일</small></div>
+<div>
+<span class="tag">도구</span><span class="tag">조립</span>
+<h3>내 STL로 3D 부품 뷰어와 조립 가이드를 만들었다</h3>
+<p>prints 폴더의 STL 10종을 단면으로 잘라 구멍 지름, 방향, 깊이를 계산했다. 구멍은 크기별로 다섯 종류로 나뉜다.</p>
+<div class="kv"><span>2.5 mm 서보 나사</span><span>3.2 mm M3 통과</span><span>4.0 mm 인서트</span><span>6.5 mm 나사 머리</span><span>5~7 mm 축 자리</span></div>
+<p>인서트는 플라스틱 부품에 넣는 것이고 모터 보드에는 납땜하지 않는다. 인두 대신 라이터로 데워 넣는 방법도 정리했다.</p>
+<p><a href="viewer.html">3D 뷰어 열기</a> · <a href="left-leg-guide.html">그림 가이드 열기</a></p>
+</div>
+</article>
+
+<article class="e" id="d-1220-holes">
+<div class="d">12.20<small>일요일</small></div>
+<div>
+<span class="tag">실패 분석</span>
+<h3>leg_spacer 구멍이 막힌 이유를 찾았다</h3>
+<p>모델에는 구멍이 끝까지 뚫려 있다. 입구 6 mm는 지름 4 mm(인서트 자리)이고 가운데 25 mm는 지름 2 mm다. 부품을 눕혀서 출력하면 이 구멍이 바닥과 수평이 돼서, 받쳐주는 게 없는 구멍 천장이 처지면서 막힌다.</p>
+<ul><li>이미 출력한 부품: 4 mm 날로 입구를 6 mm까지, 2 mm 날로 가운데를 양쪽에서 반씩 뚫는다.</li><li>다시 출력할 때: 세워서 배치하고 X-Y 구멍 보정을 0에서 0.1 mm로 바꾼다.</li><li>드릴은 전동 드라이버에 육각 드릴비트를 끼워 저속으로.</li></ul>
+<p>이후 구멍을 다 뚫고 조립을 시작했다.</p>
+</div>
+</article>
+
+<article class="e" id="d-1220-filament">
+<div class="d">12.20<small>일요일</small></div>
+<div>
+<span class="tag">재료</span>
+<h3>다음 필라멘트로 eSUN PLA+ 검토</h3>
+<p>일반 PLA보다 충격에 강해서 넘어지는 일이 잦은 다리 부품에 맞다. 노즐은 210~220°C부터 시작한다.</p>
+</div>
+</article>
+
+<article class="e" id="d-1218">
+<div class="d">12.18<small>금요일</small></div>
+<div>
+<span class="tag">출력</span>
+<h3>왼쪽 다리 9부품 판 다시 배치</h3>
+<div class="kv"><span>94.91 g</span><span>7시간 7분</span><span>레이어 0.2 mm</span><span>채우기 15%</span><span>부품별 벽 3줄</span><span>바깥 브림</span></div>
+<p>판 4장, leg_spacer 2개, left_roll_to_pitch, roll_motor_top, roll_motor_bottom을 한 판에 배치했다. 리뷰 3MF에서는 leg_spacer 2개를 세워 놓았고 서포트는 껐다. X-Y 구멍 보정은 아직 0이다.</p>
+</div>
+</article>
+
+<article class="e" id="d-1215">
+<div class="d">12.15<small>화요일</small></div>
+<div>
+<span class="tag">출력</span><span class="tag">실험</span>
+<h3>발 윗판·옆판과 TPU 밑창 출력 설정 확정</h3>
+<div class="kv"><span>CR-PLA 220°C / 베드 65°C</span><span>부드러운 PEI</span><span>발 판 35.96 g · 1시간 59분</span><span>TPU 밑창 18.05 g · 1시간 29분</span></div>
+<p>발 판은 넓은 면을 바닥에 두고 브림 없이, 부품별로만 서포트를 켰다(오버행 임계각 30°). 브림을 넣은 36.19 g 판은 브림이 옆판 외벽 첫 레이어와 겹쳐서 보관용으로만 남겼다. TPU 밑창은 평평하게 놓고 서포트 없이 채우기 40%, 브림 5 mm로 출력했다. 기존 발 판(38.35 g · 2시간 34분)보다 2.4 g, 35분 줄었다.</p>
+</div>
+</article>
+
+</main>
+
+<style>
+.next{background:var(--a);color:#0b1433;margin-top:30px}
+.next .w{padding:28px 18px 36px}.next h2{font-size:26px;margin-bottom:12px}
+.next ol{margin:0;padding-left:22px;font-size:17px}.next li{margin:6px 0}
+footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
+</style>
+<section class="next"><div class="w">
+<h2>다음에 할 일</h2>
+<ol>
+<li>서보 드라이버 보드를 PC에 연결하고, 서보 20~24번을 하나씩 ID 설정하기</li>
+<li>영점 상태에서 혼을 끼우고, 서보 몸통에 번호 적기</li>
+<li>leg_spacer 2개와 foot_top 등 4 mm 구멍에 인서트 넣기</li>
+<li>허벅지 22번 서보 방향을 공식 사진과 비교하기</li>
+<li>오른쪽 다리 부품을 X-Y 구멍 보정 0.1 mm로 출력하기</li>
+</ol>
+</div></section>
+<footer class="w">부품 모델: <a href="https://github.com/apirrone/Open_Duck_Mini">apirrone/Open_Duck_Mini</a> (v2, Apache-2.0). STL 원본은 이 저장소의 v2 print 폴더에서 받았다. 조립 사진은 저장소의 docs/assembly_guide.md를 함께 보세요.</footer>
+</body>
+</html>
