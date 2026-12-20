@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인두 없이 지금 조립하기 — 어느 칸에서 뭘 꺼내나</title>
+<style>
+:root{--bg:#0b1433;--ink:#eef1ff;--mut:#aab3d9;--card:#131f4a;--line:#24336e;--a:#f7e463;--b:#4fc1c6;--c:#e8452c;--g:#5ad17a;--o:#D85A30}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+a{color:var(--b)}.w{max-width:980px;margin:0 auto;padding:0 16px 40px}
+h1{font-size:clamp(27px,6vw,38px);margin:18px 0 6px;line-height:1.2}h2{font-size:23px;margin:32px 0 10px}
+.lead{color:var(--mut);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;overflow-x:auto}
+.ok{border-color:var(--g)}.no{border-color:var(--c)}
+svg{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--a);white-space:nowrap}
+.big{font-size:20px;font-weight:700;color:var(--a)}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:14px;margin:2px 3px 2px 0;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px}
+.step{display:flex;gap:10px}.n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--g);color:#0b1433;font-weight:700;display:flex;align-items:center;justify-content:center}
+.n.r{background:var(--c);color:#fff}
+</style>
+</head>
+<body><div class="w">
+<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="parts-size.html">크기표</a> · <a href="insert-guide.html">인서트 넣기</a> · <a href="assembly.html">3D 조립 설명서</a></p>
+<h1>인두 없이 <span style="color:var(--g)">지금</span> 조립하기</h1>
+<p class="lead">주문 내역과 상품 사진을 다 맞춰 봤어요. 말씀하신 대로 <b>인두 없이 지금 바로 할 수 있는 조립이 있어요.</b> 서보를 부품에 붙이는 곳은 인서트가 아니라 <b>서보 상자에 든 나사</b>를 쓰거든요.</p>
+
+<h2>0. 내가 산 것 (주문 내역에서 확인)</h2>
+<div class="card"><table>
+<tr><th>주문</th><th>들어 있는 것</th><th>지금 쓰나?</th></tr>
+<tr><td>M3 육각 나사 세트 <b>364개</b></td><td>M3×6 · 8 · 10 · 12 · 16 · 20 나사, 너트, 와셔, L자 렌치</td><td>인서트 넣은 뒤 (6 · 8 · 10만)</td></tr>
+<tr><td>황동 인서트 <b>400개 M3</b></td><td>M3 인서트 10칸 (짧은 링형 + 긴 기둥형)</td><td>인두나 라이터 필요</td></tr>
+<tr><td>STS3215-C001 서보 ×5</td><td>서보 + <b>작은 나사 봉지</b> (상자마다)</td><td class="big" style="font-size:17px">✔ 지금 바로</td></tr>
+<tr><td>전원 공급기 30V 10A</td><td>벤치 전원 (배송 완료)</td><td>관문 2 시험 때 건전지 대신 7.4 V</td></tr>
+</table>
+<p style="margin:8px 0 0;color:var(--mut);font-size:15px">인서트 판매처 설명서(PDF)에는 크기표가 없고 사진만 있어요. 사진으로는 <b>짧은 링형 5칸</b>과 <b>긴 기둥형 5칸</b>, 두 모양이 확인돼요.</p></div>
+
+<h2>1. 세 군데에서 꺼내요 — 한눈에</h2>
+<div class="card">
+<svg viewBox="0 0 900 430" role="img" aria-label="서보 나사 봉지는 지금, 나사 상자 왼쪽 위 3칸과 인서트 상자 뒷줄은 인서트 뒤">
+<!-- 서보 나사 봉지 -->
+<rect x="20" y="20" width="270" height="330" rx="16" fill="#0f2a1e" stroke="#5ad17a" stroke-width="4"/>
+<text x="155" y="55" text-anchor="middle" font-size="22" font-weight="700" fill="#5ad17a">① 서보 상자 나사 봉지</text>
+<text x="155" y="82" text-anchor="middle" font-size="16" fill="#eef1ff">서보 상자마다 1봉지</text>
+<rect x="60" y="100" width="190" height="140" rx="12" fill="#e9eef4" opacity=".9"/>
+<g fill="#7d8794"><rect x="85" y="125" width="14" height="10" rx="2"/><rect x="88" y="135" width="8" height="34"/><rect x="125" y="125" width="14" height="10" rx="2"/><rect x="128" y="135" width="8" height="34"/><rect x="165" y="125" width="14" height="10" rx="2"/><rect x="168" y="135" width="8" height="24"/><circle cx="215" cy="150" r="18"/><circle cx="215" cy="150" r="6" fill="#e9eef4"/></g>
+<text x="155" y="215" text-anchor="middle" font-size="15" fill="#0b1433">작은 나사 + 혼 나사</text>
+<text x="155" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#5ad17a">✔ 지금 바로 씀</text>
+<text x="155" y="302" text-anchor="middle" font-size="15" fill="#eef1ff">서보 ↔ 부품, 혼 ↔ 부품</text>
+<text x="155" y="326" text-anchor="middle" font-size="15" fill="#eef1ff">인서트 필요 없음</text>
+<!-- 나사 상자 -->
+<rect x="315" y="20" width="270" height="330" rx="16" fill="#1a2040" stroke="#f7e463" stroke-width="4"/>
+<text x="450" y="55" text-anchor="middle" font-size="22" font-weight="700" fill="#f7e463">② 은색 나사 상자</text>
+<text x="450" y="82" text-anchor="middle" font-size="16" fill="#eef1ff">걸쇠를 내 쪽으로</text>
+<g font-size="14" text-anchor="middle" font-weight="700">
+<rect x="335" y="100" width="44" height="60" rx="5" fill="#f7e463"/><text x="357" y="135" fill="#0b1433">×6</text>
+<rect x="383" y="100" width="44" height="60" rx="5" fill="#f7e463"/><text x="405" y="135" fill="#0b1433">×8</text>
+<rect x="431" y="100" width="44" height="60" rx="5" fill="#f7e463"/><text x="453" y="135" fill="#0b1433">×10</text>
+<rect x="479" y="100" width="44" height="60" rx="5" fill="#24336e"/><text x="501" y="135" fill="#aab3d9">×12</text>
+<rect x="527" y="100" width="44" height="60" rx="5" fill="#24336e"/><text x="549" y="135" fill="#aab3d9">×16</text>
+<rect x="335" y="166" width="92" height="60" rx="5" fill="#24336e"/><text x="381" y="201" fill="#aab3d9">×20</text>
+<rect x="431" y="166" width="44" height="60" rx="5" fill="#24336e"/><text x="453" y="201" fill="#aab3d9">와셔</text>
+<rect x="479" y="166" width="92" height="60" rx="5" fill="#24336e"/><text x="525" y="201" fill="#aab3d9">너트</text></g>
+<text x="450" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#f7e463">왼쪽 위 노란 3칸만</text>
+<text x="450" y="302" text-anchor="middle" font-size="15" fill="#eef1ff">인서트 넣은 다음에 씀</text>
+<text x="450" y="326" text-anchor="middle" font-size="15" fill="#eef1ff">×6 2개 · ×8 8개 · ×10 2개</text>
+<!-- 인서트 상자 -->
+<rect x="610" y="20" width="270" height="330" rx="16" fill="#2a1a10" stroke="#D85A30" stroke-width="4"/>
+<text x="745" y="55" text-anchor="middle" font-size="22" font-weight="700" fill="#D85A30">③ 금색 인서트 상자</text>
+<text x="745" y="82" text-anchor="middle" font-size="16" fill="#eef1ff">10칸 (5 + 5)</text>
+<g>
+<text x="625" y="122" font-size="13" fill="#aab3d9">뒷줄</text>
+<g fill="#d8b04a"><rect x="660" y="108" width="34" height="22" rx="3"/><rect x="702" y="108" width="34" height="22" rx="3"/><rect x="744" y="108" width="34" height="22" rx="3"/><rect x="786" y="108" width="34" height="22" rx="3"/><rect x="828" y="108" width="34" height="22" rx="3"/></g>
+<rect x="654" y="100" width="214" height="38" rx="6" fill="none" stroke="#5ad17a" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="625" y="195" font-size="13" fill="#aab3d9">앞줄</text>
+<g fill="#b8923a"><rect x="664" y="162" width="26" height="46" rx="3"/><rect x="706" y="162" width="26" height="46" rx="3"/><rect x="748" y="162" width="26" height="46" rx="3"/><rect x="790" y="162" width="26" height="46" rx="3"/><rect x="832" y="162" width="26" height="46" rx="3"/></g></g>
+<text x="745" y="240" text-anchor="middle" font-size="14" fill="#eef1ff">뒷줄 = 짧은 링형 (후보)</text>
+<text x="745" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#D85A30">열이 있어야 들어감</text>
+<text x="745" y="302" text-anchor="middle" font-size="15" fill="#eef1ff">12개 · 길이 4~5 mm</text>
+<text x="745" y="326" text-anchor="middle" font-size="15" fill="#eef1ff">앞줄 긴 기둥형은 안 씀</text>
+<!-- 하단 결론 -->
+<rect x="20" y="370" width="860" height="50" rx="12" fill="#0f2a1e"/>
+<text x="450" y="403" text-anchor="middle" font-size="19" font-weight="700" fill="#eef1ff">오늘은 <tspan fill="#5ad17a">① 봉지</tspan>만 꺼내면 돼요. ②③은 인서트 넣는 날 꺼내요.</text>
+</svg>
+<p style="margin:4px 0 0;color:var(--mut);font-size:15px">③의 칸 배치는 상자 사진에서 본 모양이에요 (뒷줄이 낮고, 앞줄이 키가 큼). 칸에 숫자가 안 적혀 있으면 <a href="parts-size.html">크기표 3-1</a>처럼 M3×6 나사 옆에 세워서 고르면 돼요.</p>
+</div>
+
+<h2>2. 실제 크기 (자를 대 보면 이 숫자)</h2>
+<div class="card">
+<svg viewBox="0 0 900 300" role="img" aria-label="M3 나사 머리 지름 5.5 높이 3, 너트 폭 5.5 두께 2.4, 와셔 바깥 7, 인서트 바깥 약 4.2~5">
+<g font-size="15" fill="#eef1ff" text-anchor="middle">
+<!-- scale 18px per mm -->
+<g transform="translate(60,40)"><rect x="0" y="0" width="99" height="54" rx="8" fill="#c9c9c9"/><rect x="22" y="54" width="54" height="144" fill="#c9c9c9"/><polygon points="40,12 58,12 67,27 58,42 40,42 31,27" fill="#666"/>
+<text x="49" y="230">M3×8 나사</text><text x="49" y="252" fill="#aab3d9">머리 Ø5.5 · 높이 3</text><text x="49" y="272" fill="#aab3d9">굵기 3 · 렌치 2.5</text></g>
+<g transform="translate(250,90)"><polygon points="0,50 28,0 84,0 112,50 84,100 28,100" fill="#c9c9c9"/><circle cx="56" cy="50" r="27" fill="#131f4a"/>
+<text x="56" y="180">너트</text><text x="56" y="202" fill="#aab3d9">폭 5.5 · 두께 2.4</text></g>
+<g transform="translate(430,80)"><circle cx="63" cy="63" r="63" fill="#c9c9c9"/><circle cx="63" cy="63" r="29" fill="#131f4a"/>
+<text x="63" y="190">와셔</text><text x="63" y="212" fill="#aab3d9">바깥 Ø7 · 두께 0.5</text></g>
+<g transform="translate(640,100)"><rect x="0" y="0" width="81" height="72" rx="6" fill="#d8b04a"/><rect x="13" y="0" width="54" height="72" fill="#131f4a" opacity=".7"/>
+<text x="40" y="110">짧은 인서트</text><text x="40" y="132" fill="#aab3d9">바깥 약 4.2~4.6</text><text x="40" y="152" fill="#aab3d9">길이 4~5</text></g>
+<g transform="translate(780,80)"><rect x="0" y="0" width="72" height="126" rx="6" fill="#b8923a"/><rect x="9" y="0" width="54" height="126" fill="#131f4a" opacity=".7"/>
+<text x="36" y="160">긴 인서트</text><text x="36" y="182" fill="#aab3d9">길이 5.7~7</text><text x="36" y="202" fill="#ff8a75">✗ 구멍보다 김</text></g>
+</g></svg>
+<p style="margin:4px 0 0;color:var(--mut);font-size:15px">그림은 모두 같은 비율(1 mm = 같은 길이)이에요. 나사·너트·와셔 숫자는 M3 표준 규격값이고, 인서트는 상자 라벨에 적힌 범위예요. 부품의 인서트 구멍은 <b>지름 4.0, 깊이 5.2~5.6 mm</b>예요.</p>
+</div>
+
+<h2>3. 지금 할 수 있는 것 ✔ / 기다릴 것 ✗</h2>
+<div class="grid">
+<div class="card ok">
+<p class="big" style="color:var(--g)">✔ 오늘 가능 (봉지 나사만)</p>
+<div class="step"><div class="n">A</div><div><b>고관절 묶음 만들기</b> — <a href="assembly.html#step6">6단계</a> 앞부분<br>22번 서보를 <span class="pill">left_roll_to_pitch</span>에 넣기 · 20번 아래에 <span class="pill">roll_motor_top</span> · 21번에 <span class="pill">roll_motor_bottom</span></div></div>
+<div class="step" style="margin-top:10px"><div class="n">B</div><div><b>24번 서보를 발 윗판에</b> — <a href="assembly.html#step3">3단계</a> 앞부분<br>24번 혼을 <span class="pill">foot_top</span> 별 모양 구멍에 맞춰 봉지 나사로 고정. 발 옆판은 아직 대지 않아요.</div></div>
+<div class="step" style="margin-top:10px"><div class="n">C</div><div><b>가조립 (맞춰만 보기)</b><br>정강이·허벅지 판을 서보에 대 보고 구멍이 맞는지, 선이 어디로 빠지는지 확인. 나사는 안 조여요.</div></div>
+</div>
+<div class="card no">
+<p class="big" style="color:#ff8a75">✗ 인서트가 들어가야 가능</p>
+<div class="step"><div class="n r">2</div><div>발 밑창 (PLA 판 인서트 2 + M3×6)</div></div>
+<div class="step" style="margin-top:8px"><div class="n r">3</div><div>발 옆판 → 발 윗판 (인서트 2 + M3×10)</div></div>
+<div class="step" style="margin-top:8px"><div class="n r">4</div><div>정강이 판 + spacer (인서트 4 + M3×8)</div></div>
+<div class="step" style="margin-top:8px"><div class="n r">5</div><div>허벅지 판 + spacer (인서트 4 + M3×8)</div></div>
+<p style="margin:10px 0 0;color:var(--mut);font-size:15px">인서트 구멍은 4 mm인데 M3 나사는 3 mm라서, 인서트 없이 나사를 넣으면 헛돌아요. 이 4곳만 인두·라이터 날까지 미뤄요. <a href="insert-guide.html">인서트 넣기 그림</a></p>
+</div>
+</div>
+
+<h2>4. 오늘 조립할 때 꼭 지킬 3가지</h2>
+<div class="card">
+<svg viewBox="0 0 900 200" role="img" aria-label="혼을 손으로 돌리지 않기, 선 먼저 꽂기, 봉지 나사는 살살">
+<g text-anchor="middle" font-size="16" fill="#eef1ff">
+<g transform="translate(150,0)"><circle cx="0" cy="70" r="50" fill="#24336e"/><circle cx="0" cy="70" r="20" fill="#e8452c"/><path d="M-38,30 A55,55 0 0 1 38,30" fill="none" stroke="#ff8a75" stroke-width="6"/><line x1="-40" y1="110" x2="40" y2="30" stroke="#ff8a75" stroke-width="7"/>
+<text y="150" font-weight="700">혼을 손으로 돌리지 않기</text><text y="174" fill="#aab3d9">가운데(180°)로 맞춰 둔 상태 그대로</text></g>
+<g transform="translate(450,0)"><rect x="-45" y="35" width="90" height="70" rx="8" fill="#24336e"/><path d="M45,60 C80,60 80,90 110,90" stroke="#f7e463" stroke-width="6" fill="none"/><circle cx="-25" cy="55" r="6" fill="#f7e463"/>
+<text y="150" font-weight="700">선 먼저 꽂기</text><text y="174" fill="#aab3d9">부품을 덮으면 손이 안 들어가요</text></g>
+<g transform="translate(750,0)"><rect x="-10" y="20" width="20" height="16" rx="3" fill="#c9c9c9"/><rect x="-5" y="36" width="10" height="60" fill="#c9c9c9"/><rect x="-60" y="96" width="120" height="14" fill="#f2b705"/>
+<text y="150" font-weight="700">봉지 나사는 살살</text><text y="174" fill="#aab3d9">머리가 닿으면 멈춤 (플라스틱 갈라짐)</text></g>
+</g></svg>
+<p style="margin:0">혼 방향이 헷갈리면 조이기 전에 사진 한 장 보내 주세요. 특히 <b>22번은 공식 사진과 같은 방향</b>이어야 해요.</p>
+</div>
+
+<h2>5. 그다음 (인두 · 라이터 준비되면)</h2>
+<div class="card"><ol style="margin:0;padding-left:22px">
+<li>인서트 상자 뒷줄에서 <b>짧고 가는 칸</b> 12개 덜기</li>
+<li>leg_spacer로 연습 → 나머지 넣기 (<a href="insert-guide.html">방법</a>)</li>
+<li>나사 상자 왼쪽 위 3칸으로 2 → 3 → 4 → 5단계 마무리</li>
+<li>벤치 전원 7.4 V로 관문 2 시험</li>
+</ol></div>
+</div></body></html>
