@@ -29,7 +29,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <div>
 <h1>오픈미니덕<br>빌드 기록</h1>
 <p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
-<span class="now">지금 단계: 서보 6개 도착 · 번호 붙이기 → 조립</span>
+<span class="now">지금 단계: 서보 20~24 번호 끝 · 인서트 → 조립</span>
 </div>
 <div class="fig">
 <svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
@@ -74,6 +74,17 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <h2>기록</h2>
 
 <!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1221-servo-ids">
+<div class="d">12.21<small>월요일</small></div>
+<div>
+<span class="tag">서보</span><span class="tag">설정 완료</span>
+<h3>왼다리 서보 5개 번호 붙이기 끝</h3>
+<p>새 C001을 하나씩 꽂아 번호를 바꿨다. 상자는 모두 ST-3215-C001이고, 공장값(85번=50, 최대 전압 8.0 V)도 1단계 C001과 같았다. 번호를 바꾼 서보는 모두 85번을 0으로 바꾸고 가운데(180°)에 세워 뒀다.</p>
+<div class="kv"><span>20 고관절 회전 ✅ 180.2°</span><span>21 고관절 옆 ✅ 180.3°</span><span>22 허벅지 ✅ (1단계 C001)</span><span>23 무릎 ✅ 179.8°</span><span>24 발목 ✅ 179.7°</span><span>남은 새 서보 2개: 1번 그대로, 오른다리용</span></div>
+<p><b>배운 것:</b> 처음에 보드 구멍 2개에 새 서보가 하나씩 꽂혀 있었다. 둘 다 공장 번호가 1번이라 "1번 → 20번" 명령을 둘이 같이 받아서 둘 다 20번이 됐다. 그중 하나를 21번으로 바꿔서 해결했다. 번호를 바꿀 때는 보드에 선이 딱 하나만 꽂혀 있는지 본다. 85번이 0인지 50인지 읽어 보면 설정한 서보인지 새 서보인지 알 수 있다.</p>
+<p>AA 건전지 4개가 5.8 V까지 내려가자 가끔 응답을 놓쳐서, <code>sts_bench.py</code>가 읽기·쓰기를 3번까지 다시 시도하게 고쳤다.</p>
+</div>
+</article>
 <article class="e" id="d-1220-assembly">
 <div class="d">12.20<small>일요일</small></div>
 <div>
@@ -206,7 +217,6 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
-<li>새 서보를 하나씩 꽂아 20 · 21 · 23 · 24번으로 바꾸기 (Claude가 실행)</li>
 <li>인서트 12개 넣기 → <a href="assembly.html#step1">설명서 1단계</a></li>
 <li>발 → 정강이 → 허벅지 → 고관절 조립 (22번 방향은 사진 찍어 확인)</li>
 <li>관문 2: <code>check</code> → 30초 시험 → 5분 <code>flex</code></li>
