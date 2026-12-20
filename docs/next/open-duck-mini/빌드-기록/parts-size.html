@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 나사 · 너트 · 인서트 크기표</title>
+<style>
+:root{--bg:#0b1433;--ink:#eef1ff;--mut:#aab3d9;--card:#131f4a;--line:#24336e;--a:#f7e463;--b:#4fc1c6;--c:#e8452c;--g:#5ad17a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+a{color:var(--b)}.w{max-width:980px;margin:0 auto;padding:0 16px 40px}
+h1{font-size:clamp(28px,6vw,40px);margin:18px 0 6px;line-height:1.15}h2{font-size:23px;margin:32px 0 10px}
+.lead{color:var(--mut);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;overflow-x:auto}
+svg{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--a);white-space:nowrap}
+.big{font-size:20px;font-weight:700;color:var(--a)}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:14px;margin:2px 3px 2px 0;background:var(--line)}
+.ok{color:var(--g);font-weight:700}.no{color:#ff8a75;font-weight:700}
+.tip{border-color:var(--g)}
+</style>
+</head>
+<body><div class="w">
+<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="insert-guide.html">인서트 넣기 그림</a> · <a href="assembly.html">3D 조립 설명서</a></p>
+<h1>내 나사 · 너트 · 인서트 크기표</h1>
+<p class="lead">책상 위 두 상자가 뭔지, 왼다리에 <b>어떤 걸 몇 개</b> 쓰는지 한 장에 정리했어요. 결론: <b>지금 쓰는 건 나사 3종류(6 · 8 · 10)와 인서트 12개뿐</b>이에요. 너트와 와셔는 안 써요.</p>
+
+<h2>1. 이름 읽는 법</h2>
+<div class="card">
+<svg viewBox="0 0 900 260" role="img" aria-label="M3×10 나사: M3는 굵기 3mm, 10은 머리 아래 길이 10mm">
+<rect x="120" y="70" width="80" height="70" rx="8" fill="#c9c9c9"/><polygon points="145,95 175,95 183,105 175,115 145,115 137,105" fill="#555"/>
+<rect x="200" y="85" width="400" height="40" fill="#d9d9d9"/>
+<g stroke="#9a9a9a" stroke-width="3">
+<line x1="215" y1="85" x2="205" y2="125"/><line x1="245" y1="85" x2="235" y2="125"/><line x1="275" y1="85" x2="265" y2="125"/><line x1="305" y1="85" x2="295" y2="125"/><line x1="335" y1="85" x2="325" y2="125"/><line x1="365" y1="85" x2="355" y2="125"/><line x1="395" y1="85" x2="385" y2="125"/><line x1="425" y1="85" x2="415" y2="125"/><line x1="455" y1="85" x2="445" y2="125"/><line x1="485" y1="85" x2="475" y2="125"/><line x1="515" y1="85" x2="505" y2="125"/><line x1="545" y1="85" x2="535" y2="125"/><line x1="575" y1="85" x2="565" y2="125"/></g>
+<line x1="200" y1="170" x2="600" y2="170" stroke="#f7e463" stroke-width="3"/><line x1="200" y1="160" x2="200" y2="180" stroke="#f7e463" stroke-width="3"/><line x1="600" y1="160" x2="600" y2="180" stroke="#f7e463" stroke-width="3"/>
+<text x="400" y="205" fill="#f7e463" font-size="24" text-anchor="middle" font-weight="700">×10 = 머리 아래 길이 10 mm</text>
+<line x1="640" y1="85" x2="640" y2="125" stroke="#4fc1c6" stroke-width="3"/><text x="660" y="100" fill="#4fc1c6" font-size="24" font-weight="700">M3</text><text x="660" y="128" fill="#4fc1c6" font-size="18">= 굵기 3 mm</text>
+<text x="160" y="50" fill="#aab3d9" font-size="17" text-anchor="middle">머리는 길이에 안 넣어요</text>
+<text x="160" y="240" fill="#aab3d9" font-size="16" text-anchor="middle">육각 구멍 → 육각렌치(L자)로 돌림</text>
+</svg>
+<p style="margin:4px 0 0">두 상자 모두 <b>M3</b>(굵기 3 mm)용이라 서로 다 맞아요. 다른 건 <b>길이</b>뿐이에요.</p>
+</div>
+
+<h2>2. 나사 상자 (364개) — 실제 비율 그림</h2>
+<div class="card">
+<svg viewBox="0 0 900 470" role="img" aria-label="M3 나사 6 8 10 12 16 20mm 길이 비교, 너트와 와셔">
+<g font-size="17" fill="#eef1ff">
+<g id="s"><rect x="120" y="30" width="54" height="45.0" rx="5" fill="#c9c9c9"/><rect x="174" y="42" width="108" height="24.5" fill="#f7e463"/><text x="106" y="60" text-anchor="end" font-weight="700">M3×6</text><text x="296" y="60" fill="#5ad17a">✔ 발 밑창 2개</text><rect x="120" y="86" width="54" height="45.0" rx="5" fill="#c9c9c9"/><rect x="174" y="98" width="144" height="24.5" fill="#f7e463"/><text x="106" y="116" text-anchor="end" font-weight="700">M3×8</text><text x="332" y="116" fill="#5ad17a">✔ leg_spacer 8개</text><rect x="120" y="142" width="54" height="45.0" rx="5" fill="#c9c9c9"/><rect x="174" y="154" width="180" height="24.5" fill="#f7e463"/><text x="106" y="172" text-anchor="end" font-weight="700">M3×10</text><text x="368" y="172" fill="#5ad17a">✔ 발 옆판 2개</text><rect x="120" y="198" width="54" height="45.0" rx="5" fill="#c9c9c9"/><rect x="174" y="210" width="216" height="24.5" fill="#8a93b8"/><text x="106" y="228" text-anchor="end" font-weight="700">M3×12</text><text x="404" y="228" fill="#aab3d9">지금은 안 씀</text><rect x="120" y="254" width="54" height="45.0" rx="5" fill="#c9c9c9"/><rect x="174" y="266" width="288" height="24.5" fill="#8a93b8"/><text x="106" y="284" text-anchor="end" font-weight="700">M3×16</text><text x="476" y="284" fill="#aab3d9">지금은 안 씀</text><rect x="120" y="310" width="54" height="45.0" rx="5" fill="#c9c9c9"/><rect x="174" y="322" width="360" height="24.5" fill="#8a93b8"/><text x="106" y="340" text-anchor="end" font-weight="700">M3×20</text><text x="548" y="340" fill="#aab3d9">지금은 안 씀</text><g transform="translate(120,376)"><polygon points="0,30 17,0 51,0 68,30 51,60 17,60" fill="#c9c9c9"/><circle cx="34" cy="30" r="14" fill="#131f4a"/><text x="90" y="36">M3 너트 122개 — 지금은 안 씀</text></g><g transform="translate(520,376)"><circle cx="30" cy="30" r="30" fill="#c9c9c9"/><circle cx="30" cy="30" r="15" fill="#131f4a"/><text x="76" y="36">와셔(Flat cushion) 122개 — 안 씀</text></g></g>
+</g>
+</svg>
+<p style="margin:4px 0 0;color:var(--mut);font-size:15px">노란 나사만 지금 써요. 칸마다 20개씩이라 넉넉해요. 길이가 헷갈리면 나사를 이 그림 위에 대 보거나, 자로 <b>머리 아래부터</b> 재세요.</p>
+</div>
+
+<h2>3. 인서트 상자 (400개, 10칸) — 고르는 법</h2>
+<div class="card">
+<svg viewBox="0 0 900 330" role="img" aria-label="인서트 길이와 바깥 지름 비교, 구멍 4mm 깊이 5.2mm 기준">
+<g id="ins"><rect x="40" y="135.6" width="88" height="114.4" fill="#0b1433" stroke="#D85A30" stroke-width="3" stroke-dasharray="6 4"/><text x="84" y="278" fill="#D85A30" font-size="16" text-anchor="middle">구멍 4.0 × 깊이 5.2</text><line x1="20" y1="135.6" x2="880" y2="135.6" stroke="#D85A30" stroke-width="1.5" stroke-dasharray="4 6"/><rect x="200" y="184.0" width="92.4" height="66.0" rx="4" fill="#d8b04a"/><line x1="200" y1="228" x2="292.4" y2="220" stroke="#8a6a1a" stroke-width="3"/><line x1="200" y1="206" x2="292.4" y2="198" stroke="#8a6a1a" stroke-width="3"/><rect x="211.0" y="184.0" width="70.4" height="66.0" fill="#131f4a" opacity=".7"/><text x="246.2" y="278" fill="#eef1ff" font-size="16" text-anchor="middle">길이 3</text><text x="246.2" y="300" fill="#5ad17a" font-size="16" text-anchor="middle" font-weight="700">✔ 써도 됨</text><rect x="338.4" y="162.0" width="99.0" height="88.0" rx="4" fill="#d8b04a"/><line x1="338.4" y1="228" x2="437.4" y2="220" stroke="#8a6a1a" stroke-width="3"/><line x1="338.4" y1="206" x2="437.4" y2="198" stroke="#8a6a1a" stroke-width="3"/><line x1="338.4" y1="184" x2="437.4" y2="176" stroke="#8a6a1a" stroke-width="3"/><rect x="352.7" y="162.0" width="70.4" height="88.0" fill="#131f4a" opacity=".7"/><text x="387.9" y="278" fill="#eef1ff" font-size="16" text-anchor="middle">길이 4</text><text x="387.9" y="300" fill="#5ad17a" font-size="16" text-anchor="middle" font-weight="700">✔ 써도 됨</text><rect x="483.4" y="140.0" width="101.2" height="110.0" rx="4" fill="#d8b04a"/><line x1="483.4" y1="228" x2="584.6" y2="220" stroke="#8a6a1a" stroke-width="3"/><line x1="483.4" y1="206" x2="584.6" y2="198" stroke="#8a6a1a" stroke-width="3"/><line x1="483.4" y1="184" x2="584.6" y2="176" stroke="#8a6a1a" stroke-width="3"/><line x1="483.4" y1="162" x2="584.6" y2="154" stroke="#8a6a1a" stroke-width="3"/><rect x="498.8" y="140.0" width="70.4" height="110.0" fill="#131f4a" opacity=".7"/><text x="534.0" y="278" fill="#eef1ff" font-size="16" text-anchor="middle">길이 5</text><text x="534.0" y="300" fill="#5ad17a" font-size="16" text-anchor="middle" font-weight="700">✔ 써도 됨</text><rect x="630.5999999999999" y="124.6" width="101.2" height="125.4" rx="4" fill="#7a6a3a"/><line x1="630.5999999999999" y1="228" x2="731.8" y2="220" stroke="#8a6a1a" stroke-width="3"/><line x1="630.5999999999999" y1="206" x2="731.8" y2="198" stroke="#8a6a1a" stroke-width="3"/><line x1="630.5999999999999" y1="184" x2="731.8" y2="176" stroke="#8a6a1a" stroke-width="3"/><line x1="630.5999999999999" y1="162" x2="731.8" y2="154" stroke="#8a6a1a" stroke-width="3"/><line x1="630.5999999999999" y1="140" x2="731.8" y2="132" stroke="#8a6a1a" stroke-width="3"/><rect x="646.0" y="124.6" width="70.4" height="125.4" fill="#131f4a" opacity=".7"/><text x="681.2" y="278" fill="#eef1ff" font-size="16" text-anchor="middle">길이 5.7</text><text x="681.2" y="300" fill="#ff8a75" font-size="16" text-anchor="middle" font-weight="700">✕ 너무 김/굵음</text><rect x="777.8" y="96.0" width="110.0" height="154.0" rx="4" fill="#7a6a3a"/><line x1="777.8" y1="228" x2="887.8" y2="220" stroke="#8a6a1a" stroke-width="3"/><line x1="777.8" y1="206" x2="887.8" y2="198" stroke="#8a6a1a" stroke-width="3"/><line x1="777.8" y1="184" x2="887.8" y2="176" stroke="#8a6a1a" stroke-width="3"/><line x1="777.8" y1="162" x2="887.8" y2="154" stroke="#8a6a1a" stroke-width="3"/><line x1="777.8" y1="140" x2="887.8" y2="132" stroke="#8a6a1a" stroke-width="3"/><line x1="777.8" y1="118" x2="887.8" y2="110" stroke="#8a6a1a" stroke-width="3"/><rect x="797.6" y="96.0" width="70.4" height="154.0" fill="#131f4a" opacity=".7"/><text x="832.8" y="278" fill="#eef1ff" font-size="16" text-anchor="middle">길이 7</text><text x="832.8" y="300" fill="#ff8a75" font-size="16" text-anchor="middle" font-weight="700">✕ 너무 김/굵음</text></g>
+</svg>
+<p style="margin:4px 0 0;color:var(--mut);font-size:15px">점선 = leg_spacer 구멍 깊이(5.2 mm). 인서트가 점선보다 높으면 튀어나와요. 바깥 지름은 대표값이고, 칸마다 길이·굵기 조합이 달라요.</p>
+</div>
+<div class="card tip">
+<p class="big" style="margin:0 0 6px">상자에 숫자가 없을 때 고르는 법 (자 없이)</p>
+<ol style="margin:0;padding-left:22px">
+<li><b>칸마다 하나씩 꺼내 한 줄로 세워요.</b> 사진처럼 하면 돼요.</li>
+<li><b>길이 재기:</b> M3×6 나사를 옆에 눕혀 놓아요. 나사산 부분이 딱 6 mm예요. <b>나사산보다 확실히 짧은 것</b>(4~5 mm)만 남겨요.</li>
+<li><b>굵기 재기:</b> 남은 것 중 <b>가장 가느다란 것</b>을 골라요. 굵은 것(5 mm)은 얇은 벽을 깨뜨릴 수 있어요.</li>
+<li>그 칸 인서트 <b>12개</b>를 따로 덜어 둬요. 끝!</li>
+</ol>
+<p style="margin:8px 0 0">사진의 10개 중에서는 <b>키가 작고 가는 것</b>(가운데 오른쪽의 작은 것들)이 후보예요. 맨 왼쪽처럼 키 큰 것은 너무 길어요.</p>
+</div>
+
+<h2>4. 왼다리에 쓰는 것 전부</h2>
+<div class="card">
+<table>
+<tr><th>어디</th><th>인서트</th><th>나사</th><th>근거</th></tr>
+<tr><td>발 밑창 TPU → 발 바닥판 PLA</td><td>바닥판에 2개</td><td><span class="pill">M3×6</span> 2개</td><td>공식 가이드</td></tr>
+<tr><td>발 옆판(삼각판) → 발 윗판(상자)</td><td>상자에 2개</td><td><span class="pill">M3×10</span> 2개</td><td>STL: 옆판 구멍 5.8 mm + 인서트에 4 mm 물림</td></tr>
+<tr><td>정강이 판 → leg_spacer</td><td>spacer에 4개</td><td><span class="pill">M3×8</span> 4개</td><td>STL: 판 약 3 mm + 인서트 5 mm</td></tr>
+<tr><td>허벅지 판 → leg_spacer</td><td>spacer에 4개</td><td><span class="pill">M3×8</span> 4개</td><td>정강이와 같음</td></tr>
+<tr><td>서보 몸통 · 혼(금속 원판)</td><td>—</td><td>서보 상자에 든 나사</td><td>공식 가이드</td></tr>
+<tr><td><b>합계</b></td><td class="big">12개</td><td><b>M3×6 2 · M3×8 8 · M3×10 2</b></td><td></td></tr>
+</table>
+<p style="margin:8px 0 0;color:var(--mut);font-size:15px">M3×8·×10은 STL 두께로 계산한 길이예요. 조여 봐서 나사가 바닥에 닿아 더 안 들어가면 한 단계 짧은 걸로 바꾸세요(×10→×8, ×8→×6). 너무 헐거우면 한 단계 긴 걸로.</p>
+</div>
+
+<h2>5. 쓰지 않는 것</h2>
+<div class="card">
+<ul style="margin:0;padding-left:22px">
+<li><span class="no">너트 122개, 와셔 122개</span>: 다리 조립엔 안 나와요. 나중에 몸통이나 고정대 만들 때 쓸 수 있어요.</li>
+<li><span class="no">M3×12 · ×16 · ×20</span>: 지금은 안 써요. 라이터로 인서트 넣을 때 <b>손잡이용</b>으로 ×12를 쓰면 좋아요(손이 불에서 멀어져요).</li>
+<li><span class="no">길이 5.7 · 7 mm, 바깥 5 mm 인서트</span>: 구멍(깊이 5.2~5.6 mm)보다 길거나 굵어요.</li>
+</ul>
+</div>
+<p style="color:var(--mut);font-size:14px">구성은 상자 라벨(나사 364개 세트)과 주문 기록(인서트 10종: 길이 3/4/5/5.7/7, 바깥 4.2/4.5/4.6/5 mm)에서, 구멍 깊이는 원본 STL에서 계산했어요. 칸별 정확한 조합은 상자에 적혀 있지 않아 위 "고르는 법"으로 확인하세요.</p>
+</div></body></html>
