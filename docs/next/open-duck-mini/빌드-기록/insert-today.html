@@ -23,7 +23,7 @@ svg{display:block;width:100%;height:auto}
 </style>
 </head>
 <body><div class="w">
-<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="assembly.html">3D 조립 설명서</a> · <a href="parts-size.html">크기표</a> · <a href="insert-guide.html">인서트 원리</a></p>
+<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="assembly.html">3D 조립 설명서</a> · <a href="parts-size.html">크기표</a> · <a href="insert-guide.html">인서트 원리</a> · <a href="iron-guide.html">USB 인두 사용법</a></p>
 <h1>인서트 12개 넣기<br><span style="color:var(--o)">그림으로 따라 하기</span></h1>
 <p class="lead">인두가 왔으니 오늘 이 순서로만 하면 돼요. 위에서 아래로 한 칸씩 내려가세요. 30분이면 끝나요.</p>
 
@@ -43,7 +43,7 @@ svg{display:block;width:100%;height:auto}
 <rect x="360" y="210" width="110" height="50" rx="5" fill="#f2b705"/><circle cx="390" cy="235" r="7" fill="#ff8a3d"/><circle cx="440" cy="235" r="7" fill="#ff8a3d"/>
 <!-- 인두 거치대 -->
 <rect x="560" y="230" width="110" height="40" rx="6" fill="#333"/><path d="M590 230 L640 120" stroke="#888" stroke-width="10"/><path d="M640 120 L660 80" stroke="#c0c0c0" stroke-width="5"/><rect x="560" y="140" width="40" height="70" rx="8" fill="#1d6fd8" transform="rotate(25 580 175)"/>
-<text x="615" y="65" text-anchor="middle" font-size="16" fill="#ff8a75" font-weight="700">220℃ · 끝은 절대 만지지 않기</text>
+<text x="615" y="65" text-anchor="middle" font-size="16" fill="#ff8a75" font-weight="700">초록 불(가장 낮게) · 끝은 절대 만지지 않기</text>
 <text x="605" y="300" text-anchor="middle" font-size="15" fill="#f0e6d2">인두는 늘 거치대에</text>
 <!-- 인서트 접시 -->
 <ellipse cx="110" cy="230" rx="65" ry="25" fill="#ddd"/><g fill="#d8b04a"><rect x="70" y="218" width="12" height="12" rx="2"/><rect x="88" y="222" width="12" height="12" rx="2"/><rect x="106" y="216" width="12" height="12" rx="2"/><rect x="124" y="224" width="12" height="12" rx="2"/><rect x="142" y="218" width="12" height="12" rx="2"/></g>
@@ -73,6 +73,21 @@ svg{display:block;width:100%;height:auto}
 <p style="margin:4px 0 0">나사산 높이(점선)보다 <b>확실히 낮은 것</b> 중에서 <b>가는 것</b>을 골라요. 같은 칸에서 <b>12개</b>를 덜어 둬요.</p>
 </div>
 
+<div class="card">
+<p class="big" style="margin:0 0 6px">"나사산"이 뭐예요?</p>
+<svg viewBox="0 0 900 250" role="img" aria-label="나사 머리 아래 빙글빙글 홈이 파인 기둥 부분이 나사산, M3x6은 그 길이가 6mm">
+<g transform="translate(300,20)">
+<rect x="0" y="0" width="110" height="60" rx="10" fill="#c9c9c9"/><polygon points="40,14 70,14 80,30 70,46 40,46 30,30" fill="#555"/>
+<rect x="30" y="60" width="50" height="160" fill="#d9d9d9"/>
+<g stroke="#7a7a7a" stroke-width="5"><line x1="30" y1="80" x2="80" y2="68"/><line x1="30" y1="104" x2="80" y2="92"/><line x1="30" y1="128" x2="80" y2="116"/><line x1="30" y1="152" x2="80" y2="140"/><line x1="30" y1="176" x2="80" y2="164"/><line x1="30" y1="200" x2="80" y2="188"/><line x1="30" y1="220" x2="80" y2="212"/></g>
+<path d="M-20 0 v60" stroke="#aab3d9" stroke-width="3"/><text x="-30" y="36" fill="#aab3d9" font-size="18" text-anchor="end">머리 (렌치 꽂는 곳)</text>
+<path d="M130 60 v160 M120 60 h20 M120 220 h20" stroke="#f7e463" stroke-width="4"/>
+<text x="155" y="125" fill="#f7e463" font-size="22" font-weight="700">← 나사산</text>
+<text x="155" y="155" fill="#eef1ff" font-size="17">빙글빙글 홈이 파인 기둥 부분</text>
+<text x="155" y="182" fill="#eef1ff" font-size="17">M3×6이면 이 길이가 <tspan fill="#f7e463" font-weight="700">6 mm</tspan></text>
+</g></svg>
+<p style="margin:0">나사에서 <b>머리를 뺀 아래쪽 기둥</b>이에요. 인서트를 그 옆에 세워서 <b>기둥보다 낮으면</b> 맞는 크기예요. 나사는 은색 상자 <b>뒷줄 맨 왼쪽(M3×6)</b> 칸에서 하나 꺼내면 돼요.</p>
+</div>
 <div class="card" style="border-color:#5ad17a">
 <p class="big" style="margin:0 0 6px;color:#5ad17a">내 상자에서는 → 앞줄 가운데 칸 (①)</p>
 <img src="img/insert_pick_top.jpg" alt="인서트 상자 10칸 표시: 앞줄 가운데 칸을 쓴다" style="width:100%;border-radius:10px">

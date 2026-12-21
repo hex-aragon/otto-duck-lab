@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB 인두 사용법 (한글 번역) — 인서트 넣기용</title>
+<style>
+:root{--bg:#0b1433;--ink:#eef1ff;--mut:#aab3d9;--card:#131f4a;--line:#24336e;--a:#f7e463;--b:#4fc1c6;--c:#e8452c;--g:#5ad17a;--o:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+a{color:var(--b)}.w{max-width:1000px;margin:0 auto;padding:0 16px 40px}
+h1{font-size:clamp(27px,6vw,38px);margin:18px 0 6px;line-height:1.2}h2{font-size:23px;margin:34px 0 10px}
+.lead{color:var(--mut);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;overflow-x:auto}
+.warn{border-color:var(--c)}.ok{border-color:var(--g)}
+svg{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--a);white-space:nowrap}
+.big{font-size:20px;font-weight:700;color:var(--a)}
+.en{color:var(--mut);font-size:14px}
+</style>
+</head>
+<body><div class="w">
+<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="insert-today.html">인서트 12개 넣기</a> · <a href="assembly.html">3D 조립 설명서</a></p>
+<h1>USB 인두 사용법<br><span style="color:var(--o)">한글 번역 + 인서트 넣는 법</span></h1>
+<p class="lead">상자에 든 영어 설명서를 그대로 옮기고, 그 아래에 <b>우리 일(인서트 넣기)에 맞게</b> 쓰는 법을 정리했어요. 이 인두는 납땜용이라 가장 낮은 온도도 300℃가 넘어요. 그래서 <b>짧게 대고 빨리 떼는 것</b>이 핵심이에요.</p>
+
+<h2>1. 상자에 든 것</h2>
+<div class="card">
+<svg viewBox="0 0 900 300" role="img" aria-label="인두 본체, 납 실, 예비 인두심 통, USB 선, 스펀지, 거치대">
+<g font-size="16" text-anchor="middle" fill="#eef1ff">
+<g transform="translate(30,30)"><rect x="0" y="40" width="220" height="38" rx="19" fill="#f2f4f8"/><rect x="220" y="48" width="30" height="22" fill="#b0b6c0"/><rect x="250" y="52" width="16" height="14" fill="#c9a43a"/><path d="M266 59 L320 59" stroke="#c0c0c0" stroke-width="4"/><circle cx="170" cy="59" r="11" fill="#555"/><circle cx="170" cy="59" r="5" fill="#5ad17a"/>
+<text x="160" y="120" font-weight="700">① 인두 본체</text><text x="160" y="142" fill="#aab3d9">버튼 1개 · 불빛으로 온도 표시</text></g>
+<g transform="translate(420,30)"><rect x="0" y="40" width="170" height="30" rx="6" fill="#dfe8f5" opacity=".6"/><rect x="170" y="38" width="30" height="34" rx="4" fill="#2457c5"/><rect x="10" y="49" width="110" height="12" fill="#c0c0c0"/><rect x="120" y="47" width="14" height="16" fill="#c9a43a"/>
+<text x="100" y="120" font-weight="700">② 예비 인두심 (통 안)</text><text x="100" y="142" fill="#aab3d9">끝이 닳으면 갈아 끼움</text></g>
+<g transform="translate(700,30)"><path d="M10 50 q40 -40 80 0 t80 0" stroke="#222" stroke-width="7" fill="none"/><rect x="160" y="42" width="24" height="16" rx="3" fill="#999"/>
+<text x="90" y="120" font-weight="700">③ USB 선</text><text x="90" y="142" fill="#aab3d9">C타입 ↔ USB</text></g>
+<g transform="translate(30,180)"><g stroke="#c9c9c9" stroke-width="4">
+<line x1="10" y1="10" x2="10" y2="60"/><line x1="22" y1="10" x2="22" y2="60"/><line x1="34" y1="10" x2="34" y2="60"/><line x1="46" y1="10" x2="46" y2="60"/><line x1="58" y1="10" x2="58" y2="60"/></g>
+<text x="140" y="35" font-weight="700" text-anchor="start">④ 납 실</text><text x="140" y="58" fill="#ff8a75" text-anchor="start">인서트엔 안 씀</text></g>
+<g transform="translate(370,180)"><rect x="0" y="10" width="90" height="50" rx="4" fill="#e7c86b"/>
+<text x="110" y="35" font-weight="700" text-anchor="start">⑤ 스펀지</text><text x="110" y="58" fill="#aab3d9" text-anchor="start">물 묻혀 끝 닦기</text></g>
+<g transform="translate(650,180)"><rect x="0" y="5" width="80" height="60" rx="6" fill="#222"/><path d="M12 22 q28 -20 56 0" stroke="#c0c0c0" stroke-width="4" fill="none"/>
+<text x="100" y="35" font-weight="700" text-anchor="start">⑥ 거치대</text><text x="100" y="58" fill="#aab3d9" text-anchor="start">철사 고리에 걸쳐 둠</text></g>
+</g></svg>
+</div>
+
+<h2>2. 설명서 번역</h2>
+<div class="card">
+<p class="big" style="margin:0 0 6px">사양 (Specifications)</p>
+<table>
+<tr><th>항목</th><th>값</th><th>뜻</th></tr>
+<tr><td>전압 <span class="en">Voltage</span></td><td>5 V</td><td>USB로 전원을 받아요</td></tr>
+<tr><td>전력 <span class="en">Power</span></td><td>8 W</td><td>작은 인두예요. 데우는 힘이 약해서 큰 쇠는 잘 못 데워요 (인서트는 충분)</td></tr>
+<tr><td>온도 범위 <span class="en">Temp Range</span></td><td>330~450℃</td><td>가장 낮게 해도 300℃가 넘어요</td></tr>
+<tr><td>인두심 저항 <span class="en">Head resistance</span></td><td>2.5~2.8 Ω</td><td>몰라도 돼요</td></tr>
+<tr><td>납 녹는 시간 <span class="en">Tin Melting Time</span></td><td>15초 이내</td><td>켜고 15초면 뜨거워져요</td></tr>
+<tr><td>자동 꺼짐 <span class="en">Auto Sleep</span></td><td>10분</td><td>10분 안 쓰면 스스로 쉬어요</td></tr>
+<tr><td>식는 시간 <span class="en">Cooling down</span></td><td>30초 이내</td><td>끈 뒤에도 1분은 만지지 마세요 (설명서보다 넉넉히)</td></tr>
+</table>
+</div>
+<div class="card">
+<p class="big" style="margin:0 0 6px">온도 조절 (Temperature adjustment)</p>
+<svg viewBox="0 0 900 200" role="img" aria-label="초록 300~350도, 파랑 370~400도, 빨강 430~450도">
+<g font-size="17" text-anchor="middle">
+<g transform="translate(150,0)"><circle cx="0" cy="70" r="46" fill="#123a22" stroke="#5ad17a" stroke-width="8"/><text y="78" fill="#5ad17a" font-weight="700" font-size="20">초록</text><text y="145" fill="#eef1ff" font-weight="700">300~350℃</text><text y="172" fill="#5ad17a" font-weight="700">✔ 인서트는 이것</text></g>
+<g transform="translate(450,0)"><circle cx="0" cy="70" r="46" fill="#14204a" stroke="#4f7cff" stroke-width="8"/><text y="78" fill="#7fa0ff" font-weight="700" font-size="20">파랑</text><text y="145" fill="#eef1ff" font-weight="700">370~400℃</text><text y="172" fill="#ff8a75">✗ 너무 뜨거움</text></g>
+<g transform="translate(750,0)"><circle cx="0" cy="70" r="46" fill="#3a1414" stroke="#e8452c" stroke-width="8"/><text y="78" fill="#ff8a75" font-weight="700" font-size="20">빨강</text><text y="145" fill="#eef1ff" font-weight="700">430~450℃</text><text y="172" fill="#ff8a75">✗ PLA가 탐</text></g>
+<path d="M210 70 h170 m-12 -10 l12 10 l-12 10 M510 70 h170 m-12 -10 l12 10 l-12 10" stroke="#aab3d9" stroke-width="3" fill="none"/><text x="300" y="55" fill="#aab3d9" font-size="14">한 번 누르기</text><text x="600" y="55" fill="#aab3d9" font-size="14">한 번 누르기</text>
+</g></svg>
+<table>
+<tr><th>원문</th><th>번역</th></tr>
+<tr><td class="en">Press the key 3 times in 2 seconds to start, the green index lamp temperature is 300-350℃</td><td><b>2초 안에 버튼을 3번 누르면 켜져요.</b> 초록 불 = 300~350℃</td></tr>
+<tr><td class="en">Switch by single press, blue index lamp temperature is 370℃~400℃</td><td>한 번 누르면 바뀌어요. 파란 불 = 370~400℃</td></tr>
+<tr><td class="en">Switch by single press, red index lamp temperature is 430℃~450℃</td><td>한 번 더 누르면 빨간 불 = 430~450℃</td></tr>
+<tr><td class="en">Three gear adjustment. Press and hold the switch key for 2 seconds to start the green/blue/red index lamp</td><td>3단 조절. (다른 쪽 설명) 버튼을 <b>2초 길게 누르면</b> 켜지고 초록·파랑·빨강 불이 들어와요</td></tr>
+</table>
+<p style="margin:8px 0 0;color:var(--mut);font-size:15px">설명서 두 곳이 켜는 법을 다르게 적어 놨어요. <b>빠르게 3번</b> 눌러 보고, 안 켜지면 <b>2초 길게</b> 눌러 보세요. 끄는 법은 안 적혀 있어요. 다 쓰면 <b>USB 선을 뽑는 것</b>이 가장 확실해요.</p>
+</div>
+<div class="card">
+<p class="big" style="margin:0 0 6px">주의 (Note)</p>
+<table>
+<tr><th>#</th><th>번역</th></tr>
+<tr><td>1</td><td>인두심은 그림처럼 끼우세요. <b>너무 세게 돌려 조이지 마세요.</b></td></tr>
+<tr><td>2</td><td>인두는 <b>1.7 A 넘는 전류</b>가 필요해요. 충전기·보조배터리가 1.7 A 이상(보통 "5V 2A" 표시) 나오는지 확인하세요.</td></tr>
+<tr><td>3</td><td>켰는데 안 뜨거워지고 불이 이상하게 깜빡이면, 전류가 모자라거나 인두심이 고장 난 거예요.</td></tr>
+<tr><td>4</td><td>경험이 없는 사람(어린이 포함)은 안전 교육을 받았거나 옆에서 봐 주는 사람이 있을 때만 쓰세요.</td></tr>
+</table>
+<p class="big" style="margin:14px 0 6px">부품 설명 (Product analysis) · 사용 방법 (Instructions)</p>
+<ul style="margin:0;padding-left:22px">
+<li>인두 앞쪽 연결부: 인두심이나 충전 헤드를 끼우는 곳</li>
+<li>배터리 없음. 선을 꽂아야만 작동해요</li>
+<li>뒤쪽 전원 구멍: 선을 꽂으면 불이 들어와요</li>
+<li>구리 합금 인두심: 열이 빨리 전해지고 빨리 뜨거워져요</li>
+<li>전원은 세 가지: <b>휴대폰 충전기</b> · 보조배터리 · 컴퓨터 USB</li>
+</ul>
+</div>
+
+<h2>3. 전원 — 컴퓨터 말고 충전기로</h2>
+<div class="card warn">
+<svg viewBox="0 0 900 215" role="img" aria-label="휴대폰 충전기 5V 2A 이상 권장, 컴퓨터 USB는 힘이 모자랄 수 있음">
+<g font-size="17" text-anchor="middle" fill="#eef1ff">
+<g transform="translate(160,10)"><rect x="-45" y="10" width="90" height="100" rx="14" fill="#f2f4f8"/><rect x="-14" y="110" width="28" height="18" fill="#bbb"/><text y="65" fill="#0b1433" font-weight="700">5V 2A</text>
+<text y="160" font-weight="700" fill="#5ad17a">✔ 휴대폰 충전기</text><text y="182" fill="#aab3d9" font-size="15">"2A"·"3A" 또는 고속충전</text></g>
+<g transform="translate(450,10)"><rect x="-70" y="30" width="140" height="70" rx="14" fill="#f2f4f8"/><text y="72" fill="#0b1433" font-weight="700">보조배터리</text>
+<text y="160" font-weight="700" fill="#5ad17a">✔ 보조배터리</text><text y="182" fill="#aab3d9" font-size="15">2A 출력 포트에</text></g>
+<g transform="translate(740,10)"><rect x="-80" y="20" width="160" height="90" rx="8" fill="#33405f"/><rect x="-66" y="32" width="132" height="66" fill="#1b2646"/>
+<text y="160" font-weight="700" fill="#ff8a75">△ 컴퓨터 USB</text><text y="182" fill="#aab3d9" font-size="15">힘이 모자라 깜빡일 수 있음</text></g>
+</g></svg>
+<p style="margin:0">인서트 넣는 날엔 <b>휴대폰 충전기(5V 2A 이상)</b>에 꽂으세요. 불이 깜빡이기만 하고 안 뜨거워지면 충전기를 바꿔 보세요.</p>
+</div>
+
+<h2>4. 인서트 넣을 때 이렇게 (우리 방식)</h2>
+<div class="card ok">
+<svg viewBox="0 0 900 260" role="img" aria-label="초록 불, 15초 예열, 2~3초만 대기, 살짝 남기고 떼기, 렌치로 눌러 평평하게">
+<g font-size="16" text-anchor="middle" fill="#eef1ff">
+<g transform="translate(95,0)"><circle cx="0" cy="70" r="44" fill="#123a22" stroke="#5ad17a" stroke-width="7"/><text y="78" fill="#5ad17a" font-weight="700">초록</text><text y="150" font-weight="700">① 초록 불</text><text y="172" fill="#aab3d9">가장 낮은 온도</text></g>
+<g transform="translate(275,0)"><circle cx="0" cy="70" r="44" fill="#24336e"/><text y="80" fill="#f7e463" font-weight="700" font-size="26">15초</text><text y="150" font-weight="700">② 기다리기</text><text y="172" fill="#aab3d9">뜨거워질 때까지</text></g>
+<g transform="translate(455,0)"><rect x="-60" y="80" width="120" height="40" fill="#f2b705"/><rect x="-14" y="62" width="28" height="22" fill="#d8b04a"/><path d="M0 65 L-6 20 L6 20 Z" fill="#c0c0c0"/><text y="150" font-weight="700">③ 2~3초만 대기</text><text y="172" fill="#aab3d9">누르지 말고 무게로</text></g>
+<g transform="translate(635,0)"><rect x="-60" y="80" width="120" height="40" fill="#f2b705"/><rect x="-14" y="74" width="28" height="22" fill="#d8b04a"/><path d="M0 50 v-36 m-8 10 l8 -10 l8 10" stroke="#5ad17a" stroke-width="4" fill="none"/><text y="150" font-weight="700">④ 0.5 mm 남기고 떼기</text><text y="172" fill="#aab3d9">남은 열로 더 들어가요</text></g>
+<g transform="translate(815,0)"><rect x="-60" y="80" width="120" height="40" fill="#f2b705"/><rect x="-14" y="80" width="28" height="22" fill="#d8b04a"/><path d="M-50 76 h90 v-30" stroke="#c9c9c9" stroke-width="8" fill="none"/><text y="150" font-weight="700">⑤ 렌치로 10초</text><text y="172" fill="#aab3d9">윗면과 평평하게</text></g>
+</g>
+<text x="450" y="230" text-anchor="middle" font-size="17" fill="#f7e463" font-weight="700">인두 끝은 인서트 구멍 안에만 · 플라스틱 면에 직접 대지 않기</text>
+</svg>
+<ul style="margin:0;padding-left:22px">
+<li><b>왜 빨리?</b> 인서트에 알맞은 온도는 220℃쯤인데 이 인두는 초록도 300℃가 넘어요. 오래 대면 PLA가 많이 녹아 인서트가 <b>너무 깊이 가라앉거나 기울어요.</b></li>
+<li>끝이 뾰족해서 인서트 구멍에 쏙 들어가요. 가운데를 잡아 주니 오히려 좋아요.</li>
+<li><b>납 실은 쓰지 않아요.</b> 납땜이 아니에요.</li>
+<li>스펀지는 물을 조금 적셔 짜 두고, 끝에 녹은 플라스틱이 묻으면 슥 닦아요.</li>
+<li>처음 하나는 꼭 <b>leg_spacer</b>로 연습해요. 감이 오면 나머지는 금방이에요.</li>
+</ul>
+</div>
+
+<h2>5. 안전 5가지</h2>
+<div class="card warn"><ol style="margin:0;padding-left:22px">
+<li>쓰지 않을 땐 늘 <b>거치대 철사 고리</b>에 걸쳐 두기. 책상에 눕히지 않기.</li>
+<li>쇠 부분(은색·금색)은 끈 뒤 <b>1분</b> 지나서 만지기.</li>
+<li>창문 조금 열기. 녹는 냄새를 들이마시지 않기.</li>
+<li>인두심 갈 때는 <b>선 뽑고, 다 식은 뒤</b> 살살 돌려 끼우기.</li>
+<li>다 쓰면 <b>USB 선 뽑기</b> (끄는 버튼 설명이 없어서).</li>
+</ol></div>
+
+<p style="margin-top:22px;font-size:18px">👉 준비됐으면 <a href="insert-today.html"><b>인서트 12개 넣기 — 그림으로 따라 하기</b></a></p>
+</div></body></html>
