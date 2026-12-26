@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인두로 인서트 넣기 — 자세한 그림</title>
+<style>
+:root{--bg:#0b1433;--ink:#eef1ff;--mut:#aab3d9;--card:#131f4a;--line:#24336e;--a:#f7e463;--b:#4fc1c6;--c:#e8452c;--g:#5ad17a;--o:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+a{color:var(--b)}.w{max-width:1000px;margin:0 auto;padding:0 16px 40px}
+h1{font-size:clamp(27px,6vw,38px);margin:18px 0 6px;line-height:1.2}h2{font-size:23px;margin:34px 0 10px}
+h3{margin:4px 0;font-size:18px}
+.lead{color:var(--mut);margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;overflow:hidden}
+svg{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
+.f{background:#0d1838;border:1px solid var(--line);border-radius:12px;padding:8px}
+.f p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+.n{display:inline-block;background:var(--a);color:#0b1433;border-radius:999px;padding:0 9px;font-weight:700;margin-right:6px}
+.ok{color:var(--g);font-weight:700}.no{color:var(--c);font-weight:700}
+.big{font-size:20px;font-weight:700;color:var(--a)}
+.fix{border-left:4px solid var(--c);background:#2a1630;padding:8px 12px;border-radius:8px;margin:10px 0}
+.good{border-left:4px solid var(--g);background:#12321f;padding:8px 12px;border-radius:8px;margin:10px 0}
+input[type=range]{width:100%;accent-color:var(--o);height:28px}
+button{background:var(--o);color:#0b1433;border:0;border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+</style>
+</head>
+<body><div class="w">
+<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="insert-today.html">인서트 12개 넣기</a> · <a href="iron-guide.html">USB 인두 사용법</a> · <a href="insert-guide.html">인서트 원리</a> · <a href="parts-size.html">크기표</a></p>
+<h1>인두로 인서트 넣기<br><span style="color:var(--o)">자세한 그림</span></h1>
+<p class="lead">"인서트에 구멍이 뚫려 있는데 인두에 뭘 꽂아요? 잘못 산 거 아니에요?" 하는 질문에 그림으로 답한 페이지예요. 결론부터: <b class="ok">잘 산 거예요.</b> 인두에는 아무것도 꽂지 않고, <b>인두 끝을 인서트 구멍에 살짝 넣어서</b> 데워요.</p>
+
+<h2>1. 내 인서트 뜯어보기</h2>
+<p class="lead">책상에 덜어 둔 <b>① 앞줄 가운데 칸</b> 인서트예요(<a href="insert-today.html">고르기</a>에서 고른 것). 사진에서 본 모양을 실제 비율로 다시 그렸어요.</p>
+<div class="grid2">
+<div class="f"><h3>겉모습 (옆에서)</h3><svg id="outside" viewBox="0 0 420 330"></svg><p>사진처럼 <b>비스듬한 톱니가 두 줄</b>, 방향이 서로 반대예요. 한 줄은 안 돌아가게, 다른 줄은 안 빠지게 잡아 줘요.</p></div>
+<div class="f"><h3>반으로 잘라 보면</h3><svg id="cut" viewBox="0 0 420 330"></svg><p>가운데는 위에서 아래까지 <b>뻥 뚫린 나사 구멍(M3)</b>이에요. 나중에 여기로 나사가 들어가요.</p></div>
+<div class="f"><h3>위에서 보면</h3><svg id="top" viewBox="0 0 420 330"></svg><p>바깥은 톱니, 안쪽은 나사산이에요. 사진에서 보이던 <b>가운데 구멍</b>이 바로 이거예요.</p></div>
+</div>
+<div class="card">
+<table>
+<tr><th>보는 곳</th><th>내 인서트 (① 칸)</th><th>뜻</th></tr>
+<tr><td>가운데 구멍</td><td>위아래로 뚫림, 안쪽에 나사산</td><td><span class="ok">정상.</span> M3 나사가 들어가는 자리예요. 구멍이 없으면 나사를 못 박아요.</td></tr>
+<tr><td>길이</td><td>약 4 mm (10칸 중 가장 짧음)</td><td>부품 구멍 깊이 5.2~5.6 mm보다 짧아서 안에 쏙 들어가요.</td></tr>
+<tr><td>바깥 굵기</td><td>약 4.5 mm (중간 굵기)</td><td>구멍(4.0 mm)보다 <b>0.5 mm 굵어요.</b> 그래서 그냥은 안 들어가고, 데워서 플라스틱을 살짝 녹이며 박혀요.</td></tr>
+<tr><td>톱니</td><td>비스듬한 톱니 두 줄, 서로 반대 방향</td><td>녹은 플라스틱이 톱니 사이로 흘러들어가 굳으면서 꽉 잡아요.</td></tr>
+<tr><td>한쪽 끝</td><td>톱니 없이 조금 가는 띠</td><td>이쪽이 <b>아래</b>. 구멍에 먼저 들어가서 똑바로 서게 도와줘요. 양쪽이 똑같아 보이면 아무 쪽이나 괜찮아요.</td></tr>
+</table>
+<p style="color:var(--mut);font-size:14px;margin:8px 0 0">길이·굵기는 주문 기록(길이 3/4/5/5.7/7, 바깥 4.2/4.5/4.6/5 mm 세트)과 상자 사진 비교로 추정한 값이에요. 구멍 크기는 원본 STL에서 계산했어요.</p>
+</div>
+
+<h2>2. 왜 구멍이 뚫려 있어요?</h2>
+<div class="card"><svg id="why" viewBox="0 0 900 310"></svg>
+<p style="margin:6px 0 0">인서트는 <b>플라스틱 안에 심는 작은 쇠 너트</b>예요. 플라스틱에 나사를 바로 박으면 몇 번 풀었다 조이면 나사산이 뭉개지는데, 쇠 너트를 심어 두면 몇 번이고 튼튼해요. 그래서 가운데 나사 구멍이 꼭 있어야 해요.</p></div>
+
+<h2>3. 인두 끝은 이렇게 대요</h2>
+<div class="grid2">
+<div class="f"><svg id="tipok" viewBox="0 0 420 400"></svg><p><span class="ok">✔ 맞아요:</span> 인서트를 먼저 부품 구멍 위에 세우고, 뾰족한 인두 끝을 인서트 구멍에 <b>1~2 mm만</b> 넣어요. 끝이 구멍 테두리에 닿아서 열이 인서트로 전해져요.</p></div>
+<div class="f"><svg id="tipno" viewBox="0 0 420 400"></svg><p><span class="no">✗ 아니에요:</span> 공중에서 인서트를 인두에 꽂아 들고 가면 떨어지거나 비뚤게 박혀요. 인두를 너무 깊이 넣어도 뺄 때 인서트가 딸려 나와요.</p></div>
+</div>
+<div class="good">팁 교체 필요 없어요. 지금 끼워 둔 <b>뾰족한 기본 팁</b>이 인서트 구멍(약 2.5 mm)에 딱 걸려요. 인서트 전용 팁(둥근 기둥 모양)도 있지만 12개는 기본 팁으로 충분해요.</div>
+
+<h2>4. 녹아 들어가는 모습 (밀어 보세요)</h2>
+<div class="card">
+<svg id="anim" viewBox="0 0 900 470"></svg>
+<input id="sl" type="range" min="0" max="100" value="0" aria-label="진행">
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="play">▶ 재생</button><span id="cap" class="big" style="font-size:18px"></span></div>
+<p style="margin:8px 0 0;color:var(--mut)">잘라 본 그림이에요. 주황색이 인두 열로 <b>녹은 플라스틱</b>이에요. 인서트 톱니 사이로 흘러 들어갔다가 식으면서 굳어 인서트를 붙잡아요.</p>
+</div>
+
+<h2>5. 한 개 넣기 — 7컷</h2>
+<div class="grid" id="steps"></div>
+<div class="fix"><b>이 인두는 뜨거워요.</b> 가장 낮은 <b>초록 불도 300~350℃</b>예요(인서트에 알맞은 건 220℃쯤). 그래서 <b>2~3초면 내려가요.</b> 5초 넘게 대고 있지 말고, 같은 높이가 되면 바로 떼세요. 파랑·빨강 불은 쓰지 않아요. → <a href="iron-guide.html">인두 켜는 법</a></div>
+
+<h2>6. 시간표</h2>
+<div class="card"><svg id="time" viewBox="0 0 900 190"></svg></div>
+
+<h2>7. 이렇게 되면 이렇게 고쳐요</h2>
+<div class="grid" id="fails"></div>
+
+<h2>8. 지금 할 순서</h2>
+<div class="card">
+<ol style="margin:0;padding-left:22px">
+<li>창문 조금 열기, 노트북은 옆으로, 실리콘 매트나 두꺼운 종이 깔기, 인두 받침대 놓기</li>
+<li>① 칸 인서트 12개를 작은 접시에 덜기, 핀셋·쇠자·M3×6 나사 하나 준비</li>
+<li>인두 켜기: 2초 안에 버튼 3번 → <b>초록 불</b> 확인</li>
+<li><b>leg_spacer</b>로 연습 (실패해도 괜찮은 부품) → foot_top 2곳 → 바닥판</li>
+<li>하나 끝날 때마다 1분 식히고 M3 나사로 시험</li>
+</ol>
+<p style="margin:10px 0 0">넣을 12곳 위치와 체크리스트는 <a href="insert-today.html"><b>인서트 12개 넣기</b></a> 페이지에 있어요. 하나 넣고 사진 찍어 보여 주면 잘 됐는지 봐 드릴게요.</p>
+</div>
+</div>
+
+<script>
+// 단위: mm. 그림 속 모든 크기는 실제 비율.
+const B='#d8b04a',BD='#8a6a1a',BL='#f0d07a',PL='#5b6aa8',PLD='#3d4a86',MELT='#ff8a3d',IR='#b8c0d8',IRD='#7d86a3';
+const L=4, R=2.25, RL=2.0, r=1.25, LEAD=0.6, HOLE=2.0, DEPTH=5.3;
+// 잘라 본 인서트 (원점 = 윗면 가운데)
+function wall(s){ // s=-1 왼쪽, 1 오른쪽
+  let p=[[s*r,0],[s*R,0]];
+  const n=8,band=(L-LEAD);
+  for(let i=1;i<=n;i++){const y=band*i/n;p.push([s*(i%2?R-0.22:R),y]);}
+  p.push([s*RL,band],[s*RL,L]);
+  // 안쪽 나사산
+  const m=10;for(let i=m;i>=0;i--){const y=L*i/m;p.push([s*(i%2?r+0.22:r),y]);}
+  return '<polygon points="'+p.map(q=>q.join(',')).join(' ')+'" fill="'+B+'" stroke="'+BD+'" stroke-width=".06"/>';
+}
+function insCut(){return wall(-1)+wall(1);}
+function insOut(){ // 겉모습
+  let s='<rect x="'+(-R)+'" y="0" width="'+(2*R)+'" height="'+(L-LEAD)+'" rx=".15" fill="'+B+'"/>';
+  s+='<rect x="'+(-RL)+'" y="'+(L-LEAD-.05)+'" width="'+(2*RL)+'" height="'+(LEAD+.05)+'" rx=".12" fill="'+BL+'"/>';
+  s+='<g stroke="'+BD+'" stroke-width=".13">';
+  for(let i=-6;i<=6;i++){const x=i*0.55; s+='<line x1="'+(x)+'" y1=".05" x2="'+(x+0.9)+'" y2="1.55"/>'; s+='<line x1="'+(x+0.9)+'" y1="1.8" x2="'+(x)+'" y2="3.3"/>';}
+  s+='</g><rect x="'+(-R)+'" y="1.6" width="'+(2*R)+'" height=".18" fill="'+BD+'"/>';
+  return '<clipPath id="oc"><rect x="'+(-R)+'" y="0" width="'+(2*R)+'" height="'+L+'"/></clipPath><g clip-path="url(#oc)">'+s+'</g>';
+}
+function part(w,top,bottom){ // 부품 단면 (구멍 포함), 원점 = 구멍 윗면 가운데
+  return '<path d="M'+(-w)+','+top+' H'+(-HOLE)+' V'+DEPTH+' H'+HOLE+' V'+top+' H'+w+' V'+bottom+' H'+(-w)+'Z" fill="'+PL+'" stroke="'+PLD+'" stroke-width=".08"/>';
+}
+function iron(tipY,tilt){ // tipY = 인두 끝 점의 y
+  const t='<polygon points="-0.25,'+tipY+' 0.25,'+tipY+' 1.35,'+(tipY-1.6)+' 1.8,'+(tipY-6)+' -1.8,'+(tipY-6)+' -1.35,'+(tipY-1.6)+'" fill="'+IR+'" stroke="'+IRD+'" stroke-width=".08"/>'+
+  '<rect x="-2.6" y="'+(tipY-15)+'" width="5.2" height="9" rx=".3" fill="#9aa3bd"/><rect x="-3.6" y="'+(tipY-30)+'" width="7.2" height="15" rx="1" fill="#2f57c9"/>';
+  return tilt?'<g transform="rotate('+tilt+' 0 '+tipY+')">'+t+'</g>':t;
+}
+function txt(x,y,s,c,sz,a){return '<text x="'+x+'" y="'+y+'" fill="'+(c||'#eef1ff')+'" font-size="'+(sz||15)+'" text-anchor="'+(a||'start')+'">'+s+'</text>';}
+function arrow(x1,y1,x2,y2,c){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||'#f7e463')+'" stroke-width="2"/><circle cx="'+x2+'" cy="'+y2+'" r="4" fill="'+(c||'#f7e463')+'"/>';}
+const $=id=>document.getElementById(id);
+const K=48; // 1mm = 48px (뜯어보기 그림)
+
+// 1. 겉모습
+$('outside').innerHTML='<g transform="translate(160,60) scale('+K+')">'+insOut()+'</g>'+
+ arrow(320,105,275,95)+txt(325,100,'톱니 줄 ①')+arrow(320,175,275,185)+txt(325,170,'톱니 줄 ②')+txt(325,190,'(반대 방향)', '#aab3d9',13)+
+ arrow(320,245,250,240,'#5ad17a')+txt(325,242,'매끈한 띠','#5ad17a')+txt(325,262,'= 아래쪽','#5ad17a')+
+ '<g stroke="#aab3d9" stroke-width="1.5"><line x1="22" y1="60" x2="22" y2="252"/><line x1="16" y1="60" x2="28" y2="60"/><line x1="16" y1="252" x2="28" y2="252"/></g>'+'<text x="14" y="156" fill="#aab3d9" font-size="15" text-anchor="middle" transform="rotate(-90 14 156)">약 4 mm</text>'+
+ '<g stroke="#aab3d9" stroke-width="1.5"><line x1="52" y1="290" x2="268" y2="290"/><line x1="52" y1="284" x2="52" y2="296"/><line x1="268" y1="284" x2="268" y2="296"/></g>'+txt(160,315,'바깥 약 4.5 mm','#aab3d9',15,'middle');
+// 1. 잘라 보면
+$('cut').innerHTML='<g transform="translate(150,60) scale('+K+')">'+insCut()+'<rect x="'+(-r)+'" y="-.4" width="'+(2*r)+'" height="'+(L+.8)+'" fill="#4fc1c6" opacity=".12"/></g>'+
+ arrow(320,150,165,150,'#4fc1c6')+txt(325,145,'나사 구멍','#4fc1c6')+txt(325,165,'(M3, 약 2.5 mm)','#aab3d9',13)+
+ arrow(320,95,203,80)+txt(325,92,'바깥 톱니')+arrow(320,215,207,210)+txt(325,212,'안쪽 나사산')+
+ txt(150,40,'↓ 위에서 아래까지 관통 ↓','#4fc1c6',15,'middle')+txt(150,300,'이 구멍은 정상이에요','#5ad17a',16,'middle');
+// 1. 위에서
+(function(){let s='<g transform="translate(210,165)">';const n=18;let p=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n, rr=(i%2?R-0.22:R)*K;p.push((rr*Math.cos(a)).toFixed(1)+','+(rr*Math.sin(a)).toFixed(1));}
+ s+='<polygon points="'+p.join(' ')+'" fill="'+B+'" stroke="'+BD+'" stroke-width="2"/>';
+ s+='<circle r="'+(r*K+8)+'" fill="'+BD+'"/><circle r="'+(r*K)+'" fill="#0b1433"/><circle r="'+(r*K+4)+'" fill="none" stroke="'+B+'" stroke-width="2" stroke-dasharray="5 4"/></g>';
+ s+=arrow(360,80,300,110)+txt(300,70,'톱니')+arrow(360,250,225,180,'#4fc1c6')+txt(290,275,'나사 구멍','#4fc1c6');
+ $('top').innerHTML=s;})();
+
+// 2. 왜
+(function(){const k=22;let s='';
+ const box=(x,lab,inner)=>s+='<g transform="translate('+x+',115) scale('+k+')">'+inner+'</g>'+txt(x,300,lab,'#eef1ff',16,'middle');
+ box(120,'① 인서트를 심고',part(4,0,7)+insCut());
+ box(330,'② 다른 판을 올리고',part(4,0,7)+insCut()+'<path d="M-4,-3 H-1.7 V0 H-4Z M1.7,-3 H4 V0 H1.7Z" fill="#7d8bd0"/>');
+ box(540,'③ M3 나사를 돌려 넣으면',part(4,0,7)+insCut()+'<path d="M-4,-3 H-1.7 V0 H-4Z M1.7,-3 H4 V0 H1.7Z" fill="#7d8bd0"/><rect x="-2.8" y="-4.6" width="5.6" height="1.6" rx=".3" fill="#c8cede"/><rect x="-1.2" y="-3" width="2.4" height="6" fill="#c8cede"/><g stroke="#8a90a6" stroke-width=".12">'+[...Array(10)].map((_,i)=>'<line x1="-1.2" y1="'+(-2.8+i*.6)+'" x2="1.2" y2="'+(-2.5+i*.6)+'"/>').join('')+'</g>');
+ box(760,'④ 꽉! 몇 번 풀어도 튼튼',part(4,0,7)+insCut()+'<path d="M-4,-3 H-1.7 V0 H-4Z M1.7,-3 H4 V0 H1.7Z" fill="#7d8bd0"/><rect x="-2.8" y="-4.6" width="5.6" height="1.6" rx=".3" fill="#c8cede"/><rect x="-1.2" y="-3" width="2.4" height="6" fill="#c8cede"/>');
+ s+='<g fill="#4fc1c6">'+[220,430,645].map(x=>'<path d="M'+(x-14)+',180 h22 v-9 l16 15 -16 15 v-9 h-22z"/>').join('')+'</g>';
+ 
+ $('why').innerHTML=s;})();
+
+// 3. 인두 끝 맞음 / 아님
+(function(){const k=27;
+ $('tipok').innerHTML='<g transform="translate(210,200) scale('+k+')">'+part(5,0,6.4)+'<g transform="translate(0,-3.4)">'+insCut()+iron(1.5)+'</g></g>'+
+  '<circle cx="210" cy="148" r="28" fill="none" stroke="#5ad17a" stroke-width="3"/>'+
+  arrow(330,148,238,148,'#5ad17a')+txt(300,128,'끝만 1~2 mm','#5ad17a',16)+txt(300,172,'구멍 테두리에','#aab3d9',13)+txt(300,189,'닿으면 OK','#aab3d9',13)+
+  arrow(80,150,155,130)+txt(15,175,'인서트를 먼저','#eef1ff',14)+txt(15,193,'구멍 위에 세움','#eef1ff',14)+txt(210,394,'부품 (구멍 4 mm)','#aab3d9',14,'middle');
+ $('tipno').innerHTML='<g transform="translate(110,200) scale(24)">'+part(3.6,0,6.9)+'<g transform="translate(0,-9)">'+'<g transform="rotate(-14 0 0)">'+insCut()+'</g>'+iron(2.6)+'</g></g>'+
+  '<line x1="40" y1="20" x2="180" y2="360" stroke="#e8452c" stroke-width="4"/><line x1="180" y1="20" x2="40" y2="360" stroke="#e8452c" stroke-width="4"/>'+txt(110,390,'공중에서 꽂기','#e8452c',15,'middle')+
+  '<g transform="translate(310,200) scale(24)">'+part(3.6,0,6.9)+'<g transform="translate(0,-3.4)">'+insCut()+iron(5)+'</g></g>'+
+  '<line x1="240" y1="20" x2="380" y2="360" stroke="#e8452c" stroke-width="4"/><line x1="380" y1="20" x2="240" y2="360" stroke="#e8452c" stroke-width="4"/>'+txt(310,390,'너무 깊이 넣기','#e8452c',15,'middle');
+})();
+
+// 4. 애니메이션 장면
+function scene(p,o){ // p 0..1 가라앉은 정도, o: {iron, ruler, up, screw, tilt, deep, high}
+  o=o||{};const start=-(L-LEAD), end=(o.deep?1.2:o.high?-1.2:0);
+  const y=start+(end-start)*p; // 인서트 윗면 y
+  let s=part(7,0,7.5);
+  // 녹은 플라스틱: 인서트가 구멍 벽을 지나간 부분
+  const melt=Math.max(0,Math.min(L-LEAD,(y+L-LEAD)));
+  if(o.iron!==false && p>0.02){s+='<rect x="'+(-HOLE-.45)+'" y="0" width=".7" height="'+(melt+.2)+'" fill="'+MELT+'" opacity=".85"/><rect x="'+(HOLE-.25)+'" y="0" width=".7" height="'+(melt+.2)+'" fill="'+MELT+'" opacity=".85"/>';
+   s+='<ellipse cx="'+(-HOLE-.1)+'" cy="0" rx=".6" ry="'+(.12+.25*p)+'" fill="'+MELT+'"/><ellipse cx="'+(HOLE+.1)+'" cy="0" rx=".6" ry="'+(.12+.25*p)+'" fill="'+MELT+'"/>';}
+  else if(p>0.5){s+='<rect x="'+(-HOLE-.45)+'" y="0" width=".7" height="'+(melt+.2)+'" fill="#c9783e"/><rect x="'+(HOLE-.25)+'" y="0" width=".7" height="'+(melt+.2)+'" fill="#c9783e"/>';}
+  let ins=insCut();
+  if(o.tilt) ins='<g transform="rotate('+o.tilt+' 0 2)">'+ins+'</g>';
+  if(o.screw) ins+='<rect x="-2.8" y="-2.4" width="5.6" height="1.4" rx=".3" fill="#c8cede"/><rect x="-1.2" y="-1" width="2.4" height="5.2" fill="#c8cede"/>';
+  const iy=o.pulled?y-3.5:y;
+  s+='<g transform="translate(0,'+iy+')">'+ins+'</g>';
+  if(o.iron!==false) s+='<g transform="translate(0,'+(iy-(o.up?3.5:0))+')">'+iron(1.5,o.tilt)+'</g>';
+  if(o.ruler) s+='<rect x="-6" y="'+(y-.6)+'" width="12" height=".6" fill="#c8cede"/><path d="M0,'+(y-3.6)+' v2.4" stroke="#f7e463" stroke-width=".3"/><path d="M-.6,'+(y-1.8)+' L0,'+(y-.9)+' L.6,'+(y-1.8)+'Z" fill="#f7e463"/>';
+  return s;
+}
+// 슬라이더
+(function(){const k=27;const sv=$('anim'),sl=$('sl'),cap=$('cap');
+ function draw(){const v=sl.value/100;let p,c,o={};
+  if(v<.15){p=0;c='① 인서트를 구멍 위에 세우고 인두를 댐 (0초)';}
+  else if(v<.8){p=(v-.15)/.65;c='② 저절로 스르륵 내려감 ('+(p*2.5).toFixed(1)+'초) — 누르지 않기';}
+  else if(v<.92){p=1;c='③ 윗면이 같은 높이 → 바로 위로 빼기';o.up=(v>.86);}
+  else{p=1;c='④ 쇠자로 살짝 눌러 수평 맞추기';o.iron=false;o.ruler=true;}
+  sv.innerHTML='<g transform="translate(450,260) scale('+k+')">'+scene(p,o)+'</g>'+
+   (v<.92?txt(40,70,'인두','#aab3d9',16)+txt(40,450,'부품 (PLA)','#aab3d9',16):txt(40,450,'부품 (PLA)','#aab3d9',16))+
+   '<rect x="690" y="330" width="22" height="22" fill="'+MELT+'"/>'+txt(720,347,'녹은 플라스틱','#ff8a3d',15);
+  cap.textContent=c;}
+ sl.oninput=draw;draw();
+ let tm=null;$('play').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('play').textContent='▶ 재생';return;}
+  if(+sl.value>=100)sl.value=0;$('play').textContent='❚❚ 멈춤';tm=setInterval(()=>{sl.value=+sl.value+1;draw();if(+sl.value>=100){clearInterval(tm);tm=null;$('play').textContent='▶ 다시';}},60);};
+})();
+
+// 5. 7컷
+(function(){const st=[
+ [0,{iron:false},'핀셋으로 세우기','좁고 매끈한 쪽이 아래. 구멍 위에 똑바로 얹어요. 굵어서 반쯤 걸쳐 있는 게 정상.'],
+ [0,{},'인두 끝을 구멍에','초록 불 인두를 위에서 똑바로. 끝만 1~2 mm 넣어요.'],
+ [.45,{},'기다리기','2~3초면 스르륵 내려가요. 손은 받쳐만 주고 누르지 않아요.'],
+ [1,{},'같은 높이에서 멈춤','윗면이 부품 표면과 같아지면 끝. 더 밀지 않아요.'],
+ [1,{up:true},'똑바로 빼기','비틀지 말고 위로 쏙. 인서트가 따라오면 핀셋으로 눌러 주기.'],
+ [1,{iron:false,ruler:true},'쇠자로 10초 누르기','아직 말랑할 때 평평한 쇠로 살짝 눌러 수평 맞춰요.'],
+ [1,{iron:false,screw:true},'1분 뒤 나사 시험','M3×6을 손으로 돌려 봐요. 부드럽게 들어가면 성공!']];
+ $('steps').innerHTML=st.map((s,i)=>'<div class="f"><svg viewBox="0 0 300 300"><g transform="translate(150,'+(s[1].up?185:175)+') scale(19)">'+scene(s[0],s[1])+'</g></svg><h3><span class="n">'+(i+1)+'</span>'+s[2]+'</h3><p>'+s[3]+'</p></div>').join('');
+})();
+
+// 6. 시간표
+(function(){let s='';const x0=60,w=780,T=8,px=w/T;
+ const seg=(a,b,c,l)=>s+='<rect x="'+(x0+a*px)+'" y="60" width="'+((b-a)*px)+'" height="44" rx="6" fill="'+c+'"/>'+txt(x0+(a+b)/2*px,88,l,'#0b1433',15,'middle');
+ seg(0,0.5,'#4fc1c6','대기');seg(0.5,3,'#5ad17a','스르륵 내려감');seg(3,3.6,'#f7e463','빼기');seg(3.6,5,'#ff8a3d','쇠자');seg(5,8,'#aab3d9','식히기 (1분)');
+ for(let t=0;t<=T;t++){s+='<line x1="'+(x0+t*px)+'" y1="108" x2="'+(x0+t*px)+'" y2="116" stroke="#aab3d9"/>'+txt(x0+t*px,134,t+'초','#aab3d9',13,'middle');}
+ s+='<line x1="'+(x0+5*px)+'" y1="40" x2="'+(x0+5*px)+'" y2="116" stroke="#e8452c" stroke-width="2" stroke-dasharray="5 4"/>'+txt(x0+5*px+6,36,'인두는 5초 안에 떼기','#e8452c',14);
+ s+=txt(x0,170,'인두가 닿는 시간은 3초 남짓이에요. 길어지면 플라스틱이 너무 녹아요.','#eef1ff',15);
+ $('time').innerHTML=s;})();
+
+// 7. 실패
+(function(){const fl=[
+ [1,{iron:false,tilt:12},'비뚤어짐','인두를 비스듬히 댔거나 처음에 기울게 세웠어요.','아직 따뜻할 때 다시 인두를 대고, 핀셋으로 바로 세운 뒤 쇠자로 누르기.'],
+ [1,{iron:false,deep:true},'너무 깊이 들어감','오래 대고 있었거나 눌렀어요.','나사는 대부분 그래도 돼요. 위 부품이 들뜨지 않는지만 확인. 다음엔 더 빨리 떼기.'],
+ [1,{iron:false,high:true},'튀어나옴','너무 빨리 뗐어요.','인두를 다시 1~2초 대서 조금 더 밀기. 또는 쇠자로 데운 채 누르기.'],
+ [1,{pulled:true},'인두 따라 빠져나옴','인두 끝을 너무 깊이 넣었어요.','핀셋으로 인서트를 누른 채 인두만 빼기. 끝은 1~2 mm만.']];
+ $('fails').innerHTML=fl.map(s=>'<div class="f"><svg viewBox="0 0 300 270"><g transform="translate(150,'+(s[1].pulled?185:160)+') scale(19)">'+scene(s[0],s[1])+'</g></svg><h3 class="no">✗ '+s[2]+'</h3><p>왜: '+s[3]+'</p><p style="color:#eef1ff">고치기: '+s[4]+'</p></div>').join('');
+})();
+</script>
+</body></html>
