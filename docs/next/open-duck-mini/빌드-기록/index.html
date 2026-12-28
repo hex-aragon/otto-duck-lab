@@ -29,7 +29,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <div>
 <h1>오픈미니덕<br>빌드 기록</h1>
 <p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
-<span class="now">지금 단계: foot_top 나사 4개 다시 고정 → 고관절 묶음 · leg_spacer 다시 출력</span>
+<span class="now">지금 단계: 왼쪽 발 완성 → 정강이 · 허벅지 (인두 없이) · leg_spacer 다시 출력</span>
 </div>
 <div class="fig">
 <svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
@@ -55,6 +55,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 </style>
 <nav class="w tools" aria-label="자료">
 <a href="assembly.html" style="border-color:#f7e463"><b>🛠 3D 조립 설명서 (단계별)</b><span>서보 번호 → 인서트 → 발 → 정강이 → 허벅지 → 고관절 → 점검</span></a>
+<a href="leg-3d.html" style="border-color:#f7e463"><b>🦿 왼다리 3D 조립: 인두 없이 되는 것</b><span>정강이 → 허벅지 → 고관절 위쪽, 움직이는 3D 9단계</span></a>
 <a href="servo-horn.html" style="border-color:#f7e463"><b>⚙️ 서보 혼 끼우고 발에 달기 (3D)</b><span>× 를 + 로 · 가운데 나사 · 뒤쪽 혼 · foot_top 고정 · 나사 길이</span></a>
 <a href="foot-3d.html" style="border-color:#f7e463"><b>🦶 왼쪽 발 3D 조립 설명서</b><span>인서트 → 밑창 → 24번 서보 → 닫기, 움직이는 3D 8단계</span></a>
 <a href="insert-fix.html" style="border-color:#e8452c"><b>🔧 인서트가 헛돌 때 고치기 (3D)</b><span>빼기 · 굵은 인서트 · PLA 채우기 · 에폭시 · 시험 · 버리는 기준</span></a>
@@ -85,6 +86,18 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <h2>기록</h2>
 
 <!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1228-foot-done">
+<div class="d">12.28<small>월요일</small></div>
+<div>
+<span class="tag">조립</span>
+<h3>왼쪽 발 완성. 다음은 인두 없이 되는 정강이와 허벅지</h3>
+<p>foot_top 쪽 서포트도 파내서 혼 나사 머리 4개가 구멍 속에 앉았다. 앞뒤 혼과 양 끝 나사까지 모두 자리를 잡아 왼쪽 발 조립이 끝났다.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0"><figure style="margin:0"><img loading="lazy" src="img/foot_done_top.jpg" alt="foot_top 쪽: 머리 4개가 구멍 속에 앉음" style="width:100%;height:220px;object-fit:cover;border-radius:10px;display:block"><figcaption style="font-size:13px;color:var(--mut)">foot_top 쪽: 머리 4개가 구멍 속에 앉음</figcaption></figure><figure style="margin:0"><img loading="lazy" src="img/foot_done_side.jpg" alt="foot_side 쪽: 혼 나사 4개와 양 끝 나사" style="width:100%;height:220px;object-fit:cover;border-radius:10px;display:block"><figcaption style="font-size:13px;color:var(--mut)">foot_side 쪽: 혼 나사 4개와 양 끝 나사</figcaption></figure></div>
+<p>leg_spacer가 없어도 판은 서보 몸통과 혼에 먼저 고정된다. 스페이서는 나중에 옆에서 밀어 넣으면 되므로, 인두 없이 정강이와 허벅지까지 간다. <a href="leg-3d.html"><b>왼다리 3D 조립 설명서</b></a></p>
+<p><b>공식 모델에서 재서 알게 된 것</b> (실물 확인은 아직)</p>
+<ul><li>22번 안쪽 판의 M3 나사는 머리 높이가 1.8 mm 이하여야 한다. 3 mm 머리는 left_roll_to_pitch 벽에 걸린다. 버튼헤드 M3×6 4개가 필요하다.</li><li>허벅지 판을 22번에 먼저 달고, left_roll_to_pitch를 나중에 씌운다. 반대로 하면 안쪽 나사를 조일 수 없다.</li><li>roll_motor_bottom은 몸통에 먼저 끼우는 부품이라 지금은 달지 않는다.</li><li>21번의 가운데 나사는 left_roll_to_pitch와 합친 뒤에 넣는다.</li></ul>
+</div>
+</article>
 <article class="e" id="d-1228-closed">
 <div class="d">12.28<small>월요일</small></div>
 <div>
@@ -311,9 +324,9 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
-<li>foot_top 머리 구멍 4개 서포트 파내고 M3×6 다시 조이기 → <a href="servo-horn.html#step5">3D 설명서 5단계</a></li>
+<li>정강이 → 허벅지 → 20 · 21번 묶음 (인두 필요 없음) → <a href="leg-3d.html">왼다리 3D 설명서</a></li>
 <li>leg_spacer 3개(예비 1개) 다시 출력하고, 2개에 인서트 4개씩 넣기</li>
-<li>고관절 묶음 → 정강이 → 허벅지 조립 (22번 방향은 사진 찍어 확인)</li>
+<li>leg_spacer를 판 사이에 밀어 넣고 M3×8로 고정. 몸통은 그다음</li>
 <li>관문 2: <code>check</code> → 30초 시험 → 5분 <code>flex</code></li>
 <li>오른쪽 다리와 몸통 부품 출력 (X-Y 구멍 보정 0.1 mm)</li>
 </ol>
