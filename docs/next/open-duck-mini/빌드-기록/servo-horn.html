@@ -61,8 +61,8 @@ G3.STEPS=[
  <div class="box chk"><h3>체크</h3><label><input type="checkbox"> 구멍이 + 모양이다</label><label><input type="checkbox"> 금색 톱니가 안 보인다</label></div>`},
 {short:'뒤쪽 혼',t:'뒷면에 두 번째 혼 끼우기',sub:'봉지에 든 다른 원판이에요. 힘은 내지 않고 받쳐 주기만 해요.',view:{at:[-16,78,-208],dir:[.75,-1,.25],dist:125},
  items:()=>[body(),idler([[0,20],[.8,20],[2.6,0]])],
- html:`<div class="box"><h3>순서</h3><ol><li>서보 뒷면의 검은 돌기에 두 번째 원판을 끼운다</li><li>손으로 돌려 봐서 부드럽게 도는지 본다. 헛도는 게 정상이다</li><li>가운데 나사는 넣지 않는다. foot_side가 바깥에서 잡아 준다</li></ol></div>
- <div class="box warn"><h3>확인</h3><ul><li>봉지 원판이 두 개 다른 모양이면, 안쪽에 톱니가 있는 것이 앞쪽(구동축)용이다.</li></ul></div>`},
+ html:`<div class="box"><h3>순서</h3><ol><li><b>가운데가 볼록한 면이 서보 쪽(안쪽), 평평한 면이 바깥쪽</b>으로 가게 잡는다</li><li>서보 뒷면의 검은 돌기에 끼운다</li><li>손으로 돌려 봐서 부드럽게 도는지 본다. 헛도는 게 정상이다</li><li>가운데 나사는 넣지 않는다. foot_side가 바깥에서 잡아 준다</li></ol></div>
+ <div class="box warn"><h3>확인</h3><ul><li>바깥에서 봐서 가운데 구멍 둘레에 <b>볼록한 고리가 보이면 뒤집힌 것</b>이다. 뒤집으면 고리(지름 9 mm)가 foot_side 구멍(7 mm)에 걸려 판이 안 붙는다</li><li>봉지 원판이 두 개 다른 모양이면, 안쪽에 톱니가 있는 것이 앞쪽(구동축)용이다.</li></ul></div>`},
 {short:'foot_top 고정',t:'foot_top에 달기 (M3×6 4개)',sub:'서보 몸통이 위로 똑바로 서야 해요. 구동축이 foot_top 쪽이에요.',view:{at:[-10,95,-216],dir:[1,1.25,.5],dist:235},
  items:()=>{const k=[[0,0,0,-45],[2,0]];return[{make:stl('foot_top',COL.ftop,.6)},{make:stl('servo_body',0x3a4049),kf:k},{make:stl('horn_drive',COL.horn),pos:AX,kf:k},{make:stl('horn_idler',COL.horn),pos:BK,axis:SIDE,kf:[[0,45],[2,0]]},{make:screw(6),pos:AX,axis:OUT,kf:[[0,-45],[2,0]]},
   ...H4.map(([x,z],i)=>({make:screw(6),pos:[x,112.05,z],axis:OUT,kf:[[0,34],[2.2+i*.5,30],[3.4+i*.5,0]],spin:[2.6+i*.5,3.4+i*.5,4]}))];},
