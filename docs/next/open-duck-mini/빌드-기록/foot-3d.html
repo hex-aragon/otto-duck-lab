@@ -18,7 +18,7 @@
  <div class="steps" id="steps"></div>
  <div id="card"></div>
  <div class="nav"><button id="prev">← 이전</button><button id="next" class="go">다음 →</button></div>
- <p class="sub" style="margin-top:18px;font-size:13px">3D 모델: <a href="https://github.com/apirrone/Open_Duck_Mini">apirrone/Open_Duck_Mini</a> v2 STL (Apache-2.0). 인서트, 나사, 인두, 서보는 크기를 맞춰 간단히 그린 그림이에요.</p>
+ <p class="sub" style="margin-top:18px;font-size:13px">3D 모델: <a href="https://github.com/apirrone/Open_Duck_Mini">apirrone/Open_Duck_Mini</a> v2 STL (Apache-2.0). 서보와 혼은 같은 저장소의 로봇 모델이에요. 인서트, 나사, 인두는 간단히 그린 그림이에요.</p>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -39,16 +39,16 @@ function sink(H,ax){const[a,b]=H,dx=b[0]-a[0];return[
  {make:insert(),pos:b,axis:ax,kf:[[0,16],[1,0],[6.2,0],[8,-3.5],[9.6,-3.5],[10.2,-4]]},
  {make:iron(),pos:a,axis:ax,kf:[[0,40],[1,40],[2,4.6],[2.2,4.6],[4,1.1],[4.8,24],[5.4,24,dx],[6,4.6,dx],[6.2,4.6,dx],[8,1.1,dx],[8.8,50,dx]]},
  {make:bar(Math.abs(dx)+18),pos:[(a[0]+b[0])/2,a[1],a[2]],axis:ax,kf:[[0,60],[8.8,60],[9.6,.6],[10.2,0],[13,0],[14,22]],show:[8.8,99]}];}
-const servo=group([box(24.7,31,45,COL.servo),[0,0,12.6]],[box(12,.6,9,0xffffff),[0,15.6,22]]);
+const servo=stl('servo_body',COL.servo);
 const AX=[-16.06,90.6,-222.3];
-const servoItems=(kf)=>[{make:servo,pos:AX,kf},{make:cyl(10,2.95,COL.horn),pos:[AX[0],106.1,AX[2]],kf},{make:cyl(10,2.95,0x8d959e),pos:[AX[0],72.15,AX[2]],kf}];
-const topScrews=(t)=>HORN.map(([x,z],i)=>({make:screw(5),pos:[x,112.05,z],axis:OUT,kf:t===undefined?[[0,0]]:[[0,30],[t+i*.5,30],[t+1+i*.5,0]],spin:t===undefined?null:[t+i*.5,t+1+i*.5,3]}));
+const servoItems=(kf)=>[{make:servo,kf},{make:stl('horn_drive',COL.horn),pos:[AX[0],109.05,AX[2]],kf},{make:stl('horn_idler',0x8d959e),pos:[AX[0],72.15,AX[2]],axis:[0,-1,0],kf:kf.map(k=>[k[0],-(k[1]||0),k[2]||0,k[3]||0,k[4]||0])}];
+const topScrews=(t)=>HORN.map(([x,z],i)=>({make:screw(6),pos:[x,112.05,z],axis:OUT,kf:t===undefined?[[0,0]]:[[0,30],[t+i*.5,30],[t+1+i*.5,0]],spin:t===undefined?null:[t+i*.5,t+1+i*.5,3]}));
 const soleScrews=(kf)=>PH.map(p=>({make:screw(6),pos:[p[0],p[1],-256.62],axis:DOWN,kf}));
 G3.STEPS=[
 {short:'부품',t:'발에 쓰는 부품 보기',sub:'왼쪽 발 하나를 만드는 부품이에요. 손가락이나 마우스로 돌려 보세요.',view:{at:[-4,92,-232],dir:[1,-1.5,.7],dist:285},
  items:()=>[{make:ftop(),kf:[[0,0,0,45]]},{make:fside(),kf:[[0,0,0,-45]]},{make:pla(),kf:[[0,0,0,0,-4]]},{make:tpu(),kf:[[0,0,0,0,-24]]},...servoItems([[0,0,0,0,28]]),
   {make:label('foot_top',1.7),pos:[-4,160,-200]},{make:label('foot_side',1.7),pos:[-4,25,-200]},{make:label('PLA 바닥판',1.5),pos:[62,90,-249]},{make:label('TPU 밑창',1.5),pos:[62,90,-280]},{make:label('24번 서보',1.6),pos:[-16,90,-146]}],
- html:`<div class="box"><h3>나사와 인서트</h3><table><tr><td>M3 인서트 4개</td><td>PLA 바닥판 2, foot_top 2</td></tr><tr><td>M3×6 2개</td><td>TPU 밑창 → PLA 바닥판</td></tr><tr><td>M3×10 2개</td><td>foot_side → foot_top</td></tr><tr><td>서보 상자 혼 나사</td><td>24번 혼 → foot_top, foot_side</td></tr></table></div>
+ html:`<div class="box"><h3>나사와 인서트</h3><table><tr><td>M3 인서트 4개</td><td>PLA 바닥판 2, foot_top 2</td></tr><tr><td>M3×6 2개</td><td>TPU 밑창 → PLA 바닥판</td></tr><tr><td>M3×10 2개</td><td>foot_side → foot_top</td></tr><tr><td>M3×6 8개 (서보 봉지)</td><td>24번 혼 → foot_top 4, foot_side 4</td></tr></table></div>
  <div class="box"><h3>공구</h3><span class="pill">USB 인두 (초록 불)</span><span class="pill">핀셋</span><span class="pill">평평한 금속</span><span class="pill">육각 렌치 2.5 mm</span></div>`},
 {short:'바닥판 인서트',t:'PLA 바닥판에 인서트 2개',sub:'TPU와 닿는 면이 위로 오게 뒤집어 놓은 모습이에요.',view:{at:[-6.8,90,-256],dir:[.35,-1,-1.05],dist:150,up:[0,0,-1]},
  items:()=>[{make:pla()},...sink(PH,DOWN)],
@@ -64,9 +64,9 @@ G3.STEPS=[
  items:()=>[{make:pla()},...set(PH,DOWN),{make:tpu(.45),kf:[[0,0,0,0,-34],[1.6,0,0,0,-.15]]},...PH.map((p,i)=>({make:screw(6),pos:[p[0],p[1],-256.62],axis:DOWN,kf:[[0,52],[1.8+i*.8,30],[3.4+i*.8,0]],spin:[2.2+i*.8,3.4+i*.8,4]}))],
  html:`<div class="box"><h3>순서</h3><ol><li>PLA 바닥판의 인서트 면과 TPU의 평평한 면을 마주 댄다</li><li>TPU 바깥에서 M3×6 2개를 손으로 2~3바퀴씩 건다</li><li>번갈아 조인다. 머리가 안쪽 턱에 닿으면 1/4바퀴만 더</li></ol></div>
  <div class="box warn"><h3>주의</h3><ul><li>나사 머리는 바깥 면보다 약 2 mm 안쪽에 앉는 게 정상이다.</li></ul></div>`},
-{short:'24번 서보',t:'24번 서보를 foot_top에',sub:'구동축 쪽(밝은 혼)이 foot_top을 향해요. 서보는 간단한 상자로 그렸어요.',view:{at:[-10,95,-218],dir:[1,1.25,.6],dist:225},
+{short:'24번 서보',t:'24번 서보를 foot_top에',sub:'구동축 쪽(밝은 혼)이 foot_top을 향해요. 혼 구멍은 + 모양이어야 해요.',view:{at:[-10,95,-218],dir:[1,1.25,.6],dist:225},
  items:()=>[{make:ftop(.55)},...set(TH,SIDE),...servoItems([[0,0,0,-50],[1.6,0]]),...topScrews(1.8)],
- html:`<div class="box"><h3>순서</h3><ol><li>전원을 끄고 서보 선부터 꽂는다</li><li>구동축 혼을 foot_top 안쪽에 댄다</li><li>영점에서 혼을 돌리지 말고, 서보 몸통이 <b>똑바로 위</b>를 향하게 맞춘다</li><li>바깥에서 서보 상자 혼 나사를 모두 살짝 건 뒤 대각선으로 조인다</li></ol></div>
+ html:`<div class="box"><h3>순서</h3><p style="margin:0 0 6px">혼이 아직이면 → <a href="servo-horn.html"><b>서보 혼 끼우기 3D</b></a></p><ol><li>전원을 끄고 서보 선부터 꽂는다</li><li>구동축 혼을 foot_top 안쪽에 댄다</li><li>영점에서 혼을 돌리지 말고, 서보 몸통이 <b>똑바로 위</b>를 향하게 맞춘다</li><li>바깥에서 M3×6 4개를 모두 살짝 건 뒤 대각선으로 조인다</li></ol></div>
  <div class="box"><h3>록타이트</h3><p style="margin:0">금속 혼에 들어가는 나사라 243을 아주 조금 바른다.</p></div>`},
 {short:'밑창 끼우기',t:'밑창을 옆에서 끼우기',sub:'제일 많이 틀리는 곳이에요. foot_side를 닫기 전에 먼저 끼워요.',view:{at:[-5,80,-236],dir:[1.35,-1,.35],dist:250},
  items:()=>{const k=[[0,0,0,-55],[.6,0,0,-55],[2.6,0]];return[{make:ftop(.6)},...set(TH,SIDE),...servoItems([[0,0]]),...topScrews(),{make:pla(),kf:k},{make:tpu(),kf:k}];},
@@ -75,11 +75,11 @@ G3.STEPS=[
 {short:'닫기',t:'foot_side로 닫기 (M3×10 2개)',sub:'파란 foot_side를 덮고 인서트 나사부터 조여요.',view:{at:[-5,75,-230],dir:[.75,-1.4,.45],dist:260},
  items:()=>[{make:ftop()},...set(TH,SIDE),...servoItems([[0,0]]),...topScrews(),{make:pla()},{make:tpu()},{make:fside(.6),kf:[[0,0,0,-55],[1.6,0]]},
   ...TH.map((p,i)=>({make:screw(10),pos:[p[0],73.15,p[2]],axis:SIDE,kf:[[0,75],[1.8+i*.7,40],[3.2+i*.7,0]],spin:[2.2+i*.7,3.2+i*.7,4]})),
-  ...HORN.map(([x,z],i)=>({make:screw(5),pos:[x,69.15,z],axis:SIDE,kf:[[0,75],[4.2+i*.4,35],[5.2+i*.4,0]],spin:[4.4+i*.4,5.2+i*.4,3]}))],
+  ...HORN.map(([x,z],i)=>({make:screw(6),pos:[x,69.15,z],axis:SIDE,kf:[[0,75],[4.2+i*.4,35],[5.2+i*.4,0]],spin:[4.4+i*.4,5.2+i*.4,3]}))],
  html:`<div class="box"><h3>순서</h3><ol><li>foot_side를 덮어 바닥판 턱을 홈에 넣는다. 두 판이 틈 없이 붙어야 한다</li><li>양 끝에 M3×10 2개를 걸고 번갈아 조인다 (록타이트 없음)</li><li>가운데 혼 나사를 대각선으로 조인다 (록타이트 조금)</li></ol></div>
  <div class="box warn"><h3>주의</h3><ul><li>틈이 있으면 나사 힘으로 당기지 않는다. 바닥판이 빠졌거나 인서트가 튀어나온 것이다.</li><li>서보 선이 눌리지 않게 뺀다.</li></ul></div>`},
 {short:'완성',t:'완성 확인',sub:'돌려 보며 내 발과 비교해 보세요.',view:{at:[-5,90,-228],dir:[1,-1.4,.6],dist:235},
- items:()=>[{make:ftop()},{make:fside()},{make:pla()},{make:tpu()},...servoItems([[0,0]]),...topScrews(),...soleScrews([[0,0]]),...TH.map(p=>({make:screw(10),pos:[p[0],73.15,p[2]],axis:SIDE})),...HORN.map(([x,z])=>({make:screw(5),pos:[x,69.15,z],axis:SIDE}))],
+ items:()=>[{make:ftop()},{make:fside()},{make:pla()},{make:tpu()},...servoItems([[0,0]]),...topScrews(),...soleScrews([[0,0]]),...TH.map(p=>({make:screw(10),pos:[p[0],73.15,p[2]],axis:SIDE})),...HORN.map(([x,z])=>({make:screw(6),pos:[x,69.15,z],axis:SIDE}))],
  html:`<div class="box chk"><h3>체크</h3><label><input type="checkbox"> foot_top과 foot_side 사이에 틈이 없다</label><label><input type="checkbox"> 밑창 나사 머리가 바닥에 닿지 않는다</label><label><input type="checkbox"> 밑창을 당겨도 흔들리지 않는다</label><label><input type="checkbox"> 24번 구동축 쪽이 foot_top에 있다</label><label><input type="checkbox"> 서보 선이 밖으로 나와 있다</label></div>
  <div class="box"><a href="assembly.html#step4"><b>다음: 정강이 (4단계) →</b></a></div>`}
 ];
