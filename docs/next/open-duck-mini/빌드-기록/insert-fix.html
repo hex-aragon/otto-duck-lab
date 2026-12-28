@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인서트가 헛돌 때 고치기 (3D)</title>
+<meta name="description" content="나사를 돌릴 때 같이 도는 M3 인서트를 빼고 다시 고정하는 방법을 3D로 설명">
+<link rel="stylesheet" href="guide3d.css">
+</head>
+<body>
+<div class="top"><h1>🔧 인서트가 헛돌 때 고치기</h1><a href="index.html">← 빌드 기록</a><a href="insert-howto.html">인두 대는 법</a><a href="foot-3d.html">발 3D 조립</a></div>
+<div class="wrap">
+<div id="view">
+ <div class="vbtn"><button id="replay">▶ 다시 보기</button><button id="reset">↺ 시점</button></div>
+ <div class="legend"><div><i style="background:#f0846a"></i>부품 (반으로 자름)</div><div><i style="background:#a8700c"></i>인서트</div><div><i style="background:#59636f"></i>나사</div></div>
+</div>
+<div class="side">
+ <div class="steps" id="steps"></div>
+ <div id="card"></div>
+ <div class="nav"><button id="prev">← 이전</button><button id="next" class="go">다음 →</button></div>
+ <p class="sub" style="margin-top:18px;font-size:13px">구멍 깊이와 지름은 leg_spacer STL에서 쟀어요. 인서트 굵기는 상자 기록으로 추정한 값이라, 실제로 옆에 세워 비교해 주세요. 틈은 잘 보이게 조금 크게 그렸어요.</p>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="guide3d.js"></script>
+<script>
+
+const {COL,stl,insert,screw,iron,bar,cyl,half,strands,washer,pliers,label}=G3;
+const near={at:[0,-.5,0],dir:[.25,.6,1],dist:48,up:[0,1,0]};
+const far={at:[0,6,0],dir:[.25,.55,1],dist:78,up:[0,1,0]};
+const UP=[0,1,0];
+G3.STEPS=[
+{short:'왜 도나',t:'망한 게 아니에요. 고칠 수 있어요',sub:'구멍을 반으로 자른 그림이에요. 나사와 인서트의 표시선이 같이 돌아요.',view:near,
+ items:()=>[{make:half(2.6)},{make:insert(4.5,4,true),kf:[[0,-4.2]],spin:[0,24,8]},{make:screw(8,true),kf:[[0,3.2]],spin:[0,24,8]},{make:label('인서트 둘레가 비어 있어요',.42),pos:[0,-8.2,1]}],
+ html:`<div class="box ok"><h3>결론</h3><p class="big">부품을 버리지 말고, 인서트를 빼서 더 굵은 것으로 바꿔요.</p></div>
+ <div class="box"><h3>헛도는 이유</h3><p style="margin:0">인서트 톱니를 플라스틱이 물어야 고정돼요. 구멍이 톱니보다 커지면 잡아 주는 것이 없어서 나사와 같이 돌아요.</p><ul style="margin-top:6px"><li>인두를 오래 댔다 (초록 불도 300℃가 넘는다)</li><li>구멍을 드릴로 넓혔다</li><li>식기 전에 나사를 돌렸다</li></ul></div>
+ <div class="box warn"><h3>먼저 할 일</h3><ul><li>더 세게 돌리지 않는다. 돌릴수록 구멍이 커진다.</li><li>나사만 뻑뻑한 것일 수도 있다. 새 인서트에 나사를 손으로 돌려 봐서 부드러운지 확인한다.</li></ul></div>`},
+{short:'빼기',t:'헛도는 인서트 빼기',sub:'나사를 손잡이로 써서 똑바로 당겨요.',view:far,
+ items:()=>[{make:half(2.6)},{make:insert(),kf:[[0,-4.2],[1.6,-4.2],[4,14]]},{make:screw(8),kf:[[0,3.2],[1.6,3.2],[4,21.4]]},{make:pliers(),kf:[[0,24],[1.4,4],[1.6,4],[4,22.2]]}],
+ html:`<div class="box"><h3>순서</h3><ol><li>M3×8 나사를 인서트에 3~4바퀴 끼운다</li><li>펜치로 나사 머리를 잡고 <b>똑바로 위로</b> 당긴다</li><li>안 빠지면 나사를 빼고, 인두 초록 불을 인서트에 2초 댄 뒤 핀셋으로 뺀다</li><li>구멍에 남은 부스러기를 턴다. 드릴은 쓰지 않는다</li></ol></div>
+ <div class="box warn"><h3>주의</h3><ul><li>인두를 댔다면 인서트가 뜨겁다. 손으로 만지지 않는다.</li></ul></div>`},
+{short:'① 굵은 인서트',t:'방법 ① 더 굵은 인서트로 바꾸기',sub:'제일 먼저 해 볼 방법이에요. 상자에 여러 굵기가 들어 있어요.',view:far,
+ items:()=>[{make:half(2.3)},{make:insert(4.5),kf:[[0,0,-13],[2,0,-13]],},{make:label('기존 약 4.5',.55),pos:[-13,8,0]},{make:insert(5),kf:[[0,12],[1.4,0],[3,0],[5,-3.6],[7.4,-3.6],[8,-4]]},{make:label('새것 4.6~5.0',.55),pos:[13,3,0],show:[0,3]},
+  {make:iron(),kf:[[0,60],[1.6,60],[2.8,4.6],[3,4.6],[5,1],[6,60]]},{make:bar(15),kf:[[0,60],[6.2,40],[7.4,.4],[8,0],[11,0],[12,16]],show:[6.2,99]}],
+ html:`<div class="box"><h3>고르기</h3><ul><li>헛돌던 인서트 옆에 세워서 <b>조금 더 굵은 것</b>을 고른다 (바깥지름 4.6~5.0 mm)</li><li>길이는 <b>5 mm 이하</b>. 구멍 깊이가 5.8 mm다</li><li>M3 나사가 들어가는지 먼저 돌려 본다</li><li>구멍 위에 놓았을 때 <b>쏙 빠지지 않고 걸려야</b> 맞다</li></ul></div>
+ <div class="box"><h3>넣기</h3><ol><li>똑바로 세우고 인두 초록 불을 2~3초</li><li>0.5 mm 남기고 인두를 뺀다</li><li>평평한 금속으로 10초 누른다</li><li><b>5분</b> 그대로 식힌다</li></ol></div>`},
+{short:'② PLA 채우기',t:'방법 ② PLA 조각으로 틈 메우기',sub:'굵은 인서트가 없을 때 해요. 초록색이 채워 넣는 PLA 조각이에요.',view:far,
+ items:()=>[{make:half(2.6)},{make:strands(2.38),kf:[[0,14],[1.6,-5.2]],show:[0,5]},{make:insert(),kf:[[0,26],[2,26],[3,0],[4,0],[6,-3.6],[8.2,-3.6],[8.8,-4]]},{make:washer(2.6,2.2,4.4,0x3fbf6b),kf:[[0,-4.4]],show:[5,99]},
+  {make:iron(),kf:[[0,60],[3,60],[3.9,4.6],[4,4.6],[6,1],[7,60]]},{make:bar(15),kf:[[0,60],[7,40],[8.2,.4],[8.8,0],[12,0],[13,16]],show:[7,99]}],
+ html:`<div class="box"><h3>순서</h3><ol><li>출력하고 남은 브림이나 서포트를 0.3~0.5 mm로 얇게 자른다. 같은 PLA가 좋다</li><li>구멍 벽을 따라 빙 둘러 세운다. 바닥에는 쌓지 않는다</li><li>인서트를 올리고 초록 불로 2~3초. 조각이 녹아 톱니를 채운다</li><li>평평한 금속으로 10초 누르고 5분 식힌다</li></ol></div>
+ <div class="box warn"><h3>주의</h3><ul><li>인서트 안쪽 나사산에 PLA가 들어가지 않게 한다. 들어갔으면 식은 뒤 나사를 천천히 넣었다 뺀다.</li></ul></div>`},
+{short:'③ 에폭시',t:'방법 ③ 2액형 에폭시로 붙이기',sub:'①과 ②가 안 될 때 마지막으로 해요. 하늘색이 에폭시예요.',view:far,
+ items:()=>[{make:half(2.6)},{make:washer(2.6,2.05,3.6,0x4fc1e6),kf:[[0,-4.8]],show:[1,99]},{make:insert(),kf:[[0,16],[1.6,16],[3.6,-4]]},{make:screw(6),kf:[[0,18],[1.6,18],[3.6,-2]],show:[0,99]}],
+ html:`<div class="box"><h3>순서</h3><ol><li>인서트 겉의 기름을 알코올로 닦는다</li><li>M3 나사에 식용유나 바셀린을 아주 얇게 바르고 인서트에 끼운다. 나사산에 에폭시가 들어가는 것을 막는다</li><li>이쑤시개로 구멍 <b>벽</b>에만 에폭시를 얇게 바른다</li><li>면과 같은 높이로 넣고, 굳기 시작하면 나사를 살짝 돌려 뺀다</li><li>24시간 둔다</li></ol></div>
+ <div class="box warn"><h3>주의</h3><ul><li>에폭시를 바른 곳에는 인두를 대지 않는다. 해로운 연기가 난다.</li><li>환기하고 장갑을 낀다.</li></ul></div>`},
+{short:'시험',t:'고쳐졌는지 시험하기',sub:'나사 표시선만 돌고 인서트 표시선(빨강)은 멈춰 있어야 성공이에요.',view:near,
+ items:()=>[{make:half(2.25)},{make:insert(4.6,4,true),kf:[[0,-4]]},{make:screw(8,true),kf:[[0,9],[1,8],[6,3.4]],spin:[1,6,6]}],
+ html:`<div class="box"><h3>표시선 시험</h3><ol><li>완전히 식은 뒤 인서트와 플라스틱에 걸쳐 네임펜으로 <b>선 하나</b>를 긋는다</li><li>M3×8에 와셔나 판을 끼우고, 짧은 렌치로 손가락 힘만큼 조인다</li><li>나사를 뺀다. 선이 그대로 이어져 있으면 성공</li><li>3번 반복한다</li></ol></div>
+ <div class="box ok"><h3>통과하면</h3><p style="margin:0">그대로 써도 된다. 조립할 때는 나사 4개를 모두 살짝 건 뒤 번갈아 조인다.</p></div>
+ <div class="box chk"><h3>체크</h3><label><input type="checkbox"> 1번 조이고 풀어도 선이 그대로</label><label><input type="checkbox"> 3번 해도 선이 그대로</label><label><input type="checkbox"> 인서트가 면 위로 올라오지 않았다</label></div>`},
+{short:'버릴 때',t:'이럴 때만 다시 출력해요',sub:'leg_spacer 실제 모양이에요. 양 끝면에 인서트가 2개씩 들어가요.',view:{at:[-16,90.6,-164],dir:[1,-1.1,.8],dist:95},
+ items:()=>[{make:stl('leg_spacer',COL.sp)},...[-8.06,-24.06].flatMap(x=>[{make:insert(),pos:[x,72.15,-163.98],axis:[0,-1,0],kf:[[0,14],[1.6,-4]]},{make:insert(),pos:[x,109.05,-163.98],axis:[0,1,0],kf:[[0,14],[1.6,-4]]}])],
+ html:`<div class="box warn"><h3>버리는 기준</h3><ul><li>구멍 둘레가 갈라졌다</li><li>구멍이 5 mm보다 커졌거나 찌그러졌다</li><li>고친 뒤에도 표시선 시험에서 두 번 실패했다</li></ul></div>
+ <div class="box"><h3>내일 출력할 때</h3><ul><li>leg_spacer를 1개 말고 <b>2개</b> 뽑는다. 고친 것이 실패해도 바로 바꿀 수 있다</li><li>세워서 출력하고, 인서트 구멍에는 드릴을 대지 않는다</li><li>다리 힘을 받는 부품이라 인서트 4개가 모두 고정돼야 한다. 하나를 비워 두고 쓰지 않는다</li></ul></div>
+ <div class="box"><h3>버리게 된 것은</h3><p style="margin:0">인두 연습용으로 쓴다. 멀쩡한 인서트는 데워서 빼면 다시 쓸 수 있다.</p></div>`}
+];
+G3.start('duckInsertFix');
+</script>
+</body>
+</html>

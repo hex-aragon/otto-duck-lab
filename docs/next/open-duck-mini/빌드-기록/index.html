@@ -55,7 +55,9 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 </style>
 <nav class="w tools" aria-label="자료">
 <a href="assembly.html" style="border-color:#f7e463"><b>🛠 3D 조립 설명서 (단계별)</b><span>서보 번호 → 인서트 → 발 → 정강이 → 허벅지 → 고관절 → 점검</span></a>
-<a href="foot-guide.html" style="border-color:#f7e463"><b>🦶 발 조립 그림 가이드</b><span>인서트 4곳 · 인두 · M3×6과 M3×10 · 밑창을 옆에서 끼우는 순서</span></a>
+<a href="foot-3d.html" style="border-color:#f7e463"><b>🦶 왼쪽 발 3D 조립 설명서</b><span>인서트 → 밑창 → 24번 서보 → 닫기, 움직이는 3D 8단계</span></a>
+<a href="insert-fix.html" style="border-color:#e8452c"><b>🔧 인서트가 헛돌 때 고치기 (3D)</b><span>빼기 · 굵은 인서트 · PLA 채우기 · 에폭시 · 시험 · 버리는 기준</span></a>
+<a href="foot-guide.html"><b>발 조립 단면 그림</b><span>인서트 4곳 · 인두 · M3×6과 M3×10 · 밑창을 옆에서 끼우는 순서</span></a>
 <a href="iron-guide.html"><b>USB 인두 사용법 (한글 번역)</b><span>초록·파랑·빨강 온도, 켜는 법, 충전기, 인서트 넣을 때 짧게 대기</span></a>
 <a href="stuck-bit.html"><b>드릴 날이 안 빠질 때</b><span>인두를 어디에 대나(부품 바로 앞 쇠 날) · 4단계 · 다음부터 안 박히게</span></a>
 <a href="insert-howto.html"><b>인두로 인서트 넣기 — 자세한 그림</b><span>내 인서트 뜯어보기(구멍 뚫린 게 정상) · 인두 끝 대는 법 · 녹아 들어가는 모습 · 7컷 · 실패 고치기</span></a>
@@ -82,6 +84,16 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <h2>기록</h2>
 
 <!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1228-loose">
+<div class="d">12.28<small>월요일</small></div>
+<div>
+<span class="tag">인서트</span><span class="tag">문제 해결</span>
+<h3>인서트가 나사와 같이 헛돈다</h3>
+<p>기존 leg_spacer 하나에서 나사를 돌리면 금속 인서트가 같이 돌았다. 구멍이 인서트 톱니보다 커져서 플라스틱이 잡아 주지 못하는 상태다. 인두를 오래 댔거나 구멍을 드릴로 넓힌 것이 의심된다. 부품은 아직 버리지 않고, 인서트를 빼서 더 굵은 것(4.6~5.0 mm)으로 바꿔 본다.</p>
+<ul><li>안 되면 PLA 조각으로 틈 메우기 → 2액형 에폭시 순서로 시도한다.</li><li>고친 뒤에는 인서트와 플라스틱에 선을 긋고 나사를 조여서, 선이 어긋나지 않는지 본다.</li><li>다시 출력할 leg_spacer는 예비까지 2개 뽑는 것이 좋다.</li></ul>
+<p><a href="insert-fix.html">헛도는 인서트 고치기 3D</a> · <a href="foot-3d.html">왼쪽 발 3D 조립 설명서</a></p>
+</div>
+</article>
 <article class="e" id="d-1228-foot">
 <div class="d">12.28<small>월요일</small></div>
 <div>
@@ -265,7 +277,8 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
-<li>발 인서트 4개 넣고 왼쪽 발 조립 → <a href="foot-guide.html">그림 가이드</a></li>
+<li>발 인서트 4개 넣고 왼쪽 발 조립 → <a href="foot-3d.html">3D 설명서</a></li>
+<li>헛도는 인서트 <a href="insert-fix.html">고치기</a></li>
 <li>leg_spacer 1개 다시 출력하고 인서트 4개 넣기</li>
 <li>정강이 → 고관절 묶음 → 허벅지 조립 (22번 방향은 사진 찍어 확인)</li>
 <li>관문 2: <code>check</code> → 30초 시험 → 5분 <code>flex</code></li>
