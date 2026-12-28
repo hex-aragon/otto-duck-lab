@@ -29,7 +29,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <div>
 <h1>오픈미니덕<br>빌드 기록</h1>
 <p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
-<span class="now">지금 단계: 24번 서보 가운데로 되돌리기 → 발 닫기 · leg_spacer 다시 출력</span>
+<span class="now">지금 단계: 24번 서보를 foot_top에 고정 → 발 닫기 · leg_spacer 다시 출력</span>
 </div>
 <div class="fig">
 <svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
@@ -91,7 +91,9 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <span class="tag">서보</span><span class="tag">문제</span>
 <h3>혼은 끝까지 들어갔는데, 조이다가 + 가 돌아갔다</h3>
 <p>가운데 M3×6을 조여 혼을 끝까지 넣었다. 금색 톱니가 더는 안 보인다. 그런데 구멍 4개가 + 에서 시계 방향으로 약 35° 돌아갔다(사진에서 잰 값). 나사를 조이는 방향과 같아서, 축이 나사와 같이 돈 것으로 보인다.</p>
-<p>그렇다면 혼을 뽑을 필요 없이 서보를 가운데(180°)로 보내면 + 로 돌아온다. 아직 해 보기 전이다. 다음부터는 원판을 잡고 조인다. <a href="servo-horn.html#step3">되돌리는 방법</a></p>
+<p>그렇다면 혼을 뽑을 필요 없이 서보를 가운데(180°)로 보내면 + 로 돌아온다. 다음부터는 원판을 잡고 조인다. <a href="servo-horn.html#step3">되돌리는 방법</a></p>
+<p><b>결과:</b> 구멍이 다시 + 모양이 됐다. 사진에서 재면 약 3° 남았고, 이 정도는 나중에 소프트웨어 영점으로 맞춘다. 다음은 foot_top에 M3×6 4개로 고정하기.</p>
+<img loading="lazy" src="img/servo24_plus.jpg" alt="혼 구멍 4개가 + 모양으로 맞은 24번 서보" style="width:100%;max-width:360px;border-radius:10px;display:block">
 </div>
 </article>
 <article class="e" id="d-1228-servo">
@@ -299,7 +301,7 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
-<li>24번 서보 혼 다시 끼우고 발 닫기 → <a href="servo-horn.html">3D 설명서</a></li>
+<li>24번 서보를 발에 달고 닫기 → <a href="servo-horn.html#step5">3D 설명서 5·6단계</a></li>
 <li>leg_spacer 3개(예비 1개) 다시 출력하고, 2개에 인서트 4개씩 넣기</li>
 <li>고관절 묶음 → 정강이 → 허벅지 조립 (22번 방향은 사진 찍어 확인)</li>
 <li>관문 2: <code>check</code> → 30초 시험 → 5분 <code>flex</code></li>
