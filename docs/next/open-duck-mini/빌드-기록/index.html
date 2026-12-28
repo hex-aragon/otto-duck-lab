@@ -29,7 +29,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <div>
 <h1>오픈미니덕<br>빌드 기록</h1>
 <p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
-<span class="now">지금 단계: 인서트 2/12 · leg_spacer 1개 다시 출력 → 조립</span>
+<span class="now">지금 단계: 왼쪽 발 조립 · leg_spacer 1개 완성, 1개 다시 출력 예정</span>
 </div>
 <div class="fig">
 <svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
@@ -55,6 +55,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 </style>
 <nav class="w tools" aria-label="자료">
 <a href="assembly.html" style="border-color:#f7e463"><b>🛠 3D 조립 설명서 (단계별)</b><span>서보 번호 → 인서트 → 발 → 정강이 → 허벅지 → 고관절 → 점검</span></a>
+<a href="foot-guide.html" style="border-color:#f7e463"><b>🦶 발 조립 그림 가이드</b><span>인서트 4곳 · 인두 · M3×6과 M3×10 · 밑창을 옆에서 끼우는 순서</span></a>
 <a href="iron-guide.html"><b>USB 인두 사용법 (한글 번역)</b><span>초록·파랑·빨강 온도, 켜는 법, 충전기, 인서트 넣을 때 짧게 대기</span></a>
 <a href="stuck-bit.html"><b>드릴 날이 안 빠질 때</b><span>인두를 어디에 대나(부품 바로 앞 쇠 날) · 4단계 · 다음부터 안 박히게</span></a>
 <a href="insert-howto.html"><b>인두로 인서트 넣기 — 자세한 그림</b><span>내 인서트 뜯어보기(구멍 뚫린 게 정상) · 인두 끝 대는 법 · 녹아 들어가는 모습 · 7컷 · 실패 고치기</span></a>
@@ -81,6 +82,20 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <h2>기록</h2>
 
 <!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1228-foot">
+<div class="d">12.28<small>월요일</small></div>
+<div>
+<span class="tag">조립</span><span class="tag">설명서 수정</span>
+<h3>발은 밑창을 먼저 끼우고 닫아야 한다</h3>
+<p>leg_spacer 하나를 완성했고, 나머지 하나는 내일 다시 출력한다. 그동안 할 수 있는 왼쪽 발 조립을 준비하면서 공식 STL 네 개의 단면을 잘라 봤다. PLA 바닥판 양쪽 턱이 foot_top과 foot_side의 홈에 갇히는 구조라, 발을 닫은 뒤에는 밑창을 아래에서 붙일 수 없다. 3D 조립 설명서 3단계의 순서가 틀려서 고쳤다.</p>
+<div class="kv"><span>인서트 구멍 4.0 mm · 깊이 5.8 mm</span><span>밑창: M3×6 2개</span><span>foot_side → foot_top: M3×10 2개</span></div>
+<ul><li>순서: 밑창 조립 → 24번 서보를 foot_top에 → 밑창을 옆에서 끼우기 → foot_side 덮기</li>
+<li>밑창 나사 머리는 바깥 면보다 약 2 mm 안쪽에 앉는 것이 정상이다.</li>
+<li>바닥판 인서트는 TPU와 닿는 면에서 넣는다. 반대쪽 면은 막혀 있다.</li>
+<li>록타이트는 서보 혼 나사에만 바른다. 플라스틱에 박힌 인서트 나사에는 쓰지 않기로 했다.</li></ul>
+<p>spacer를 기다리는 동안 할 일: 발 → 정강이(완성한 spacer 사용) → 고관절 묶음(22번 + left_roll_to_pitch, 20번 + roll_motor_top + 21번). 허벅지는 새 spacer가 나온 뒤에 한다. <a href="foot-guide.html">발 조립 그림 가이드</a></p>
+</div>
+</article>
 <article class="e" id="d-1226-insert">
 <div class="d">12.26<small>토요일</small></div>
 <div>
@@ -250,8 +265,9 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
-<li>인서트 12개 넣기 → <a href="assembly.html#step1">설명서 1단계</a></li>
-<li>발 → 정강이 → 허벅지 → 고관절 조립 (22번 방향은 사진 찍어 확인)</li>
+<li>발 인서트 4개 넣고 왼쪽 발 조립 → <a href="foot-guide.html">그림 가이드</a></li>
+<li>leg_spacer 1개 다시 출력하고 인서트 4개 넣기</li>
+<li>정강이 → 고관절 묶음 → 허벅지 조립 (22번 방향은 사진 찍어 확인)</li>
 <li>관문 2: <code>check</code> → 30초 시험 → 5분 <code>flex</code></li>
 <li>오른쪽 다리와 몸통 부품 출력 (X-Y 구멍 보정 0.1 mm)</li>
 </ol>

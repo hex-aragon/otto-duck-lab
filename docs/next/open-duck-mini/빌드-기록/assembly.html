@@ -108,20 +108,21 @@ const STEPS=[
 <div class="box chk"><h3>체크</h3><label><input type="checkbox"> 20번</label><label><input type="checkbox"> 21번</label><label><input type="checkbox"> 23번</label><label><input type="checkbox"> 24번</label><label><input type="checkbox"> 22번(이미 있음) 혼 위치 확인</label></div>`},
 {t:'1. 인서트 넣기',sub:'주황 점 12곳에 M3 황동 인서트를 넣어요. 나사를 받는 자리예요.',parts:['pla','ftop','sp','tsp'],ins:true,html:`
 <div class="box"><h3>어디에 몇 개</h3><ul>
-<li>발 바닥판 <span class="pill">2개</span></li><li>발 윗판 foot_top <span class="pill">2개</span> (아래쪽 양 끝)</li>
+<li>발 바닥판 <span class="pill">2개</span> (TPU 밑창과 닿는 면에서)</li><li>발 윗판 foot_top <span class="pill">2개</span> (아래쪽 양 끝)</li>
 <li>leg_spacer 2개 × 양쪽 끝 2개씩 <span class="pill">8개</span></li></ul><p style="margin:6px 0 0">합계 <b>12개</b>. M3 400개 세트에서 길이 5 mm 이하를 고른다.</p></div>
-<div class="box"><h3>방법</h3><ol><li>인서트를 구멍 위에 똑바로 올린다</li><li>인두(약 220℃)나, 인두가 없으면 라이터로 데운 M3 나사 끝으로 꾹 누른다 → <a href="insert-today.html"><b>그림으로 따라 하기</b></a></li><li>윗면과 수평이 될 때까지 넣고 식을 때까지 10초 기다린다</li></ol></div>
+<div class="box"><h3>방법</h3><ol><li>인서트를 구멍 위에 똑바로 올린다</li><li>USB 인두 초록 불 끝을 인서트 구멍에 넣고 누르지 말고 2~3초 (인두가 없으면 라이터로 데운 M3 나사 끝으로 누른다) → <a href="insert-today.html"><b>그림으로 따라 하기</b></a></li><li>윗면과 수평이 될 때까지 넣고 식을 때까지 10초 기다린다</li></ol></div>
 <div class="box warn"><h3>주의</h3><ul><li>너무 깊이 누르면 2 mm 구멍까지 내려간다. 입구 높이까지만.</li><li>비뚤어지면 식기 전에 바로 세운다.</li></ul></div>
 <div class="box"><h3>공식 사진</h3><div class="photos">${IMG('6749a5ba-cea9-4b0a-ac32-f32e130fd057')}${IMG('1a77f2f8-56ea-43d2-91c7-78130456c45b')}${IMG('41eb01a2-d6f9-43b1-a83e-d14785907425')}</div></div>`},
 {t:'2. 발 밑창',sub:'흰 TPU 밑창과 PLA 바닥판을 겹쳐요.',parts:['tpu','pla'],html:`
 <div class="box"><h3>준비물</h3><span class="pill">TPU 밑창</span><span class="pill">PLA 바닥판 (인서트 2개 넣은 것)</span><span class="pill">M3×6 나사 2개</span></div>
 <div class="box"><h3>순서</h3><ol><li>TPU 밑창 위에 PLA 바닥판을 구멍끼리 맞춰 올린다</li><li>밑창 아래에서 M3×6 나사 2개를 넣어 PLA 인서트에 조인다</li></ol></div>
-<div class="box warn"><h3>주의</h3><ul><li>TPU는 말랑해서 너무 세게 조이면 움푹 들어간다. 나사 머리가 면과 같아지면 멈춘다.</li><li>사진의 하얀 판 구멍 2개가 이 나사 자리다.</li></ul></div>`},
+<div class="box warn"><h3>주의</h3><ul><li>TPU는 말랑해서 너무 세게 조이면 움푹 들어간다. 나사 머리는 바깥 면보다 약 2 mm 안쪽 턱에 앉는다. 머리가 턱에 닿으면 1/4바퀴만 더 돌리고 멈춘다.</li><li>사진의 하얀 판 구멍 2개가 이 나사 자리다.</li></ul></div>
+<div class="box"><a href="foot-guide.html"><b>발 조립 그림 가이드 (단면 그림)</b></a></div>`},
 {t:'3. 발 + 발목 서보 (24번)',sub:'24번 서보를 발 윗판과 옆판 사이에 끼워요.',parts:['ftop','fside'],servo:[24],html:`
-<div class="box"><h3>준비물</h3><span class="pill">foot_top</span><span class="pill">foot_side</span><span class="pill">24번 서보</span><span class="pill">서보 상자 나사</span></div>
-<div class="box"><h3>순서</h3><ol><li>24번 서보 선을 먼저 꽂아 둔다 (나중엔 손이 안 들어간다)</li><li>서보의 <b>혼(축) 쪽이 foot_top</b>을 향하게 놓는다 — 빨간 원통 자리</li><li>foot_top 별 모양 구멍을 혼에 맞추고 서보 상자 나사로 고정</li><li>반대쪽에 foot_side를 대고 고정</li><li>발 밑창(2단계)을 아래에 붙인다</li></ol></div>
+<div class="box"><h3>준비물</h3><span class="pill">foot_top</span><span class="pill">foot_side</span><span class="pill">24번 서보</span><span class="pill">서보 상자 나사</span><span class="pill">2단계 밑창</span><span class="pill">M3×10 나사 2개</span></div>
+<div class="box"><h3>순서</h3><ol><li>24번 서보 선을 먼저 꽂아 둔다 (나중엔 손이 안 들어간다)</li><li>서보의 <b>혼(축) 쪽이 foot_top</b>을 향하게 놓는다 — 빨간 원통 자리</li><li>foot_top 별 모양 구멍을 혼에 맞추고 서보 상자 나사로 고정</li><li><b>foot_side를 닫기 전에</b> 2단계 밑창을 foot_top 홈에 옆에서 밀어 넣는다</li><li>반대쪽에 foot_side를 덮고 M3×10 2개를 foot_top 인서트에 조인 뒤, foot_side 혼 나사를 조인다</li></ol><p style="margin:6px 0 0"><a href="foot-guide.html"><b>끼우는 순서 단면 그림</b></a></p></div>
 <div class="box"><h3>공식 사진</h3><div class="photos">${IMG('197cd9b7-05a6-46ed-9af5-d2def37970c8')}${IMG('f532fbcc-100b-4715-96a8-66697e4fda26')}</div></div>
-<div class="box warn"><h3>주의</h3><ul><li>발 스위치는 아직 없어도 된다. 나중에 끼운다.</li><li>서보 상자 플라스틱 나사에는 록타이트를 바르지 않는다.</li></ul></div>`},
+<div class="box warn"><h3>주의</h3><ul><li>발을 닫은 뒤에는 PLA 바닥판이 아래에서 들어가지 않는다. 턱이 두 판의 홈에 갇히는 구조다.</li><li>발 스위치는 아직 없어도 된다. 나중에 끼운다.</li><li>서보 상자 플라스틱 나사에는 록타이트를 바르지 않는다.</li></ul></div>`},
 {t:'4. 정강이',sub:'판 2장 사이에 leg_spacer를 넣어 24번 서보 몸통을 감싸요.',parts:['sR','sp','sL'],servo:[24,23],html:`
 <div class="box"><h3>준비물</h3><span class="pill">left_sheet 1</span><span class="pill">right_sheet 1</span><span class="pill">leg_spacer 1 (인서트 4개)</span><span class="pill">M3×8 나사 4개</span></div>
 <div class="box"><h3>순서</h3><ol><li>24번 서보 선을 <b>right_sheet</b> 쪽으로 빼 둔다</li><li>right_sheet를 24번 서보 몸통 옆에 대고 서보 나사로 고정</li><li>leg_spacer를 두 판 사이 가운데에 세운다</li><li>left_sheet를 반대쪽에 덮고, 양쪽 판에서 M3×8 나사 4개를 spacer 인서트에 조인다</li></ol></div>
