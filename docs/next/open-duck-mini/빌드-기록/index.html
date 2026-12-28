@@ -29,7 +29,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <div>
 <h1>오픈미니덕<br>빌드 기록</h1>
 <p>Ender-3 V3 SE로 오픈미니덕 v2를 출력하고 조립하는 과정을 날짜순으로 쌓아가는 기록이에요. 새 작업이 생기면 맨 위에 글이 추가돼요.</p>
-<span class="now">지금 단계: 24번 서보를 foot_top에 고정 → 발 닫기 · leg_spacer 다시 출력</span>
+<span class="now">지금 단계: foot_top 나사 4개 다시 고정 → 고관절 묶음 · leg_spacer 다시 출력</span>
 </div>
 <div class="fig">
 <svg viewBox="0 0 420 360" role="img" aria-label="왼쪽 다리 관절과 서보 번호, 진행 상태">
@@ -85,6 +85,16 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <h2>기록</h2>
 
 <!-- 새 글은 여기 맨 위에 추가 -->
+<article class="e" id="d-1228-closed">
+<div class="d">12.28<small>월요일</small></div>
+<div>
+<span class="tag">조립</span><span class="tag">문제</span>
+<h3>왼쪽 발을 닫았다. 나사가 헐겁던 이유는 서포트</h3>
+<p>M3×6과 M3×10을 끝까지 조여도 헐거웠다. 나사가 짧은 게 아니라, 판 바깥면의 나사 머리 구멍(지름 6.5 mm)이 서포트로 막혀 머리가 밖에 걸린 것이었다. foot_side의 서포트를 파내자(양 끝 6 mm, 혼 자리 2 mm) 머리가 속으로 들어갔고 발이 닫혔다.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0"><figure style="margin:0"><img loading="lazy" src="img/support_pocket.jpg" alt="전: 머리가 밖에 걸림" style="width:100%;height:190px;object-fit:cover;border-radius:10px;display:block"><figcaption style="font-size:13px;color:var(--mut)">전: 머리가 밖에 걸림</figcaption></figure><figure style="margin:0"><img loading="lazy" src="img/foot_closed_side.jpg" alt="후: 양 끝 머리가 속으로 들어감" style="width:100%;height:190px;object-fit:cover;border-radius:10px;display:block"><figcaption style="font-size:13px;color:var(--mut)">후: 양 끝 머리가 속으로 들어감</figcaption></figure><figure style="margin:0"><img loading="lazy" src="img/foot_top_heads.jpg" alt="남은 일: foot_top 머리 4개가 아직 밖에 있음" style="width:100%;height:190px;object-fit:cover;border-radius:10px;display:block"><figcaption style="font-size:13px;color:var(--mut)">남은 일: foot_top 머리 4개가 아직 밖에 있음</figcaption></figure></div>
+<ul><li>남은 일: foot_top 쪽 나사 머리 4개는 아직 밖에 나와 있다. 여기도 2 mm 파낸다.</li><li>뒤쪽 원판은 볼록한 면이 서보 쪽이다.</li><li>밑창이 조금 움직이는 것은 정상이다. STL에서 재면 위아래로 약 2 mm 움직이고, 땅에 닿을 때 발 스위치를 누르는 구조다.</li><li>다음에 판을 뽑을 때는 나사 머리 구멍의 서포트부터 확인한다.</li></ul>
+</div>
+</article>
 <article class="e" id="d-1228-horn2">
 <div class="d">12.28<small>월요일</small></div>
 <div>
@@ -301,7 +311,7 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
-<li>24번 서보를 발에 달고 닫기 → <a href="servo-horn.html#step5">3D 설명서 5·6단계</a></li>
+<li>foot_top 머리 구멍 4개 서포트 파내고 M3×6 다시 조이기 → <a href="servo-horn.html#step5">3D 설명서 5단계</a></li>
 <li>leg_spacer 3개(예비 1개) 다시 출력하고, 2개에 인서트 4개씩 넣기</li>
 <li>고관절 묶음 → 정강이 → 허벅지 조립 (22번 방향은 사진 찍어 확인)</li>
 <li>관문 2: <code>check</code> → 30초 시험 → 5분 <code>flex</code></li>

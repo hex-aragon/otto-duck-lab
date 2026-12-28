@@ -66,15 +66,17 @@ G3.STEPS=[
 {short:'foot_top 고정',t:'foot_top에 달기 (M3×6 4개)',sub:'서보 몸통이 위로 똑바로 서야 해요. 구동축이 foot_top 쪽이에요.',view:{at:[-10,95,-216],dir:[1,1.25,.5],dist:235},
  items:()=>{const k=[[0,0,0,-45],[2,0]];return[{make:stl('foot_top',COL.ftop,.6)},{make:stl('servo_body',0x3a4049),kf:k},{make:stl('horn_drive',COL.horn),pos:AX,kf:k},{make:stl('horn_idler',COL.horn),pos:BK,axis:SIDE,kf:[[0,45],[2,0]]},{make:screw(6),pos:AX,axis:OUT,kf:[[0,-45],[2,0]]},
   ...H4.map(([x,z],i)=>({make:screw(6),pos:[x,112.05,z],axis:OUT,kf:[[0,34],[2.2+i*.5,30],[3.4+i*.5,0]],spin:[2.6+i*.5,3.4+i*.5,4]}))];},
- html:`<div class="box"><h3>순서</h3><ol><li>밑창을 끼워 뒀다면 잠깐 뺀다</li><li>서보에 <b>3핀 선을 먼저</b> 꽂는다. 나중에는 손이 안 들어간다</li><li>발을 세운 자세로 놓고, 서보 몸통이 위로 가게 세운다</li><li>혼을 foot_top 안쪽 면에 댄다. 가운데 나사 머리는 큰 구멍으로 들어간다</li><li>foot_top 바깥에서 <b>M3×6 4개</b>를 살짝 건 뒤 대각선으로 조인다</li></ol></div>
+ html:`<div class="box warn"><h3>먼저: 나사 머리 구멍의 서포트 파내기</h3><p style="margin:0 0 6px">발 판은 바깥면을 바닥에 두고 뽑아서 머리 구멍(지름 6.5 mm)이 서포트로 막혀 있다. 그대로 조이면 나사가 짧아서 헐겁다. 긴 나사로 바꾸지 말고 파낸다.</p><ul><li>foot_top 바깥면 4곳: 깊이 <b>2 mm</b></li><li>맞으면 머리가 1 mm쯤만 밖으로 나온다</li></ul></div>
+ <div class="box"><h3>순서</h3><ol><li>밑창을 끼워 뒀다면 잠깐 뺀다</li><li>서보에 <b>3핀 선을 먼저</b> 꽂는다. 나중에는 손이 안 들어간다</li><li>발을 세운 자세로 놓고, 서보 몸통이 위로 가게 세운다</li><li>혼을 foot_top 안쪽 면에 댄다. 가운데 나사 머리는 큰 구멍으로 들어간다</li><li>foot_top 바깥에서 <b>M3×6 4개</b>를 살짝 건 뒤 대각선으로 조인다</li></ol></div>
  <div class="box warn"><h3>주의</h3><ul><li><b>M3×8 이상은 쓰지 않는다.</b> 나사 끝이 서보 몸통에 닿는다</li><li>구멍이 안 맞으면 혼을 억지로 돌리지 말고, 혼을 뽑아 다시 맞춘다</li></ul></div>`},
 {short:'발 닫기',t:'밑창 끼우고 foot_side 닫기',sub:'밑창이 먼저, foot_side가 나중이에요.',view:{at:[-5,78,-228],dir:[.8,-1.4,.45],dist:270},
  items:()=>[{make:stl('foot_top',COL.ftop)},body(),drive([[0,0]]),idler([[0,0]]),{make:stl('foot_bottom_pla',COL.pla),kf:[[0,0,0,-60],[2,0]]},{make:stl('foot_bottom_tpu',COL.tpu),kf:[[0,0,0,-60],[2,0]]},{make:stl('foot_side',COL.fside,.65),kf:[[0,0,0,-95],[2,0,0,-95],[3.8,0]]},
   ...TH.map((p,i)=>({make:screw(10),pos:[p[0],73.15,p[2]],axis:SIDE,kf:[[0,110],[4+i*.5,40],[5.4+i*.5,0]],spin:[4.4+i*.5,5.4+i*.5,4]})),
   ...H4.map(([x,z],i)=>({make:screw(6),pos:[x,69.15,z],axis:SIDE,kf:[[0,110],[6+i*.4,35],[7+i*.4,0]],spin:[6.3+i*.4,7+i*.4,4]}))],
- html:`<div class="box"><h3>순서</h3><ol><li>밑창을 foot_top 홈에 옆에서 밀어 넣는다</li><li>foot_side를 책 덮듯 덮는다. 긴 비탈끼리 겹쳐야 한다</li><li>양 끝에 <b>M3×10 2개</b>를 손으로 건 뒤 번갈아 조인다 (록타이트 없음)</li><li>뒤쪽 혼에 <b>M3×6 4개</b>를 대각선으로 조인다</li></ol></div>
+ html:`<div class="box warn"><h3>먼저: 나사 머리 구멍의 서포트 파내기</h3><p style="margin:0 0 6px">발 판은 바깥면을 바닥에 두고 뽑아서 머리 구멍(지름 6.5 mm)이 서포트로 막혀 있다. 그대로 조이면 나사가 짧아서 헐겁다. 긴 나사로 바꾸지 말고 파낸다.</p><ul><li>양 끝 2곳: 깊이 <b>6 mm</b>. M3×10 끝이 안쪽으로 4 mm 나와야 한다</li><li>혼 자리 4곳: 깊이 <b>2 mm</b>. 머리가 1 mm쯤만 밖으로 나온다</li></ul></div>
+ <div class="box"><h3>순서</h3><ol><li>밑창을 foot_top 홈에 옆에서 밀어 넣는다</li><li>foot_side를 책 덮듯 덮는다. 긴 비탈끼리 겹쳐야 한다</li><li>양 끝에 <b>M3×10 2개</b>를 손으로 건 뒤 번갈아 조인다 (록타이트 없음)</li><li>뒤쪽 혼에 <b>M3×6 4개</b>를 대각선으로 조인다</li></ol></div>
  <div class="box"><h3>나사 정리</h3><table><tr><th>자리</th><th>나사</th></tr><tr><td>구동축 가운데</td><td>M3×6 1개</td></tr><tr><td>foot_top → 앞쪽 혼</td><td>M3×6 4개</td></tr><tr><td>foot_side → 뒤쪽 혼</td><td>M3×6 4개</td></tr><tr><td>foot_side → foot_top 인서트</td><td>M3×10 2개</td></tr></table></div>
- <div class="box chk"><h3>체크</h3><label><input type="checkbox"> 서보가 발바닥과 직각으로 섰다</label><label><input type="checkbox"> 두 판 사이에 틈이 없다</label><label><input type="checkbox"> 3핀 선이 눌리지 않고 밖으로 나왔다</label></div>
+ <div class="box chk"><h3>체크</h3><label><input type="checkbox"> 서보가 발바닥과 직각으로 섰다</label><label><input type="checkbox"> 두 판 사이에 틈이 없다</label><label><input type="checkbox"> 밑창은 위아래로 2 mm쯤 움직여도 정상이다 (발 스위치를 누르는 움직임)</label><label><input type="checkbox"> 3핀 선이 눌리지 않고 밖으로 나왔다</label></div>
  <div class="box"><a href="assembly.html#step6"><b>leg_spacer를 기다리는 동안: 고관절 묶음 →</b></a></div>`}
 ];
 G3.start('duckServoHorn');
