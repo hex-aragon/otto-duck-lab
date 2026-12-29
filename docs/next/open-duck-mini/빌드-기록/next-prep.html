@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다음 준비: 머리 · 몸통 · 오른다리</title>
+<style>
+:root{--bg:#0b1433;--ink:#eef1ff;--mut:#aab3d9;--card:#131f4a;--line:#24336e;--a:#f7e463;--b:#4fc1c6;--c:#e8452c;--g:#5ad17a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--b)}.w{max-width:1040px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:clamp(28px,6vw,40px);margin:18px 0 6px;line-height:1.2}h2{font-size:25px;margin:40px 0 8px}h3{font-size:20px;margin:26px 0 8px;color:var(--a)}
+p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.grid .card{margin:0}
+.pl{display:flex;flex-direction:column}.pl img{width:100%;height:auto;border-radius:10px;display:block}.pl .btn{margin-top:auto}
+.first{border:2px solid var(--a)}.big{font-size:19px;font-weight:700}
+.set{background:#0b1433;border-radius:10px;padding:6px 10px;font-size:15px}
+.btn{display:block;text-align:center;background:var(--a);color:#0b1433;font-weight:700;text-decoration:none;border-radius:10px;padding:10px}
+.ck{display:block;padding:8px 0 0;cursor:pointer}.ck input{width:20px;height:20px;vertical-align:-4px;accent-color:var(--g)}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--a)}td.n{white-space:nowrap;font-weight:700}
+.warn{border-color:var(--c)}.ok{border-color:var(--g)}
+</style></head><body><div class="w">
+<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="shin-3d.html">정강이 3D</a> · <a href="leg-3d.html">왼다리 3D</a> · <a href="insert-howto.html">인서트 넣는 법</a></p>
+<h1>다음 준비: 머리 · 몸통 · 오른다리</h1>
+<p>왼다리를 끝내는 동안 프린터는 머리부터 뽑아요. 전부 <b>13판</b>이고, 판마다 배치가 끝난 STL을 받을 수 있어요.</p>
+<div class="card ok"><p class="big">지금 할 일 3가지</p>
+<label class="ck"><input type="checkbox" data-k="n1"> <b>1번 판(목 · 머리 관절)</b>을 프린터에 건다</label>
+<label class="ck"><input type="checkbox" data-k="n2"> 인서트와 M3×6, 버튼헤드, 베어링을 주문한다 (<a href="#buy">목록</a>)</label>
+<label class="ck"><input type="checkbox" data-k="n3"> PLA가 얼마나 남았는지 본다. 13번까지 다 뽑으면 약 1.1 kg 필요</label>
+</div>
+
+<h2>1. 출력 순서</h2>
+<p>모두 PLA, 레이어 0.2 mm, 벽 3줄, 채우기 15%예요. 밑창만 TPU예요. <b>X-Y 구멍 보정은 0.1 mm</b>로 바꿔요. 파일을 연 뒤 "개체로 분리"를 하면 부품마다 서포트를 따로 켜고 끌 수 있어요.</p>
+<div class="card warn"><p><b>나사 머리 구멍에 서포트를 넣지 마세요.</b> 왼발이 헐거웠던 이유가 이거예요. 서포트를 켜는 판에서는 둥근 나사 구멍마다 "서포트 막기"를 칠해요.</p></div>
+<h3>① 머리부터</h3><div class="grid"><div class="card pl first"><img loading="lazy" src="img/prep/p01.jpg" width="760" height="560" alt="1번 판 배치: 목 · 머리 관절 5개"><p class="big">1. 목 · 머리 관절 5개</p><p><b>오늘 밤 첫 판.</b> 작아서 빨리 끝나고, 서보와 베어링이 맞는지 먼저 볼 수 있어요.</p><p class="set">서포트 켜기. 단, 목 판 2장(neck_sheet)은 서포트 끄기</p><p class="mut">약 63 g · 어림 4~7시간 · 197 × 128 × 42 mm</p><a class="btn" download href="../출력파일/다음-출력/01-목-머리관절.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p1"> 출력했다</label></div><div class="card pl"><img loading="lazy" src="img/prep/p02.jpg" width="760" height="560" alt="2번 판 배치: 머리 통"><p class="big">2. 머리 통</p><p>가장 큰 부품. 200 × 197 mm라 침대에 거의 꽉 차요.</p><p class="set">열린 쪽이 위. 서포트 켜기. 브림은 8 mm 이하</p><p class="mut">약 214 g · 어림 12~20시간 · 200 × 197 × 59 mm</p><a class="btn" download href="../출력파일/다음-출력/02-머리통.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p2"> 출력했다</label></div><div class="card pl"><img loading="lazy" src="img/prep/p03.jpg" width="760" height="560" alt="3번 판 배치: 머리 바닥판"><p class="big">3. 머리 바닥판</p><p>3 mm 얇은 판이에요. 모서리가 뜨기 쉬워요.</p><p class="set">서포트 끄기, 브림 켜기</p><p class="mut">약 75 g · 어림 4~8시간 · 194 × 192 × 3 mm</p><a class="btn" download href="../출력파일/다음-출력/03-머리바닥판.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p3"> 출력했다</label></div></div><h3>② 몸통 뼈대</h3><div class="grid"><div class="card pl"><img loading="lazy" src="img/prep/p04.jpg" width="760" height="560" alt="4번 판 배치: 몸통 뼈대 2개"><p class="big">4. 몸통 뼈대 2개</p><p>왼다리와 목이 여기에 달려요.</p><p class="set">trunk_top만 서포트 켜기</p><p class="mut">약 112 g · 어림 6~11시간 · 125 × 163 × 74 mm</p><a class="btn" download href="../출력파일/다음-출력/04-몸통뼈대.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p4"> 출력했다</label></div></div><h3>③ 오른다리</h3><div class="grid"><div class="card pl"><img loading="lazy" src="img/prep/p05.jpg" width="760" height="560" alt="5번 판 배치: 오른다리 10개"><p class="big">5. 오른다리 10개</p><p>right_roll_to_pitch만 왼쪽과 거울 모양이고 나머지는 같아요. leg_spacer는 예비까지 3개.</p><p class="set">leg_spacer는 세워서, 벽 5줄. 다리 판 4장은 서포트 끄기</p><p class="mut">약 92 g · 어림 5~9시간 · 195 × 142 × 37 mm</p><a class="btn" download href="../출력파일/다음-출력/05-오른다리.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p5"> 출력했다</label></div><div class="card pl"><img loading="lazy" src="img/prep/p06.jpg" width="760" height="560" alt="6번 판 배치: 오른발 3개"><p class="big">6. 오른발 3개</p><p>왼발과 똑같은 부품이에요.</p><p class="set">왼발 때 설정 그대로. 나사 머리 구멍에는 서포트 막기</p><p class="mut">약 55 g · 어림 3~6시간 · 103 × 136 × 35 mm</p><a class="btn" download href="../출력파일/다음-출력/06-오른발.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p6"> 출력했다</label></div><div class="card pl"><img loading="lazy" src="img/prep/p07.jpg" width="760" height="560" alt="7번 판 배치: 오른발 밑창 (TPU)"><p class="big">7. 오른발 밑창 (TPU)</p><p>필라멘트를 TPU로 바꿔서 따로 뽑아요.</p><p class="set">채우기 40%, 서포트 끄기, 브림 5 mm</p><p class="mut">약 20 g · 어림 1~3시간 · 102 × 41 × 8 mm</p><a class="btn" download href="../출력파일/다음-출력/07-오른발밑창-TPU.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p7"> 출력했다</label></div></div><h3>④ 몸 껍데기</h3><div class="grid"><div class="card pl"><img loading="lazy" src="img/prep/p08.jpg" width="760" height="560" alt="8번 판 배치: 몸 껍데기: 가운데 아래"><p class="big">8. 몸 껍데기: 가운데 아래</p><p>세워서 뽑으면 인서트 구멍이 위를 봐서 깨끗해요.</p><p class="set">서포트 켜기, 브림 켜기 (키 150 mm)</p><p class="mut">약 102 g · 어림 6~10시간 · 86 × 110 × 150 mm</p><a class="btn" download href="../출력파일/다음-출력/08-몸껍데기-가운데아래.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p8"> 출력했다</label></div><div class="card pl"><img loading="lazy" src="img/prep/p09.jpg" width="760" height="560" alt="9번 판 배치: 몸 껍데기: 가운데 위"><p class="big">9. 몸 껍데기: 가운데 위</p><p>위와 같아요.</p><p class="set">서포트 켜기, 브림 켜기 (키 150 mm)</p><p class="mut">약 82 g · 어림 5~8시간 · 57 × 110 × 150 mm</p><a class="btn" download href="../출력파일/다음-출력/09-몸껍데기-가운데위.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p9"> 출력했다</label></div><div class="card pl"><img loading="lazy" src="img/prep/p10.jpg" width="760" height="560" alt="10번 판 배치: 몸 껍데기: 앞 + 배터리 뚜껑"><p class="big">10. 몸 껍데기: 앞 + 배터리 뚜껑</p><p>납작해서 쉬워요.</p><p class="set">서포트 끄기</p><p class="mut">약 87 g · 어림 5~9시간 · 143 × 169 × 10 mm</p><a class="btn" download href="../출력파일/다음-출력/10-몸껍데기-앞-배터리뚜껑.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p10"> 출력했다</label></div><div class="card pl"><img loading="lazy" src="img/prep/p11.jpg" width="760" height="560" alt="11번 판 배치: 몸 껍데기: 뒤"><p class="big">11. 몸 껍데기: 뒤</p><p>배터리가 들어가는 쪽이에요.</p><p class="set">서포트 켜기</p><p class="mut">약 80 g · 어림 4~8시간 · 125 × 110 × 40 mm</p><a class="btn" download href="../출력파일/다음-출력/11-몸껍데기-뒤.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p11"> 출력했다</label></div></div><h3>⑤ 맨 나중</h3><div class="grid"><div class="card pl"><img loading="lazy" src="img/prep/p12.jpg" width="760" height="560" alt="12번 판 배치: 허벅지 덮개 2개"><p class="big">12. 허벅지 덮개 2개</p><p>겉모양용이라 마지막에 해도 돼요.</p><p class="set">서포트 켜기, 브림 켜기 (키 153 mm)</p><p class="mut">약 130 g · 어림 7~13시간 · 188 × 40 × 153 mm</p><a class="btn" download href="../출력파일/다음-출력/12-허벅지덮개.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p12"> 출력했다</label></div><div class="card pl"><img loading="lazy" src="img/prep/p13.jpg" width="760" height="560" alt="13번 판 배치: 눈 · 안테나 · 스피커"><p class="big">13. 눈 · 안테나 · 스피커</p><p>표정 부품이라 없어도 걸어요. 전자 부품을 정한 뒤에 뽑아요.</p><p class="set">안테나 홀더, 스피커 부품, flash 부품 2개는 서포트 켜기</p><p class="mut">약 40 g · 어림 2~5시간 · 191 × 73 × 47 mm</p><a class="btn" download href="../출력파일/다음-출력/13-표정부품.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p13"> 출력했다</label></div></div>
+<p class="mut">무게는 모델 크기로 어림했고, 시간은 왼다리 때 속도(시간당 13~18 g)로 어림했어요. 서포트는 빠져 있어요. 정확한 값은 슬라이서에 나와요.</p>
+
+<h2>2. 인서트 넣는 곳</h2>
+<p>번호 자리에만 넣어요. 구멍은 모두 지름 4.0 mm, 깊이 5.8 mm로 왼다리와 같아요. <b>오른다리 12개</b>는 왼다리와 같은 자리예요(발 4 · 스페이서 8).</p>
+<div class="grid"><div class="card pl"><img loading="lazy" src="img/prep/i_head_a.jpg" width="640" height="480" alt="머리 통: 12개 인서트 위치"><p class="big">머리 통: 12개</p><p>주황 1~8 = 바닥판 자리, 초록 9~12 = 머리 관절 자리. 다른 작은 기둥에는 넣지 않아요.</p><label class="ck"><input type="checkbox" data-k="i_head_a"> 넣었다</label></div><div class="card pl"><img loading="lazy" src="img/prep/i_trunk_bottom_a.jpg" width="640" height="480" alt="몸통 뼈대 아래: 4개 인서트 위치"><p class="big">몸통 뼈대 아래: 4개</p><p>trunk_bottom을 뒤집어서 바닥 면에 넣어요.</p><label class="ck"><input type="checkbox" data-k="i_trunk_bottom_a"> 넣었다</label></div><div class="card pl"><img loading="lazy" src="img/prep/i_trunk_bottom_b.jpg" width="640" height="480" alt="몸통 뼈대 위: 2개 인서트 위치"><p class="big">몸통 뼈대 위: 2개</p><p>trunk_top과 합치는 자리예요.</p><label class="ck"><input type="checkbox" data-k="i_trunk_bottom_b"> 넣었다</label></div><div class="card pl"><img loading="lazy" src="img/prep/i_bmb.jpg" width="640" height="480" alt="껍데기 가운데 아래: 8개 인서트 위치"><p class="big">껍데기 가운데 아래: 8개</p><p>보이는 끝에 4개, 반대쪽 끝 같은 자리에 4개.</p><label class="ck"><input type="checkbox" data-k="i_bmb"> 넣었다</label></div><div class="card pl"><img loading="lazy" src="img/prep/i_bmt.jpg" width="640" height="480" alt="껍데기 가운데 위: 8개 인서트 위치"><p class="big">껍데기 가운데 위: 8개</p><p>보이는 끝에 4개, 반대쪽 끝 같은 자리에 4개.</p><label class="ck"><input type="checkbox" data-k="i_bmt"> 넣었다</label></div></div>
+<div class="card"><p class="big">합계 46개 = 오른다리 12 + 뼈대 6 + 머리 12 + 껍데기 16</p></div>
+
+<h2 id="buy">3. 살 것</h2>
+<h3>지금 주문</h3>
+<div class="card tb"><table>
+<tr><th>물건</th><th>필요</th><th>이렇게 사요</th></tr>
+<tr><td><b>M3 황동 인서트</b><br>길이 4~5 mm, 바깥 4.2~4.6 mm</td><td class="n">46개</td><td>맞는 것이 10개쯤 남았으니 <b>50~100개</b>. 먼저 인서트 상자의 다른 칸에 같은 크기가 있는지 봐요.</td></tr>
+<tr><td><b>M3×6 나사</b></td><td class="n">약 127개</td><td>주문한 100개로는 모자라요. <b>100개 한 봉지 더</b>.</td></tr>
+<tr><td><b>M3×6 버튼헤드</b><br>머리 높이 1.8 mm 이하</td><td class="n">8개</td><td>양쪽 허벅지 안쪽 판에 4개씩. <b>20개</b>. 왼다리를 끝내는 데도 필요해요.</td></tr>
+<tr><td><b>베어링 6804-2RS</b><br>안 20 · 밖 32 · 두께 7 mm</td><td class="n">3개</td><td>몸통 2개, 머리 1개. 두께 7 mm인지 꼭 봐요.</td></tr>
+<tr><td><b>PLA</b></td><td class="n">약 1.1 kg</td><td>남은 양을 빼고 <b>1~2롤</b>.</td></tr>
+</table></div>
+<h3>왼다리 관문 2를 통과한 뒤</h3>
+<div class="card tb"><table>
+<tr><th>물건</th><th>필요</th><th>왜 기다리나</th></tr>
+<tr><td><b>서보 STS3215-C001</b></td><td class="n">7개 + 예비 1</td><td>오른다리 5 + 목·머리 4 = 9개인데 2개는 있어요. 가장 비싼 부품이라, 왼다리가 5분 시험을 버티는지 보고 사요.</td></tr>
+<tr><td>발 스위치 SS-10형</td><td class="n">4개</td><td>걷기 단계에서 써요.</td></tr>
+<tr><td>라즈베리파이 Zero 2 W, BNO055, 배터리 부품</td><td class="n">각 1</td><td>전신을 조립할 때 써요.</td></tr>
+<tr><td>안테나용 9g 서보, 눈 LED, 스피커</td><td class="n">선택</td><td>표정용이라 없어도 걸어요.</td></tr>
+</table></div>
+<details class="card"><summary><b>나사 개수를 어떻게 셌나</b></summary><div class="tb"><table>
+<tr><th>곳</th><th>M3×6</th><th>다른 나사</th></tr>
+<tr><td>왼다리 남은 것</td><td>36</td><td>버튼헤드 4</td></tr>
+<tr><td>오른다리 전체</td><td>47</td><td>버튼헤드 4 · M3×10 2</td></tr>
+<tr><td>목 · 머리 (판 8, 관절 20, 가운데 4, 머리 통 12)</td><td>44</td><td></td></tr>
+<tr><td>몸통 뼈대 합치기</td><td></td><td>M3×10 2 (공식)</td></tr>
+<tr><td>뼈대 → 껍데기 아래</td><td></td><td>M3×10 4</td></tr>
+<tr><td>껍데기 앞 8 · 뒤 8</td><td></td><td>M3×8 16</td></tr>
+<tr><td>허벅지 덮개</td><td></td><td>M3×10 4 (그 자리 M3×6을 빼고)</td></tr>
+<tr><td><b>합계</b></td><td><b>127</b></td><td><b>버튼헤드 8 · M3×8 16 · M3×10 12</b></td></tr>
+</table></div>
+<p class="mut">M3×8과 M3×10은 나사 세트에 20개씩 있던 것으로 돼요. 개수는 공식 모델의 구멍을 세었고, 길이는 판 두께로 계산했어요. 공식 설명서에는 나사 총수가 없어요. 왼다리에서 이미 조인 나사만큼은 덜 들어요. 서보에 드는 작은 나사는 서보 봉지 것을 써요.</p></details>
+
+<h2>4. 뽑은 뒤 조립 순서</h2>
+<div class="card"><ol style="margin:0;padding-left:22px">
+<li><b>서포트 떼고 인서트 넣기.</b> 서보가 없어도 할 수 있어요.</li>
+<li><b>베어링 끼워 보기.</b> 몸통 2곳, 머리 1곳. 빡빡하면 두드리지 말고 구멍 안쪽을 사포로 조금 갈아요.</li>
+<li><b>왼다리를 받침대에 매달고 관문 2 시험.</b> 통과하면 서보를 주문해요.</li>
+<li><b>뼈대 합치기.</b> trunk_top과 trunk_bottom을 M3×10 2개로 잇고, 목 서보(30번)를 달아요.</li>
+<li><b>왼다리를 뼈대에</b>, 그다음 오른다리.</li>
+<li><b>목 → 머리 관절 → 머리 통.</b> 머리 관절을 합칠 때 <b>머리 바닥판과 껍데기 가운데 위</b>를 먼저 끼워 둬요. 나중에 넣으려면 다시 풀어야 해요.</li>
+<li><b>몸 껍데기.</b> 아래 → 위 → 앞 → 뒤.</li>
+</ol></div>
+<div class="card tb"><p class="big">새 서보 번호</p><table><tr><th>오른다리</th><td>10 골반 돌리기 · 11 옆으로 · 12 허벅지 · 13 무릎 · 14 발목</td></tr><tr><th>목 · 머리</th><td>30 목 · 31 끄덕 · 32 좌우 · 33 갸웃</td></tr></table><p>번호는 <b>보드에 서보를 하나만</b> 꽂고 바꿔요.</p></div>
+<div class="card warn"><p class="big">아직 실물로 확인하지 못한 것</p><ul style="margin:0;padding-left:20px">
+<li>머리 관절의 나사 머리 구멍은 5.5 mm예요. 왼다리 판은 6.5 mm였어요. 1번 판이 나오면 M3×6 머리가 들어가는지 <b>먼저</b> 끼워 보세요.</li>
+<li>출력 방향은 서포트가 적게 드는 쪽을 계산해서 골랐어요. 이 배치로 실제로 뽑아 보지는 않았어요.</li></ul></div>
+<p class="mut">부품 모델: <a href="https://github.com/apirrone/Open_Duck_Mini">apirrone/Open_Duck_Mini</a> v2 (Apache-2.0). 모양은 그대로 두고 방향만 돌려 판에 배치했어요.</p>
+</div><script>
+document.querySelectorAll('[data-k]').forEach(c=>{const k='prep-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}})
+</script></body></html>
