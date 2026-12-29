@@ -66,7 +66,8 @@ G3.STEPS=[
  <div class="box warn"><h3>주의</h3><ul><li>나사 머리는 바깥 면보다 약 2 mm 안쪽에 앉는 게 정상이다.</li></ul></div>`},
 {short:'24번 서보',t:'24번 서보를 foot_top에',sub:'구동축 쪽(밝은 혼)이 foot_top을 향해요. 혼 구멍은 + 모양이어야 해요.',view:{at:[-10,95,-218],dir:[1,1.25,.6],dist:225},
  items:()=>[{make:ftop(.55)},...set(TH,SIDE),...servoItems([[0,0,0,-50],[1.6,0]]),...topScrews(1.8)],
- html:`<div class="box"><h3>순서</h3><p style="margin:0 0 6px">혼이 아직이면 → <a href="servo-horn.html"><b>서보 혼 끼우기 3D</b></a></p><ol><li>전원을 끄고 서보 선부터 꽂는다</li><li>구동축 혼을 foot_top 안쪽에 댄다</li><li>영점에서 혼을 돌리지 말고, 서보 몸통이 <b>똑바로 위</b>를 향하게 맞춘다</li><li>바깥에서 M3×6 4개를 모두 살짝 건 뒤 대각선으로 조인다</li></ol></div>
+ html:`<div class="box warn"><h3>🔌 멈춤! 3핀 선부터</h3><p style="margin:0">발에 넣기 전에 <b>24번에 3핀 선 1개</b>를 꽂아 둔다. 나중에는 발과 판에 가려 꽂기 불편하다.</p></div>
+ <div class="box"><h3>순서</h3><p style="margin:0 0 6px">혼이 아직이면 → <a href="servo-horn.html"><b>서보 혼 끼우기 3D</b></a></p><ol><li>전원을 끄고 서보 선부터 꽂는다</li><li>구동축 혼을 foot_top 안쪽에 댄다</li><li>영점에서 혼을 돌리지 말고, 서보 몸통이 <b>똑바로 위</b>를 향하게 맞춘다</li><li>바깥에서 M3×6 4개를 모두 살짝 건 뒤 대각선으로 조인다</li></ol></div>
  <div class="box"><h3>록타이트</h3><p style="margin:0">금속 혼에 들어가는 나사라 243을 아주 조금 바른다.</p></div>`},
 {short:'밑창 끼우기',t:'밑창을 옆에서 끼우기',sub:'제일 많이 틀리는 곳이에요. foot_side를 닫기 전에 먼저 끼워요.',view:{at:[-5,80,-236],dir:[1.35,-1,.35],dist:250},
  items:()=>{const k=[[0,0,0,-55],[.6,0,0,-55],[2.6,0]];return[{make:ftop(.6)},...set(TH,SIDE),...servoItems([[0,0]]),...topScrews(),{make:pla(),kf:k},{make:tpu(),kf:k}];},
