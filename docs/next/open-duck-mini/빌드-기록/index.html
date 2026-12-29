@@ -55,6 +55,7 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 </style>
 <nav class="w tools" aria-label="자료">
 <a href="assembly.html" style="border-color:#f7e463"><b>🛠 3D 조립 설명서 (단계별)</b><span>서보 번호 → 인서트 → 발 → 정강이 → 허벅지 → 고관절 → 점검</span></a>
+<a href="shin-3d.html" style="border-color:#f7e463"><b>🔩 정강이 3D 조립: 혼부터 끝까지</b><span>봉지 나사 구분 → 23번 혼 → 3핀 선 → 판 → 스페이서, 12단계</span></a>
 <a href="leg-3d.html" style="border-color:#f7e463"><b>🦿 왼다리 3D 조립</b><span>정강이 → 허벅지 → 고관절 위쪽, 움직이는 3D 9단계</span></a>
 <a href="servo-horn.html" style="border-color:#f7e463"><b>⚙️ 서보 혼 끼우고 발에 달기 (3D)</b><span>× 를 + 로 · 가운데 나사 · 뒤쪽 혼 · foot_top 고정 · 나사 길이</span></a>
 <a href="foot-3d.html" style="border-color:#f7e463"><b>🦶 왼쪽 발 3D 조립 설명서</b><span>인서트 → 밑창 → 24번 서보 → 닫기, 움직이는 3D 8단계</span></a>
@@ -94,7 +95,9 @@ a{color:var(--b)}h1,h2{font-family:"Red Hat Display","Apple SD Gothic Neo",sans-
 <p>새 leg_spacer의 끝면에 인서트를 넣었다. 드릴을 대지 않았고, 구멍 위에 똑바로 자리를 잡았다. 옆에서 보면 인서트 둘레로 녹은 플라스틱이 조금 올라와 있어서, 판에 붙이기 전에 평평하게 깎는다.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin:10px 0"><figure style="margin:0"><img loading="lazy" src="img/spacer_new_top.jpg" alt="끝면마다 인서트 2개" style="width:100%;height:240px;object-fit:cover;border-radius:10px;display:block"><figcaption style="font-size:13px;color:var(--mut)">끝면마다 인서트 2개</figcaption></figure><figure style="margin:0"><img loading="lazy" src="img/spacer_new_side.jpg" alt="인서트 둘레의 테두리가 조금 올라와 있음" style="width:100%;height:240px;object-fit:cover;border-radius:10px;display:block"><figcaption style="font-size:13px;color:var(--mut)">인서트 둘레의 테두리가 조금 올라와 있음</figcaption></figure></div>
 <p><b>나사 길이를 바로잡음.</b> 판과 스페이서를 고정하는 나사를 M3×8로 적어 두었는데 <b>M3×6</b>이 맞다. STL에서 다시 재니 판의 나사 자리 바닥은 1.9 mm, 스페이서 구멍은 5.8 mm다. M3×8은 약 6.1 mm가 들어가야 해서 바닥에 먼저 닿고 덜 조여질 수 있다. M3×6은 약 4 mm가 인서트에 물린다.</p>
-<p>다음: 스페이서까지 한 번에 끼우는 <a href="leg-3d.html#step3"><b>정강이 3D 설명서</b></a></p>
+<p>다음: 23번 혼부터 스페이서까지 한 번에 하는 <a href="shin-3d.html"><b>정강이 3D 설명서</b></a></p>
+<p><img loading="lazy" src="img/shin_parts.jpg" alt="정강이 조립 전 부품: 왼쪽 발, 23번 서보, 스페이서 2개, 판, 혼 봉지" style="width:100%;border-radius:10px;display:block"></p>
+<ul><li>판 구분: 안쪽 면에 긴 홈이 있으면 right_sheet, 없으면 left_sheet. 홈은 3핀 선이 지나는 길이다.</li><li>작은 나사는 서보 상자 봉지에 든 가는 나사다. 모델에서 서보 구멍은 1.6 mm, 판 구멍은 2.5 mm라 지름 2 mm급이 맞다.</li></ul>
 </div>
 </article>
 <article class="e" id="d-1228-foot-done">
@@ -335,6 +338,7 @@ footer{color:var(--mut);font-size:13px;padding:20px 0 40px}
 <section class="next"><div class="w">
 <h2>다음에 할 일</h2>
 <ol>
+<li>지금: 정강이 → <a href="shin-3d.html">정강이 3D 설명서 12단계</a></li>
 <li>정강이 → 허벅지 → 20 · 21번 묶음 (leg_spacer도 같이, M3×6) → <a href="leg-3d.html">왼다리 3D 설명서</a></li>
 <li>머리 낮은 M3×6(버튼헤드) 4개 준비: 22번 안쪽 판에 쓴다</li>
 <li>관문 2: <code>check</code> → 30초 시험 → 5분 <code>flex</code></li>
