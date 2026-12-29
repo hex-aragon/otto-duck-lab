@@ -96,7 +96,8 @@ G3.STEPS=[
  ${chk('두 서보의 글씨가 같은 쪽을 본다','23번 몸통이 위에 있다')}`},
 {short:'left 판',t:'바깥쪽에 left_sheet 대기',sub:'위는 23번 혼에, 아래는 24번 몸통에 붙어요. 살짝만 조여요.',view:bigV,
  items:()=>[...base(),L('shin',1,mv([[0,1],[.6,1],[2.2,0]],[0,55,0])),...hL(-78.72,2.6,60),...sL(-78.65,5.2,60),{make:label('위: M3×6 4개',1.8),pos:[-35,150,-60],show:[2.6,99]},{make:label('아래: 작은 나사 2개',1.8),pos:[-35,150,-140],show:[5.2,99]}],
- html:`<div class="box warn"><h3>🔌 멈춤! 3핀 선부터</h3><p style="margin:0">24번에 선 A가 꽂혀 있는지 본다. 없으면 <a href="#step5">5단계</a>부터.</p></div>
+ html:`<a href="img/plate_on_servo.jpg"><img loading="lazy" src="img/plate_on_servo.jpg" alt="같은 색 구멍끼리 맞추기: 파랑은 23번 혼에 M3×6 4개, 보라는 24번 빈 구멍에 작은 나사 2개, 노랑은 스페이서" style="width:100%;border-radius:10px;display:block"></a>
+ <div class="box warn"><h3>🔌 멈춤! 3핀 선부터</h3><p style="margin:0">24번에 선 A가 꽂혀 있는지 본다. 없으면 <a href="#step5">5단계</a>부터.</p></div>
  <div class="box"><h3>순서</h3><ol><li>left_sheet의 <b>네모 자리</b>를 24번 몸통 모서리에 끼운다</li><li>위 큰 구멍에 23번 가운데 나사 머리가 들어온다</li><li>위 + 자리에 <b>M3×6 4개</b>를 2~3바퀴씩만 건다</li><li>아래 2곳에 <b>작은 나사 2개</b>를 살짝 건다</li></ol></div>
  <div class="box warn"><h3>작은 나사가 들어가는 곳</h3><p style="margin:0">서보 모서리의 <b>검은 나사 바로 옆 작은 빈 구멍</b>이다. 검은 나사는 서보 뚜껑 나사라서 풀지 않는다. 처음에는 플라스틱을 깎으며 들어가 뻑뻑하다. 똑바로 세워 천천히 돌리고, 머리가 닿으면 멈춘다.</p></div>
  ${chk('M3×6 4개를 걸었다','작은 나사 2개를 걸었다')}`},
