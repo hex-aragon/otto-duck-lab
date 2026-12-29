@@ -1,0 +1,142 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유튜브 촬영 안내 · 오또봇과 에어밴드 1차 정리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="cut.css"><script src="script.js"></script>
+<style>
+main,header>div{max-width:1060px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 36px;border-bottom:3px solid var(--line)}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.12;letter-spacing:-1.8px;font-weight:900;margin:0 0 16px}
+h2{font-size:32px;line-height:1.25;letter-spacing:-.8px;font-weight:900;margin:64px 0 10px}
+h3{font-size:21px;margin:28px 0 6px;line-height:1.35}
+p{margin:0 0 12px;max-width:44em}.soft{color:var(--soft)}
+video{width:100%;border:3px solid var(--line);display:block;background:#20180f}
+.go3{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+nav{margin-top:26px;display:flex;gap:8px 20px;flex-wrap:wrap;font-weight:600}
+.chk{list-style:none;margin:10px 0;padding:0}.chk li{border-bottom:1px solid rgba(32,24,15,.28)}
+.chk label{display:flex;gap:12px;padding:10px 0;cursor:pointer}.chk input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--red)}.chk input:checked+span{opacity:.5;text-decoration:line-through}
+.sc{border-top:2px solid var(--line);padding:18px 0;display:grid;grid-template-columns:92px minmax(0,1fr);gap:6px 18px}
+.sc>time{font-weight:900;font-size:24px;font-variant-numeric:tabular-nums}
+.sc h3{margin:0 0 2px}.sc ul{margin:6px 0 10px;padding-left:20px}
+.sc blockquote{margin:0;background:var(--white);border-left:0;padding:14px 18px;border-radius:4px}.sc blockquote p{margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:16px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}.grid img{width:100%;display:block;border:2px solid var(--line)}
+pre{background:var(--white);padding:16px 18px;white-space:pre-wrap;font:15px/1.65 inherit;font-family:inherit;border-radius:4px;margin:8px 0;overflow-wrap:anywhere}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:12px 0;background:var(--white)}td,th{border:1px solid rgba(32,24,15,.35);padding:10px 12px;text-align:left;vertical-align:top}th{background:var(--board2)}
+.ep{border-top:2px solid var(--line);padding:20px 0}.ep h3{margin:0 0 6px;font-size:23px}
+.ep dl{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;margin:8px 0 0}.ep dt{font-weight:800}.ep dd{margin:0}
+.st{font-weight:800}.st.y{color:var(--ok)}.st.n{color:var(--red)}
+.note{background:var(--board2);padding:14px 18px;border-radius:4px;margin:14px 0}
+footer{padding:50px 0 70px;color:var(--soft)}
+@media (max-width:760px){header .in{grid-template-columns:minmax(0,1fr)}.sc{grid-template-columns:minmax(0,1fr)}h2{font-size:27px;margin-top:50px}.ep dl{grid-template-columns:minmax(0,1fr)}.ep dt{margin-top:6px}}
+</style></head><body>
+<header><div><div class="in"><div><h1>오또봇과 에어밴드 1차 정리, 오늘 찍기</h1>
+<p>12분짜리 영상 하나입니다. 말할 것, 띄울 화면, 로봇에게 시킬 동작을 장면마다 적어 뒀어요. 로봇이 실제로 움직이는 모습과 목소리만 직접 찍으면 됩니다.</p>
+<div class="go3"><a class="btn go" href="stage.html" target="_blank" rel="noopener">발표 화면 열기</a><a class="btn" href="prompter.html" target="_blank" rel="noopener">대본 읽기</a><a class="btn" href="video/opening.mp4" download>오프닝 받기</a></div></div>
+<div><video src="video/opening.mp4" poster="video/opening.jpg" controls playsinline preload="metadata"></video><p class="soft" style="margin-top:8px">오프닝 초안. 화면 장면은 키보드로 움직인 것이라, 실제 로봇 영상을 찍으면 그걸로 바꿔 주세요.</p></div></div>
+<nav><a href="#ready">찍기 전</a><a href="#shoot">장면별 대본</a><a href="#fail">시연이 안 되면</a><a href="#edit">편집</a><a href="#upload">올리기</a><a href="#series">다음 롱폼 10편</a><a href="#ideas">재미와 수익</a></nav></div></header>
+<main>
+<h2 id="ready">찍기 전 20분</h2>
+<p>체크는 이 브라우저에 저장됩니다.</p>
+<h3>녹화 준비 (노트북)</h3><ul class="chk" data-k="rec">
+<li>OBS를 켜고 소스에 <b>디스플레이 캡처</b>를 넣기. 창 캡처로 하면 블루투스 고르는 창이 안 찍힐 수 있어요</li>
+<li>설정 → 비디오를 1920×1080, 30프레임으로. 녹화 형식은 MKV(중간에 꺼져도 파일이 남아요)</li>
+<li>소리 막대 두 개가 다 움직이는지 보기: 데스크톱 오디오(드럼 소리)와 마이크(내 목소리)</li>
+<li>크롬 확대를 125%로, 윈도우 알림 끄기(방해 금지), 안 쓰는 탭과 개인정보 보이는 창 닫기</li>
+<li>10초만 시험 녹화하고 꼭 다시 들어 보기</li></ul>
+<h3>폰 카메라 (로봇 찍기)</h3><ul class="chk" data-k="cam">
+<li>가로로 고정하고, 오또의 발까지 다 보이게. 바닥은 무늬 없는 책상</li>
+<li>노트북 녹화와 폰 녹화를 둘 다 켠 뒤 <b>손뼉 한 번</b>. 편집할 때 이 소리로 두 영상을 맞춥니다</li></ul>
+<h3>오또봇</h3><ul class="chk" data-k="otto">
+<li>새 건전지로 바꾸기. 약하면 걷다가 꺼집니다</li>
+<li>오또 페이지는 한 탭만 열기. 다른 탭이 연결을 잡고 있으면 안 움직여요</li>
+<li>케이블로 연결할 거면 블루투스 모듈 선(TX, RX)을 먼저 빼기</li>
+<li>👥 크루 창에서 <b>대답 OK ✅</b>와 <b>🛡 안 넘어지게</b> 체크 확인</li></ul>
+<h3>에어밴드</h3><ul class="chk" data-k="air">
+<li>스틱 충전, 크롬에서 "스틱 연결". 켜는 순간에는 스틱을 가만히 두기</li>
+<li>블루투스 이어폰 말고 <b>노트북 스피커나 유선</b>으로. 이어폰은 소리가 0.1초 넘게 늦어요</li>
+<li>드럼 키트에서 정면, 왼쪽, 오른쪽, 위를 한 번씩 쳐서 맞는지 보기. 틀리면 "정면 맞추기"</li></ul>
+<div class="note"><b>노래 저작권.</b> 녹화 중에는 오또 오리지널 4곡(POP STAR, HYPE STEP, CUTIE BOUNCE, MOON SHUFFLE)과 에어밴드의 <b>🥁 Air Band 오리지널</b> 탭 곡만 쓰세요. 직접 만든 곡입니다. REDRED, NEON 같은 K-POP이나 유튜브 탭 노래가 소리로 들어가면 수익이 막히거나 영상이 차단될 수 있어요.</div>
+
+<h2 id="shoot">장면별 대본</h2>
+<p id="tot"></p>
+<p>발표 화면에서 <b>P</b>를 누르면 대본 창이 따로 뜨고, 화면을 넘기면 대본도 같이 넘어갑니다. 대본 창은 녹화되지 않는 모니터에 두세요. 모니터가 하나면 대본을 폰으로 여세요. 폰은 직접 넘겨야 합니다.</p>
+<p>처음부터 끝까지 한 번에 찍지 않아도 됩니다. 장면 하나씩 끊어 찍고, 틀리면 그 문장만 다시 말하세요.</p>
+<div id="scenes"></div>
+
+<h2 id="fail">시연이 안 되면</h2>
+<div class="tw"><table><tr><th>상황</th><th>바로 할 것</th><th>그래도 안 되면</th></tr>
+<tr><td>오또가 "연결됨"인데 안 움직임</td><td>다른 오또 탭 닫기 → 오또 껐다 켜기 → 다시 연결</td><td>＋ 가상 오또로 춤을 보여 주고, 실제 영상은 <a href="https://youtube.com/shorts/J7mU0bi2AsA">춤추는 쇼츠</a>를 넣기</td></tr>
+<tr><td>오또가 걷다가 꺼짐</td><td>새 건전지로 바꾸기</td><td>그대로 쓰세요. 전압 이야기의 진짜 증거가 됩니다</td></tr>
+<tr><td>스틱 방향이 안 맞음</td><td>스틱을 정면에 두고 "정면 맞추기"</td><td>정면만 치는 장면으로 짧게 찍기</td></tr>
+<tr><td>스틱이 연결 안 됨</td><td>보드 껐다 켜기 → 새로고침 → 스틱 연결</td><td>키보드 D F J K로 치고 "지금은 키보드로 할게요"라고 말하기</td></tr></table></div>
+<p>안 되는 순간도 지우지 말고 남겨 두세요. 후기 영상에서는 그 부분이 제일 재미있습니다.</p>
+
+<h2 id="edit">편집 순서</h2>
+<ol><li>노트북 녹화와 폰 영상을 손뼉 소리에 맞추기</li><li>말 사이 빈 곳과 다시 말한 부분 자르기</li><li>시연할 때는 폰 영상을 크게, 노트북 화면을 구석에 작게. 설명할 때는 반대로</li><li>맨 앞에 오또 춤 5초와 드럼 5초를 붙이고, 자동 자막을 만든 뒤 부품 이름만 고치기</li><li>아래 클립을 사이사이에 넣기 (소리 없음, 1280×720)</li></ol>
+<div class="grid g2" id="clips"></div>
+
+<h2 id="upload">올리기</h2>
+<h3>제목 후보</h3>
+<ol><li><b>앞으로 가라 했더니 뒤로 걸었다: 로봇 초보의 첫 로봇 2개</b> (추천)</li><li>버튼 누르면 춤추는 로봇, 허공 치면 울리는 드럼 직접 만들었습니다</li><li>전자공학 몰라도 만든 로봇과 에어드럼, 망한 것까지 전부 공개</li></ol>
+<h3>썸네일</h3><p>누르면 원본(1280×720)이 열립니다.</p>
+<div class="grid"><a href="thumb/a.jpg"><img src="thumb/a.jpg" alt="썸네일 A: 앞으로 가랬더니 뒤로 감"></a><a href="thumb/b.jpg"><img src="thumb/b.jpg" alt="썸네일 B: 초보가 만든 로봇 2개"></a><a href="thumb/c.jpg"><img src="thumb/c.jpg" alt="썸네일 C: 다음은 오리, 오픈미니덕 편"></a></div>
+<h3>설명란</h3><pre id="desc"></pre><button data-copy="desc">설명란 복사</button>
+<p class="soft" style="margin-top:10px">시간은 예상값입니다. 편집이 끝나면 실제 시간으로 고치세요. 챕터는 0:00으로 시작하고, 3개 이상이고, 각각 10초 이상이어야 생깁니다(<a href="https://support.google.com/youtube/answer/9884579?hl=en">유튜브 도움말</a>).</p>
+
+<h2 id="series">다음 롱폼 10편</h2>
+<p>저장소에 남아 있는 기록만으로 뽑았습니다. 위에서부터 찍는 순서예요. "지금 가능"이라고 적힌 편은 부품을 더 사지 않아도 찍을 수 있습니다.</p>
+<div id="eps"></div>
+
+<h2 id="ideas">재미와 수익</h2>
+<h3>보는 사람이 좋아할 장치</h3>
+<ul><li><b>고장 번호.</b> 문제가 나올 때마다 화면 구석에 "고장 3번"처럼 붙이기. 시리즈가 쌓이면 고장 도감이 됩니다.</li>
+<li><b>실물과 화면 나란히.</b> 왼쪽에 진짜 오또, 오른쪽에 화면 속 오또. 이 채널에서만 볼 수 있는 그림이에요.</li>
+<li><b>보면서 바로 치기.</b> 에어밴드는 스틱 없이도 열리니 "지금 링크 열고 같이 쳐 보세요" 구간을 넣기.</li>
+<li><b>댓글이 시키는 춤.</b> 다음 영상에서 오또가 댓글로 받은 동작 순서대로 춤추기.</li>
+<li><b>점수 대결.</b> "첫 무대" 쉬움 점수를 댓글로 받고, 다음 영상에서 내가 도전하기.</li>
+<li><b>오리 진도 막대.</b> 매 영상 끝에 "왼발 완성, 걷기까지 남은 것"을 같은 그림으로 보여 주기.</li></ul>
+<h3>수익으로 이어질 만한 것</h3>
+<div class="tw"><table><tr><th>아이디어</th><th>왜 맞는가</th><th>먼저 확인할 것</th></tr>
+<tr><td><b>에어밴드 스틱 키트</b><br>보드, 센서, 3D 출력 케이스, 설명서</td><td>웹 게임이 이미 있어서 사면 바로 놀 수 있음</td><td>무료 웹 게임 방문자와 "사고 싶다" 댓글 수. 무선 기기 판매는 전파 인증 여부 확인</td></tr>
+<tr><td><b>오또 반나절 수업</b><br>조립부터 춤까지</td><td>막히는 곳과 해결법이 이미 문서로 있음</td><td>아는 사람 3~5명에게 무료로 먼저 해 보기</td></tr>
+<tr><td><b>오리 로봇 한국어 제작 안내서</b></td><td>3D 조립 안내와 18강 자료가 이미 있음</td><td>다리가 실제로 움직인 뒤에. 원본 프로젝트 사용 조건 확인</td></tr>
+<tr><td><b>부품 추천 링크, 협찬</b></td><td>실제로 산 부품과 고장 기록이 있음</td><td>광고 표시를 반드시 넣기</td></tr>
+<tr><td><b>유튜브 광고</b></td><td>롱폼이 쌓이면 자동으로 들어옴</td><td>아래 새 기준. 첫 수익으로 기대하기엔 멀어요</td></tr></table></div>
+<p>유튜브 광고 수익을 새로 신청하려면 지금은 구독자 1,000명과 1년 시청 4,000시간이 필요하고, <b>2027년 2월 1일부터는 8,000시간</b>(또는 90일 쇼츠 2,000만 회)으로 오릅니다(<a href="https://support.google.com/youtube/blog/451804019/updates-to-the-youtube-partner-program-new-earning-opportunities-changes-to-eligibility">유튜브 공지</a>). 그래서 광고보다 수업이나 키트로 관심을 먼저 확인하는 쪽을 권합니다.</p>
+<footer><a href="../../index.html">otto-duck-lab 처음으로</a></footer>
+</main>
+<script>
+const $=i=>document.getElementById(i),esc=s=>s.replace(/</g,'&lt;');
+const talk=SCENES.reduce((a,s)=>a+secOf(s),0);$('tot').textContent=`장면 ${SCENES.length}개, 말하는 시간은 약 ${Math.round(talk/60)}분입니다. 시연을 넣으면 12분쯤 됩니다.`;
+$('scenes').innerHTML=SCENES.map(s=>`<div class="sc" id="s-${s.id}"><time>${s.t}</time><div><h3>${s.name}</h3><div class="soft">${s.where} · ${esc(s.screen)}</div><ul>${s.act.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>${s.demo?`<p><a href="${s.demo}" target="_blank" rel="noopener">${s.demoName}</a>${(s.demos||[]).map(d=>` · <a href="${d[1]}" target="_blank" rel="noopener">${d[0]}</a>`).join('')}</p>`:''}<blockquote>${s.say.map(a=>`<p>${esc(a)}</p>`).join('')}</blockquote></div></div>`).join('');
+$('clips').innerHTML=[['crew','오또 군무'],['kit','에어밴드 드럼 키트'],['kendo','에어밴드 검도']].map(c=>`<div><video src="video/${c[0]}.mp4" poster="video/${c[0]}.jpg" muted loop playsinline controls preload="none"></video><a href="video/${c[0]}.mp4" download>${c[1]} 받기</a></div>`).join('');
+$('desc').textContent=`로봇을 처음 배우면서 만든 두 가지, 춤추는 오또봇과 허공에서 치는 드럼 에어밴드를 1차로 정리했습니다. 잘된 것보다 막혔던 이야기가 더 많아요.
+
+▶ 에어밴드 바로 해 보기 (스틱 없어도 키보드로 됩니다, PC 크롬 권장)
+https://hex-aragon.github.io/air-band/
+▶ 화면 속 오또 춤추게 하기
+https://hex-aragon.github.io/otto-duck-lab/web/otto-crew.html
+▶ 만든 기록과 코드
+https://github.com/hex-aragon/otto-duck-lab
+
+${SCENES.map(s=>s.t+' '+s.name).join('\n')}
+
+사용한 것: 오또봇 키트(아두이노 나노), 누코드 NU40 DK, 크롬 웹 블루투스
+#로봇만들기 #아두이노 #오또봇`;
+const EP=[
+['고장으로 배우는 오또봇: 하루를 날린 선 하나','로봇이 말을 안 들으면 코드부터 볼까요, 선부터 볼까요?','뒤로 걷기 → 발목이 헛돎 → 빠진 부저 선 → 업로드가 안 됨(블루투스 선) → 넘어짐 → 고장 찾는 순서 한 장','실제 쇼츠 5개, 조립 사진, 작업일지','고장을 일부러 다시 만들어 보여 주기(선 빼기)','지금 가능'],
+['걷기만 하면 꺼지는 로봇, 전압을 재 봤다','5볼트를 넣었는데 왜 꺼질까요?','증상 → 짐작 세 가지 → 기록 장치 만들기 → 5V, 4.15V, 3.44V → 전기를 나누는 이유','오또 디버그 페이지, 측정값','새 건전지와 쓰던 건전지로 같은 걸음 비교','지금 가능'],
+['앱 없이 크롬만으로 로봇을 움직이는 법','앱스토어에 안 올려도 내 로봇 리모컨을 만들 수 있습니다','브라우저가 기기와 말하는 두 가지 길 → 버튼 하나 만들기 → 안 되는 기기(아이폰) → 화면을 단순하게 바꾼 이유','오또 리모컨, 에어밴드 두 가지 실제 예','버튼 하나로 불 켜기를 처음부터 만드는 화면 녹화','지금 가능'],
+['에어드럼을 만들었는데 칠수록 방향이 틀어진다','가만히 둔 스틱이 18초 만에 드럼 하나만큼 옆으로 갔습니다','센서가 없어 버튼으로 시작 → 방향이 흐름 → 기준값 고치기 → 1초 400번 계산 → 고치기 전후','개발 기록, 시뮬레이션 숫자(23도 → 7.5도)','실제 스틱으로 100번 치고 오차 재기. 실물 숫자는 아직 없어요','지금 가능'],
+['로봇 초보가 두 발 로봇을 공부한 순서','강화학습부터 보면 길을 잃습니다','큰 그림 → 전기 → 모터 → 물리 → 걷는 법 배우기. 단계마다 꼭 알아야 할 것 하나씩','오리 학교 18강, 그림과 퀴즈','내가 헷갈렸던 것 3개를 칠판이나 종이에 그리기','지금 가능'],
+['로봇 모터 2개를 먼저 산 이유','14개를 한꺼번에 샀다면 큰일 날 뻔했습니다','두 발 로봇 부품값 → 2개로 시험 → 공장 설정 하나 때문에 출발이 0.16초 늦음 → 0.054초로 → 사도 되는지 판단','1단계 측정 보고서, 그래프','모터 두 개를 나란히 놓고 설정 전후 출발 비교','모터 필요'],
+['3D 프린터로 로봇 발 만들기: 나사가 다 헐거웠다','나사는 다 들어갔는데 왜 흔들릴까요?','출력 → 나사 구멍 속 지지대 → 헛도는 금속 너트 → 다시 뽑기 → 왼발 완성','실패 사진, 3D 조립 안내, 완성 사진','지지대가 막힌 구멍과 파낸 구멍을 가까이서 비교','지금 가능'],
+['오리 로봇 다리가 처음 움직이는 날','설명서대로 했는데, 움직일까요?','정강이와 허벅지 조립 → 모터 5개에 번호 → 하나씩 움직이기 → 다리 전체','9단계 3D 조립 안내','조립 전 과정과 첫 움직임. 첫 시도를 꼭 녹화하기','다리 조립 후'],
+['에어밴드, 처음 보는 사람에게 시켜 봤다','설명 없이 스틱만 줬습니다','3명에게 설명 없이 주기 → 어디서 멈추는지 → 가장 재밌어한 게임 → 고칠 것 3가지','리듬 게임, 검도, 지휘','지인 3명 촬영 허락. 이 편은 키트가 팔릴지도 알려 줍니다','사람 필요'],
+['에어밴드로 오또를 지휘하기','스틱을 흔들면 로봇이 춤춘다면?','두 작품 합치기 → 신호 정하기 → 첫 실패 → 같이 공연','각각의 페이지와 신호 규칙','합치는 기능은 아직 없습니다. 만드는 과정이 그대로 영상이 돼요','새로 만들어야 함'],
+];
+$('eps').innerHTML=EP.map((e,i)=>`<div class="ep"><h3>${i+1}. ${e[0]}</h3><span class="st ${e[5]==='지금 가능'?'y':'n'}">${e[5]}</span><dl><dt>첫 문장</dt><dd>${e[1]}</dd><dt>흐름</dt><dd>${e[2]}</dd><dt>이미 있는 것</dt><dd>${e[3]}</dd><dt>새로 찍을 것</dt><dd>${e[4]}</dd></dl></div>`).join('');
+document.querySelectorAll('.chk').forEach(u=>[...u.children].forEach((li,i)=>{const k='yt.'+u.dataset.k+i;li.innerHTML=`<label><input type="checkbox"><span>${li.innerHTML}</span></label>`;const c=li.querySelector('input');try{c.checked=localStorage.getItem(k)==='1';c.onchange=()=>localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const el=$(b.dataset.copy);try{await navigator.clipboard.writeText(el.textContent);b.textContent='복사했어요'}catch(e){getSelection().selectAllChildren(el);b.textContent='글을 골라 뒀어요. Ctrl+C를 누르세요'}});
+</script></body></html>

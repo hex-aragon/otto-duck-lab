@@ -1,0 +1,9 @@
+:root{--board:#e7d3ae;--board2:#dcc498;--ink:#20180f;--soft:#5d4c36;--red:#d42a1c;--white:#fffaf0;--line:#20180f;--ok:#1d6b45}
+*{box-sizing:border-box}
+body{margin:0;background:var(--board);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-underline-offset:3px}
+button,.btn{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--white);color:var(--ink);border-radius:6px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{background:#fff}
+.btn.go,button.go{background:var(--red);color:#fff}
+.btn.go:hover,button.go:hover{background:#b82014}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
