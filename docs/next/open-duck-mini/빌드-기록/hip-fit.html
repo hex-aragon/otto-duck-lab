@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고관절 부품 맞추기</title>
+<style>
+:root{--bg:#0b1433;--ink:#eef1ff;--mut:#aab3d9;--card:#131f4a;--line:#24336e;--a:#f7e463;--b:#4fc1c6;--c:#e8452c;--g:#5ad17a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--b)}.w{max-width:1040px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:clamp(28px,6vw,40px);margin:18px 0 6px;line-height:1.2}h2{font-size:25px;margin:40px 0 8px}h3{font-size:20px;margin:26px 0 8px;color:var(--a)}
+p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.grid .card{margin:0}
+.pl{display:flex;flex-direction:column}.pl img{width:100%;height:auto;border-radius:10px;display:block}.pl .btn{margin-top:auto}
+.first{border:2px solid var(--a)}.big{font-size:19px;font-weight:700}
+.set{background:#0b1433;border-radius:10px;padding:6px 10px;font-size:15px}
+.btn{display:block;text-align:center;background:var(--a);color:#0b1433;font-weight:700;text-decoration:none;border-radius:10px;padding:10px}
+.ck{display:block;padding:8px 0 0;cursor:pointer}.ck input{width:20px;height:20px;vertical-align:-4px;accent-color:var(--g)}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{color:var(--a)}td.n{white-space:nowrap;font-weight:700}
+.warn{border-color:var(--c)}.ok{border-color:var(--g)}
+.fig{width:100%;height:auto;border-radius:10px;display:block}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.two .card{margin:0}ol,ul{padding-left:22px;margin:6px 0}li{margin:5px 0}
+</style></head><body><div class="w">
+<p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="leg-3d.html">왼다리 3D</a> · <a href="shin-3d.html">정강이 3D</a> · <a href="next-prep.html">다음 준비</a></p>
+<h1>고관절 부품 맞추기</h1>
+<p>left_roll_to_pitch와 roll_motor_top을 달 때 헷갈린 것을 사진과 그림으로 정리했어요.</p>
+<div class="card ok"><p class="big">먼저 답부터</p><ul>
+<li><b>빈 공간이 커 보이는 것은 정상.</b> 22번 서보가 들어갈 자리예요.</li>
+<li><b>안쪽 2개도 같은 작은 나사가 맞아요.</b> 더 큰 나사로 바꾸지 않아요.</li>
+<li><b>지금 끼운 5개는 다시 빼요.</b> 서보를 넣은 다음에 조이는 나사예요.</li></ul></div>
+
+<h2>1. 공간이 너무 많이 남는데?</h2>
+<img class="fig" src="img/hip/cut.jpg" width="1000" height="1390" alt="부품을 나사 높이에서 자른 단면. 서보가 없을 때와 22번 서보를 넣었을 때">
+<p>부품을 나사 높이에서 자른 그림이에요. 노란색이 left_roll_to_pitch, 회색이 22번 서보, 보라색이 작은 나사예요.</p>
+<div class="tb"><table><tr><th>모델에서 잰 곳</th><th>크기</th></tr><tr><td>방의 폭</td><td class="n">35.0 mm</td></tr><tr><td>22번 서보의 폭</td><td class="n">34.9 mm</td></tr><tr><td>남는 틈</td><td class="n">약 0.1 mm</td></tr></table></div>
+<p>실제로는 틈이 거의 없어서 뻑뻑할 수 있어요. 방 안의 실밥과 튀어나온 것을 긁어 두면 잘 들어가요.</p>
+<div class="card warn"><p><b>서보를 넣었는데도 1 mm 넘게 흔들리면</b> 서보가 끝까지 안 들어갔거나 방향이 다른 거예요. 나사를 조이지 말고 다시 확인해요.</p></div>
+
+<h2>2. 안쪽 나사 2개가 너무 작은데?</h2>
+<div class="two"><div class="card"><img class="fig" src="img/hip/two.jpg" width="900" height="580" alt="안쪽 깊은 구멍 2개에 든 작은 나사"><p>큰 구멍(지름 5 mm)은 <b>드라이버가 지나가는 길</b>이에요. 나사는 그 바닥의 작은 구멍(2.5 mm)만 지나서 서보에 박혀요. 머리 둘레가 비어 있는 게 정상이에요.</p></div>
+<div class="card"><img class="fig" src="img/hip/tips.jpg" width="900" height="797" alt="서보 자리로 튀어나온 나사 끝 3개"><p>나사 끝이 서보 자리로 나와 있으면 서보가 안 들어가고 긁혀요. <b>5개를 모두 빼 두세요.</b></p></div></div>
+<p>나사가 플라스틱 부품에서 헛도는 것도 정상이에요. 꽉 무는 곳은 서보 몸통의 구멍이에요. <b>나사 머리가 2.5 mm 구멍에 걸리고, 길이가 6 mm 이하</b>면 돼요.</p>
+
+<h2>3. 서포트는 어디를 파나</h2>
+<div class="two"><div class="card"><img class="fig" src="img/hip/dig_out.jpg" width="760" height="800" alt="바깥 구멍 3개"></div><div class="card"><img class="fig" src="img/hip/dig_in.jpg" width="760" height="832" alt="안쪽 구멍 2개와 원판이 닿는 면"></div><div class="card"><img class="fig" src="img/hip/dig_arm.jpg" width="760" height="572" alt="팔 구멍과 서보가 들어가는 방"></div><div class="card"><img class="fig" src="img/hip/screws.jpg" width="760" height="568" alt="나사 네 종류의 쓰임"></div></div>
+
+<h2>4. roll_motor_top은 앞뒤가 있다</h2>
+<p>21번이 안 맞고 틈이 남으면 서포트보다 방향을 먼저 봐요. 양쪽 벽의 구멍 높이가 약 4 mm 달라요.</p>
+<div class="two"><div class="card"><img class="fig" src="img/hip/flip_photo.jpg" width="740" height="960" alt="반대로 달린 roll_motor_top 사진"></div><div class="card"><img class="fig" src="img/hip/flip_draw.jpg" width="720" height="960" alt="반 바퀴 돌려서 바르게 다는 그림"></div></div>
+<p>바르게 달면 벽 구멍 4개가 21번의 작은 구멍과 맞고, 21번 윗면이 바닥에 거의 닿아요.</p>
+
+<h2>5. 이 순서로 하기</h2>
+<div class="card">
+<label class="ck"><input type="checkbox" data-k="a1"> left_roll_to_pitch에서 <b>작은 나사 5개를 뺀다</b></label>
+<label class="ck"><input type="checkbox" data-k="a2"> 방 안과 구멍의 서포트를 정리한다</label>
+<label class="ck"><input type="checkbox" data-k="a3"> 22번에 <b>3핀 선 2개</b>를 꽂는다</label>
+<label class="ck"><input type="checkbox" data-k="a4"> <a href="leg-3d.html#step4">허벅지 판 2장</a>을 22번에 단다. 안쪽 판의 22번 혼 자리는 <b>머리 높이 1.8 mm 이하 M3×6 4개</b></label>
+<label class="ck"><input type="checkbox" data-k="a5"> left_roll_to_pitch를 <a href="leg-3d.html#step7">앞에서 뒤로 씌운다</a>. 억지로 밀지 않는다</label>
+<label class="ck"><input type="checkbox" data-k="a6"> 작은 나사를 <b>바깥 3개, 안쪽 2개</b> 조인다. 뻑뻑해지면 멈춘다</label>
+</div>
+<div class="card warn"><p><b>머리 낮은 M3×6이 없으면</b> 3번까지만 하고, <a href="leg-3d.html#step5">20번과 21번 묶음</a>을 먼저 해요.</p></div>
+<p class="mut">치수는 공식 STL과 서보 모델에서 잰 값이에요. 출력물은 0.1~0.3 mm쯤 다를 수 있어요. 부품 모델: <a href="https://github.com/apirrone/Open_Duck_Mini">apirrone/Open_Duck_Mini</a> v2, Apache-2.0.</p>
+</div><script>document.querySelectorAll('[data-k]').forEach(c=>{const k='hip-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}})</script></body></html>

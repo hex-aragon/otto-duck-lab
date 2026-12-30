@@ -86,12 +86,14 @@ G3.STEPS=[
  html:`<div class="box"><h3>순서</h3><ol><li>21번에 <b>3핀 선</b>을 꽂아 20번과 잇는다. 남은 한 자리는 나중에 22번 선이 온다</li><li>21번을 <b>몸통이 위, 혼이 아래</b>로 가게 든다</li><li><b>톱니 혼을 앞쪽</b>(구멍이 낮은 벽)으로 돌린다</li><li>아래에서 위로 끝까지 민다</li><li>작은 나사를 <b>앞 2개, 뒤 2개</b> 조인다</li></ol></div>
  <div class="box warn"><h3>확인</h3><p style="margin:0">벽 구멍 4개가 서보의 작은 구멍과 다 맞아야 정상이에요. 앞은 맞는데 뒤가 4 mm쯤 어긋나면 21번이 앞뒤로 뒤집힌 거예요.</p></div>
  <div class="box"><h3>공식 사진</h3><div class="photos2">${IMG('e1287f67-320c-42cf-a5dc-84f4c64abb17','공식: 21번 달기')}</div></div>
+ <div class="box"><h3>안 맞거나 헐거워 보이면</h3><p style="margin:0"><a href="hip-fit.html" style="color:#4fc1c6">고관절 부품 맞추기</a>에서 단면 그림, 서포트 팔 곳, 나사를 봐요.</p></div>
  ${chk('톱니 혼이 앞쪽이다','20번 몸통은 뒤쪽이다','작은 나사 4개')}`},
 {short:'roll_to_pitch',t:'22번에 노란 부품 씌우기 (작은 나사 5개)',sub:'허벅지 판을 단 다음, 앞에서 뒤로 씌워요.',view:{at:[-10,78,-14],dir:[.8,1,.6],dist:300},
  items:()=>[...full(23),...thigh(),br(.6,mv([[0,1],[.8,1],[2.8,0]],[58,0,0])),...S22F.map((p,i)=>tiny(p,Y,3+i*.6,50)),...S22B.map((p,i)=>tiny(p,[0,-1,0],5+i*.6,70)),{make:label('바깥 3개',1.7),pos:[14,126,26],show:[2.8,99]},{make:label('안쪽 2개',1.7),pos:[4,6,18],show:[2.8,99]}],
  html:`<div class="box warn"><h3>시작 전에 확인</h3><p style="margin:0">분홍 판 위 + 자리 나사 4개가 <b>머리 낮은 것</b>이어야 해요. 머리가 높으면 이 부품이 끝까지 안 들어가요. 억지로 밀지 마세요.</p></div>
  <div class="box"><h3>순서</h3><ol><li>벌어진 <b>두 팔이 안쪽</b>(분홍 판 쪽), 넓은 상자가 22번 쪽으로 가게 잡는다</li><li>22번 선을 뒤쪽으로 빼 둔다</li><li><b>앞에서 뒤로</b> 똑바로 밀어 22번 몸통에 씌운다</li><li><b>바깥쪽 3개</b>: 앞쪽 위·아래 2개, 혼 옆 위쪽 1개</li><li><b>안쪽 2개</b>: 두 팔 사이로 드라이버를 넣어 벽의 5 mm 구멍을 지나 조인다</li></ol></div>
  <div class="box"><h3>공식 사진</h3><div class="photos2">${IMG('368a85ad-1c58-4db2-bdd0-812334b6c784','공식: left_roll_to_pitch 달기')}</div></div>
+ <div class="box"><h3>안 맞거나 헐거워 보이면</h3><p style="margin:0"><a href="hip-fit.html" style="color:#4fc1c6">고관절 부품 맞추기</a>에서 단면 그림, 서포트 팔 곳, 나사를 봐요.</p></div>
  ${chk('선이 끼이지 않았다','바깥쪽 3개','안쪽 2개','다리를 앞뒤로 살짝 흔들어도 판이 긁히지 않는다')}`},
 {short:'점검',t:'오늘은 여기까지! 모양 확인',sub:'두 묶음으로 나눠서 보관해요. 아직 합치지 않아요.',view:{at:[-20,75,-42],dir:[1,.75,.3],dist:500},
  items:()=>{const d=[[0,0,0,-62,0]];return[...foot(),...shin(),...thigh(),br(1),...S22F.map(p=>tiny(p,Y)),body(20,d),drive(20,d),tp(1,d),body(21,d),drive(21,d),idler(21,d),{make:label('묶음 A',2.6),pos:[-19,-30,104]},{make:label('묶음 B',2.6),pos:[-19,120,36]},{make:label('발끝 = 앞',2),pos:[60,90,-160]}];},
