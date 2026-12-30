@@ -57,5 +57,30 @@ p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
 <label class="ck"><input type="checkbox" data-k="a6"> 작은 나사를 <b>바깥 3개, 안쪽 2개</b> 조인다. 뻑뻑해지면 멈춘다</label>
 </div>
 <div class="card warn"><p><b>머리 낮은 M3×6이 없으면</b> 3번까지만 하고, <a href="leg-3d.html#step5">20번과 21번 묶음</a>을 먼저 해요.</p></div>
+<h2>6. 다 조립한 뒤 확인하기</h2>
+<img class="fig" src="img/hip/leg.jpg" width="1180" height="1110" alt="왼다리를 다 세운 사진. 번호마다 확인한 곳 표시">
+<p>겉모습은 좋아요. 사진으로 안 보이는 것은 손으로 확인해요.</p>
+<div class="card">
+<label class="ck"><input type="checkbox" data-k="b1"> 22번을 좌우로 살짝 밀어도 노란 부품이 흔들리지 않는다</label>
+<label class="ck"><input type="checkbox" data-k="b2"> 발목, 무릎, 고관절을 손으로 <b>아주 천천히</b> 10°쯤 움직여도 긁히는 소리가 없다</label>
+<label class="ck"><input type="checkbox" data-k="b3"> 선 양 끝이 이어졌다: <b>24↔23, 23↔22</b></label>
+<label class="ck"><input type="checkbox" data-k="b4"> 선이 관절 사이에 끼이지 않고 조금 여유가 있다</label>
+</div>
+<h3>20번과 21번 묶음은 나사 위치를 한 번 더</h3>
+<img class="fig" src="img/hip/wall.jpg" width="1290" height="890" alt="21번 톱니 쪽 벽의 나사가 벽 끝에서 3 mm면 맞고 7 mm면 반대">
+<p>21번 <b>톱니가 있는 쪽</b> 벽의 나사가 벽 끝에서 <b>3 mm쯤</b>이면 맞아요. <b>7 mm쯤</b>이면 검은 부품이 아직 반대예요.</p>
+
+<h2>7. 그다음 할 일</h2>
+<div class="card">
+<label class="ck"><input type="checkbox" data-k="c1"> 20번 가운데 M3×6이 있는지 확인한다</label>
+<label class="ck"><input type="checkbox" data-k="c2"> 20번과 21번을 3핀 선으로 잇는다</label>
+<label class="ck"><input type="checkbox" data-k="c3"> <b>21번만</b> 가운데(180°)로 보낸다</label>
+<label class="ck"><input type="checkbox" data-k="c4"> 21번에 톱니 혼을 <b>+ 모양</b>으로, 반대쪽에 뒤쪽 원판을 끼운다. <b>가운데 나사는 아직 넣지 않고</b> 테이프로 붙여 둔다</label>
+<label class="ck"><input type="checkbox" data-k="c5"> 21번 선을 22번에 잠깐 이어 5개를 한 번에 확인한다. 이 명령은 서보를 움직이지 않는다</label>
+<label class="ck"><input type="checkbox" data-k="c6"> <a href="next-prep.html">4번 판(몸통 뼈대)</a>을 출력한다. 다리는 몸통이 있어야 합칠 수 있다</label>
+<p class="set">21번 가운데로: <code>python tools/duck/sts_bench.py COM24 move --ids 21 --deg 180</code></p>
+<p class="set">5개 확인: <code>python tools/duck/sts_bench.py COM24 check --ids 20,21,22,23,24</code></p>
+</div>
+<div class="card warn"><p><b>두 묶음을 아직 합치지 마세요.</b> 20번 묶음이 몸통에 먼저 들어가고, 다리는 그다음에 달아요.</p></div>
 <p class="mut">치수는 공식 STL과 서보 모델에서 잰 값이에요. 출력물은 0.1~0.3 mm쯤 다를 수 있어요. 부품 모델: <a href="https://github.com/apirrone/Open_Duck_Mini">apirrone/Open_Duck_Mini</a> v2, Apache-2.0.</p>
 </div><script>document.querySelectorAll('[data-k]').forEach(c=>{const k='hip-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}})</script></body></html>
