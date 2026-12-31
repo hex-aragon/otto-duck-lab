@@ -46,7 +46,7 @@ const UP=[[-51.8,24.8,84],[-51.8,45.3,84],[-27.3,24.8,84],[-27.3,45.3,84]],DN=[[
 const FR=[[3,28,0],[3,42,0],[3,35,7],[3,35,-7]],BK=[[-39.8,28,0],[-39.8,42,0],[-39.8,35,7],[-39.8,35,-7]];
 const OUT=[0,70,0],Z=[0,0,1];
 const doneTrunk=(o=.45)=>[tb(o),tt(o),ring(),bot(1),...Afull(),...UP.map(p=>tiny(p,Z)),...DN.map(p=>tiny(p,mZ)),tiny(B21,mX)];
-const NOW='<div class="box ok"><h3>지금 할 수 있어요</h3><p style="margin:0">몸통이 없어도 되는 단계예요.</p></div>',LATER='<div class="box warn"><h3>몸통을 출력한 뒤</h3><p style="margin:0"><a href="next-prep.html">4번 판(trunk_bottom, trunk_top)</a>이 있어야 해요.</p></div>';
+const NOW='<div class="box ok"><h3>지금 할 수 있어요</h3><p style="margin:0">몸통이 없어도 되는 단계예요.</p></div>',LATER='<div class="box warn"><h3>몸통을 출력한 뒤</h3><p style="margin:0"><a href="trunk-print.html">몸통 출력과 준비</a>를 먼저 끝내요.</p></div>';
 const OFF='<div class="box warn"><h3>먼저 전원 끄기</h3><p style="margin:0">서보 전원과 USB를 모두 빼요.</p></div>';
 G3.STEPS=[
 {short:'지금 상태',t:'지금 상태와 남은 일',sub:'위쪽이 묶음 A, 아래쪽이 다리(묶음 B)예요.',view:{at:[-20,35,-5],dir:[-1,-.75,.25],dist:600},
