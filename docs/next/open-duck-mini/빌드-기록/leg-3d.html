@@ -35,6 +35,7 @@ G3.STEPS=[
  items:()=>[...foot(),...shin(),...thigh(),br(1),...[[0,-1]].flatMap(()=>{const d=[[0,0,0,-62,0]];return[body(20,d),drive(20,d),tp(1,d),body(21,d),drive(21,d),idler(21,d)];}),
   {make:label('묶음 A: 20 · 21번',2.4),pos:[-19,-30,104]},{make:label('묶음 B: 발 + 정강이 + 허벅지',2.4),pos:[-19,120,36]}],
  html:`<div class="box ok"><h3>만드는 것</h3><ul><li><b>정강이</b>: 24번과 23번을 판 2장으로 연결</li><li><b>허벅지</b>: 23번과 22번을 판 2장으로 연결</li><li><b>고관절 위쪽</b>: 20번 + roll_motor_top + 21번</li><li><b>left_roll_to_pitch</b>를 22번에 씌우기 (머리 낮은 M3가 있을 때)</li></ul></div>
+ <div class="box ok"><h3>다음 단계</h3><p style="margin:0"><a href="hip-join-3d.html"><b>두 묶음 합치기 3D →</b></a></p></div>
  <div class="box warn"><h3>지금 안 되는 것</h3><ul><li><b>roll_motor_bottom</b>: 몸통 부품에 먼저 끼우는 것이라 봉지에 넣어 둔다</li></ul></div>
  <div class="box warn"><h3>스페이서 끼우기 전 확인 3가지</h3><ol><li><b>양쪽 끝면</b>에 인서트가 2개씩, 모두 4개인지 본다</li><li>인서트 둘레로 올라온 플라스틱 테두리를 <b>칼로 끝면과 평평하게</b> 깎는다. 남으면 판이 떠서 흔들린다</li><li>M3×6을 끝까지 넣어 본다. 똑바로 들어가고 인서트가 같이 돌지 않아야 한다</li></ol></div>
  <div class="box"><h3>나사 준비</h3><ul><li><b>M3×6 27개</b> (20번 5 · 22번 5 · 23번 9 · 스페이서 8)</li><li><b>머리 낮은 M3×6 4개</b>: 머리 높이 1.8 mm 이하. 둥근머리(버튼헤드)가 맞다. 4단계(허벅지)에서만 쓴다</li><li><b>서보 상자의 작은 플라스틱용 나사 17개</b> (정강이 4 · 허벅지 4 · top 4 · roll_to_pitch 5). 그림에서 보라색. <b>길이 6 mm 이하</b></li><li>3핀 선 4개</li></ul><p style="margin:8px 0 0">상자 나사 길이는 제가 직접 못 봤어요. 자로 한 번 재 보세요.</p></div>`},
