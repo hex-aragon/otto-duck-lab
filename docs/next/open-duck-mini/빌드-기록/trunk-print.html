@@ -21,7 +21,7 @@ p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
 <p style="font-size:14px;margin-top:14px"><a href="index.html">← 빌드 기록</a> · <a href="hip-join-3d.html">고관절 합치기 3D</a> · <a href="next-prep.html">전체 13판</a></p>
 <h1>지금 할 일: 몸통과 오른다리 출력</h1>
 <p>왼다리는 준비가 끝났어요. 이제 <b>몸통부터</b> 출력해요. 몸통이 있어야 왼다리를 달 수 있어요.</p>
-<ol class="flow"><li><a href="#s1">1. 몸통 출력</a></li><li><a href="#s2">2. 그동안 할 일</a></li><li><a href="#s3">3. 오른다리 출력</a></li><li><a href="#s4">4. 몸통 조립</a></li><li><a href="#s5">5. 왼다리 달기</a></li></ol>
+<ol class="flow"><li><a href="#s1">1. 몸통 출력</a></li><li><a href="#s2">2. 그동안 할 일</a></li><li><a href="#s3">3. 오른다리 출력</a></li><li><a href="#s4">4. 몸통 조립</a></li><li><a href="#s5">5. 왼다리 달기</a></li><li><a href="#buy">살 것</a></li></ol>
 
 <h2 id="s1">1. 몸통 출력하기 (4번 판)</h2>
 <div class="grid"><div class="card pl first"><img loading="lazy" src="img/prep/p04.jpg" width="760" height="560" alt="몸통 뼈대 2개"><p class="big">4. 몸통 뼈대 2개</p><p><b>지금 프린터에 거는 판이에요.</b></p><p class="set">trunk_top만 서포트 켜기</p><p class="mut">약 112 g · 어림 6~11시간 · 125 × 163 × 74 mm</p><a class="btn" download href="../출력파일/다음-출력/04-몸통뼈대.stl">STL 받기</a><label class="ck"><input type="checkbox" data-k="p4"> 출력했다</label></div>
@@ -40,7 +40,7 @@ p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
 
 <h2 id="s2">2. 출력되는 동안 할 일</h2>
 <div class="card tb"><p class="big">몸통에 들어갈 것 챙기기</p><table><tr><th>물건</th><th>몇 개</th><th>확인할 것</th></tr>
-<tr><td><b>베어링 6804-2RS</b></td><td class="n">2개</td><td>안 20 · 밖 32 · 두께 7 mm. 머리에도 1개 쓰니 3개 이상 사요</td></tr>
+<tr><td><b>베어링 6804-2RS</b></td><td class="n">2개</td><td>안 20 · 밖 32 · 두께 7 mm. 머리에도 1개 쓰니 3개 이상 사요. <a href="#buy">고르는 법</a></td></tr>
 <tr><td><b>M3 인서트</b></td><td class="n">6개</td><td>왼다리에 쓴 것과 같은 것</td></tr>
 <tr><td><b>M3×10 나사</b></td><td class="n">2개</td><td>나사 세트에 있어요</td></tr>
 <tr><td><b>목 서보 C001</b></td><td class="n">1개</td><td>남은 서보로 해요. 번호는 30번</td></tr>
@@ -66,6 +66,20 @@ p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
 
 <h2 id="s5">5. 왼다리 달기</h2>
 <div class="card ok"><p>여기부터는 움직이는 3D 그림이 있어요.</p><ol><li><a href="hip-join-3d.html#step6">roll_motor_bottom을 몸통에 끼우기</a></li><li><a href="hip-join-3d.html#step7">20 · 21번 묶음을 앞에서 넣기</a></li><li><a href="hip-join-3d.html#step8">작은 나사 7개로 고정하기</a></li><li><a href="hip-join-3d.html#step9">다리를 바깥에서 끼우기</a></li><li><a href="hip-join-3d.html#step10">앞쪽 M3×6 5개</a>, <a href="hip-join-3d.html#step11">뒤쪽 M3×6 4개</a></li></ol></div>
+<h2 id="buy">살 것: 지금 · 시험 뒤 · 마지막</h2>
+<div class="card tb"><p class="big">① 지금 산다</p><table><tr><th>물건</th><th>몇 개</th><th>고르는 법</th></tr>
+<tr><td><b>베어링 6804ZZ</b> 또는 6804-2RS</td><td class="n">3~4개</td><td>안 20 · 밖 32 · 두께 7 mm. 이름이 <b>F</b>6804면 테두리가 튀어나와서 안 맞아요</td></tr>
+<tr><td><b>M3 황동 인서트</b></td><td class="n">50개</td><td>길이 4~5 mm, 바깥 4.2~4.6 mm. 10개쯤 남았는데 몸통 6개, 오른다리 12개, 머리와 껍데기에도 들어가요. 몸통은 남은 것으로 먼저 해요</td></tr></table><label class="ck"><input type="checkbox" data-k="y1"> 베어링을 주문했다</label><label class="ck"><input type="checkbox" data-k="y2"> 인서트를 주문했다</label></div>
+<div class="card tb"><p class="big">② 왼다리가 5분 시험을 통과한 뒤 산다</p><table><tr><th>물건</th><th>몇 개</th><th>쓰는 곳</th></tr>
+<tr><td><b>서보 STS3215-C001</b><br>7.4V · 1:345</td><td class="n">7개 + 예비 1</td><td>오른다리 5 + 목과 머리 4 = 9개. 2개는 이미 있어요. <b>C044, C018은 안 돼요</b></td></tr>
+<tr><td><b>M3×6 나사</b></td><td class="n">100개</td><td>지금 있는 것으로 오른다리까지 하고, 머리를 만들 때 모자라요</td></tr></table><label class="ck"><input type="checkbox" data-k="y3"> 왼다리 5분 시험을 통과했다</label><label class="ck"><input type="checkbox" data-k="y4"> 서보를 주문했다</label></div>
+<div class="card tb"><p class="big">③ 온몸이 조립된 뒤, 걷기 전에 산다</p><table><tr><th>물건</th><th>몇 개</th><th>하는 일</th></tr>
+<tr><td><b>라즈베리파이 Zero 2 W</b></td><td class="n">1개</td><td>로봇의 머리. Zero W나 Pico는 안 돼요. 핀이 납땜된 <b>WH</b>가 편해요</td></tr>
+<tr><td><b>microSD 32GB</b>, micro USB ↔ USB-C 선</td><td class="n">각 1개</td><td>파이 저장소, 파이와 서보 보드 연결</td></tr>
+<tr><td><b>BNO055 센서</b></td><td class="n">1개</td><td>몸이 기운 정도를 재요</td></tr>
+<tr><td><b>발 스위치 SS-10형</b></td><td class="n">4개</td><td>발이 바닥에 닿았는지 알아요</td></tr>
+<tr><td><b>배터리 부품</b></td><td class="n">맨 마지막</td><td>18650 2개, 홀더, 2S BMS, 충전기, 5V 변환기, 스위치. 그때까지는 벤치 전원을 써요</td></tr></table></div>
+<div class="card ok"><p><b>다리 시험에는 라즈베리파이가 필요 없어요.</b> 지금처럼 PC가 USB 보드로 서보를 움직여요. 서보 보드도 1개로 14개를 다 써요.</p></div>
 <p class="mut">무게와 시간은 모델 크기로 어림했고 서포트는 빠져 있어요. 이 배치로 실제로 뽑아 본 적은 아직 없어요. 미리보기가 이상하면 출력하지 말고 화면을 캡처해서 보내 주세요. 부품 모델: <a href="https://github.com/apirrone/Open_Duck_Mini">apirrone/Open_Duck_Mini</a> v2 (Apache-2.0).</p>
 </div><script>
 document.querySelectorAll('[data-k]').forEach(c=>{const k='prep-'+c.dataset.k;try{c.checked=localStorage.getItem(k)==='1'}catch(e){}c.onchange=()=>{try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}}})
