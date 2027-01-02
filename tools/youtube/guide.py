@@ -22,7 +22,7 @@ for ep, e in EPISODES.items():
     st = STATE[ep]
     body += f"""<section id={ep}><div class=band><div class=w><div class=two><div><h2>{E(e['name'])}</h2><p class=big>{st[0]}</p><p>{st[1]}</p><p>지금 초안 길이 {int(tot)//60}분 {int(tot)%60}초 · 장면 {len(P)}개</p></div><img src={ep}{2 if ep == 'otto' else 1}.jpg alt="썸네일"></div></div></div><div class=w>
 {f"<div class=two><div><h3>꼭 찍을 것</h3>{shots(must)}</div><div><h3>안 찍어도 되는 것 (있으면 더 좋음)</h3>{shots(nice)}</div></div>" if must or nice else ""}
-<h3>녹음 대본</h3><p>장면마다 따로 녹음하고 번호로 저장하세요(01.m4a). 틀리면 그 번호만 다시 하면 됩니다.</p>
+<h3>녹음 대본</h3><p>한 번에 쭉 읽으면 됩니다. 나중에 한 줄만 바꾸고 싶으면 번호로 따로 녹음하세요(01.m4a).</p>
 <ol class=script>{''.join(f"<li><b>{s['id']}</b><p>{'<mark>시험 결과를 보고 새로 쓸 문장</mark> ' if s.get('todo') else ''}{E(s['say'])}</p></li>" for s in P if s['say'])}</ol>
 <h3>썸네일</h3><div class=two><figure><img src={ep}1.jpg alt="1안"><figcaption>1안 (기본)</figcaption></figure><figure><img src={ep}2.jpg alt="2안"><figcaption>2안 (테스트용)</figcaption></figure></div>
 <div class=two>{copy('제목 후보 (첫 줄 추천)', chr(10).join(e['titles']), f'c-{ep}-t')}{copy('고정 댓글', e['pin'], f'c-{ep}-p')}</div>
@@ -51,7 +51,7 @@ pre{{background:var(--soft);padding:16px;margin:0;white-space:pre-wrap;font:15px
 <section id=start><div class=w><h3>내가 할 일</h3>
 {check('d-1','<b>초안 보기.</b> 동영상 폴더 → 헥스랩_유튜브 → 완성 → otto → 초안.mp4','에어밴드는 완성 → airband → 초안.mp4. 지금은 목소리 자리가 비어 있어요.')}
 {check('d-2','<b>대본을 내 말투로 고치기.</b> 겪은 일과 다르게 적힌 문장은 꼭 고치세요','tools/youtube/episodes.py의 글자를 바꾸거나, 저에게 “12번 대사 이렇게 바꿔 줘”라고 하면 됩니다.')}
-{check('d-3','<b>폰 녹음 앱으로 번호별 녹음.</b> 이불이나 옷장 앞, 폰은 입에서 한 뼘','내목소리/otto/01.m4a, 02.m4a … 로 저장')}
+{check('d-3','<b>한 번에 쭉 녹음.</b> ‘따라 읽기 녹음’ 페이지를 켜고, 이불이나 옷장 앞에서 폰은 입에서 한 뼘','틀린 줄은 바로 다시 읽으면 돼요. 파일 하나를 Claude 대화창에 올리면 줄별로 자동으로 자릅니다.')}
 {check('d-4','<b>바꾸고 싶은 장면만 내 사진 · 영상 넣기 (선택).</b> 내촬영/otto/12.jpg처럼 번호로 저장','8초 지점부터 쓰려면 12@8.mp4. 사진도 영상도 됩니다. 오리 다리 사진은 내촬영/duck에 넣으세요.')}
 {check('d-5','<b>“오또 영상 다시 뽑아 줘”라고 말하기</b>','목소리 길이에 맞춰 화면, 자막, 챕터가 자동으로 다시 맞춰져요. 직접 하려면 python3 tools/youtube/build.py otto --final')}
 {check('d-6','<b>완성본을 끝까지 보고 업로드</b>','캡컷에서 더 다듬으려면 --clean으로 자막 없는 영상을 뽑아 자막.srt와 함께 불러오세요.')}
