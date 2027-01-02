@@ -114,7 +114,7 @@ https://github.com/hex-aragon/otto-duck-lab"""
 EPISODES = {
  "otto": dict(name="오또봇 제작 후기", scenes=OTTO,
    titles=["“앞으로 가!” 했더니 뒤로 걷는 로봇, 춤추게 만들기까지", "하드웨어 처음인 개발자가 AI랑 로봇을 만들면 생기는 일", "걷자마자 꺼지는 로봇, 범인은 코드가 아니었습니다"],
-   desc="앞으로 가라면 뒤로 걷고, 걷기 시작하면 0.4초 만에 꺼지던 나무 로봇.\n하드웨어가 처음인 개발자가 AI와 대화하며 춤추게 만들기까지의 기록입니다.\n\n" + LINKS + "\n\n🕹 OTTO CREW (브라우저에서 바로 실행)\nhttps://hex-aragon.github.io/otto-duck-lab/web/otto-crew.html\n\n📝 글로 보기\nhttps://next-ai-agent.tistory.com/26\n\n🤖 오픈소스 로봇 Otto DIY(ottodiy.com)를 바탕으로 만들었습니다.\n누코더스 2기 팀 ‘오또봇 펫’ 프로젝트",
+   desc="앞으로 가라면 뒤로 걷고, 걷기 시작하면 0.4초 만에 꺼지던 나무 로봇.\n하드웨어가 처음인 개발자가 AI와 대화하며 춤추게 만들기까지의 기록입니다.\n\n" + LINKS + "\n\n🕹 OTTO CREW (브라우저에서 바로 실행)\nhttps://hex-aragon.github.io/otto-duck-lab/web/otto-crew.html\n\n🤖 오픈소스 로봇 Otto DIY(ottodiy.com)를 바탕으로 만들었습니다.\n누코더스 2기 팀 ‘오또봇 펫’ 프로젝트",
    tags="오또봇,Otto DIY,아두이노,로봇 만들기,아두이노 나노,서보 모터,바이브코딩,Claude Code,피지컬 AI,춤추는 로봇", hash="#로봇만들기 #아두이노 #바이브코딩",
    pin="“앞으로 가” 했는데 뒤로 간 경험, 여러분은 뭐였나요? 😅\n다음에 오또가 출 노래도 추천해 주세요. 가장 많이 나온 곡으로 안무 짜 보겠습니다.",
    thumbs=[dict(t="뒤로\n걷는다", s="명령은 ‘앞으로 가!’", img=("frame", D1, 57.4)), dict(t="0.4초 만에\n꺼짐", s="범인은 코드가 아니었다", img=("photo", DM+"otto-lit.jpg"))]),
