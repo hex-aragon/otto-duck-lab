@@ -180,6 +180,26 @@ def parts_video(names):
     run("ffmpeg", "-v", "error", "-y", "-framerate", FPS, "-i", d / "%03d.png", "-pix_fmt", "yuv420p", "-crf", 16, out)
     shutil.rmtree(d); return out
 
+def quiet(f, least=.25):
+    """목소리 파일에서 말이 쉬는 구간 [(시작, 끝)]. 기준은 그 파일의 말소리 크기에서 정한다"""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vn", "-af", "highpass=f=90", "-ac", "1", "-ar", "8000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    x = array.array("h", raw); n = 160                       # 20ms
+    e = [math.sqrt(sum(v * v for v in x[i:i+n]) / n) for i in range(0, len(x) - n + 1, n)]
+    s = sorted(e); lo, hi = s[len(s) // 20], s[int(len(s) * .9)]; lim = max(hi * .06, min(lo * 3, hi * .15))
+    out, a = [], None
+    for i, v in enumerate(e + [1e9]):
+        if v < lim and a is None: a = i
+        elif v >= lim and a is not None:
+            if out and a * .02 - out[-1][1] < .09: out[-1] = (out[-1][0], i * .02)      # 입소리 · 딸깍 소리는 쉬는 것으로 본다
+            else: out.append((a * .02, i * .02))
+            a = None
+    return [(a, b) for a, b in out if b - a >= least]
+
+def lufs(f):
+    """말소리 평균 크기(LUFS)"""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(f), "-af", "highpass=f=80,ebur128", "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+
 def mine(ep, kind, sid, exts):
     """내촬영/otto/12.mp4, 12@8.mp4(8초부터) 처럼 번호로 시작하는 파일 찾기"""
     for f in sorted((WORK / kind / ep).glob(f"{sid}*")):
@@ -197,7 +217,7 @@ def chunks(say):
             if k == 1: yield [" ".join(rest)]; return
             for i in range(1, len(rest) - k + 2):
                 for r in cut(rest[i:], k - 1): yield [" ".join(rest[:i]), *r]
-        cost = lambda c: sum((len(x) - len(sent) / k) ** 2 for x in c) - sum(25 for x in c[:-1] if x[-1] in ",")
+        cost = lambda c: sum((len(x) - len(sent) / k) ** 2 for x in c) - sum(110 for x in c[:-1] if x[-1] in ",") + sum(60 for x in c[:-1] if re.search(r"(^| )[A-Za-z]+[가-힣]?$", x))
         out += min(cut(w, min(k, len(w))), key=cost)
     return out
 
@@ -209,7 +229,7 @@ def plan(ep):
         u, at = mine(ep, "내촬영", sc["id"], VID + IMG)
         talk = probe(v)["dur"] if v else len(re.sub(r"\s", "", sc["say"])) / 5.2
         dur = round((max(2.2, .15 + talk + .45) + sc.get("hold", 0)) * FPS) / FPS
-        P.append(dict(sc, voice=v, user=u, at=at, talk=talk, dur=dur, t=t)); t += dur
+        P.append(dict(sc, voice=v, user=u, at=at, talk=talk, dur=dur, t=t, rest=quiet(v) if v else [])); t += dur
     return P, t
 
 def stamp(x, sep=","): ms = round(x * 1000); return f"{ms//3600000:02d}:{ms//60000%60:02d}:{ms//1000%60:02d}{sep}{ms%1000:03d}"
@@ -217,7 +237,22 @@ def subs(s):
     c = chunks(s["say"]); tot = sum(len(x) + 3 for x in c); t = .15; out = []
     for x in c:
         d = s["talk"] * (len(x) + 3) / tot; out.append((t, min(t + d, s["dur"]), x)); t += d
-    return out
+    if not s["voice"] or not c: return out
+    # 목소리가 있으면: 쉬는 구간을 뺀 '말하는 시간'을 글자 수로 나누고, 가까운 쉼에 맞춘다
+    T = s["talk"]; R = [(a, b) for a, b in s["rest"] if b > a]; lead = R[0][1] if R and R[0][0] < .1 else 0; tail = R[-1][0] if R and R[-1][1] > T - .1 else T
+    mid = [(a, b) for a, b in R if a > lead and b < tail]; speak = tail - lead - sum(b - a for a, b in mid)
+    def at(v):                                               # 말한 시간 v초 → 파일 안의 시각
+        x = lead + v
+        for a, b in mid:
+            if x > a: x += b - a
+        return x
+    N = sum(len(re.sub(r"[\s.,!?]", "", x)) for x in c); k, cut = 0, [(lead, lead)]
+    for x in c[:-1]:
+        k += len(re.sub(r"[\s.,!?]", "", x)); g = at(speak * k / N); near = [(abs((a + b) / 2 - g) - (b - a) / 2, a, b) for a, b in mid if a > cut[-1][1]]
+        near = min(near, default=None); reach = .9 if x[-1] in ".!?" else .45
+        cut.append((near[1], near[2]) if near and near[0] < reach else (g, g))
+    cut.append((tail, tail))
+    return [(.15 + cut[i][1] - .05, min(.15 + cut[i+1][0] + .25 if cut[i+1][1] - cut[i+1][0] > .3 or i == len(c) - 1 else .15 + cut[i+1][1] - .05, s["dur"]), x) for i, x in enumerate(c)]
 
 def ass(s, side):
     st = f"Style: D,Pretendard,{58 if side else 62},&H00FFFFFF,&H00FFFFFF,&H00141211,&H96000000,-1,0,0,0,100,100,0,0,1,6,0,2,{90 if side else 160},{760 if side else 160},{110 if side else 64},1"
@@ -275,7 +310,7 @@ def scene(ep, s, opt):
     mix = []
     sil = inp("-f", "lavfi", "-t", dur, "-i", "anullsrc=r=48000:cl=stereo"); mix.append(f"[{sil}:a]")
     if s["voice"]:
-        i = inp("-i", s["voice"]); fc += [f"[{i}:a]highpass=f=80,loudnorm=I=-16:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo,adelay=150:all=1[vo]"]; mix.append("[vo]")
+        i = inp("-i", s["voice"]); fc += [f"[{i}:a]highpass=f=80,volume={-16 - lufs(s['voice']):.2f}dB,aresample=192000,alimiter=limit=0.84:level=0,aresample=48000,aformat=channel_layouts=stereo,adelay=150:all=1[vo]"]; mix.append("[vo]")
     if live is not None:
         q = s["talk"] + .3
         m = re.search(r"mean_volume: (-?[\d.]+)", subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(at), "-t", str(dur), "-i", str(src), "-af", "highpass=f=400,volumedetect", "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr)
@@ -359,9 +394,10 @@ def build(ep, opt):
     lst = CACHE / f"{ep}.txt"; lst.write_text("".join(f"file '{f.name}'\n" for f in seg))
     bgm = next((f for f in sorted((WORK / "내목소리").glob("bgm.*")) if f.suffix.lower() in AUD), None) or beat()
     quiet = "+".join(f"between(t,{s['t']:.2f},{s['t']+s['dur']:.2f})" for s in P if s.get("live") and (s["user"] or s["pic"][0] == "clip")) or "0"
+    free = "+".join(f"between(t,{s['t']+(s['talk']+.5 if s['say'] else 0):.2f},{s['t']+s['dur']:.2f})" for s in P if not s["say"] or s.get("hold", 0) >= 3) or "0"      # 말이 없는 구간은 음악을 키운다
     name = out / (("완성본" if opt.final else "초안") + ("_자막없음" if opt.clean else "") + ".mp4")
     run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", 0, "-i", lst, "-stream_loop", -1, "-i", bgm, "-filter_complex",
-        f"[0:a]asplit[m][k];[1:a]aresample=48000,aformat=channel_layouts=stereo,volume='if({quiet},0,0.30)':eval=frame,atrim=duration={total:.3f},afade=out:st={total-3:.3f}:d=3[b];[b][k]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=500[bd];[m][bd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89[a]",
+        f"[0:a]asplit[m][k];[1:a]aresample=48000,aformat=channel_layouts=stereo,volume='if({quiet},0,if({free},0.85,0.30))':eval=frame,atrim=duration={total:.3f},afade=out:st={total-3:.3f}:d=3[b];[b][k]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=500[bd];[m][bd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.89[a]",
         "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", name)
     srt, i = "", 0
     for s in P:

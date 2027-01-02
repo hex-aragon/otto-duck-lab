@@ -6,7 +6,7 @@
 """
 import difflib, re, shutil, subprocess, sys, time
 from pathlib import Path
-from build import WORK, run, probe, AUD
+from build import WORK, run, probe, quiet, AUD
 from episodes import EPISODES
 from prompter import READ
 
@@ -61,11 +61,18 @@ def main():
         b = d / f"이전_{time.strftime('%m%d_%H%M%S')}"; b.mkdir(); src2 = b / src.name
         for f in old: shutil.move(f, b / f.name)
         if not src.exists(): src = src2
+    rest = quiet(src, .3)
+    def gap(t):                                           # 줄이 바뀌는 곳 = 그 근처에서 길게 쉰 곳 (멀면 덜 믿는다)
+        c = [(a, b) for a, b in rest if b > t - 1.6 and a < t + 1.6]; return max(c, key=lambda x: x[1] - x[0] - 1.2 * max(x[0] - t, t - x[1], 0), default=(t, t))
     for s, r in zip(S, R):
         if not r: bad.append(s["id"]); print(f"{s['id']}  못 찾음    대본: {s['say'][:40]}"); continue
         a, b = P[r[0]][0], P[r[1] - 1][1]; lo = P[r[0] - 1][1] if r[0] else 0; hi = P[r[1]][0] if r[1] < len(P) else dur
-        a, b = max(a - .18, (a + lo) / 2 if r[0] else 0), min(b + .28, (b + hi) / 2 if r[1] < len(P) else dur)
-        run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b-a:.3f}", "-i", src, "-ac", 1, "-ar", 48000, d / f"{s['id']}.wav")
+        a, b = max(0, gap((lo + a) / 2)[1] - .15), min(dur, gap((b + hi) / 2)[0] + .25)
+        keep, x = [], a                                   # 줄 안에서 너무 오래 쉰 곳은 0.6초로 줄인다
+        for p, q in rest:
+            if p > a + .3 and q < b - .3 and q - p > .6: keep.append((x, p + .3)); x = q - .3
+        keep.append((x, b)); cut = "+".join(f"between(t,{p-a:.3f},{q-a:.3f})" for p, q in keep)
+        run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{b-a:.3f}", "-i", src, "-af", f"aselect='{cut}',asetpts=N/SR/TB", "-ac", 1, "-ar", 48000, d / f"{s['id']}.wav")
         if r[2] < .75: bad.append(s["id"])
         print(f"{s['id']}  {a:6.1f}~{b:6.1f}초  일치 {r[2]*100:3.0f}%  {'확인! ' + ''.join(p[2] for p in P[r[0]:r[1]]) if r[2] < .75 else ''}")
     print(f"{ep}: {sum(map(bool, R))}/{len(S)}줄 넣음" + (f" · 들어 보거나 다시 녹음할 줄: {', '.join(bad)}" if bad else " · 모두 잘 맞음"))
