@@ -5,11 +5,11 @@ from build import WORK, plan, chapters
 from episodes import EPISODES
 E = html.escape
 SHORTS = {
- "otto": [("앞으로 가! 했더니", "“앞으로 가!” → 뒤로 걷는 원본 → “왜 이러는지는 관련 동영상에서”", "장면 12, 13"), ("0.4초 만에 꺼지는 로봇", "꺼지는 순간 3번 반복 → 4.77 · 4.15 · 3.44V 막대 → “범인은 모터”", "장면 15, 17, 18"), ("춤추다 넘어짐 모음", "NG 3개 연속 → 안전 모드 켠 뒤 성공", "장면 24, 25")],
+ "otto": [("앞으로 가! 했더니", "“앞으로 가!” → 뒤로 걷는 원본 → “왜 이러는지는 관련 동영상에서”", "장면 12, 13"), ("0.4초 만에 꺼지는 로봇", "걷는 장면 → 4.77 · 4.15 · 3.44V 막대 → “범인은 모터”", "장면 15, 17, 18"), ("춤추다 넘어짐 모음", "NG 3개 연속 → 안전 모드 켠 뒤 성공", "장면 24, 25. 넘어지는 원본이 있을 때만")],
  "airband": [("드럼 없이 드럼 치기", "설명 없이 연주 8초 → 스틱 클로즈업 → 연주", "장면 01, 07"), ("가만히 뒀는데 25도", "각도가 혼자 도는 화면 → 고친 뒤", "장면 02, 11"), ("내가 친 흔적", "빛 그림이 그려지는 영상 그대로", "장면 15")],
  "duck": [("인서트 녹여 넣기", "말 없이 소리와 클로즈업만. 2개 연속", "장면 14"), ("둘 다 20번", "“1번은 20번이 되어라” → 둘 다 “네!”", "장면 09, 10"), ("다리가 처음 움직인 날", "전원 켜기 → 첫 움직임 → 내 반응", "장면 21")],
 }
-STATE = {"otto": ("영상 1개와 목소리면 끝", "뒤로 걷는 원본 하나만 폰에서 찾아 넣고 녹음하면 돼요. 나머지 촬영은 선택입니다."), "airband": ("촬영 4개 필요", "연주하는 모습이 꼭 있어야 하는 편이에요. 한 시간 안에 몰아 찍을 수 있는 양입니다."), "duck": ("조립하면서 촬영", "다리를 아직 조립하기 전이라, 조립과 5분 시험을 찍어야 완성돼요. 지금부터 폰을 켜 두세요.")}
+STATE = {"otto": ("녹음만 하면 끝", "이미 올린 쇼츠와 블로그 사진으로 화면을 다 채웠어요. 촬영은 없습니다."), "airband": ("녹음만 하면 끝", "10월에 올린 연주 영상과 스틱 사진을 넣었어요. 촬영은 없습니다."), "duck": ("조립할 때 폰으로 4개", "아직 조립 전이라 쓸 기록이 없는 장면이에요. 사진 3장과 움직이는 영상 1개면 됩니다.")}
 
 out = WORK / "가이드"; out.mkdir(parents=True, exist_ok=True); tabs = body = ""
 def copy(label, text, i): return f"<div class=copy><div class=row><h3>{label}</h3><button type=button data-c='{i}'>복사</button></div><pre id='{i}'>{E(text)}</pre></div>"
@@ -21,9 +21,9 @@ for ep, e in EPISODES.items():
     shots = lambda L: "".join(check(f"s-{ep}-{s['id']}", f"<b>{s['id']}</b> {E(s['shoot'])}", f"파일 이름: {s['id']}.mp4") for s in L)
     st = STATE[ep]
     body += f"""<section id={ep}><div class=band><div class=w><div class=two><div><h2>{E(e['name'])}</h2><p class=big>{st[0]}</p><p>{st[1]}</p><p>지금 초안 길이 {int(tot)//60}분 {int(tot)%60}초 · 장면 {len(P)}개</p></div><img src={ep}{2 if ep == 'otto' else 1}.jpg alt="썸네일"></div></div></div><div class=w>
-<div class=two><div><h3>{'꼭 찍을 것' if must else '꼭 찍을 것은 없어요'}</h3>{shots(must)}</div><div><h3>찍으면 더 좋은 것</h3>{shots(nice)}</div></div>
+{f"<div class=two><div><h3>꼭 찍을 것</h3>{shots(must)}</div><div><h3>안 찍어도 되는 것 (있으면 더 좋음)</h3>{shots(nice)}</div></div>" if must or nice else ""}
 <h3>녹음 대본</h3><p>장면마다 따로 녹음하고 번호로 저장하세요(01.m4a). 틀리면 그 번호만 다시 하면 됩니다.</p>
-<ol class=script>{''.join(f"<li><b>{s['id']}</b><p>{'<mark>시험 결과를 보고 새로 쓸 문장</mark> ' if s.get('todo') else ''}{E(s['say'])}</p></li>" for s in P)}</ol>
+<ol class=script>{''.join(f"<li><b>{s['id']}</b><p>{'<mark>시험 결과를 보고 새로 쓸 문장</mark> ' if s.get('todo') else ''}{E(s['say'])}</p></li>" for s in P if s['say'])}</ol>
 <h3>썸네일</h3><div class=two><figure><img src={ep}1.jpg alt="1안"><figcaption>1안 (기본)</figcaption></figure><figure><img src={ep}2.jpg alt="2안"><figcaption>2안 (테스트용)</figcaption></figure></div>
 <div class=two>{copy('제목 후보 (첫 줄 추천)', chr(10).join(e['titles']), f'c-{ep}-t')}{copy('고정 댓글', e['pin'], f'c-{ep}-p')}</div>
 {copy('설명란', e['desc'] + chr(10)*2 + '⏱ 챕터' + chr(10) + chapters(P) + chr(10)*2 + e['hash'], f'c-{ep}-d')}<p>챕터 시간은 지금 초안 기준이에요. 목소리를 넣으면 길이가 바뀌니, 올릴 때는 완성 폴더의 업로드정보.txt를 쓰세요.</p>
@@ -46,17 +46,17 @@ nav{{position:sticky;top:0;background:var(--ink);z-index:2;overflow-x:auto}}nav 
 .row{{display:flex;justify-content:space-between;align-items:end;gap:10px}}.row h3{{margin-bottom:12px}}button{{min-height:44px;padding:0 18px;border:0;background:var(--ink);color:var(--bg);font:700 16px Pretendard,sans-serif;cursor:pointer;margin-bottom:8px}}button:focus-visible,a:focus-visible,input:focus-visible{{outline:3px solid var(--or);outline-offset:2px}}
 pre{{background:var(--soft);padding:16px;margin:0;white-space:pre-wrap;font:15px/1.6 Pretendard,sans-serif}}section{{padding-bottom:50px}}table{{width:100%;border-collapse:collapse}}td:nth-child(2){{white-space:nowrap}}td,th{{text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--soft);vertical-align:top}}header a{{color:#17181a}}
 @media(max-width:760px){{.two,.three{{grid-template-columns:minmax(0,1fr)}}}}</style></head><body>
-<header><div class=w><div class=two><div><h1>목소리와 영상 하나면 1편이 완성됩니다</h1><p>오또봇 편은 화면, 자막, 배경음악, 썸네일까지 만들어 뒀어요. 남은 일은 대본 29줄 녹음과, 뒤로 걷는 원본 영상 하나 넣기입니다. 에어밴드는 촬영 4개, 오리 다리는 조립 촬영이 더 필요해요.</p></div><img src=otto1.jpg alt="오또봇 편 썸네일: 뒤로 걷는다"></div></div></header>
+<header><div class=w><div class=two><div><h1>두 편은 녹음만 하면 완성됩니다</h1><p>오또봇과 에어밴드는 이미 올린 쇼츠와 블로그 사진으로 화면을 다 채웠어요. 오리 다리만 조립할 때 사진 3장과 영상 1개가 더 필요합니다.</p></div><img src=otto1.jpg alt="오또봇 편 썸네일: 뒤로 걷는다"></div></div></header>
 <nav><div class=w><a href=#start>순서</a><a href=#otto>오또봇</a><a href=#airband>에어밴드</a><a href=#duck>오리 다리</a><a href=#grow>조회수</a></div></nav>
 <section id=start><div class=w><h3>내가 할 일</h3>
-{check('d-1','<b>초안 보기.</b> 동영상 폴더 → 헥스랩_유튜브 → 완성 → otto → 초안.mp4','왼쪽 위에 빨간 표시가 있으면 촬영본으로 바꿀 수 있는 장면이에요.')}
+{check('d-1','<b>초안 보기.</b> 동영상 폴더 → 헥스랩_유튜브 → 완성 → otto → 초안.mp4','에어밴드는 완성 → airband → 초안.mp4. 지금은 목소리 자리가 비어 있어요.')}
 {check('d-2','<b>대본을 내 말투로 고치기.</b> 겪은 일과 다르게 적힌 문장은 꼭 고치세요','tools/youtube/episodes.py의 글자를 바꾸거나, 저에게 “12번 대사 이렇게 바꿔 줘”라고 하면 됩니다.')}
 {check('d-3','<b>폰 녹음 앱으로 번호별 녹음.</b> 이불이나 옷장 앞, 폰은 입에서 한 뼘','내목소리/otto/01.m4a, 02.m4a … 로 저장')}
-{check('d-4','<b>찍은 영상 넣기.</b> 내촬영/otto/12.mp4처럼 번호로 저장','8초 지점부터 쓰려면 12@8.mp4. 사진(jpg)도 됩니다.')}
+{check('d-4','<b>바꾸고 싶은 장면만 내 사진 · 영상 넣기 (선택).</b> 내촬영/otto/12.jpg처럼 번호로 저장','8초 지점부터 쓰려면 12@8.mp4. 사진도 영상도 됩니다. 오리 다리 사진은 내촬영/duck에 넣으세요.')}
 {check('d-5','<b>“오또 영상 다시 뽑아 줘”라고 말하기</b>','목소리 길이에 맞춰 화면, 자막, 챕터가 자동으로 다시 맞춰져요. 직접 하려면 python3 tools/youtube/build.py otto --final')}
 {check('d-6','<b>완성본을 끝까지 보고 업로드</b>','캡컷에서 더 다듬으려면 --clean으로 자막 없는 영상을 뽑아 자막.srt와 함께 불러오세요.')}
-<h3>올리는 순서</h3><table><tr><th>언제</th><th>무엇</th><th>이유</th></tr><tr><td>1월 8일 금</td><td>오또봇</td><td>재료가 다 있고, 이미 올린 춤 쇼츠 3개가 바로 연결돼요</td></tr><tr><td>1월 15일 금</td><td>에어밴드</td><td>9~10일 주말에 촬영 4개를 몰아 찍기</td></tr><tr><td>5분 시험을 마친 주</td><td>오리 다리</td><td>움직이는 다리가 나와야 결말이 생겨요. 날짜보다 결과가 먼저입니다</td></tr></table>
-<h3>촬영할 때 공통</h3><p>폰은 가로, 1080p 30프레임. 창가나 스탠드 하나로 밝게. 말하기 전후로 3초씩 더 찍기. 로봇은 내려다보지 말고 로봇 눈높이에서.</p><p><b>화면에 나오면 안 되는 것:</b> 택배 송장, 주소, 서류, 노트북 알림, 허락받지 않은 얼굴. 지금 쓰는 오또 클립에도 뒤에 종이와 노트북 화면이 흐릿하게 보이니 완성본에서 한 번 더 확인하세요.</p></div></section>
+<h3>올리는 순서</h3><table><tr><th>언제</th><th>무엇</th><th>이유</th></tr><tr><td>1월 8일 금</td><td>오또봇</td><td>재료가 다 있고, 이미 올린 춤 쇼츠 3개가 바로 연결돼요</td></tr><tr><td>1월 15일 금</td><td>에어밴드</td><td>촬영 없이 녹음만 하면 돼요. 일주일 간격을 두면 1편 결과를 보고 썸네일을 고칠 수 있어요</td></tr><tr><td>5분 시험을 마친 주</td><td>오리 다리</td><td>움직이는 다리가 나와야 결말이 생겨요. 날짜보다 결과가 먼저입니다</td></tr></table>
+<h3>오리 다리를 찍을 때</h3><p>폰은 가로, 1080p 30프레임. 창가나 스탠드 하나로 밝게. 말하기 전후로 3초씩 더 찍기. 로봇은 내려다보지 말고 로봇 눈높이에서.</p><p><b>화면에 나오면 안 되는 것:</b> 택배 송장, 주소, 서류, 노트북 알림, 허락받지 않은 얼굴. 지금 쓰는 쇼츠 장면에도 뒤에 종이와 노트북 화면이 흐릿하게 보이니 완성본에서 한 번 더 확인하세요.</p></div></section>
 {body}
 <section id=grow><div class=band><div class=w><h2>조회수를 위해 할 일</h2><p class=big>썸네일이 약속한 장면을, 첫 30초 안에 보여 주기</p><p>조회수는 보장할 수 없지만, 아래는 효과를 직접 확인하며 고칠 수 있는 것들입니다.</p></div></div><div class=w>
 <h3>올리기 전</h3>

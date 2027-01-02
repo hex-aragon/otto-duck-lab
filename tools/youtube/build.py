@@ -5,7 +5,7 @@
   python3 build.py otto --final    완성본 (빈자리가 남아 있으면 멈추고 목록을 알려 줌)
   python3 build.py otto --thumbs   썸네일만        --clean  자막을 영상에 안 박음
 """
-import argparse, array, csv, glob, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, wave
+import argparse, array, collections, csv, glob, hashlib, html, json, math, os, re, shutil, struct, subprocess, sys, threading, wave
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import episodes
@@ -16,7 +16,7 @@ WORK = Path(os.environ.get("YT_WORK", HOME / "Videos/헥스랩_유튜브"))
 CACHE = WORK / "_cache"
 FONTS = CACHE / "fonts"
 W, H, FPS = 1920, 1080, 30
-RENDER = 4          # 화면 그리는 방식을 바꾸면 1 올리기 (장면을 새로 만든다)
+RENDER = 5          # 화면 그리는 방식을 바꾸면 1 올리기 (장면을 새로 만든다)
 ORANGE, BG, INK = "#ff7a2f", "#111214", "#f6f3ee"
 STL = REPO / "prints/20261215-open-duck-mini-left-leg/STL"
 BENCH = REPO / "docs/next/open-duck-mini/시험결과"
@@ -109,7 +109,11 @@ def curve(n):
     ax = "".join(f"<text x='{X(t)}' y='596' font-size='32' fill='#b9b4ab' text-anchor='middle'>{t:g}초</text>" for t in (0, .4, .8, 1.2)) + "".join(f"<text x='130' y='{Y(d)+11}' font-size='32' fill='#b9b4ab' text-anchor='end'>{d}°</text><path d='M150 {Y(d)}H1450' stroke='#33363b' stroke-width='2'/>" for d in (0, 90, 180))
     return f"<svg viewBox='0 0 1600 610' width='1600' height='610' font-family='P' style='white-space:pre'>{ax}{out}</svg>"
 
-def shot(body, out, cls="", css="", size=(W, H)):
+LOCKS = collections.defaultdict(threading.Lock)
+def shot(body, out, *a, **k):
+    with LOCKS[out]: return _shot(body, out, *a, **k)      # 같은 글자판을 쓰는 장면끼리 겹쳐 그리지 않게
+
+def _shot(body, out, cls="", css="", size=(W, H)):
     """HTML → 투명 배경 PNG"""
     if out.exists(): return out
     f = CACHE / f"{out.stem}.html"
@@ -186,6 +190,7 @@ def mine(ep, kind, sid, exts):
 def chunks(say):
     """자막 쪼개기: 문장마다 24자 안팎으로, 줄 길이가 고르게 (한 단어만 남지 않게)"""
     out = []
+    if not say: return out
     for sent in re.split(r"(?<=[.!?])\s+", say):
         w = sent.split(); k = max(1, math.ceil(len(sent) / 25)); best = None
         def cut(rest, k):
@@ -226,7 +231,7 @@ def scene(ep, s, opt):
         src = path(pic[1]); at = pic[2] if kind == "clip" else 0
         if not src.exists(): print(f"  ! {s['id']}번: 원본이 없어 촬영 자리로 둡니다: {src}"); src = None; s = dict(s, pic=("shoot",), shoot=s.get("shoot") or f"원본 없음: {src}"); kind = "shoot"
     tag = ""
-    if not opt.final and not s["user"] and s.get("shoot") and kind != "shoot": tag = f"<div class=tag>임시 화면 · 촬영본 {s['id']}번으로 바뀔 자리</div>"
+    if not opt.final and not s["user"] and s.get("must") and kind != "shoot": tag = f"<div class=tag>임시 화면 · 촬영본 {s['id']}번으로 바뀔 자리</div>"
     out = CACHE / f"{ep}-{s['id']}-{key(json.dumps({k: str(v) for k, v in s.items() if k != 't'}, sort_keys=True), src or '', s['voice'] or '', opt.clean, tag, RENDER)}.mp4"
     if out.exists(): return out
     a, fc, n = [], [], 0
@@ -234,7 +239,7 @@ def scene(ep, s, opt):
         nonlocal n; a.extend(x); n += 1; return n - 1
     side = False; live = None
     if src:
-        crop = pic[3] if kind == "clip" and len(pic) > 3 and not s["user"] else ""
+        crop = "" if s["user"] else pic[3] if kind == "clip" and len(pic) > 3 else pic[2] if kind == "photo" and len(pic) > 2 else ""
         pr = probe(src); still = src.suffix.lower() in IMG
         fast = bool(s["user"] and s.get("fast") and not still and pr["dur"] - at > dur)   # 긴 촬영본 전체를 장면 길이로 빨리 감기
         if crop: pr["w"], pr["h"] = map(int, crop.split(":")[:2])
@@ -242,7 +247,7 @@ def scene(ep, s, opt):
         i = inp("-loop", 1, "-framerate", FPS, "-t", dur, "-i", src) if still else inp("-ss", at, *(() if fast else ("-t", dur)), "-i", src)
         if s.get("live") and pr["audio"] and not still and not fast: live = i
         z = lambda w, h: f"scale={w*2}:{h*2}:force_original_aspect_ratio=increase,crop={w*2}:{h*2},zoompan=z='1+0.05*on/{dur*FPS:.0f}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={w}x{h}:fps={FPS}" if still else f"scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
-        base = f"[{i}:v]" + (f"setpts=(PTS-STARTPTS)*{dur / (pr['dur'] - at):.6f}," if fast else "") + (f"crop={crop}," if crop else "") + f"fps={FPS},format=yuv420p,tpad=stop_mode=clone:stop_duration={dur}"
+        base = f"[{i}:v]" + (f"setpts=(PTS-STARTPTS)*{dur / (pr['dur'] - at):.6f}," if fast else "") + (f"setpts=(PTS-STARTPTS)/{s['speed']}," if s.get("speed") and not s["user"] else "") + (f"crop={crop}," if crop else "") + f"fps={FPS},format=yuv420p,tpad=stop_mode=clone:stop_duration={dur}"
         if kind == "screen" and not s["user"]:       # 웹 화면: 잘리지 않게 어두운 바탕 위에
             side = False
             fc += [f"{base},scale=1560:740:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:175+(740-ih)/2:color=0x111214[base]"]
@@ -272,7 +277,11 @@ def scene(ep, s, opt):
     if s["voice"]:
         i = inp("-i", s["voice"]); fc += [f"[{i}:a]highpass=f=80,loudnorm=I=-16:TP=-1.5,aresample=48000,aformat=channel_layouts=stereo,adelay=150:all=1[vo]"]; mix.append("[vo]")
     if live is not None:
-        q = s["talk"] + .3; fc += [f"[{live}:a]aresample=48000,aformat=channel_layouts=stereo,volume='if(lt(t,{q}),0.3,0.9)':eval=frame[lv]"]; mix.append("[lv]")
+        q = s["talk"] + .3
+        m = re.search(r"mean_volume: (-?[\d.]+)", subprocess.run(["ffmpeg", "-hide_banner", "-ss", str(at), "-t", str(dur), "-i", str(src), "-af", "highpass=f=400,volumedetect", "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr)
+        up = min(18, -24 - float(m[1])) if m else 0     # 작게 녹음된 현장음은 웅웅 소리를 빼고 키운다
+        loud = f"highpass=f=400,volume={up:.1f}dB,alimiter=limit=0.6:level=0," if up > 3 else ""
+        fc += [f"[{live}:a]aresample=48000,aformat=channel_layouts=stereo,{loud}volume='if(lt(t,{q}),0.3,0.9)':eval=frame[lv]"]; mix.append("[lv]")
     fc += ["".join(mix) + f"amix=inputs={len(mix)}:normalize=0:duration=first,atrim=duration={dur}[a]"]
     tmp = out.with_suffix(".tmp.mp4")
     r = subprocess.run([str(x) for x in ["ffmpeg", "-v", "error", "-y", *a, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]", "-r", FPS, "-c:v", "libx264", "-preset", "veryfast", "-crf", 19, "-g", 60, "-video_track_timescale", 15360, "-c:a", "aac", "-b:a", "192k", "-t", dur, tmp]], capture_output=True, text=True, cwd=CACHE)
@@ -313,9 +322,8 @@ def thumbs(ep, out):
             if not im.exists(): draw_part(load_stl(src), .7, 1500).resize((1000, 1000)).save(im)
         else: im = path(src)
         pr = probe(im); tall = pr["h"] >= pr["w"]; loc = CACHE / f"thsrc-{ep}{i}{im.suffix}"; shutil.copyfile(im, loc)
-        trail = ep == "airband" and i == 1 and not custom
-        fit = "right:-60px;top:20px;width:1000px;height:1040px;background-size:contain;background-repeat:no-repeat" if k == "parts" and not custom else "inset:0;background-size:170%;background-position:50% 50%" if trail else "right:0;top:0;width:1060px;height:1080px;background-size:cover;background-position:50% 60%" if tall else "inset:0;background-size:cover"
-        shade = "" if k == "parts" and not custom else f"<div style='position:absolute;inset:0;background:linear-gradient(90deg,{BG} {46 if tall and not trail else 8}%,#11121400 {72 if tall and not trail else 78}%)'></div>"
+        fit = "right:-60px;top:20px;width:1000px;height:1040px;background-size:contain;background-repeat:no-repeat" if k == "parts" and not custom else "right:0;top:0;width:1060px;height:1080px;background-size:cover;background-position:50% 60%" if tall else "inset:0;background-size:cover"
+        shade = "" if k == "parts" and not custom else f"<div style='position:absolute;inset:0;background:linear-gradient(90deg,{BG} {46 if tall else 8}%,#11121400 {72 if tall else 78}%)'></div>"
         fs = min(300, int(1120 / max(sum(1 if ord(c) > 255 else .55 for c in l) for l in t["t"].split("\n")) * 1.12))
         body = f"<div style='position:absolute;{fit};background-image:url({loc.name})'></div>{shade}<div style='position:absolute;left:70px;top:0;height:1080px;display:flex;flex-direction:column;justify-content:center;gap:40px'><div style='font-weight:900;font-size:{fs}px;line-height:1.02;letter-spacing:-.05em;color:#fff;text-shadow:0 0 40px #000,0 8px 0 #000a'>{E(t['t'])}</div><div style='align-self:flex-start;background:{ORANGE};color:#111;font-weight:900;font-size:72px;padding:12px 34px'>{E(t['s'])}</div></div>"
         o = CACHE / f"thumb-{key(body, im, CSS, 3)}.png"; shot(body, o, css=f"body{{background:{BG}}}")
@@ -335,7 +343,7 @@ def build(ep, opt):
     CACHE.mkdir(exist_ok=True); need_fonts(); out = WORK / "완성" / ep
     if opt.thumbs: thumbs(ep, out); print(f"{ep}: 썸네일 {len(e['thumbs'])}장 → {out}"); return
     P, total = plan(ep)
-    miss = [s for s in P if s.get("must") and not s["user"]]; nov = [s["id"] for s in P if not s["voice"]]
+    miss = [s for s in P if s.get("must") and not s["user"]]; nov = [s["id"] for s in P if s["say"] and not s["voice"]]
     if opt.final and (miss or nov or any(s.get("todo") for s in P)):
         print(f"{ep}: 아직 완성본을 만들 수 없습니다.")
         for s in miss: print(f"  촬영 {s['id']}: {s['shoot']}")
@@ -360,8 +368,8 @@ def build(ep, opt):
         for a, b, x in subs(s): i += 1; srt += f"{i}\n{stamp(s['t']+a)} --> {stamp(s['t']+b)}\n{x}\n\n"
     (out / "자막.srt").write_text(srt, encoding="utf-8-sig")
     (out / "업로드정보.txt").write_text(f"[제목 후보]\n" + "\n".join(e["titles"]) + f"\n\n[설명]\n{e['desc']}\n\n⏱ 챕터\n{chapters(P)}\n\n{e['hash']}\n\n[태그]\n{e['tags']}\n\n[고정 댓글]\n{e['pin']}\n")
-    (out / "녹음대본.txt").write_text("\n\n".join(f"{s['id']}  ({s['talk']:.0f}초)\n{s['say']}" for s in P))
+    (out / "녹음대본.txt").write_text("\n\n".join(f"{s['id']}  ({s['talk']:.0f}초)\n{s['say']}" for s in P if s["say"]))
     thumbs(ep, out)
-    print(f"{ep}: {name}  {int(total)//60}분 {int(total)%60}초 · 촬영 필요 {len(miss)}개 · 목소리 {len(P)-len(nov)}/{len(P)}", flush=True)
+    print(f"{ep}: {name}  {int(total)//60}분 {int(total)%60}초 · 촬영 필요 {len(miss)}개 · 목소리 {sum(bool(s['voice']) for s in P)}/{sum(bool(s['say']) for s in P)}", flush=True)
 
 if __name__ == "__main__": main()
